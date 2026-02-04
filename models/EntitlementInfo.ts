@@ -22,12 +22,12 @@ import { CommitDimension } from '../models/CommitDimension';
 import { EulaType } from '../models/EulaType';
 import { GcpMarketplaceEntitlement } from '../models/GcpMarketplaceEntitlement';
 import { GcpMarketplaceProductPurchaseOptionSpec } from '../models/GcpMarketplaceProductPurchaseOptionSpec';
+import { GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement';
 import { MeteringDimension } from '../models/MeteringDimension';
 import { PaymentInstallment } from '../models/PaymentInstallment';
 import { PaymentScheduleType } from '../models/PaymentScheduleType';
 import { SnowflakeMarketplaceOffer } from '../models/SnowflakeMarketplaceOffer';
 import { TrialConfig } from '../models/TrialConfig';
-import { TypesEntitlement } from '../models/TypesEntitlement';
 import { HttpFile } from '../http/http';
 
 export class EntitlementInfo {
@@ -62,7 +62,15 @@ export class EntitlementInfo {
     /**
     * Nullable. AWS Entitlements from AWS Marketplace.
     */
-    'awsEntitlements'?: Array<TypesEntitlement>;
+    'awsEntitlements'?: Array<GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement>;
+    /**
+    * AwsLicenseArn for AWS concurrent agreement support
+    */
+    'awsLicenseArn'?: string;
+    /**
+    * AwsOfferSetID is the AWS Marketplace OfferSet Id, available for agreements originated from an offer associated with an offerSet.
+    */
+    'awsOfferSetId'?: string;
     /**
     * Nullable. Azure Subscriptions from Azure Marketplace.
     */
@@ -113,6 +121,10 @@ export class EntitlementInfo {
     'disbursedAmount'?: number;
     'eulaType'?: EulaType;
     'eulaUrl'?: string;
+    /**
+    * A flag indicates that the current entitlement info is from offer (private or default/public), not awsAgreementTerms from AWS Marketplace.
+    */
+    'fallbackFromOffer'?: boolean;
     /**
     * Nullable. GCP Entitlements from GCP Marketplace.
     */
@@ -214,7 +226,19 @@ export class EntitlementInfo {
         {
             "name": "awsEntitlements",
             "baseName": "awsEntitlements",
-            "type": "Array<TypesEntitlement>",
+            "type": "Array<GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement>",
+            "format": ""
+        },
+        {
+            "name": "awsLicenseArn",
+            "baseName": "awsLicenseArn",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "awsOfferSetId",
+            "baseName": "awsOfferSetId",
+            "type": "string",
             "format": ""
         },
         {
@@ -299,6 +323,12 @@ export class EntitlementInfo {
             "name": "eulaUrl",
             "baseName": "eulaUrl",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "fallbackFromOffer",
+            "baseName": "fallbackFromOffer",
+            "type": "boolean",
             "format": ""
         },
         {

@@ -14,5 +14,6 @@ import { HttpFile } from '../http/http';
 
 export enum BillingPaymentTransactionType {
     BillingPaymentTransactionType_CHARGE = 'CHARGE',
-    BillingPaymentTransactionType_REFUND = 'REFUND'
+    BillingPaymentTransactionType_REFUND = 'REFUND',
+    BillingPaymentTransactionType_CREDIT_MEMO = 'CREDIT_MEMO'
 }

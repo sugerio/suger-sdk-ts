@@ -88,7 +88,7 @@ export class MeteringUsageRecordGroup {
             "name": "records",
             "baseName": "records",
             "type": "{ [key: string]: number; }",
-            "format": ""
+            "format": "float64"
         },
         {
             "name": "reportedTime",

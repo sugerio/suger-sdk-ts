@@ -31,6 +31,7 @@ export class WorkloadProduct {
     'partner'?: Partner;
     'partnerID'?: string;
     'productType'?: WorkloadProductProductTypeEnum;
+    'sellerID'?: string;
     'service'?: PartnerService;
     'status'?: string;
 
@@ -121,6 +122,12 @@ export class WorkloadProduct {
             "name": "productType",
             "baseName": "productType",
             "type": "WorkloadProductProductTypeEnum",
+            "format": ""
+        },
+        {
+            "name": "sellerID",
+            "baseName": "sellerID",
+            "type": "string",
             "format": ""
         },
         {

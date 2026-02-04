@@ -1,7 +1,13 @@
+export * from '../models/AceEventBridgeEvent';
+export * from '../models/AceEventBridgeEventDetail';
+export * from '../models/AceEventEngagementInvitation';
+export * from '../models/AceEventOpportunity';
 export * from '../models/AddEntitlementCreditParams';
 export * from '../models/AddEntitlementCreditResponse';
 export * from '../models/AdyenBuyer';
 export * from '../models/AggregatedMeteringUsageRecord';
+export * from '../models/AlibabaMarketplaceAction';
+export * from '../models/AlibabaMarketplaceEvent';
 export * from '../models/AlibabaMarketplaceProduct';
 export * from '../models/AlibabaMarketplaceProductExtra';
 export * from '../models/AlibabaMarketplaceProductExtras';
@@ -19,17 +25,24 @@ export * from '../models/AlibabaMarketplaceProductSkuModules';
 export * from '../models/AlibabaMarketplaceProductSkuOrderPeriod';
 export * from '../models/AlibabaMarketplaceProductSkuOrderPeriods';
 export * from '../models/AlibabaMarketplaceProductSkus';
+export * from '../models/ApprovalInfo';
+export * from '../models/ApprovalStatus';
+export * from '../models/AuditingEvent';
 export * from '../models/AuditingEventPriority';
 export * from '../models/AwsAccountIdentifier';
 export * from '../models/AwsChannelPartner';
+export * from '../models/AwsInvoice';
+export * from '../models/AwsInvoiceLineItemDetail';
+export * from '../models/AwsInvoiceLineItems';
+export * from '../models/AwsInvoiceLinkedAccountAllocation';
 export * from '../models/AwsMarketplaceAgreementStatus';
 export * from '../models/AwsMarketplaceAgreementV2';
 export * from '../models/AwsMarketplaceBuyerAccount';
+export * from '../models/AwsMarketplaceCatalogConstraintsEnum';
 export * from '../models/AwsMarketplaceCatalogLegalTermDocument';
 export * from '../models/AwsMarketplaceCatalogLegalTermDocumentType';
 export * from '../models/AwsMarketplaceCatalogPricingModel';
 export * from '../models/AwsMarketplaceCatalogPricingTermRateCard';
-export * from '../models/AwsMarketplaceCatalogPricingTermRateCardConstraints';
 export * from '../models/AwsMarketplaceCatalogPricingTermRateCardItem';
 export * from '../models/AwsMarketplaceCatalogPricingTermRateCardSelector';
 export * from '../models/AwsMarketplaceCppoDiscountType';
@@ -44,19 +57,29 @@ export * from '../models/AwsMarketplaceCppoOpportunityRuleType';
 export * from '../models/AwsMarketplaceCppoOpportunityTerm';
 export * from '../models/AwsMarketplaceCppoOpportunityTermType';
 export * from '../models/AwsMarketplaceCppoOpportunityUpfrontPriceGrant';
+export * from '../models/AwsMarketplaceEvent';
+export * from '../models/AwsMarketplaceEventBridgeEvent';
 export * from '../models/AwsMarketplaceEventBridgeEventAccount';
+export * from '../models/AwsMarketplaceEventBridgeEventAgreement';
 export * from '../models/AwsMarketplaceEventBridgeEventDetail';
+export * from '../models/AwsMarketplaceEventBridgeEventLicense';
 export * from '../models/AwsMarketplaceEventBridgeEventOffer';
 export * from '../models/AwsMarketplaceEventBridgeEventProduct';
+export * from '../models/AwsMarketplaceEventBridgeEventResaleAuthorization';
 export * from '../models/AwsMarketplaceMeteringBatchMeterUsageInput';
 export * from '../models/AwsMarketplaceMeteringTag';
 export * from '../models/AwsMarketplaceMeteringUsageAllocation';
 export * from '../models/AwsMarketplaceMeteringUsageRecord';
 export * from '../models/AwsMarketplacePreExistingAgreement';
 export * from '../models/AwsMarketplaceProductVisibility';
+export * from '../models/AwsMarketplacePurchaseConstraints';
+export * from '../models/AwsPaymentTransaction';
 export * from '../models/AwsProduct';
 export * from '../models/AwsProductAdditionalResource';
 export * from '../models/AwsProductDeliveryOption';
+export * from '../models/AwsProductDeliveryOptionApiEndpoint';
+export * from '../models/AwsProductDeliveryOptionApiEndpointIntegrationProtocol';
+export * from '../models/AwsProductDeliveryOptionApiEndpointSchema';
 export * from '../models/AwsProductDescription';
 export * from '../models/AwsProductDimension';
 export * from '../models/AwsProductPromotionalResources';
@@ -86,6 +109,8 @@ export * from '../models/AzureMarketplaceCustomAmendmentTenantManualEntry';
 export * from '../models/AzureMarketplaceCustomerLeads';
 export * from '../models/AzureMarketplaceDeprecationSchedule';
 export * from '../models/AzureMarketplaceDeprecationScheduleAlternative';
+export * from '../models/AzureMarketplaceEvent';
+export * from '../models/AzureMarketplaceEventAction';
 export * from '../models/AzureMarketplaceGeneralLink';
 export * from '../models/AzureMarketplaceGovernmentCertification';
 export * from '../models/AzureMarketplaceIdentity';
@@ -107,7 +132,6 @@ export * from '../models/AzureMarketplacePriceAndAvailabilityCustomMeterItem';
 export * from '../models/AzureMarketplacePriceAndAvailabilityCustomMeterPrice';
 export * from '../models/AzureMarketplacePriceAndAvailabilityCustomMeterPriceIncludedQuantityItem';
 export * from '../models/AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItem';
-export * from '../models/AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItemPriceItem';
 export * from '../models/AzureMarketplacePriceAndAvailabilityOffer';
 export * from '../models/AzureMarketplacePriceAndAvailabilityPlan';
 export * from '../models/AzureMarketplacePriceAndAvailabilityPrice';
@@ -148,7 +172,6 @@ export * from '../models/AzureMarketplaceSubscription';
 export * from '../models/AzureMarketplaceSubscriptionStatus';
 export * from '../models/AzureMarketplaceTerm';
 export * from '../models/AzureMarketplaceValidation';
-export * from '../models/AzureMarketplaceVmPrice';
 export * from '../models/AzureMarketplaceVmPricePropertyItem';
 export * from '../models/AzurePendingUpdateInfo';
 export * from '../models/AzurePrice';
@@ -185,10 +208,7 @@ export * from '../models/BillableMetricFilterOperation';
 export * from '../models/BillableMetricFilterValueType';
 export * from '../models/BillableMetricInfo';
 export * from '../models/BillableMetricStatus';
-export * from '../models/BillingAddon';
-export * from '../models/BillingAddonInfo';
 export * from '../models/BillingAddonRecord';
-export * from '../models/BillingAddonStatus';
 export * from '../models/BillingCycle';
 export * from '../models/BillingDiscount';
 export * from '../models/BillingDiscountType';
@@ -220,34 +240,41 @@ export * from '../models/ClientDescribeInstanceResponseBodyRelationalData';
 export * from '../models/ClientDescribeOrderResponseBody';
 export * from '../models/ClientDescribeOrderResponseBodyInstanceIds';
 export * from '../models/ClientDescribeOrderResponseBodySupplierTelephones';
-export * from '../models/ClientPushMeteringDataRequest';
-export * from '../models/ClientPushMeteringDataResponseBody';
+export * from '../models/ClientPushMeteringDataRequestMeteringData';
 export * from '../models/CommitDimension';
 export * from '../models/CommitDimensionType';
 export * from '../models/CommitRevenueDetail';
+export * from '../models/Company';
+export * from '../models/CompanyContact';
+export * from '../models/CompanyContactInfo';
 export * from '../models/CompanyInfo';
+export * from '../models/CompanyMetaInfo';
 export * from '../models/Contact';
-export * from '../models/CreateAndUpdateAddonParams';
 export * from '../models/CreateBuyerParams';
 export * from '../models/CreateEntitlementParams';
 export * from '../models/CreateUsageRecordGroupParams';
 export * from '../models/DatabaseSqlNullTime';
 export * from '../models/DivideEntitlementCommitParams';
+export * from '../models/EnrichmentDataStatus';
 export * from '../models/EntitlementInfo';
 export * from '../models/EntitlementStatus';
 export * from '../models/EntitlementTermInfo';
 export * from '../models/EntitlementTermType';
 export * from '../models/EntityType';
+export * from '../models/ErrorCode';
+export * from '../models/ErrorResponse';
 export * from '../models/EulaType';
 export * from '../models/GcpAgreementDocument';
 export * from '../models/GcpAmountConstraint';
 export * from '../models/GcpAmountUnit';
 export * from '../models/GcpCommitmentAmountPerPeriodTemplate';
+export * from '../models/GcpMarketplacceEventType';
 export * from '../models/GcpMarketplaceAgreementDocument';
 export * from '../models/GcpMarketplaceConsumer';
 export * from '../models/GcpMarketplaceDocument';
 export * from '../models/GcpMarketplaceEntitlement';
 export * from '../models/GcpMarketplaceEntitlementState';
+export * from '../models/GcpMarketplaceEvent';
 export * from '../models/GcpMarketplaceExistingOfferData';
 export * from '../models/GcpMarketplaceExistingPrivateOffer';
 export * from '../models/GcpMarketplaceExternalGoogleLink';
@@ -343,12 +370,46 @@ export * from '../models/GcpPriceTier';
 export * from '../models/GcpPriceValue';
 export * from '../models/GcpUserInfo';
 export * from '../models/GetRevenueReportParams';
+export * from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest';
+export * from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody';
+export * from '../models/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest';
+export * from '../models/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody';
+export * from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement';
+export * from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlementValue';
+export * from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput';
 export * from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesTag';
+export * from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageAllocation';
+export * from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecord';
+export * from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResult';
+export * from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResultStatus';
+export * from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent';
+export * from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmGlobalCompany';
+export * from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer';
+export * from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact';
+export * from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmMarketplaceListing';
+export * from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct';
+export * from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement';
+export * from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer';
 export * from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent';
 export * from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue';
 export * from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage';
 export * from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient';
 export * from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams';
+export * from '../models/GithubComSugerioMarketplaceServicePkgOrmGlobalCompany';
+export * from '../models/GithubComSugerioMarketplaceServicePkgOrmIdentityBuyer';
+export * from '../models/GithubComSugerioMarketplaceServicePkgOrmIdentityContact';
+export * from '../models/GithubComSugerioMarketplaceServicePkgOrmMarketplaceListing';
+export * from '../models/GithubComSugerioMarketplaceServicePkgOrmNotificationMessage';
+export * from '../models/GithubComSugerioMarketplaceServicePkgOrmNotificationmessageType';
+export * from '../models/GithubComSugerioMarketplaceServicePkgOrmProduct';
+export * from '../models/GithubComSugerioMarketplaceServicePkgOrmProductProductType';
+export * from '../models/GithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement';
+export * from '../models/GithubComSugerioMarketplaceServicePkgOrmWorkloadOffer';
+export * from '../models/GithubComSugerioMarketplaceServicePkgSearchTag';
+export * from '../models/GithubComSugerioMarketplaceServicePkgSearchTagType';
+export * from '../models/GithubComSugerioMarketplaceServicePkgStructsMarketplaceListingInfo';
+export * from '../models/GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus';
+export * from '../models/GithubComSugerioMarketplaceServicePkgStructsPartnerConnectionSearchResult';
 export * from '../models/GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse';
 export * from '../models/GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageBatchEventOkMessage';
 export * from '../models/GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventConflictResponse';
@@ -367,13 +428,14 @@ export * from '../models/InvoiceAdjustOverallMinimumSpend';
 export * from '../models/LastModifiedBy';
 export * from '../models/ListNotificationEventsResponse';
 export * from '../models/ListNotificationMessagesResponse';
+export * from '../models/ListOperationsResponse';
+export * from '../models/ListOperationsV2Request';
 export * from '../models/ListRevenueRecordDetailsResponse';
 export * from '../models/ListRevenueRecordsResponse';
 export * from '../models/ListSupportTicketsResponse';
 export * from '../models/ListUsageMeteringDailyRecordsResponse';
 export * from '../models/ListUsageRecordGroupsResponse';
 export * from '../models/ListUsageRecordReportsResponse';
-export * from '../models/MarketplacemeteringBatchMeterUsageOutput';
 export * from '../models/MeteringDimension';
 export * from '../models/MeteringUsageRecord';
 export * from '../models/MeteringUsageRecordGroup';
@@ -386,17 +448,25 @@ export * from '../models/NotificationChannel';
 export * from '../models/NotificationEvent';
 export * from '../models/NotificationEventAction';
 export * from '../models/NotificationEventStatus';
-export * from '../models/NotificationMessage';
 export * from '../models/NotificationMessageInfo';
 export * from '../models/OfferInfo';
 export * from '../models/OfferStatus';
 export * from '../models/OfferType';
+export * from '../models/Operation';
+export * from '../models/OperationEventsResponse';
+export * from '../models/OperationFilter';
+export * from '../models/OperationHistoryEvent';
+export * from '../models/OperationType';
+export * from '../models/OriginalEulaInfo';
 export * from '../models/Partner';
 export * from '../models/PartnerService';
 export * from '../models/PartnerUsageMeteringConfig';
 export * from '../models/PaymentConfig';
 export * from '../models/PaymentInstallment';
 export * from '../models/PaymentScheduleType';
+export * from '../models/PkgHandlerGetEnrichmentProgressResponse';
+export * from '../models/PkgHandlerValidateQueryRequest';
+export * from '../models/PkgHandlerValidateQueryResponse';
 export * from '../models/PriceModelBasic';
 export * from '../models/PriceModelBulk';
 export * from '../models/PriceModelCategory';
@@ -419,12 +489,19 @@ export * from '../models/RevenueRecordDetail';
 export * from '../models/RevenueRecordInfo';
 export * from '../models/RevenueReport';
 export * from '../models/RevenueReportType';
+export * from '../models/SearchResponse';
+export * from '../models/SearchResultItem';
+export * from '../models/ServiceMarketplaceServiceApiAIUsageRecord';
+export * from '../models/ServiceMarketplaceServiceApiGetAIUsageResponse';
+export * from '../models/ServiceMarketplaceServiceApiUpdateContactTagsRequest';
 export * from '../models/ServicecontrolReportError';
 export * from '../models/ServicecontrolReportResponse';
 export * from '../models/ServicecontrolStatus';
 export * from '../models/SnowflakeMarketplaceBuyer';
 export * from '../models/SnowflakeMarketplaceOffer';
+export * from '../models/SnowflakeMarketplaceOfferOneTimeOverride';
 export * from '../models/SnowflakeMarketplaceOfferPaymentTerms';
+export * from '../models/SnowflakeMarketplaceOfferPricingPlanDetails';
 export * from '../models/SnowflakeMarketplaceOfferTermsOfService';
 export * from '../models/SnowflakeMarketplacePlanInstallment';
 export * from '../models/SnowflakeMarketplacePlanInstallmentSchedule';
@@ -434,6 +511,7 @@ export * from '../models/SnowflakeMarketplaceProductDefaultPricingPlan';
 export * from '../models/SnowflakeMarketplaceProductDetailedTargetAccount';
 export * from '../models/SnowflakeMarketplaceProductMetadata';
 export * from '../models/SnowflakeMarketplaceProductPricingPlan';
+export * from '../models/SnowflakeMarketplaceProductType';
 export * from '../models/SnowflakeMarketplaceTrialDetails';
 export * from '../models/StripeBalanceTransaction';
 export * from '../models/StripeBalanceTransactionFeeDetail';
@@ -466,16 +544,12 @@ export * from '../models/SupportTicketPriority';
 export * from '../models/SupportTicketStatus';
 export * from '../models/SupportTicketTaskType';
 export * from '../models/SupportTicketUser';
+export * from '../models/TemporalWorkflowAttr';
 export * from '../models/TimeUnit';
 export * from '../models/TrackEvent';
 export * from '../models/TrackEventActionType';
 export * from '../models/TrialConfig';
-export * from '../models/TypesEntitlement';
-export * from '../models/TypesEntitlementValue';
-export * from '../models/TypesUsageAllocation';
-export * from '../models/TypesUsageRecord';
-export * from '../models/TypesUsageRecordResult';
-export * from '../models/TypesUsageRecordResultStatus';
+export * from '../models/TriggerOnDemandEnrichmentResponse';
 export * from '../models/UniqueCountAggregationResult';
 export * from '../models/UpdateBillableMetricParams';
 export * from '../models/UpdateBuyerParams';
@@ -483,24 +557,34 @@ export * from '../models/UpdateEntitlementPriceModelParams';
 export * from '../models/UpdateInvoiceInfoRequest';
 export * from '../models/UpdateProductParams';
 export * from '../models/UpdateSupportTicketRequest';
+export * from '../models/UsageAllocation';
+export * from '../models/UsageAllocationTag';
 export * from '../models/UsageCount';
 export * from '../models/UsageMeteringConfigInfo';
 export * from '../models/UsageMeteringDailyRecord';
 export * from '../models/UsageMeteringDimensionMappingMode';
 export * from '../models/UsageMeteringDimensionMappingValue';
+export * from '../models/UsageRecordAggregated';
 export * from '../models/UsageRecordGroupSource';
 export * from '../models/UsageRecordReportStatus';
 export * from '../models/ValueType';
+export * from '../models/WorkExperience';
 export * from '../models/WorkloadEntitlement';
 export * from '../models/WorkloadEntitlementTerm';
 export * from '../models/WorkloadMetaInfo';
 export * from '../models/WorkloadOffer';
 export * from '../models/WorkloadProduct';
 
+import { AceEventBridgeEvent } from '../models/AceEventBridgeEvent';
+import { AceEventBridgeEventDetail } from '../models/AceEventBridgeEventDetail';
+import { AceEventEngagementInvitation } from '../models/AceEventEngagementInvitation';
+import { AceEventOpportunity } from '../models/AceEventOpportunity';
 import { AddEntitlementCreditParams } from '../models/AddEntitlementCreditParams';
 import { AddEntitlementCreditResponse } from '../models/AddEntitlementCreditResponse';
 import { AdyenBuyer } from '../models/AdyenBuyer';
 import { AggregatedMeteringUsageRecord         } from '../models/AggregatedMeteringUsageRecord';
+import { AlibabaMarketplaceAction } from '../models/AlibabaMarketplaceAction';
+import { AlibabaMarketplaceEvent               } from '../models/AlibabaMarketplaceEvent';
 import { AlibabaMarketplaceProduct } from '../models/AlibabaMarketplaceProduct';
 import { AlibabaMarketplaceProductExtra } from '../models/AlibabaMarketplaceProductExtra';
 import { AlibabaMarketplaceProductExtras } from '../models/AlibabaMarketplaceProductExtras';
@@ -518,22 +602,29 @@ import { AlibabaMarketplaceProductSkuModules } from '../models/AlibabaMarketplac
 import { AlibabaMarketplaceProductSkuOrderPeriod } from '../models/AlibabaMarketplaceProductSkuOrderPeriod';
 import { AlibabaMarketplaceProductSkuOrderPeriods } from '../models/AlibabaMarketplaceProductSkuOrderPeriods';
 import { AlibabaMarketplaceProductSkus } from '../models/AlibabaMarketplaceProductSkus';
+import { ApprovalInfo     } from '../models/ApprovalInfo';
+import { ApprovalStatus } from '../models/ApprovalStatus';
+import { AuditingEvent      , AuditingEventEventTypeEnum       , AuditingEventStatusEnum   } from '../models/AuditingEvent';
 import { AuditingEventPriority } from '../models/AuditingEventPriority';
 import { AwsAccountIdentifier } from '../models/AwsAccountIdentifier';
 import { AwsChannelPartner } from '../models/AwsChannelPartner';
+import { AwsInvoice } from '../models/AwsInvoice';
+import { AwsInvoiceLineItemDetail } from '../models/AwsInvoiceLineItemDetail';
+import { AwsInvoiceLineItems } from '../models/AwsInvoiceLineItems';
+import { AwsInvoiceLinkedAccountAllocation } from '../models/AwsInvoiceLinkedAccountAllocation';
 import { AwsMarketplaceAgreementStatus } from '../models/AwsMarketplaceAgreementStatus';
-import { AwsMarketplaceAgreementV2            } from '../models/AwsMarketplaceAgreementV2';
+import { AwsMarketplaceAgreementV2             } from '../models/AwsMarketplaceAgreementV2';
 import { AwsMarketplaceBuyerAccount } from '../models/AwsMarketplaceBuyerAccount';
+import { AwsMarketplaceCatalogConstraintsEnum } from '../models/AwsMarketplaceCatalogConstraintsEnum';
 import { AwsMarketplaceCatalogLegalTermDocument    } from '../models/AwsMarketplaceCatalogLegalTermDocument';
 import { AwsMarketplaceCatalogLegalTermDocumentType } from '../models/AwsMarketplaceCatalogLegalTermDocumentType';
 import { AwsMarketplaceCatalogPricingModel } from '../models/AwsMarketplaceCatalogPricingModel';
 import { AwsMarketplaceCatalogPricingTermRateCard } from '../models/AwsMarketplaceCatalogPricingTermRateCard';
-import { AwsMarketplaceCatalogPricingTermRateCardConstraints } from '../models/AwsMarketplaceCatalogPricingTermRateCardConstraints';
 import { AwsMarketplaceCatalogPricingTermRateCardItem } from '../models/AwsMarketplaceCatalogPricingTermRateCardItem';
 import { AwsMarketplaceCatalogPricingTermRateCardSelector } from '../models/AwsMarketplaceCatalogPricingTermRateCardSelector';
 import { AwsMarketplaceCppoDiscountType } from '../models/AwsMarketplaceCppoDiscountType';
 import { AwsMarketplaceCppoDurationType } from '../models/AwsMarketplaceCppoDurationType';
-import { AwsMarketplaceCppoOpportunity           , AwsMarketplaceCppoOpportunityStatusEnum        } from '../models/AwsMarketplaceCppoOpportunity';
+import { AwsMarketplaceCppoOpportunity           , AwsMarketplaceCppoOpportunityStatusEnum         } from '../models/AwsMarketplaceCppoOpportunity';
 import { AwsMarketplaceCppoOpportunityNegativeTargeting } from '../models/AwsMarketplaceCppoOpportunityNegativeTargeting';
 import { AwsMarketplaceCppoOpportunityOfferDetails } from '../models/AwsMarketplaceCppoOpportunityOfferDetails';
 import { AwsMarketplaceCppoOpportunityPaymentSchedule } from '../models/AwsMarketplaceCppoOpportunityPaymentSchedule';
@@ -543,19 +634,29 @@ import { AwsMarketplaceCppoOpportunityRuleType } from '../models/AwsMarketplaceC
 import { AwsMarketplaceCppoOpportunityTerm            } from '../models/AwsMarketplaceCppoOpportunityTerm';
 import { AwsMarketplaceCppoOpportunityTermType } from '../models/AwsMarketplaceCppoOpportunityTermType';
 import { AwsMarketplaceCppoOpportunityUpfrontPriceGrant } from '../models/AwsMarketplaceCppoOpportunityUpfrontPriceGrant';
+import { AwsMarketplaceEvent   , AwsMarketplaceEventIsFreeTrialTermPresentEnum      } from '../models/AwsMarketplaceEvent';
+import { AwsMarketplaceEventBridgeEvent } from '../models/AwsMarketplaceEventBridgeEvent';
 import { AwsMarketplaceEventBridgeEventAccount } from '../models/AwsMarketplaceEventBridgeEventAccount';
+import { AwsMarketplaceEventBridgeEventAgreement } from '../models/AwsMarketplaceEventBridgeEventAgreement';
 import { AwsMarketplaceEventBridgeEventDetail } from '../models/AwsMarketplaceEventBridgeEventDetail';
+import { AwsMarketplaceEventBridgeEventLicense } from '../models/AwsMarketplaceEventBridgeEventLicense';
 import { AwsMarketplaceEventBridgeEventOffer } from '../models/AwsMarketplaceEventBridgeEventOffer';
 import { AwsMarketplaceEventBridgeEventProduct } from '../models/AwsMarketplaceEventBridgeEventProduct';
+import { AwsMarketplaceEventBridgeEventResaleAuthorization } from '../models/AwsMarketplaceEventBridgeEventResaleAuthorization';
 import { AwsMarketplaceMeteringBatchMeterUsageInput } from '../models/AwsMarketplaceMeteringBatchMeterUsageInput';
 import { AwsMarketplaceMeteringTag } from '../models/AwsMarketplaceMeteringTag';
 import { AwsMarketplaceMeteringUsageAllocation } from '../models/AwsMarketplaceMeteringUsageAllocation';
 import { AwsMarketplaceMeteringUsageRecord } from '../models/AwsMarketplaceMeteringUsageRecord';
 import { AwsMarketplacePreExistingAgreement   } from '../models/AwsMarketplacePreExistingAgreement';
 import { AwsMarketplaceProductVisibility } from '../models/AwsMarketplaceProductVisibility';
+import { AwsMarketplacePurchaseConstraints   } from '../models/AwsMarketplacePurchaseConstraints';
+import { AwsPaymentTransaction } from '../models/AwsPaymentTransaction';
 import { AwsProduct } from '../models/AwsProduct';
 import { AwsProductAdditionalResource } from '../models/AwsProductAdditionalResource';
 import { AwsProductDeliveryOption } from '../models/AwsProductDeliveryOption';
+import { AwsProductDeliveryOptionApiEndpoint } from '../models/AwsProductDeliveryOptionApiEndpoint';
+import { AwsProductDeliveryOptionApiEndpointIntegrationProtocol } from '../models/AwsProductDeliveryOptionApiEndpointIntegrationProtocol';
+import { AwsProductDeliveryOptionApiEndpointSchema } from '../models/AwsProductDeliveryOptionApiEndpointSchema';
 import { AwsProductDescription               } from '../models/AwsProductDescription';
 import { AwsProductDimension         } from '../models/AwsProductDimension';
 import { AwsProductPromotionalResources } from '../models/AwsProductPromotionalResources';
@@ -585,6 +686,8 @@ import { AzureMarketplaceCustomAmendmentTenantManualEntry } from '../models/Azur
 import { AzureMarketplaceCustomerLeads      , AzureMarketplaceCustomerLeadsLeadDestinationEnum         } from '../models/AzureMarketplaceCustomerLeads';
 import { AzureMarketplaceDeprecationSchedule    , AzureMarketplaceDeprecationScheduleReasonEnum   } from '../models/AzureMarketplaceDeprecationSchedule';
 import { AzureMarketplaceDeprecationScheduleAlternative } from '../models/AzureMarketplaceDeprecationScheduleAlternative';
+import { AzureMarketplaceEvent    , AzureMarketplaceEventOperationRequestSourceEnum      , AzureMarketplaceEventStatusEnum       } from '../models/AzureMarketplaceEvent';
+import { AzureMarketplaceEventAction } from '../models/AzureMarketplaceEventAction';
 import { AzureMarketplaceGeneralLink } from '../models/AzureMarketplaceGeneralLink';
 import { AzureMarketplaceGovernmentCertification } from '../models/AzureMarketplaceGovernmentCertification';
 import { AzureMarketplaceIdentity } from '../models/AzureMarketplaceIdentity';
@@ -606,7 +709,6 @@ import { AzureMarketplacePriceAndAvailabilityCustomMeterItem } from '../models/A
 import { AzureMarketplacePriceAndAvailabilityCustomMeterPrice , AzureMarketplacePriceAndAvailabilityCustomMeterPricePriceInputOptionEnum   } from '../models/AzureMarketplacePriceAndAvailabilityCustomMeterPrice';
 import { AzureMarketplacePriceAndAvailabilityCustomMeterPriceIncludedQuantityItem } from '../models/AzureMarketplacePriceAndAvailabilityCustomMeterPriceIncludedQuantityItem';
 import { AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItem } from '../models/AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItem';
-import { AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItemPriceItem } from '../models/AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItemPriceItem';
 import { AzureMarketplacePriceAndAvailabilityOffer } from '../models/AzureMarketplacePriceAndAvailabilityOffer';
 import { AzureMarketplacePriceAndAvailabilityPlan , AzureMarketplacePriceAndAvailabilityPlanAudienceEnum              , AzureMarketplacePriceAndAvailabilityPlanVisibilityEnum   } from '../models/AzureMarketplacePriceAndAvailabilityPlan';
 import { AzureMarketplacePriceAndAvailabilityPrice  , AzureMarketplacePriceAndAvailabilityPriceLicenseModelEnum     } from '../models/AzureMarketplacePriceAndAvailabilityPrice';
@@ -647,7 +749,6 @@ import { AzureMarketplaceSubscription, AzureMarketplaceSubscriptionAllowedCustom
 import { AzureMarketplaceSubscriptionStatus } from '../models/AzureMarketplaceSubscriptionStatus';
 import { AzureMarketplaceTerm, AzureMarketplaceTermTypeEnum    } from '../models/AzureMarketplaceTerm';
 import { AzureMarketplaceValidation , AzureMarketplaceValidationCodeEnum  , AzureMarketplaceValidationLevelEnum     } from '../models/AzureMarketplaceValidation';
-import { AzureMarketplaceVmPrice } from '../models/AzureMarketplaceVmPrice';
 import { AzureMarketplaceVmPricePropertyItem } from '../models/AzureMarketplaceVmPricePropertyItem';
 import { AzurePendingUpdateInfo } from '../models/AzurePendingUpdateInfo';
 import { AzurePrice } from '../models/AzurePrice';
@@ -684,21 +785,18 @@ import { BillableMetricFilterOperation } from '../models/BillableMetricFilterOpe
 import { BillableMetricFilterValueType } from '../models/BillableMetricFilterValueType';
 import { BillableMetricInfo } from '../models/BillableMetricInfo';
 import { BillableMetricStatus } from '../models/BillableMetricStatus';
-import { BillingAddon         } from '../models/BillingAddon';
-import { BillingAddonInfo } from '../models/BillingAddonInfo';
 import { BillingAddonRecord } from '../models/BillingAddonRecord';
-import { BillingAddonStatus } from '../models/BillingAddonStatus';
 import { BillingCycle } from '../models/BillingCycle';
 import { BillingDiscount   } from '../models/BillingDiscount';
 import { BillingDiscountType } from '../models/BillingDiscountType';
-import { BillingInvoice              } from '../models/BillingInvoice';
+import { BillingInvoice                } from '../models/BillingInvoice';
 import { BillingInvoiceInfo } from '../models/BillingInvoiceInfo';
 import { BillingInvoiceStatus } from '../models/BillingInvoiceStatus';
 import { BillingInvoiceType } from '../models/BillingInvoiceType';
 import { BillingMinimumCommitScope } from '../models/BillingMinimumCommitScope';
 import { BillingPaymentInstallmentDetail } from '../models/BillingPaymentInstallmentDetail';
 import { BillingPaymentStatus } from '../models/BillingPaymentStatus';
-import { BillingPaymentTransaction                 } from '../models/BillingPaymentTransaction';
+import { BillingPaymentTransaction                    } from '../models/BillingPaymentTransaction';
 import { BillingPaymentTransactionInfo } from '../models/BillingPaymentTransactionInfo';
 import { BillingPaymentTransactionType } from '../models/BillingPaymentTransactionType';
 import { BillingWallet                 } from '../models/BillingWallet';
@@ -719,34 +817,41 @@ import { ClientDescribeInstanceResponseBodyRelationalData } from '../models/Clie
 import { ClientDescribeOrderResponseBody } from '../models/ClientDescribeOrderResponseBody';
 import { ClientDescribeOrderResponseBodyInstanceIds } from '../models/ClientDescribeOrderResponseBodyInstanceIds';
 import { ClientDescribeOrderResponseBodySupplierTelephones } from '../models/ClientDescribeOrderResponseBodySupplierTelephones';
-import { ClientPushMeteringDataRequest } from '../models/ClientPushMeteringDataRequest';
-import { ClientPushMeteringDataResponseBody } from '../models/ClientPushMeteringDataResponseBody';
+import { ClientPushMeteringDataRequestMeteringData } from '../models/ClientPushMeteringDataRequestMeteringData';
 import { CommitDimension                } from '../models/CommitDimension';
 import { CommitDimensionType } from '../models/CommitDimensionType';
 import { CommitRevenueDetail } from '../models/CommitRevenueDetail';
+import { Company                        } from '../models/Company';
+import { CompanyContact                    } from '../models/CompanyContact';
+import { CompanyContactInfo } from '../models/CompanyContactInfo';
 import { CompanyInfo } from '../models/CompanyInfo';
+import { CompanyMetaInfo } from '../models/CompanyMetaInfo';
 import { Contact } from '../models/Contact';
-import { CreateAndUpdateAddonParams } from '../models/CreateAndUpdateAddonParams';
 import { CreateBuyerParams              } from '../models/CreateBuyerParams';
 import { CreateEntitlementParams } from '../models/CreateEntitlementParams';
 import { CreateUsageRecordGroupParams } from '../models/CreateUsageRecordGroupParams';
 import { DatabaseSqlNullTime } from '../models/DatabaseSqlNullTime';
 import { DivideEntitlementCommitParams } from '../models/DivideEntitlementCommitParams';
-import { EntitlementInfo                                     } from '../models/EntitlementInfo';
+import { EnrichmentDataStatus } from '../models/EnrichmentDataStatus';
+import { EntitlementInfo                                        } from '../models/EntitlementInfo';
 import { EntitlementStatus } from '../models/EntitlementStatus';
 import { EntitlementTermInfo      } from '../models/EntitlementTermInfo';
 import { EntitlementTermType } from '../models/EntitlementTermType';
 import { EntityType } from '../models/EntityType';
+import { ErrorCode } from '../models/ErrorCode';
+import { ErrorResponse    } from '../models/ErrorResponse';
 import { EulaType } from '../models/EulaType';
 import { GcpAgreementDocument } from '../models/GcpAgreementDocument';
 import { GcpAmountConstraint } from '../models/GcpAmountConstraint';
 import { GcpAmountUnit } from '../models/GcpAmountUnit';
 import { GcpCommitmentAmountPerPeriodTemplate } from '../models/GcpCommitmentAmountPerPeriodTemplate';
+import { GcpMarketplacceEventType } from '../models/GcpMarketplacceEventType';
 import { GcpMarketplaceAgreementDocument } from '../models/GcpMarketplaceAgreementDocument';
 import { GcpMarketplaceConsumer } from '../models/GcpMarketplaceConsumer';
 import { GcpMarketplaceDocument } from '../models/GcpMarketplaceDocument';
 import { GcpMarketplaceEntitlement                            } from '../models/GcpMarketplaceEntitlement';
 import { GcpMarketplaceEntitlementState } from '../models/GcpMarketplaceEntitlementState';
+import { GcpMarketplaceEvent        } from '../models/GcpMarketplaceEvent';
 import { GcpMarketplaceExistingOfferData      } from '../models/GcpMarketplaceExistingOfferData';
 import { GcpMarketplaceExistingPrivateOffer         } from '../models/GcpMarketplaceExistingPrivateOffer';
 import { GcpMarketplaceExternalGoogleLink } from '../models/GcpMarketplaceExternalGoogleLink';
@@ -842,12 +947,46 @@ import { GcpPriceTier } from '../models/GcpPriceTier';
 import { GcpPriceValue } from '../models/GcpPriceValue';
 import { GcpUserInfo } from '../models/GcpUserInfo';
 import { GetRevenueReportParams    , GetRevenueReportParamsPartnerEnum    , GetRevenueReportParamsServiceEnum   } from '../models/GetRevenueReportParams';
+import { GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest } from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest';
+import { GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody } from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody';
+import { GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest } from '../models/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest';
+import { GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody } from '../models/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody';
+import { GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement';
+import { GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlementValue } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlementValue';
+import { GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput';
 import { GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesTag } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesTag';
+import { GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageAllocation } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageAllocation';
+import { GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecord } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecord';
+import { GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResult    } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResult';
+import { GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResultStatus } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResultStatus';
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent';
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmGlobalCompany } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmGlobalCompany';
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer';
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact';
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmMarketplaceListing } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmMarketplaceListing';
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct';
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement';
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer';
 import { GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent } from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent';
 import { GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue } from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue';
 import { GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage } from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage';
 import { GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient } from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient';
 import { GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams } from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams';
+import { GithubComSugerioMarketplaceServicePkgOrmGlobalCompany } from '../models/GithubComSugerioMarketplaceServicePkgOrmGlobalCompany';
+import { GithubComSugerioMarketplaceServicePkgOrmIdentityBuyer } from '../models/GithubComSugerioMarketplaceServicePkgOrmIdentityBuyer';
+import { GithubComSugerioMarketplaceServicePkgOrmIdentityContact } from '../models/GithubComSugerioMarketplaceServicePkgOrmIdentityContact';
+import { GithubComSugerioMarketplaceServicePkgOrmMarketplaceListing } from '../models/GithubComSugerioMarketplaceServicePkgOrmMarketplaceListing';
+import { GithubComSugerioMarketplaceServicePkgOrmNotificationMessage       } from '../models/GithubComSugerioMarketplaceServicePkgOrmNotificationMessage';
+import { GithubComSugerioMarketplaceServicePkgOrmNotificationmessageType } from '../models/GithubComSugerioMarketplaceServicePkgOrmNotificationmessageType';
+import { GithubComSugerioMarketplaceServicePkgOrmProduct                  } from '../models/GithubComSugerioMarketplaceServicePkgOrmProduct';
+import { GithubComSugerioMarketplaceServicePkgOrmProductProductType } from '../models/GithubComSugerioMarketplaceServicePkgOrmProductProductType';
+import { GithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement } from '../models/GithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement';
+import { GithubComSugerioMarketplaceServicePkgOrmWorkloadOffer } from '../models/GithubComSugerioMarketplaceServicePkgOrmWorkloadOffer';
+import { GithubComSugerioMarketplaceServicePkgSearchTag     } from '../models/GithubComSugerioMarketplaceServicePkgSearchTag';
+import { GithubComSugerioMarketplaceServicePkgSearchTagType } from '../models/GithubComSugerioMarketplaceServicePkgSearchTagType';
+import { GithubComSugerioMarketplaceServicePkgStructsMarketplaceListingInfo } from '../models/GithubComSugerioMarketplaceServicePkgStructsMarketplaceListingInfo';
+import { GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus } from '../models/GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus';
+import { GithubComSugerioMarketplaceServicePkgStructsPartnerConnectionSearchResult } from '../models/GithubComSugerioMarketplaceServicePkgStructsPartnerConnectionSearchResult';
 import { GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse } from '../models/GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse';
 import { GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageBatchEventOkMessage           } from '../models/GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageBatchEventOkMessage';
 import { GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventConflictResponse } from '../models/GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventConflictResponse';
@@ -855,8 +994,8 @@ import { GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemetering
 import { GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventOkResponse          } from '../models/GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventOkResponse';
 import { GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventStatusEnum } from '../models/GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventStatusEnum';
 import { GroupByInterval } from '../models/GroupByInterval';
-import { IdentityBuyer             } from '../models/IdentityBuyer';
-import { IdentityConctactInfo       } from '../models/IdentityConctactInfo';
+import { IdentityBuyer              } from '../models/IdentityBuyer';
+import { IdentityConctactInfo        } from '../models/IdentityConctactInfo';
 import { IdentityContact } from '../models/IdentityContact';
 import { InvoiceAddFixedFee } from '../models/InvoiceAddFixedFee';
 import { InvoiceAdjustDiscountByDimension } from '../models/InvoiceAdjustDiscountByDimension';
@@ -866,36 +1005,45 @@ import { InvoiceAdjustOverallMinimumSpend } from '../models/InvoiceAdjustOverall
 import { LastModifiedBy     } from '../models/LastModifiedBy';
 import { ListNotificationEventsResponse } from '../models/ListNotificationEventsResponse';
 import { ListNotificationMessagesResponse } from '../models/ListNotificationMessagesResponse';
+import { ListOperationsResponse } from '../models/ListOperationsResponse';
+import { ListOperationsV2Request } from '../models/ListOperationsV2Request';
 import { ListRevenueRecordDetailsResponse } from '../models/ListRevenueRecordDetailsResponse';
 import { ListRevenueRecordsResponse } from '../models/ListRevenueRecordsResponse';
 import { ListSupportTicketsResponse } from '../models/ListSupportTicketsResponse';
 import { ListUsageMeteringDailyRecordsResponse } from '../models/ListUsageMeteringDailyRecordsResponse';
 import { ListUsageRecordGroupsResponse } from '../models/ListUsageRecordGroupsResponse';
 import { ListUsageRecordReportsResponse } from '../models/ListUsageRecordReportsResponse';
-import { MarketplacemeteringBatchMeterUsageOutput } from '../models/MarketplacemeteringBatchMeterUsageOutput';
 import { MeteringDimension              } from '../models/MeteringDimension';
 import { MeteringUsageRecord } from '../models/MeteringUsageRecord';
 import { MeteringUsageRecordGroup       , MeteringUsageRecordGroupPartnerEnum        } from '../models/MeteringUsageRecordGroup';
 import { MeteringUsageRecordGroupByKey } from '../models/MeteringUsageRecordGroupByKey';
-import { MeteringUsageRecordGroupMetaInfo                   } from '../models/MeteringUsageRecordGroupMetaInfo';
+import { MeteringUsageRecordGroupMetaInfo                       } from '../models/MeteringUsageRecordGroupMetaInfo';
 import { MeteringUsageRecordReport } from '../models/MeteringUsageRecordReport';
-import { MeteringUsageRecordReportInfo                               } from '../models/MeteringUsageRecordReportInfo';
+import { MeteringUsageRecordReportInfo                                  } from '../models/MeteringUsageRecordReportInfo';
 import { NewUsageRecordGroup } from '../models/NewUsageRecordGroup';
 import { NotificationChannel } from '../models/NotificationChannel';
 import { NotificationEvent                         } from '../models/NotificationEvent';
 import { NotificationEventAction } from '../models/NotificationEventAction';
 import { NotificationEventStatus } from '../models/NotificationEventStatus';
-import { NotificationMessage       } from '../models/NotificationMessage';
 import { NotificationMessageInfo         } from '../models/NotificationMessageInfo';
-import { OfferInfo                                                            , OfferInfoVisibilityEnum   } from '../models/OfferInfo';
+import { OfferInfo                                                               , OfferInfoVisibilityEnum   } from '../models/OfferInfo';
 import { OfferStatus } from '../models/OfferStatus';
 import { OfferType } from '../models/OfferType';
+import { Operation           } from '../models/Operation';
+import { OperationEventsResponse } from '../models/OperationEventsResponse';
+import { OperationFilter      } from '../models/OperationFilter';
+import { OperationHistoryEvent } from '../models/OperationHistoryEvent';
+import { OperationType } from '../models/OperationType';
+import { OriginalEulaInfo          } from '../models/OriginalEulaInfo';
 import { Partner } from '../models/Partner';
 import { PartnerService } from '../models/PartnerService';
 import { PartnerUsageMeteringConfig        } from '../models/PartnerUsageMeteringConfig';
 import { PaymentConfig } from '../models/PaymentConfig';
 import { PaymentInstallment } from '../models/PaymentInstallment';
 import { PaymentScheduleType } from '../models/PaymentScheduleType';
+import { PkgHandlerGetEnrichmentProgressResponse } from '../models/PkgHandlerGetEnrichmentProgressResponse';
+import { PkgHandlerValidateQueryRequest } from '../models/PkgHandlerValidateQueryRequest';
+import { PkgHandlerValidateQueryResponse } from '../models/PkgHandlerValidateQueryResponse';
 import { PriceModelBasic } from '../models/PriceModelBasic';
 import { PriceModelBulk } from '../models/PriceModelBulk';
 import { PriceModelCategory } from '../models/PriceModelCategory';
@@ -910,20 +1058,27 @@ import { PriceModelTieredPercentageConfig } from '../models/PriceModelTieredPerc
 import { PriceModelVolume } from '../models/PriceModelVolume';
 import { PriceModelVolumeConfig } from '../models/PriceModelVolumeConfig';
 import { PrivateOfferDiscountType } from '../models/PrivateOfferDiscountType';
-import { ProductInfo                     } from '../models/ProductInfo';
+import { ProductInfo                       } from '../models/ProductInfo';
 import { RevenueBillingModel } from '../models/RevenueBillingModel';
 import { RevenueChannel } from '../models/RevenueChannel';
 import { RevenueRecord } from '../models/RevenueRecord';
 import { RevenueRecordDetail } from '../models/RevenueRecordDetail';
-import { RevenueRecordInfo                 } from '../models/RevenueRecordInfo';
+import { RevenueRecordInfo                    } from '../models/RevenueRecordInfo';
 import { RevenueReport           } from '../models/RevenueReport';
 import { RevenueReportType } from '../models/RevenueReportType';
+import { SearchResponse } from '../models/SearchResponse';
+import { SearchResultItem } from '../models/SearchResultItem';
+import { ServiceMarketplaceServiceApiAIUsageRecord } from '../models/ServiceMarketplaceServiceApiAIUsageRecord';
+import { ServiceMarketplaceServiceApiGetAIUsageResponse } from '../models/ServiceMarketplaceServiceApiGetAIUsageResponse';
+import { ServiceMarketplaceServiceApiUpdateContactTagsRequest } from '../models/ServiceMarketplaceServiceApiUpdateContactTagsRequest';
 import { ServicecontrolReportError } from '../models/ServicecontrolReportError';
 import { ServicecontrolReportResponse } from '../models/ServicecontrolReportResponse';
 import { ServicecontrolStatus } from '../models/ServicecontrolStatus';
 import { SnowflakeMarketplaceBuyer } from '../models/SnowflakeMarketplaceBuyer';
 import { SnowflakeMarketplaceOffer } from '../models/SnowflakeMarketplaceOffer';
-import { SnowflakeMarketplaceOfferPaymentTerms , SnowflakeMarketplaceOfferPaymentTermsPaymentTypeEnum   } from '../models/SnowflakeMarketplaceOfferPaymentTerms';
+import { SnowflakeMarketplaceOfferOneTimeOverride } from '../models/SnowflakeMarketplaceOfferOneTimeOverride';
+import { SnowflakeMarketplaceOfferPaymentTerms  , SnowflakeMarketplaceOfferPaymentTermsPaymentTypeEnum   } from '../models/SnowflakeMarketplaceOfferPaymentTerms';
+import { SnowflakeMarketplaceOfferPricingPlanDetails } from '../models/SnowflakeMarketplaceOfferPricingPlanDetails';
 import { SnowflakeMarketplaceOfferTermsOfService } from '../models/SnowflakeMarketplaceOfferTermsOfService';
 import { SnowflakeMarketplacePlanInstallment } from '../models/SnowflakeMarketplacePlanInstallment';
 import { SnowflakeMarketplacePlanInstallmentSchedule } from '../models/SnowflakeMarketplacePlanInstallmentSchedule';
@@ -933,6 +1088,7 @@ import { SnowflakeMarketplaceProductDefaultPricingPlan } from '../models/Snowfla
 import { SnowflakeMarketplaceProductDetailedTargetAccount } from '../models/SnowflakeMarketplaceProductDetailedTargetAccount';
 import { SnowflakeMarketplaceProductMetadata } from '../models/SnowflakeMarketplaceProductMetadata';
 import { SnowflakeMarketplaceProductPricingPlan } from '../models/SnowflakeMarketplaceProductPricingPlan';
+import { SnowflakeMarketplaceProductType } from '../models/SnowflakeMarketplaceProductType';
 import { SnowflakeMarketplaceTrialDetails } from '../models/SnowflakeMarketplaceTrialDetails';
 import { StripeBalanceTransaction } from '../models/StripeBalanceTransaction';
 import { StripeBalanceTransactionFeeDetail } from '../models/StripeBalanceTransactionFeeDetail';
@@ -965,16 +1121,12 @@ import { SupportTicketPriority } from '../models/SupportTicketPriority';
 import { SupportTicketStatus } from '../models/SupportTicketStatus';
 import { SupportTicketTaskType } from '../models/SupportTicketTaskType';
 import { SupportTicketUser } from '../models/SupportTicketUser';
+import { TemporalWorkflowAttr } from '../models/TemporalWorkflowAttr';
 import { TimeUnit } from '../models/TimeUnit';
 import { TrackEvent    } from '../models/TrackEvent';
 import { TrackEventActionType } from '../models/TrackEventActionType';
 import { TrialConfig   } from '../models/TrialConfig';
-import { TypesEntitlement } from '../models/TypesEntitlement';
-import { TypesEntitlementValue } from '../models/TypesEntitlementValue';
-import { TypesUsageAllocation } from '../models/TypesUsageAllocation';
-import { TypesUsageRecord } from '../models/TypesUsageRecord';
-import { TypesUsageRecordResult    } from '../models/TypesUsageRecordResult';
-import { TypesUsageRecordResultStatus } from '../models/TypesUsageRecordResultStatus';
+import { TriggerOnDemandEnrichmentResponse } from '../models/TriggerOnDemandEnrichmentResponse';
 import { UniqueCountAggregationResult } from '../models/UniqueCountAggregationResult';
 import { UpdateBillableMetricParams    } from '../models/UpdateBillableMetricParams';
 import { UpdateBuyerParams } from '../models/UpdateBuyerParams';
@@ -982,19 +1134,23 @@ import { UpdateEntitlementPriceModelParams } from '../models/UpdateEntitlementPr
 import { UpdateInvoiceInfoRequest     } from '../models/UpdateInvoiceInfoRequest';
 import { UpdateProductParams } from '../models/UpdateProductParams';
 import { UpdateSupportTicketRequest   } from '../models/UpdateSupportTicketRequest';
+import { UsageAllocation } from '../models/UsageAllocation';
+import { UsageAllocationTag } from '../models/UsageAllocationTag';
 import { UsageCount } from '../models/UsageCount';
 import { UsageMeteringConfigInfo } from '../models/UsageMeteringConfigInfo';
 import { UsageMeteringDailyRecord        } from '../models/UsageMeteringDailyRecord';
 import { UsageMeteringDimensionMappingMode } from '../models/UsageMeteringDimensionMappingMode';
 import { UsageMeteringDimensionMappingValue    } from '../models/UsageMeteringDimensionMappingValue';
+import { UsageRecordAggregated } from '../models/UsageRecordAggregated';
 import { UsageRecordGroupSource } from '../models/UsageRecordGroupSource';
 import { UsageRecordReportStatus } from '../models/UsageRecordReportStatus';
 import { ValueType } from '../models/ValueType';
+import { WorkExperience } from '../models/WorkExperience';
 import { WorkloadEntitlement                      } from '../models/WorkloadEntitlement';
 import { WorkloadEntitlementTerm                     } from '../models/WorkloadEntitlementTerm';
-import { WorkloadMetaInfo                                 } from '../models/WorkloadMetaInfo';
-import { WorkloadOffer                     } from '../models/WorkloadOffer';
-import { WorkloadProduct             , WorkloadProductProductTypeEnum     } from '../models/WorkloadProduct';
+import { WorkloadMetaInfo                                      } from '../models/WorkloadMetaInfo';
+import { WorkloadOffer                      } from '../models/WorkloadOffer';
+import { WorkloadProduct             , WorkloadProductProductTypeEnum      } from '../models/WorkloadProduct';
 
 /* tslint:disable:no-unused-variable */
 let primitives = [
@@ -1009,8 +1165,13 @@ let primitives = [
                  ];
 
 let enumsMap: Set<string> = new Set<string>([
+    "AlibabaMarketplaceAction",
+    "ApprovalStatus",
+    "AuditingEventEventTypeEnum",
+    "AuditingEventStatusEnum",
     "AuditingEventPriority",
     "AwsMarketplaceAgreementStatus",
+    "AwsMarketplaceCatalogConstraintsEnum",
     "AwsMarketplaceCatalogLegalTermDocumentType",
     "AwsMarketplaceCatalogPricingModel",
     "AwsMarketplaceCppoDiscountType",
@@ -1018,6 +1179,7 @@ let enumsMap: Set<string> = new Set<string>([
     "AwsMarketplaceCppoOpportunityStatusEnum",
     "AwsMarketplaceCppoOpportunityRuleType",
     "AwsMarketplaceCppoOpportunityTermType",
+    "AwsMarketplaceEventIsFreeTrialTermPresentEnum",
     "AwsMarketplaceProductVisibility",
     "AwsRenewalOfferType",
     "AwsSnsSubscriptionStatus",
@@ -1027,6 +1189,9 @@ let enumsMap: Set<string> = new Set<string>([
     "AzureMarketStateStateEnum",
     "AzureMarketplaceCustomerLeadsLeadDestinationEnum",
     "AzureMarketplaceDeprecationScheduleReasonEnum",
+    "AzureMarketplaceEventOperationRequestSourceEnum",
+    "AzureMarketplaceEventStatusEnum",
+    "AzureMarketplaceEventAction",
     "AzureMarketplaceListingKindEnum",
     "AzureMarketplaceListingAssetKindEnum",
     "AzureMarketplaceListingAssetType",
@@ -1087,7 +1252,6 @@ let enumsMap: Set<string> = new Set<string>([
     "BillableMetricFilterOperation",
     "BillableMetricFilterValueType",
     "BillableMetricStatus",
-    "BillingAddonStatus",
     "BillingCycle",
     "BillingDiscountType",
     "BillingInvoiceStatus",
@@ -1099,10 +1263,13 @@ let enumsMap: Set<string> = new Set<string>([
     "BillingWalletType",
     "CancellationScheduleType",
     "CommitDimensionType",
+    "EnrichmentDataStatus",
     "EntitlementStatus",
     "EntitlementTermType",
     "EntityType",
+    "ErrorCode",
     "EulaType",
+    "GcpMarketplacceEventType",
     "GcpMarketplaceEntitlementState",
     "GcpMarketplaceOfferDealType",
     "GcpMarketplaceOfferProration",
@@ -1128,6 +1295,11 @@ let enumsMap: Set<string> = new Set<string>([
     "GcpPeriodDurationUnit",
     "GetRevenueReportParamsPartnerEnum",
     "GetRevenueReportParamsServiceEnum",
+    "GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResultStatus",
+    "GithubComSugerioMarketplaceServicePkgOrmNotificationmessageType",
+    "GithubComSugerioMarketplaceServicePkgOrmProductProductType",
+    "GithubComSugerioMarketplaceServicePkgSearchTagType",
+    "GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus",
     "GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventStatusEnum",
     "GroupByInterval",
     "MeteringUsageRecordGroupPartnerEnum",
@@ -1137,6 +1309,7 @@ let enumsMap: Set<string> = new Set<string>([
     "OfferInfoVisibilityEnum",
     "OfferStatus",
     "OfferType",
+    "OperationType",
     "Partner",
     "PartnerService",
     "PaymentScheduleType",
@@ -1158,9 +1331,9 @@ let enumsMap: Set<string> = new Set<string>([
     "SupportTicketPriority",
     "SupportTicketStatus",
     "SupportTicketTaskType",
+    "TemporalWorkflowAttr",
     "TimeUnit",
     "TrackEventActionType",
-    "TypesUsageRecordResultStatus",
     "UsageMeteringDimensionMappingMode",
     "UsageRecordGroupSource",
     "UsageRecordReportStatus",
@@ -1169,10 +1342,15 @@ let enumsMap: Set<string> = new Set<string>([
 ]);
 
 let typeMap: {[index: string]: any} = {
+    "AceEventBridgeEvent": AceEventBridgeEvent,
+    "AceEventBridgeEventDetail": AceEventBridgeEventDetail,
+    "AceEventEngagementInvitation": AceEventEngagementInvitation,
+    "AceEventOpportunity": AceEventOpportunity,
     "AddEntitlementCreditParams": AddEntitlementCreditParams,
     "AddEntitlementCreditResponse": AddEntitlementCreditResponse,
     "AdyenBuyer": AdyenBuyer,
     "AggregatedMeteringUsageRecord": AggregatedMeteringUsageRecord,
+    "AlibabaMarketplaceEvent": AlibabaMarketplaceEvent,
     "AlibabaMarketplaceProduct": AlibabaMarketplaceProduct,
     "AlibabaMarketplaceProductExtra": AlibabaMarketplaceProductExtra,
     "AlibabaMarketplaceProductExtras": AlibabaMarketplaceProductExtras,
@@ -1190,13 +1368,18 @@ let typeMap: {[index: string]: any} = {
     "AlibabaMarketplaceProductSkuOrderPeriod": AlibabaMarketplaceProductSkuOrderPeriod,
     "AlibabaMarketplaceProductSkuOrderPeriods": AlibabaMarketplaceProductSkuOrderPeriods,
     "AlibabaMarketplaceProductSkus": AlibabaMarketplaceProductSkus,
+    "ApprovalInfo": ApprovalInfo,
+    "AuditingEvent": AuditingEvent,
     "AwsAccountIdentifier": AwsAccountIdentifier,
     "AwsChannelPartner": AwsChannelPartner,
+    "AwsInvoice": AwsInvoice,
+    "AwsInvoiceLineItemDetail": AwsInvoiceLineItemDetail,
+    "AwsInvoiceLineItems": AwsInvoiceLineItems,
+    "AwsInvoiceLinkedAccountAllocation": AwsInvoiceLinkedAccountAllocation,
     "AwsMarketplaceAgreementV2": AwsMarketplaceAgreementV2,
     "AwsMarketplaceBuyerAccount": AwsMarketplaceBuyerAccount,
     "AwsMarketplaceCatalogLegalTermDocument": AwsMarketplaceCatalogLegalTermDocument,
     "AwsMarketplaceCatalogPricingTermRateCard": AwsMarketplaceCatalogPricingTermRateCard,
-    "AwsMarketplaceCatalogPricingTermRateCardConstraints": AwsMarketplaceCatalogPricingTermRateCardConstraints,
     "AwsMarketplaceCatalogPricingTermRateCardItem": AwsMarketplaceCatalogPricingTermRateCardItem,
     "AwsMarketplaceCatalogPricingTermRateCardSelector": AwsMarketplaceCatalogPricingTermRateCardSelector,
     "AwsMarketplaceCppoOpportunity": AwsMarketplaceCppoOpportunity,
@@ -1207,18 +1390,28 @@ let typeMap: {[index: string]: any} = {
     "AwsMarketplaceCppoOpportunityRule": AwsMarketplaceCppoOpportunityRule,
     "AwsMarketplaceCppoOpportunityTerm": AwsMarketplaceCppoOpportunityTerm,
     "AwsMarketplaceCppoOpportunityUpfrontPriceGrant": AwsMarketplaceCppoOpportunityUpfrontPriceGrant,
+    "AwsMarketplaceEvent": AwsMarketplaceEvent,
+    "AwsMarketplaceEventBridgeEvent": AwsMarketplaceEventBridgeEvent,
     "AwsMarketplaceEventBridgeEventAccount": AwsMarketplaceEventBridgeEventAccount,
+    "AwsMarketplaceEventBridgeEventAgreement": AwsMarketplaceEventBridgeEventAgreement,
     "AwsMarketplaceEventBridgeEventDetail": AwsMarketplaceEventBridgeEventDetail,
+    "AwsMarketplaceEventBridgeEventLicense": AwsMarketplaceEventBridgeEventLicense,
     "AwsMarketplaceEventBridgeEventOffer": AwsMarketplaceEventBridgeEventOffer,
     "AwsMarketplaceEventBridgeEventProduct": AwsMarketplaceEventBridgeEventProduct,
+    "AwsMarketplaceEventBridgeEventResaleAuthorization": AwsMarketplaceEventBridgeEventResaleAuthorization,
     "AwsMarketplaceMeteringBatchMeterUsageInput": AwsMarketplaceMeteringBatchMeterUsageInput,
     "AwsMarketplaceMeteringTag": AwsMarketplaceMeteringTag,
     "AwsMarketplaceMeteringUsageAllocation": AwsMarketplaceMeteringUsageAllocation,
     "AwsMarketplaceMeteringUsageRecord": AwsMarketplaceMeteringUsageRecord,
     "AwsMarketplacePreExistingAgreement": AwsMarketplacePreExistingAgreement,
+    "AwsMarketplacePurchaseConstraints": AwsMarketplacePurchaseConstraints,
+    "AwsPaymentTransaction": AwsPaymentTransaction,
     "AwsProduct": AwsProduct,
     "AwsProductAdditionalResource": AwsProductAdditionalResource,
     "AwsProductDeliveryOption": AwsProductDeliveryOption,
+    "AwsProductDeliveryOptionApiEndpoint": AwsProductDeliveryOptionApiEndpoint,
+    "AwsProductDeliveryOptionApiEndpointIntegrationProtocol": AwsProductDeliveryOptionApiEndpointIntegrationProtocol,
+    "AwsProductDeliveryOptionApiEndpointSchema": AwsProductDeliveryOptionApiEndpointSchema,
     "AwsProductDescription": AwsProductDescription,
     "AwsProductDimension": AwsProductDimension,
     "AwsProductPromotionalResources": AwsProductPromotionalResources,
@@ -1246,6 +1439,7 @@ let typeMap: {[index: string]: any} = {
     "AzureMarketplaceCustomerLeads": AzureMarketplaceCustomerLeads,
     "AzureMarketplaceDeprecationSchedule": AzureMarketplaceDeprecationSchedule,
     "AzureMarketplaceDeprecationScheduleAlternative": AzureMarketplaceDeprecationScheduleAlternative,
+    "AzureMarketplaceEvent": AzureMarketplaceEvent,
     "AzureMarketplaceGeneralLink": AzureMarketplaceGeneralLink,
     "AzureMarketplaceGovernmentCertification": AzureMarketplaceGovernmentCertification,
     "AzureMarketplaceIdentity": AzureMarketplaceIdentity,
@@ -1265,7 +1459,6 @@ let typeMap: {[index: string]: any} = {
     "AzureMarketplacePriceAndAvailabilityCustomMeterPrice": AzureMarketplacePriceAndAvailabilityCustomMeterPrice,
     "AzureMarketplacePriceAndAvailabilityCustomMeterPriceIncludedQuantityItem": AzureMarketplacePriceAndAvailabilityCustomMeterPriceIncludedQuantityItem,
     "AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItem": AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItem,
-    "AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItemPriceItem": AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItemPriceItem,
     "AzureMarketplacePriceAndAvailabilityOffer": AzureMarketplacePriceAndAvailabilityOffer,
     "AzureMarketplacePriceAndAvailabilityPlan": AzureMarketplacePriceAndAvailabilityPlan,
     "AzureMarketplacePriceAndAvailabilityPrice": AzureMarketplacePriceAndAvailabilityPrice,
@@ -1300,7 +1493,6 @@ let typeMap: {[index: string]: any} = {
     "AzureMarketplaceSubscription": AzureMarketplaceSubscription,
     "AzureMarketplaceTerm": AzureMarketplaceTerm,
     "AzureMarketplaceValidation": AzureMarketplaceValidation,
-    "AzureMarketplaceVmPrice": AzureMarketplaceVmPrice,
     "AzureMarketplaceVmPricePropertyItem": AzureMarketplaceVmPricePropertyItem,
     "AzurePendingUpdateInfo": AzurePendingUpdateInfo,
     "AzurePrice": AzurePrice,
@@ -1333,8 +1525,6 @@ let typeMap: {[index: string]: any} = {
     "BillableMetricFilter": BillableMetricFilter,
     "BillableMetricFilterGroup": BillableMetricFilterGroup,
     "BillableMetricInfo": BillableMetricInfo,
-    "BillingAddon": BillingAddon,
-    "BillingAddonInfo": BillingAddonInfo,
     "BillingAddonRecord": BillingAddonRecord,
     "BillingDiscount": BillingDiscount,
     "BillingInvoice": BillingInvoice,
@@ -1357,13 +1547,15 @@ let typeMap: {[index: string]: any} = {
     "ClientDescribeOrderResponseBody": ClientDescribeOrderResponseBody,
     "ClientDescribeOrderResponseBodyInstanceIds": ClientDescribeOrderResponseBodyInstanceIds,
     "ClientDescribeOrderResponseBodySupplierTelephones": ClientDescribeOrderResponseBodySupplierTelephones,
-    "ClientPushMeteringDataRequest": ClientPushMeteringDataRequest,
-    "ClientPushMeteringDataResponseBody": ClientPushMeteringDataResponseBody,
+    "ClientPushMeteringDataRequestMeteringData": ClientPushMeteringDataRequestMeteringData,
     "CommitDimension": CommitDimension,
     "CommitRevenueDetail": CommitRevenueDetail,
+    "Company": Company,
+    "CompanyContact": CompanyContact,
+    "CompanyContactInfo": CompanyContactInfo,
     "CompanyInfo": CompanyInfo,
+    "CompanyMetaInfo": CompanyMetaInfo,
     "Contact": Contact,
-    "CreateAndUpdateAddonParams": CreateAndUpdateAddonParams,
     "CreateBuyerParams": CreateBuyerParams,
     "CreateEntitlementParams": CreateEntitlementParams,
     "CreateUsageRecordGroupParams": CreateUsageRecordGroupParams,
@@ -1371,6 +1563,7 @@ let typeMap: {[index: string]: any} = {
     "DivideEntitlementCommitParams": DivideEntitlementCommitParams,
     "EntitlementInfo": EntitlementInfo,
     "EntitlementTermInfo": EntitlementTermInfo,
+    "ErrorResponse": ErrorResponse,
     "GcpAgreementDocument": GcpAgreementDocument,
     "GcpAmountConstraint": GcpAmountConstraint,
     "GcpAmountUnit": GcpAmountUnit,
@@ -1379,6 +1572,7 @@ let typeMap: {[index: string]: any} = {
     "GcpMarketplaceConsumer": GcpMarketplaceConsumer,
     "GcpMarketplaceDocument": GcpMarketplaceDocument,
     "GcpMarketplaceEntitlement": GcpMarketplaceEntitlement,
+    "GcpMarketplaceEvent": GcpMarketplaceEvent,
     "GcpMarketplaceExistingOfferData": GcpMarketplaceExistingOfferData,
     "GcpMarketplaceExistingPrivateOffer": GcpMarketplaceExistingPrivateOffer,
     "GcpMarketplaceExternalGoogleLink": GcpMarketplaceExternalGoogleLink,
@@ -1459,12 +1653,41 @@ let typeMap: {[index: string]: any} = {
     "GcpPriceValue": GcpPriceValue,
     "GcpUserInfo": GcpUserInfo,
     "GetRevenueReportParams": GetRevenueReportParams,
+    "GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest": GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest,
+    "GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody": GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody,
+    "GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest": GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest,
+    "GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody": GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody,
+    "GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement": GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement,
+    "GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlementValue": GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlementValue,
+    "GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput": GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput,
     "GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesTag": GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesTag,
+    "GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageAllocation": GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageAllocation,
+    "GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecord": GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecord,
+    "GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResult": GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResult,
+    "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent": GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent,
+    "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmGlobalCompany": GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmGlobalCompany,
+    "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer": GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer,
+    "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact": GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact,
+    "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmMarketplaceListing": GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmMarketplaceListing,
+    "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct": GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct,
+    "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement": GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement,
+    "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer": GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer,
     "GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent": GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent,
     "GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue": GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue,
     "GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage": GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage,
     "GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient": GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient,
     "GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams": GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams,
+    "GithubComSugerioMarketplaceServicePkgOrmGlobalCompany": GithubComSugerioMarketplaceServicePkgOrmGlobalCompany,
+    "GithubComSugerioMarketplaceServicePkgOrmIdentityBuyer": GithubComSugerioMarketplaceServicePkgOrmIdentityBuyer,
+    "GithubComSugerioMarketplaceServicePkgOrmIdentityContact": GithubComSugerioMarketplaceServicePkgOrmIdentityContact,
+    "GithubComSugerioMarketplaceServicePkgOrmMarketplaceListing": GithubComSugerioMarketplaceServicePkgOrmMarketplaceListing,
+    "GithubComSugerioMarketplaceServicePkgOrmNotificationMessage": GithubComSugerioMarketplaceServicePkgOrmNotificationMessage,
+    "GithubComSugerioMarketplaceServicePkgOrmProduct": GithubComSugerioMarketplaceServicePkgOrmProduct,
+    "GithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement": GithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement,
+    "GithubComSugerioMarketplaceServicePkgOrmWorkloadOffer": GithubComSugerioMarketplaceServicePkgOrmWorkloadOffer,
+    "GithubComSugerioMarketplaceServicePkgSearchTag": GithubComSugerioMarketplaceServicePkgSearchTag,
+    "GithubComSugerioMarketplaceServicePkgStructsMarketplaceListingInfo": GithubComSugerioMarketplaceServicePkgStructsMarketplaceListingInfo,
+    "GithubComSugerioMarketplaceServicePkgStructsPartnerConnectionSearchResult": GithubComSugerioMarketplaceServicePkgStructsPartnerConnectionSearchResult,
     "GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse": GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse,
     "GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageBatchEventOkMessage": GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageBatchEventOkMessage,
     "GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventConflictResponse": GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventConflictResponse,
@@ -1481,13 +1704,14 @@ let typeMap: {[index: string]: any} = {
     "LastModifiedBy": LastModifiedBy,
     "ListNotificationEventsResponse": ListNotificationEventsResponse,
     "ListNotificationMessagesResponse": ListNotificationMessagesResponse,
+    "ListOperationsResponse": ListOperationsResponse,
+    "ListOperationsV2Request": ListOperationsV2Request,
     "ListRevenueRecordDetailsResponse": ListRevenueRecordDetailsResponse,
     "ListRevenueRecordsResponse": ListRevenueRecordsResponse,
     "ListSupportTicketsResponse": ListSupportTicketsResponse,
     "ListUsageMeteringDailyRecordsResponse": ListUsageMeteringDailyRecordsResponse,
     "ListUsageRecordGroupsResponse": ListUsageRecordGroupsResponse,
     "ListUsageRecordReportsResponse": ListUsageRecordReportsResponse,
-    "MarketplacemeteringBatchMeterUsageOutput": MarketplacemeteringBatchMeterUsageOutput,
     "MeteringDimension": MeteringDimension,
     "MeteringUsageRecord": MeteringUsageRecord,
     "MeteringUsageRecordGroup": MeteringUsageRecordGroup,
@@ -1497,12 +1721,19 @@ let typeMap: {[index: string]: any} = {
     "MeteringUsageRecordReportInfo": MeteringUsageRecordReportInfo,
     "NewUsageRecordGroup": NewUsageRecordGroup,
     "NotificationEvent": NotificationEvent,
-    "NotificationMessage": NotificationMessage,
     "NotificationMessageInfo": NotificationMessageInfo,
     "OfferInfo": OfferInfo,
+    "Operation": Operation,
+    "OperationEventsResponse": OperationEventsResponse,
+    "OperationFilter": OperationFilter,
+    "OperationHistoryEvent": OperationHistoryEvent,
+    "OriginalEulaInfo": OriginalEulaInfo,
     "PartnerUsageMeteringConfig": PartnerUsageMeteringConfig,
     "PaymentConfig": PaymentConfig,
     "PaymentInstallment": PaymentInstallment,
+    "PkgHandlerGetEnrichmentProgressResponse": PkgHandlerGetEnrichmentProgressResponse,
+    "PkgHandlerValidateQueryRequest": PkgHandlerValidateQueryRequest,
+    "PkgHandlerValidateQueryResponse": PkgHandlerValidateQueryResponse,
     "PriceModelBasic": PriceModelBasic,
     "PriceModelBulk": PriceModelBulk,
     "PriceModelMatrix": PriceModelMatrix,
@@ -1520,12 +1751,19 @@ let typeMap: {[index: string]: any} = {
     "RevenueRecordDetail": RevenueRecordDetail,
     "RevenueRecordInfo": RevenueRecordInfo,
     "RevenueReport": RevenueReport,
+    "SearchResponse": SearchResponse,
+    "SearchResultItem": SearchResultItem,
+    "ServiceMarketplaceServiceApiAIUsageRecord": ServiceMarketplaceServiceApiAIUsageRecord,
+    "ServiceMarketplaceServiceApiGetAIUsageResponse": ServiceMarketplaceServiceApiGetAIUsageResponse,
+    "ServiceMarketplaceServiceApiUpdateContactTagsRequest": ServiceMarketplaceServiceApiUpdateContactTagsRequest,
     "ServicecontrolReportError": ServicecontrolReportError,
     "ServicecontrolReportResponse": ServicecontrolReportResponse,
     "ServicecontrolStatus": ServicecontrolStatus,
     "SnowflakeMarketplaceBuyer": SnowflakeMarketplaceBuyer,
     "SnowflakeMarketplaceOffer": SnowflakeMarketplaceOffer,
+    "SnowflakeMarketplaceOfferOneTimeOverride": SnowflakeMarketplaceOfferOneTimeOverride,
     "SnowflakeMarketplaceOfferPaymentTerms": SnowflakeMarketplaceOfferPaymentTerms,
+    "SnowflakeMarketplaceOfferPricingPlanDetails": SnowflakeMarketplaceOfferPricingPlanDetails,
     "SnowflakeMarketplaceOfferTermsOfService": SnowflakeMarketplaceOfferTermsOfService,
     "SnowflakeMarketplacePlanInstallment": SnowflakeMarketplacePlanInstallment,
     "SnowflakeMarketplacePlanInstallmentSchedule": SnowflakeMarketplacePlanInstallmentSchedule,
@@ -1535,6 +1773,7 @@ let typeMap: {[index: string]: any} = {
     "SnowflakeMarketplaceProductDetailedTargetAccount": SnowflakeMarketplaceProductDetailedTargetAccount,
     "SnowflakeMarketplaceProductMetadata": SnowflakeMarketplaceProductMetadata,
     "SnowflakeMarketplaceProductPricingPlan": SnowflakeMarketplaceProductPricingPlan,
+    "SnowflakeMarketplaceProductType": SnowflakeMarketplaceProductType,
     "SnowflakeMarketplaceTrialDetails": SnowflakeMarketplaceTrialDetails,
     "StripeBalanceTransaction": StripeBalanceTransaction,
     "StripeBalanceTransactionFeeDetail": StripeBalanceTransactionFeeDetail,
@@ -1564,11 +1803,7 @@ let typeMap: {[index: string]: any} = {
     "SupportTicketUser": SupportTicketUser,
     "TrackEvent": TrackEvent,
     "TrialConfig": TrialConfig,
-    "TypesEntitlement": TypesEntitlement,
-    "TypesEntitlementValue": TypesEntitlementValue,
-    "TypesUsageAllocation": TypesUsageAllocation,
-    "TypesUsageRecord": TypesUsageRecord,
-    "TypesUsageRecordResult": TypesUsageRecordResult,
+    "TriggerOnDemandEnrichmentResponse": TriggerOnDemandEnrichmentResponse,
     "UniqueCountAggregationResult": UniqueCountAggregationResult,
     "UpdateBillableMetricParams": UpdateBillableMetricParams,
     "UpdateBuyerParams": UpdateBuyerParams,
@@ -1576,10 +1811,14 @@ let typeMap: {[index: string]: any} = {
     "UpdateInvoiceInfoRequest": UpdateInvoiceInfoRequest,
     "UpdateProductParams": UpdateProductParams,
     "UpdateSupportTicketRequest": UpdateSupportTicketRequest,
+    "UsageAllocation": UsageAllocation,
+    "UsageAllocationTag": UsageAllocationTag,
     "UsageCount": UsageCount,
     "UsageMeteringConfigInfo": UsageMeteringConfigInfo,
     "UsageMeteringDailyRecord": UsageMeteringDailyRecord,
     "UsageMeteringDimensionMappingValue": UsageMeteringDimensionMappingValue,
+    "UsageRecordAggregated": UsageRecordAggregated,
+    "WorkExperience": WorkExperience,
     "WorkloadEntitlement": WorkloadEntitlement,
     "WorkloadEntitlementTerm": WorkloadEntitlementTerm,
     "WorkloadMetaInfo": WorkloadMetaInfo,
@@ -1715,13 +1954,16 @@ export class ObjectSerializer {
             }
             return transformedData;
         } else if (type === "Date") {
+            if (!(data instanceof Date)) {
+                return data;
+            }
             if (format == "date") {
                 let month = data.getMonth()+1
-                month = month < 10 ? "0" + month.toString() : month.toString()
+                let monthStr = month < 10 ? "0" + month.toString() : month.toString()
                 let day = data.getDate();
-                day = day < 10 ? "0" + day.toString() : day.toString();
+                let dayStr = day < 10 ? "0" + day.toString() : day.toString();
 
-                return data.getFullYear() + "-" + month + "-" + day;
+                return data.getFullYear() + "-" + monthStr + "-" + dayStr;
             } else {
                 return data.toISOString();
             }

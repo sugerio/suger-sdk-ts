@@ -14,6 +14,7 @@ import { IdentityConctactInfo } from '../models/IdentityConctactInfo';
 import { HttpFile } from '../http/http';
 
 export class IdentityContact {
+    'companyContactId'?: string;
     'creationTime'?: string;
     'emailAddress'?: string;
     /**
@@ -24,12 +25,19 @@ export class IdentityContact {
     'lastUpdateTime'?: string;
     'name'?: string;
     'organizationID'?: string;
+    'tags'?: Array<string>;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "companyContactId",
+            "baseName": "companyContactId",
+            "type": "string",
+            "format": ""
+        },
         {
             "name": "creationTime",
             "baseName": "creationTime",
@@ -70,6 +78,12 @@ export class IdentityContact {
             "name": "organizationID",
             "baseName": "organizationID",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "tags",
+            "baseName": "tags",
+            "type": "Array<string>",
             "format": ""
         }    ];
 

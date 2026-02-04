@@ -14,7 +14,13 @@ import { ClientDescribeInstanceResponseBodyModulesModuleProperties } from '../mo
 import { HttpFile } from '../http/http';
 
 export class ClientDescribeInstanceResponseBodyModulesModule {
+    /**
+    * example:  package_config
+    */
     'code'?: string;
+    /**
+    * example:  101*********026
+    */
     'id'?: string;
     'name'?: string;
     'properties'?: ClientDescribeInstanceResponseBodyModulesModuleProperties;

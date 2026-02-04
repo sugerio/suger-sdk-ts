@@ -33,6 +33,13 @@ export class AzureADIdentifier {
     * ID of the user, used as External ID of suger IdentityBuyer.
     */
     'puid'?: string;
+    /**
+    * Azure MPO seller ID
+    */
+    'sellerId'?: string;
+    /**
+    * The Azure Active Directory Tenant ID of the buyer or the reseller partner ID (the same as TenantId).
+    */
     'tenantId'?: string;
 
     static readonly discriminator: string | undefined = undefined;
@@ -85,6 +92,12 @@ export class AzureADIdentifier {
         {
             "name": "puid",
             "baseName": "puid",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "sellerId",
+            "baseName": "sellerId",
             "type": "string",
             "format": ""
         },

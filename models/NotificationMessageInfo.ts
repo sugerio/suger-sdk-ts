@@ -18,6 +18,7 @@ export class NotificationMessageInfo {
     * The action of this notification message.
     */
     'action'?: NotificationEventAction;
+    'bccRecipients'?: Array<string>;
     'ccRecipients'?: Array<string>;
     /**
     * All other fields
@@ -27,7 +28,6 @@ export class NotificationMessageInfo {
     * The HTML content of the email.
     */
     'htmlContent'?: string;
-    'rccRecipients'?: Array<string>;
     /**
     * The standard fields to render the email content.
     */
@@ -50,6 +50,12 @@ export class NotificationMessageInfo {
             "format": ""
         },
         {
+            "name": "bccRecipients",
+            "baseName": "bccRecipients",
+            "type": "Array<string>",
+            "format": ""
+        },
+        {
             "name": "ccRecipients",
             "baseName": "ccRecipients",
             "type": "Array<string>",
@@ -65,12 +71,6 @@ export class NotificationMessageInfo {
             "name": "htmlContent",
             "baseName": "htmlContent",
             "type": "string",
-            "format": ""
-        },
-        {
-            "name": "rccRecipients",
-            "baseName": "rccRecipients",
-            "type": "Array<string>",
             "format": ""
         },
         {

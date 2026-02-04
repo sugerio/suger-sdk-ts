@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 
-import { NotificationMessage } from '../models/NotificationMessage';
+import { GithubComSugerioMarketplaceServicePkgOrmNotificationMessage } from '../models/GithubComSugerioMarketplaceServicePkgOrmNotificationMessage';
 import { HttpFile } from '../http/http';
 
 export class ListNotificationMessagesResponse {
@@ -18,7 +18,7 @@ export class ListNotificationMessagesResponse {
     * The next offset to use in the next request to get the next page of notification messages. If this field is null, there are no more notification messages to get.
     */
     'nextOffset'?: number;
-    'notificationMessages'?: Array<NotificationMessage>;
+    'notificationMessages'?: Array<GithubComSugerioMarketplaceServicePkgOrmNotificationMessage>;
     /**
     * The total number of notification messages. Only available when the request is made with the first offset = 0.
     */
@@ -38,7 +38,7 @@ export class ListNotificationMessagesResponse {
         {
             "name": "notificationMessages",
             "baseName": "notificationMessages",
-            "type": "Array<NotificationMessage>",
+            "type": "Array<GithubComSugerioMarketplaceServicePkgOrmNotificationMessage>",
             "format": ""
         },
         {

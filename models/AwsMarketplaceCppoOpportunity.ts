@@ -37,6 +37,10 @@ export class AwsMarketplaceCppoOpportunity {
     * The following fields are not from aws catalog API, only used for cppo_out offer create. They shouldn\'t be read in other places because they will absent when fetch opportunity from aws catalog API.
     */
     'discountType'?: AwsMarketplaceCppoDiscountType;
+    /**
+    * Use this field to modify and control the product agreement duration.
+    */
+    'maximumAgreementStartDate'?: string;
     'opportunityDurationType'?: AwsMarketplaceCppoDurationType;
     'opportunityId'?: string;
     'partnerId'?: string;
@@ -128,6 +132,12 @@ export class AwsMarketplaceCppoOpportunity {
             "name": "discountType",
             "baseName": "discountType",
             "type": "AwsMarketplaceCppoDiscountType",
+            "format": ""
+        },
+        {
+            "name": "maximumAgreementStartDate",
+            "baseName": "maximumAgreementStartDate",
+            "type": "string",
             "format": ""
         },
         {

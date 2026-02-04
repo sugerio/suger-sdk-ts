@@ -10,12 +10,17 @@
  * Do not edit the class manually.
  */
 
+import { CompanyContact } from '../models/CompanyContact';
 import { Partner } from '../models/Partner';
 import { HttpFile } from '../http/http';
 
 export class IdentityConctactInfo {
     'companyLocation'?: string;
     'companyName'?: string;
+    /**
+    * Enriched contact information from enrichment service
+    */
+    'enrichedContactInfo'?: CompanyContact;
     'lastModifiedBy'?: string;
     'partner'?: Partner;
     'phoneNumber'?: string;
@@ -36,6 +41,12 @@ export class IdentityConctactInfo {
             "name": "companyName",
             "baseName": "companyName",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "enrichedContactInfo",
+            "baseName": "enrichedContactInfo",
+            "type": "CompanyContact",
             "format": ""
         },
         {

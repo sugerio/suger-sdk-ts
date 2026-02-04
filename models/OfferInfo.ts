@@ -15,6 +15,7 @@ import { AwsMarketplaceCppoOpportunity } from '../models/AwsMarketplaceCppoOppor
 import { AwsMarketplaceEventBridgeEventDetail } from '../models/AwsMarketplaceEventBridgeEventDetail';
 import { AzureAudience } from '../models/AzureAudience';
 import { AzureMarketplacePriceAndAvailabilityPrivateOfferPlan } from '../models/AzureMarketplacePriceAndAvailabilityPrivateOfferPlan';
+import { AzureMarketplacePriceAndAvailabilitySoftwareReservation } from '../models/AzureMarketplacePriceAndAvailabilitySoftwareReservation';
 import { AzureMarketplacePrivateOffer } from '../models/AzureMarketplacePrivateOffer';
 import { AzureProductVariant } from '../models/AzureProductVariant';
 import { BillableDimension } from '../models/BillableDimension';
@@ -26,6 +27,7 @@ import { GcpMarketplaceOfferDealType } from '../models/GcpMarketplaceOfferDealTy
 import { GcpMarketplacePrivateOffer } from '../models/GcpMarketplacePrivateOffer';
 import { GcpMarketplacePrivateOfferCustomerInfo } from '../models/GcpMarketplacePrivateOfferCustomerInfo';
 import { GcpMarketplacePrivateOfferProviderInfo } from '../models/GcpMarketplacePrivateOfferProviderInfo';
+import { GcpMarketplaceProductFeatureValue } from '../models/GcpMarketplaceProductFeatureValue';
 import { GcpMarketplaceProductMeteringMetric } from '../models/GcpMarketplaceProductMeteringMetric';
 import { GcpMarketplaceProductPurchaseOptionSpec } from '../models/GcpMarketplaceProductPurchaseOptionSpec';
 import { GcpMarketplaceResellerPrivateOfferPlan } from '../models/GcpMarketplaceResellerPrivateOfferPlan';
@@ -79,6 +81,10 @@ export class OfferInfo {
     */
     'awsMarkupPercentage'?: number;
     /**
+    * For AWS Offer Set feature. If this offer is linked to an offer set, save the OfferSet ID in this field. An offer set is a collection of offers that can be shared with a customer.
+    */
+    'awsOfferSetId'?: string;
+    /**
     * AWS ResaleAuthorizationId(CPPO_IN offer id) for CPPO offers of the reseller.
     */
     'awsResaleAuthorizationId'?: string;
@@ -86,6 +92,10 @@ export class OfferInfo {
     * The origin pricing of Azure plan. Only applicable for Azure Marketplace plans.
     */
     'azureOriginalPlan'?: AzureMarketplacePriceAndAvailabilityPrivateOfferPlan;
+    /**
+    * All software reservation billing term options from the Azure plan (e.g., monthly, 1-year, 3-year with different discounts). Only applicable for Azure Marketplace VM offers with software reservations.
+    */
+    'azurePlanSoftwareReservations'?: Array<AzureMarketplacePriceAndAvailabilitySoftwareReservation>;
     /**
     * The private offer for Azure Marketplace. Only applicable for Azure Marketplace private offers.
     */
@@ -156,6 +166,10 @@ export class OfferInfo {
     * The duration of the offer in months. Only required when creating GCP Marketplace private offer.
     */
     'gcpDuration'?: number;
+    /**
+    * Optional when creating GCP Marketplace private offer. Custom feature values to set for the private offer. Each feature name must exist in the product\'s feature list. The feature list is available at product.Info.GcpProduct.ListingSpec.PurchaseSpec.Features.
+    */
+    'gcpFeatures'?: Array<GcpMarketplaceProductFeatureValue>;
     /**
     * Only applicable for GCP Marketplace Offers (the default or private offer)
     */
@@ -331,6 +345,12 @@ export class OfferInfo {
             "format": ""
         },
         {
+            "name": "awsOfferSetId",
+            "baseName": "awsOfferSetId",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "awsResaleAuthorizationId",
             "baseName": "awsResaleAuthorizationId",
             "type": "string",
@@ -340,6 +360,12 @@ export class OfferInfo {
             "name": "azureOriginalPlan",
             "baseName": "azureOriginalPlan",
             "type": "AzureMarketplacePriceAndAvailabilityPrivateOfferPlan",
+            "format": ""
+        },
+        {
+            "name": "azurePlanSoftwareReservations",
+            "baseName": "azurePlanSoftwareReservations",
+            "type": "Array<AzureMarketplacePriceAndAvailabilitySoftwareReservation>",
             "format": ""
         },
         {
@@ -454,6 +480,12 @@ export class OfferInfo {
             "name": "gcpDuration",
             "baseName": "gcpDuration",
             "type": "number",
+            "format": ""
+        },
+        {
+            "name": "gcpFeatures",
+            "baseName": "gcpFeatures",
+            "type": "Array<GcpMarketplaceProductFeatureValue>",
             "format": ""
         },
         {

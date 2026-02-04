@@ -23,6 +23,7 @@ export class BillingPaymentTransaction {
     'creationTime'?: Date;
     'currency'?: string;
     'entitlementID'?: string;
+    'externalID'?: string;
     'id'?: string;
     'info'?: BillingPaymentTransactionInfo;
     'invoiceID'?: string;
@@ -30,6 +31,8 @@ export class BillingPaymentTransaction {
     'organizationID'?: string;
     'parentID'?: string;
     'partner'?: Partner;
+    'paymentMethodDescription'?: string;
+    'paymentMethodType'?: string;
     'status'?: BillingPaymentStatus;
     'type'?: BillingPaymentTransactionType;
     'walletID'?: string;
@@ -67,6 +70,12 @@ export class BillingPaymentTransaction {
         {
             "name": "entitlementID",
             "baseName": "entitlementID",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "externalID",
+            "baseName": "externalID",
             "type": "string",
             "format": ""
         },
@@ -110,6 +119,18 @@ export class BillingPaymentTransaction {
             "name": "partner",
             "baseName": "partner",
             "type": "Partner",
+            "format": ""
+        },
+        {
+            "name": "paymentMethodDescription",
+            "baseName": "paymentMethodDescription",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "paymentMethodType",
+            "baseName": "paymentMethodType",
+            "type": "string",
             "format": ""
         },
         {

@@ -13,12 +13,15 @@
 import { AggregatedMeteringUsageRecord } from '../models/AggregatedMeteringUsageRecord';
 import { AwsMarketplaceMeteringBatchMeterUsageInput } from '../models/AwsMarketplaceMeteringBatchMeterUsageInput';
 import { AzureMarketplaceMeteringBatchUsageEvent } from '../models/AzureMarketplaceMeteringBatchUsageEvent';
-import { ClientPushMeteringDataRequest } from '../models/ClientPushMeteringDataRequest';
-import { ClientPushMeteringDataResponseBody } from '../models/ClientPushMeteringDataResponseBody';
 import { GcpMarketplaceMeteringOperation } from '../models/GcpMarketplaceMeteringOperation';
+import { GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest } from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest';
+import { GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody } from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody';
+import { GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest } from '../models/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest';
+import { GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody } from '../models/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody';
+import { GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput';
 import { GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse } from '../models/GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse';
-import { MarketplacemeteringBatchMeterUsageOutput } from '../models/MarketplacemeteringBatchMeterUsageOutput';
 import { ServicecontrolReportResponse } from '../models/ServicecontrolReportResponse';
+import { UsageAllocation } from '../models/UsageAllocation';
 import { UsageRecordReportStatus } from '../models/UsageRecordReportStatus';
 import { HttpFile } from '../http/http';
 
@@ -28,13 +31,25 @@ export class MeteringUsageRecordReportInfo {
     */
     'aggregatedBillableRecords'?: Array<AggregatedMeteringUsageRecord>;
     /**
+    * The aggregated usage allocations
+    */
+    'aggregatedUsageAllocations'?: { [key: string]: Array<UsageAllocation>; };
+    /**
+    * The raw request to call Alibaba International metering service.
+    */
+    'alibabaInternationalMeteringRequest'?: GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest;
+    /**
+    * The raw response from Alibaba International metering service.
+    */
+    'alibabaInternationalMeteringResponse'?: GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody;
+    /**
     * The raw request to call Alibaba metering service.
     */
-    'alibabaMeteringRequest'?: ClientPushMeteringDataRequest;
+    'alibabaMeteringRequest'?: GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest;
     /**
     * The raw response from Alibaba metering service.
     */
-    'alibabaMeteringResponse'?: ClientPushMeteringDataResponseBody;
+    'alibabaMeteringResponse'?: GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody;
     /**
     * The raw request to call AWS metering service.
     */
@@ -42,7 +57,7 @@ export class MeteringUsageRecordReportInfo {
     /**
     * The raw response from AWS metering service.
     */
-    'awsMeteringResponse'?: MarketplacemeteringBatchMeterUsageOutput;
+    'awsMeteringResponse'?: GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput;
     /**
     * The raw request to call Azure metering service.
     */
@@ -150,15 +165,33 @@ export class MeteringUsageRecordReportInfo {
             "format": ""
         },
         {
+            "name": "aggregatedUsageAllocations",
+            "baseName": "aggregatedUsageAllocations",
+            "type": "{ [key: string]: Array<UsageAllocation>; }",
+            "format": ""
+        },
+        {
+            "name": "alibabaInternationalMeteringRequest",
+            "baseName": "alibabaInternationalMeteringRequest",
+            "type": "GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest",
+            "format": ""
+        },
+        {
+            "name": "alibabaInternationalMeteringResponse",
+            "baseName": "alibabaInternationalMeteringResponse",
+            "type": "GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody",
+            "format": ""
+        },
+        {
             "name": "alibabaMeteringRequest",
             "baseName": "alibabaMeteringRequest",
-            "type": "ClientPushMeteringDataRequest",
+            "type": "GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest",
             "format": ""
         },
         {
             "name": "alibabaMeteringResponse",
             "baseName": "alibabaMeteringResponse",
-            "type": "ClientPushMeteringDataResponseBody",
+            "type": "GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody",
             "format": ""
         },
         {
@@ -170,7 +203,7 @@ export class MeteringUsageRecordReportInfo {
         {
             "name": "awsMeteringResponse",
             "baseName": "awsMeteringResponse",
-            "type": "MarketplacemeteringBatchMeterUsageOutput",
+            "type": "GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput",
             "format": ""
         },
         {
@@ -201,13 +234,13 @@ export class MeteringUsageRecordReportInfo {
             "name": "creditRecords",
             "baseName": "creditRecords",
             "type": "{ [key: string]: number; }",
-            "format": ""
+            "format": "float64"
         },
         {
             "name": "decimalParts",
             "baseName": "decimalParts",
             "type": "{ [key: string]: number; }",
-            "format": ""
+            "format": "float64"
         },
         {
             "name": "dimensionCategories",
@@ -219,13 +252,13 @@ export class MeteringUsageRecordReportInfo {
             "name": "dimensionUnitListPrice",
             "baseName": "dimensionUnitListPrice",
             "type": "{ [key: string]: number; }",
-            "format": ""
+            "format": "float64"
         },
         {
             "name": "dimensionUnitPrice",
             "baseName": "dimensionUnitPrice",
             "type": "{ [key: string]: number; }",
-            "format": ""
+            "format": "float64"
         },
         {
             "name": "endTime",
@@ -249,7 +282,7 @@ export class MeteringUsageRecordReportInfo {
             "name": "includedRecords",
             "baseName": "includedRecords",
             "type": "{ [key: string]: number; }",
-            "format": ""
+            "format": "float64"
         },
         {
             "name": "message",
@@ -261,7 +294,7 @@ export class MeteringUsageRecordReportInfo {
             "name": "newDecimalParts",
             "baseName": "newDecimalParts",
             "type": "{ [key: string]: number; }",
-            "format": ""
+            "format": "float64"
         },
         {
             "name": "partner",
@@ -273,13 +306,13 @@ export class MeteringUsageRecordReportInfo {
             "name": "recordsToReportBeforeAdjustmentAtListPrice",
             "baseName": "recordsToReportBeforeAdjustmentAtListPrice",
             "type": "{ [key: string]: number; }",
-            "format": ""
+            "format": "float64"
         },
         {
             "name": "reportedRecords",
             "baseName": "reportedRecords",
             "type": "{ [key: string]: number; }",
-            "format": ""
+            "format": "float64"
         },
         {
             "name": "startTime",

@@ -13,6 +13,9 @@
 import { HttpFile } from '../http/http';
 
 export class ClientDescribeInstanceResponseBodyRelationalData {
+    /**
+    * example:  STARTED
+    */
     'serviceStatus'?: string;
 
     static readonly discriminator: string | undefined = undefined;

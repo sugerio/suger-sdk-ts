@@ -11,11 +11,16 @@
  */
 
 import { AwsMarketplaceEventBridgeEventAccount } from '../models/AwsMarketplaceEventBridgeEventAccount';
+import { AwsMarketplaceEventBridgeEventAgreement } from '../models/AwsMarketplaceEventBridgeEventAgreement';
+import { AwsMarketplaceEventBridgeEventLicense } from '../models/AwsMarketplaceEventBridgeEventLicense';
 import { AwsMarketplaceEventBridgeEventOffer } from '../models/AwsMarketplaceEventBridgeEventOffer';
 import { AwsMarketplaceEventBridgeEventProduct } from '../models/AwsMarketplaceEventBridgeEventProduct';
+import { AwsMarketplaceEventBridgeEventResaleAuthorization } from '../models/AwsMarketplaceEventBridgeEventResaleAuthorization';
 import { HttpFile } from '../http/http';
 
 export class AwsMarketplaceEventBridgeEventDetail {
+    'acceptor'?: AwsMarketplaceEventBridgeEventAccount;
+    'agreement'?: AwsMarketplaceEventBridgeEventAgreement;
     'catalog'?: string;
     'eventCategory'?: string;
     'eventID'?: string;
@@ -23,6 +28,7 @@ export class AwsMarketplaceEventBridgeEventDetail {
     'eventSource'?: string;
     'eventType'?: string;
     'eventVersion'?: string;
+    'license'?: AwsMarketplaceEventBridgeEventLicense;
     'managementEvent'?: boolean;
     /**
     * The seller/ISV\'s AWS Account Id.
@@ -30,8 +36,10 @@ export class AwsMarketplaceEventBridgeEventDetail {
     'manufacturer'?: AwsMarketplaceEventBridgeEventAccount;
     'offer'?: AwsMarketplaceEventBridgeEventOffer;
     'product'?: AwsMarketplaceEventBridgeEventProduct;
+    'proposer'?: AwsMarketplaceEventBridgeEventAccount;
     'requestID'?: string;
     'requestParameters'?: any;
+    'resaleAuthorization'?: AwsMarketplaceEventBridgeEventResaleAuthorization;
     'responseElements'?: any;
     /**
     * For private offer created by a channel partner, this is the channel partner\'s AWS Account Id. For private offer created by a seller/ISV, this is the seller/ISV\'s AWS Account Id.
@@ -44,6 +52,18 @@ export class AwsMarketplaceEventBridgeEventDetail {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "acceptor",
+            "baseName": "acceptor",
+            "type": "AwsMarketplaceEventBridgeEventAccount",
+            "format": ""
+        },
+        {
+            "name": "agreement",
+            "baseName": "agreement",
+            "type": "AwsMarketplaceEventBridgeEventAgreement",
+            "format": ""
+        },
         {
             "name": "catalog",
             "baseName": "catalog",
@@ -87,6 +107,12 @@ export class AwsMarketplaceEventBridgeEventDetail {
             "format": ""
         },
         {
+            "name": "license",
+            "baseName": "license",
+            "type": "AwsMarketplaceEventBridgeEventLicense",
+            "format": ""
+        },
+        {
             "name": "managementEvent",
             "baseName": "managementEvent",
             "type": "boolean",
@@ -111,6 +137,12 @@ export class AwsMarketplaceEventBridgeEventDetail {
             "format": ""
         },
         {
+            "name": "proposer",
+            "baseName": "proposer",
+            "type": "AwsMarketplaceEventBridgeEventAccount",
+            "format": ""
+        },
+        {
             "name": "requestID",
             "baseName": "requestID",
             "type": "string",
@@ -120,6 +152,12 @@ export class AwsMarketplaceEventBridgeEventDetail {
             "name": "requestParameters",
             "baseName": "requestParameters",
             "type": "any",
+            "format": ""
+        },
+        {
+            "name": "resaleAuthorization",
+            "baseName": "resaleAuthorization",
+            "type": "AwsMarketplaceEventBridgeEventResaleAuthorization",
             "format": ""
         },
         {
