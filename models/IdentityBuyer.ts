@@ -27,6 +27,7 @@ export class IdentityBuyer {
     'organizationID'?: string;
     'partner'?: Partner;
     's3KeyLogo'?: string;
+    'tags'?: Array<string>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -103,6 +104,12 @@ export class IdentityBuyer {
             "name": "s3KeyLogo",
             "baseName": "s3KeyLogo",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "tags",
+            "baseName": "tags",
+            "type": "Array<string>",
             "format": ""
         }    ];
 

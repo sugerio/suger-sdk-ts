@@ -15,6 +15,10 @@ import { HttpFile } from '../http/http';
 
 export class SnowflakeMarketplaceOfferPaymentTerms {
     /**
+    * Allowed payment methods. Accepted values are CREDIT_CARD, INSTALLMENT.
+    */
+    'allowedPaymentMethods'?: Array<string>;
+    /**
     * The installment schedule for the offer.
     */
     'installmentSchedule'?: SnowflakeMarketplacePlanInstallmentSchedule;
@@ -28,6 +32,12 @@ export class SnowflakeMarketplaceOfferPaymentTerms {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "allowedPaymentMethods",
+            "baseName": "allowed_payment_methods",
+            "type": "Array<string>",
+            "format": ""
+        },
         {
             "name": "installmentSchedule",
             "baseName": "installment_schedule",

@@ -15,9 +15,9 @@ import { HttpFile } from '../http/http';
 export enum PartnerService {
     PartnerService_DEFAULT = 'DEFAULT',
     PartnerService_ACE = 'ACE',
-    PartnerService_ANTHROPIC = 'ANTHROPIC',
     PartnerService_BIGQUERY = 'BIGQUERY',
     PartnerService_BILLING = 'BILLING',
+    PartnerService_CALENDAR = 'CALENDAR',
     PartnerService_CHATBOT = 'CHATBOT',
     PartnerService_COSELL = 'COSELL',
     PartnerService_CRM = 'CRM',

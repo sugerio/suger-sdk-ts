@@ -32,6 +32,10 @@ export class AwsProduct {
     */
     'dataFeedProductId'?: string;
     /**
+    * The listing ID in AWS Marketplace.
+    */
+    'listingId'?: string;
+    /**
     * AWS Product ID
     */
     'productId'?: string;
@@ -86,6 +90,12 @@ export class AwsProduct {
         {
             "name": "dataFeedProductId",
             "baseName": "dataFeedProductId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "listingId",
+            "baseName": "listingId",
             "type": "string",
             "format": ""
         },

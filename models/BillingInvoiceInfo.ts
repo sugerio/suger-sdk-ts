@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { AwsInvoice } from '../models/AwsInvoice';
 import { BillableDimensionPriceModelDetail } from '../models/BillableDimensionPriceModelDetail';
 import { BillableDimensionUsageDailyRevenue } from '../models/BillableDimensionUsageDailyRevenue';
 import { BillingAddonRecord } from '../models/BillingAddonRecord';
@@ -44,6 +45,7 @@ export class BillingInvoiceInfo {
     * add or adjust overall minimum spend calculate each dimension\'s minimum spend first, then apply the overall minimum spend
     */
     'adjustOverallMinimumSpend'?: InvoiceAdjustOverallMinimumSpend;
+    'awsInvoice'?: AwsInvoice;
     'billableDimensionDetails'?: Array<BillableDimensionPriceModelDetail>;
     /**
     * Recurring flat fee for the invoice. There should be only one type fee for each invoice, commits, or usage.
@@ -53,6 +55,9 @@ export class BillingInvoiceInfo {
     * The creation date of the invoice when the status of the invoice may be draft or issued. It may be different from the issue date.
     */
     'creationDate'?: Date;
+    /**
+    * Deprecated: Use BillingInvoice.Currency instead.
+    */
     'currency'?: string;
     /**
     * The amount of the committed amount that has been deducted from the usage. It works only when IsMeteringOverageCommit is true.
@@ -64,11 +69,11 @@ export class BillingInvoiceInfo {
     'deductedCommitInvoiceID'?: string;
     'description'?: string;
     /**
-    * Due amount = SubtotalAmount + TaxAmount - AdjustOverallDiscount
+    * Due amount = SubtotalAmount + TaxAmount - AdjustOverallDiscount Deprecated: Use BillingInvoice.DueAmount instead.
     */
     'dueAmount'?: number;
     /**
-    * DueDate = IssueDate + NetTerm
+    * DueDate = IssueDate + NetTerm Deprecated: Use BillingInvoice.DueDate instead.
     */
     'dueDate'?: Date;
     /**
@@ -76,11 +81,11 @@ export class BillingInvoiceInfo {
     */
     'gracePeriodInDays'?: number;
     /**
-    * Whether the usage metering is charged for the amount that exceeds the committed amount from the entitlement.
+    * Custom fields for Suger managed Stripe invoice. Whether the usage metering is charged for the amount that exceeds the committed amount from the entitlement.
     */
     'isMeteringOverageCommit'?: boolean;
     /**
-    * IssueDate, issue invoice automatically when CreationDate + GracePeriod, or issue invoice manually IssueDate >= CreationDate && IssueDate <= CreationDate + GracePeriod
+    * IssueDate, issue invoice automatically when CreationDate + GracePeriod, or issue invoice manually IssueDate >= CreationDate && IssueDate <= CreationDate + GracePeriod Deprecated: Use BillingInvoice.IssueDate instead.
     */
     'issueDate'?: Date;
     'memo'?: string;
@@ -90,6 +95,10 @@ export class BillingInvoiceInfo {
     'netTermsInDays'?: number;
     'paymentInstallmentsDetail'?: BillingPaymentInstallmentDetail;
     /**
+    * The PDF URL of the invoice, provided as AWS S3 presigned URL. Output only.
+    */
+    'pdfURL'?: string;
+    /**
     * PeriodTotalDays is the total number of days among the whole periods. e.g. 61 days for a 2-month invoice.
     */
     'periodTotalDays'?: number;
@@ -98,11 +107,15 @@ export class BillingInvoiceInfo {
     */
     'receiptUrl'?: string;
     /**
+    * The IDs of the entitlements related to the invoice. Aws invoice may be related to multiple entitlements.
+    */
+    'relatedEntitlementIDs'?: Array<string>;
+    /**
     * SPA url with JWT.
     */
     'spaUrl'?: string;
     /**
-    * Subtotal amount calculated from the user usage.
+    * Fields designed for stripe invoice. Subtotal amount calculated from the user usage. Deprecated: Use BillingInvoice.TotalAmount instead.
     */
     'subtotalAmount'?: number;
     'taxAmount'?: number;
@@ -154,6 +167,12 @@ export class BillingInvoiceInfo {
             "name": "adjustOverallMinimumSpend",
             "baseName": "adjustOverallMinimumSpend",
             "type": "InvoiceAdjustOverallMinimumSpend",
+            "format": ""
+        },
+        {
+            "name": "awsInvoice",
+            "baseName": "awsInvoice",
+            "type": "AwsInvoice",
             "format": ""
         },
         {
@@ -247,6 +266,12 @@ export class BillingInvoiceInfo {
             "format": ""
         },
         {
+            "name": "pdfURL",
+            "baseName": "pdfURL",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "periodTotalDays",
             "baseName": "periodTotalDays",
             "type": "number",
@@ -256,6 +281,12 @@ export class BillingInvoiceInfo {
             "name": "receiptUrl",
             "baseName": "receiptUrl",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "relatedEntitlementIDs",
+            "baseName": "relatedEntitlementIDs",
+            "type": "Array<string>",
             "format": ""
         },
         {

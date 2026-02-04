@@ -8,73 +8,15 @@ import {canConsumeForm, isCodeInRange} from '../util';
 import {SecurityAuthentication} from '../auth/auth';
 
 
-import { BillingAddon } from '../models/BillingAddon';
 import { BillingInvoice } from '../models/BillingInvoice';
 import { BillingInvoiceInfo } from '../models/BillingInvoiceInfo';
 import { BillingPaymentTransaction } from '../models/BillingPaymentTransaction';
-import { CreateAndUpdateAddonParams } from '../models/CreateAndUpdateAddonParams';
 import { UpdateInvoiceInfoRequest } from '../models/UpdateInvoiceInfoRequest';
 
 /**
  * no description
  */
 export class BillingApiRequestFactory extends BaseAPIRequestFactory {
-
-    /**
-     * Create an addon template
-     * create addon
-     * @param orgId Organization ID
-     * @param data CreateAndUpdateAddonParams
-     */
-    public async createAddon(orgId: string, data: CreateAndUpdateAddonParams, _options?: Configuration): Promise<RequestContext> {
-        let _config = _options || this.configuration;
-
-        // verify required parameter 'orgId' is not null or undefined
-        if (orgId === null || orgId === undefined) {
-            throw new RequiredError("BillingApi", "createAddon", "orgId");
-        }
-
-
-        // verify required parameter 'data' is not null or undefined
-        if (data === null || data === undefined) {
-            throw new RequiredError("BillingApi", "createAddon", "data");
-        }
-
-
-        // Path Params
-        const localVarPath = '/org/{orgId}/addon'
-            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)));
-
-        // Make Request Context
-        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.POST);
-        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
-
-
-        // Body Params
-        const contentType = ObjectSerializer.getPreferredMediaType([
-            "application/json"
-        ]);
-        requestContext.setHeaderParam("Content-Type", contentType);
-        const serializedBody = ObjectSerializer.stringify(
-            ObjectSerializer.serialize(data, "CreateAndUpdateAddonParams", ""),
-            contentType
-        );
-        requestContext.setBody(serializedBody);
-
-        let authMethod: SecurityAuthentication | undefined;
-        // Apply auth methods
-        authMethod = _config.authMethods["APIKeyAuth"]
-        if (authMethod?.applySecurityAuthentication) {
-            await authMethod?.applySecurityAuthentication(requestContext);
-        }
-        
-        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
-        if (defaultAuth?.applySecurityAuthentication) {
-            await defaultAuth?.applySecurityAuthentication(requestContext);
-        }
-
-        return requestContext;
-    }
 
     /**
      * create refund on the payment transaction, support partial refunds multiple times.
@@ -123,100 +65,8 @@ export class BillingApiRequestFactory extends BaseAPIRequestFactory {
 
         // Query Params
         if (amount !== undefined) {
-            requestContext.setQueryParam("amount", ObjectSerializer.serialize(amount, "number", ""));
+            requestContext.setQueryParam("amount", ObjectSerializer.serialize(amount, "number", "float64"));
         }
-
-
-        let authMethod: SecurityAuthentication | undefined;
-        // Apply auth methods
-        authMethod = _config.authMethods["APIKeyAuth"]
-        if (authMethod?.applySecurityAuthentication) {
-            await authMethod?.applySecurityAuthentication(requestContext);
-        }
-        
-        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
-        if (defaultAuth?.applySecurityAuthentication) {
-            await defaultAuth?.applySecurityAuthentication(requestContext);
-        }
-
-        return requestContext;
-    }
-
-    /**
-     * Soft delete an addon template
-     * delete addon
-     * @param orgId Organization ID
-     * @param addonId Addon ID
-     */
-    public async deleteAddon(orgId: string, addonId: string, _options?: Configuration): Promise<RequestContext> {
-        let _config = _options || this.configuration;
-
-        // verify required parameter 'orgId' is not null or undefined
-        if (orgId === null || orgId === undefined) {
-            throw new RequiredError("BillingApi", "deleteAddon", "orgId");
-        }
-
-
-        // verify required parameter 'addonId' is not null or undefined
-        if (addonId === null || addonId === undefined) {
-            throw new RequiredError("BillingApi", "deleteAddon", "addonId");
-        }
-
-
-        // Path Params
-        const localVarPath = '/org/{orgId}/addon/{addonId}'
-            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)))
-            .replace('{' + 'addonId' + '}', encodeURIComponent(String(addonId)));
-
-        // Make Request Context
-        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.DELETE);
-        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
-
-
-        let authMethod: SecurityAuthentication | undefined;
-        // Apply auth methods
-        authMethod = _config.authMethods["APIKeyAuth"]
-        if (authMethod?.applySecurityAuthentication) {
-            await authMethod?.applySecurityAuthentication(requestContext);
-        }
-        
-        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
-        if (defaultAuth?.applySecurityAuthentication) {
-            await defaultAuth?.applySecurityAuthentication(requestContext);
-        }
-
-        return requestContext;
-    }
-
-    /**
-     * Get an addon template
-     * get addon
-     * @param orgId Organization ID
-     * @param addonId Addon ID
-     */
-    public async getAddon(orgId: string, addonId: string, _options?: Configuration): Promise<RequestContext> {
-        let _config = _options || this.configuration;
-
-        // verify required parameter 'orgId' is not null or undefined
-        if (orgId === null || orgId === undefined) {
-            throw new RequiredError("BillingApi", "getAddon", "orgId");
-        }
-
-
-        // verify required parameter 'addonId' is not null or undefined
-        if (addonId === null || addonId === undefined) {
-            throw new RequiredError("BillingApi", "getAddon", "addonId");
-        }
-
-
-        // Path Params
-        const localVarPath = '/org/{orgId}/addon/{addonId}'
-            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)))
-            .replace('{' + 'addonId' + '}', encodeURIComponent(String(addonId)));
-
-        // Make Request Context
-        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
-        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
 
 
         let authMethod: SecurityAuthentication | undefined;
@@ -340,58 +190,6 @@ export class BillingApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * List all addon templates
-     * list addons
-     * @param orgId Organization ID
-     * @param limit List pagination size, default 1000, max value is 1000
-     * @param offset List pagination offset, default 0
-     */
-    public async listAddons(orgId: string, limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
-        let _config = _options || this.configuration;
-
-        // verify required parameter 'orgId' is not null or undefined
-        if (orgId === null || orgId === undefined) {
-            throw new RequiredError("BillingApi", "listAddons", "orgId");
-        }
-
-
-
-
-        // Path Params
-        const localVarPath = '/org/{orgId}/addon'
-            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)));
-
-        // Make Request Context
-        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
-        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
-
-        // Query Params
-        if (limit !== undefined) {
-            requestContext.setQueryParam("limit", ObjectSerializer.serialize(limit, "number", ""));
-        }
-
-        // Query Params
-        if (offset !== undefined) {
-            requestContext.setQueryParam("offset", ObjectSerializer.serialize(offset, "number", ""));
-        }
-
-
-        let authMethod: SecurityAuthentication | undefined;
-        // Apply auth methods
-        authMethod = _config.authMethods["APIKeyAuth"]
-        if (authMethod?.applySecurityAuthentication) {
-            await authMethod?.applySecurityAuthentication(requestContext);
-        }
-        
-        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
-        if (defaultAuth?.applySecurityAuthentication) {
-            await defaultAuth?.applySecurityAuthentication(requestContext);
-        }
-
-        return requestContext;
-    }
-
-    /**
      * List invoices with pagination and filter by status (optional)
      * list invoices
      * @param orgId Organization ID
@@ -476,7 +274,7 @@ export class BillingApiRequestFactory extends BaseAPIRequestFactory {
      * @param limit List pagination size, default 1000, max value is 1000
      * @param offset List pagination offset, default 0
      */
-    public async listPaymentTransactions(orgId: string, buyerId?: string, entitlementId?: string, invoiceId?: string, status?: 'PENDING' | 'PROCESSING' | 'SUCCESS' | 'FAILED', type?: 'CHARGE' | 'REFUND', limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
+    public async listPaymentTransactions(orgId: string, buyerId?: string, entitlementId?: string, invoiceId?: string, status?: 'PENDING' | 'PROCESSING' | 'SUCCESS' | 'FAILED', type?: 'CHARGE' | 'REFUND' | 'CREDIT_MEMO', limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
@@ -522,7 +320,7 @@ export class BillingApiRequestFactory extends BaseAPIRequestFactory {
 
         // Query Params
         if (type !== undefined) {
-            requestContext.setQueryParam("type", ObjectSerializer.serialize(type, "'CHARGE' | 'REFUND'", ""));
+            requestContext.setQueryParam("type", ObjectSerializer.serialize(type, "'CHARGE' | 'REFUND' | 'CREDIT_MEMO'", ""));
         }
 
         // Query Params
@@ -698,70 +496,6 @@ export class BillingApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * Update an addon template
-     * update addon
-     * @param orgId Organization ID
-     * @param addonId Addon ID
-     * @param data CreateAndUpdateAddonParams
-     */
-    public async updateAddon(orgId: string, addonId: string, data: CreateAndUpdateAddonParams, _options?: Configuration): Promise<RequestContext> {
-        let _config = _options || this.configuration;
-
-        // verify required parameter 'orgId' is not null or undefined
-        if (orgId === null || orgId === undefined) {
-            throw new RequiredError("BillingApi", "updateAddon", "orgId");
-        }
-
-
-        // verify required parameter 'addonId' is not null or undefined
-        if (addonId === null || addonId === undefined) {
-            throw new RequiredError("BillingApi", "updateAddon", "addonId");
-        }
-
-
-        // verify required parameter 'data' is not null or undefined
-        if (data === null || data === undefined) {
-            throw new RequiredError("BillingApi", "updateAddon", "data");
-        }
-
-
-        // Path Params
-        const localVarPath = '/org/{orgId}/addon/{addonId}'
-            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)))
-            .replace('{' + 'addonId' + '}', encodeURIComponent(String(addonId)));
-
-        // Make Request Context
-        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.PATCH);
-        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
-
-
-        // Body Params
-        const contentType = ObjectSerializer.getPreferredMediaType([
-            "application/json"
-        ]);
-        requestContext.setHeaderParam("Content-Type", contentType);
-        const serializedBody = ObjectSerializer.stringify(
-            ObjectSerializer.serialize(data, "CreateAndUpdateAddonParams", ""),
-            contentType
-        );
-        requestContext.setBody(serializedBody);
-
-        let authMethod: SecurityAuthentication | undefined;
-        // Apply auth methods
-        authMethod = _config.authMethods["APIKeyAuth"]
-        if (authMethod?.applySecurityAuthentication) {
-            await authMethod?.applySecurityAuthentication(requestContext);
-        }
-        
-        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
-        if (defaultAuth?.applySecurityAuthentication) {
-            await defaultAuth?.applySecurityAuthentication(requestContext);
-        }
-
-        return requestContext;
-    }
-
-    /**
      * Update a draft invoice. Only DueDate, OverallDiscount, and Memo can be updated.
      * update invoice info
      * @param orgId Organization ID
@@ -879,49 +613,6 @@ export class BillingApiResponseProcessor {
      * Unwraps the actual response sent by the server from the response context and deserializes the response content
      * to the expected objects
      *
-     * @params response Response returned by the server for a request to createAddon
-     * @throws ApiException if the response code was not in [200, 299]
-     */
-     public async createAddonWithHttpInfo(response: ResponseContext): Promise<HttpInfo<BillingAddon >> {
-        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
-        if (isCodeInRange("200", response.httpStatusCode)) {
-            const body: BillingAddon = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "BillingAddon", ""
-            ) as BillingAddon;
-            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-        if (isCodeInRange("400", response.httpStatusCode)) {
-            const body: string = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "string", ""
-            ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
-        }
-        if (isCodeInRange("500", response.httpStatusCode)) {
-            const body: string = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "string", ""
-            ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "internal error", body, response.headers);
-        }
-
-        // Work around for missing responses in specification, e.g. for petstore.yaml
-        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: BillingAddon = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "BillingAddon", ""
-            ) as BillingAddon;
-            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-
-        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
-    }
-
-    /**
-     * Unwraps the actual response sent by the server from the response context and deserializes the response content
-     * to the expected objects
-     *
      * @params response Response returned by the server for a request to createRefund
      * @throws ApiException if the response code was not in [200, 299]
      */
@@ -955,92 +646,6 @@ export class BillingApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "BillingPaymentTransaction", ""
             ) as BillingPaymentTransaction;
-            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-
-        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
-    }
-
-    /**
-     * Unwraps the actual response sent by the server from the response context and deserializes the response content
-     * to the expected objects
-     *
-     * @params response Response returned by the server for a request to deleteAddon
-     * @throws ApiException if the response code was not in [200, 299]
-     */
-     public async deleteAddonWithHttpInfo(response: ResponseContext): Promise<HttpInfo<string >> {
-        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
-        if (isCodeInRange("200", response.httpStatusCode)) {
-            const body: string = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "string", ""
-            ) as string;
-            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-        if (isCodeInRange("400", response.httpStatusCode)) {
-            const body: string = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "string", ""
-            ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
-        }
-        if (isCodeInRange("500", response.httpStatusCode)) {
-            const body: string = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "string", ""
-            ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "internal error", body, response.headers);
-        }
-
-        // Work around for missing responses in specification, e.g. for petstore.yaml
-        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: string = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "string", ""
-            ) as string;
-            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-
-        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
-    }
-
-    /**
-     * Unwraps the actual response sent by the server from the response context and deserializes the response content
-     * to the expected objects
-     *
-     * @params response Response returned by the server for a request to getAddon
-     * @throws ApiException if the response code was not in [200, 299]
-     */
-     public async getAddonWithHttpInfo(response: ResponseContext): Promise<HttpInfo<BillingAddon >> {
-        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
-        if (isCodeInRange("200", response.httpStatusCode)) {
-            const body: BillingAddon = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "BillingAddon", ""
-            ) as BillingAddon;
-            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-        if (isCodeInRange("400", response.httpStatusCode)) {
-            const body: string = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "string", ""
-            ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
-        }
-        if (isCodeInRange("500", response.httpStatusCode)) {
-            const body: string = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "string", ""
-            ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "internal error", body, response.headers);
-        }
-
-        // Work around for missing responses in specification, e.g. for petstore.yaml
-        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: BillingAddon = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "BillingAddon", ""
-            ) as BillingAddon;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 
@@ -1127,49 +732,6 @@ export class BillingApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "BillingInvoice", ""
             ) as BillingInvoice;
-            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-
-        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
-    }
-
-    /**
-     * Unwraps the actual response sent by the server from the response context and deserializes the response content
-     * to the expected objects
-     *
-     * @params response Response returned by the server for a request to listAddons
-     * @throws ApiException if the response code was not in [200, 299]
-     */
-     public async listAddonsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<BillingAddon> >> {
-        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
-        if (isCodeInRange("200", response.httpStatusCode)) {
-            const body: Array<BillingAddon> = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "Array<BillingAddon>", ""
-            ) as Array<BillingAddon>;
-            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-        if (isCodeInRange("400", response.httpStatusCode)) {
-            const body: string = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "string", ""
-            ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
-        }
-        if (isCodeInRange("500", response.httpStatusCode)) {
-            const body: string = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "string", ""
-            ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "internal error", body, response.headers);
-        }
-
-        // Work around for missing responses in specification, e.g. for petstore.yaml
-        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: Array<BillingAddon> = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "Array<BillingAddon>", ""
-            ) as Array<BillingAddon>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 
@@ -1385,49 +947,6 @@ export class BillingApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "string", ""
             ) as string;
-            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-
-        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
-    }
-
-    /**
-     * Unwraps the actual response sent by the server from the response context and deserializes the response content
-     * to the expected objects
-     *
-     * @params response Response returned by the server for a request to updateAddon
-     * @throws ApiException if the response code was not in [200, 299]
-     */
-     public async updateAddonWithHttpInfo(response: ResponseContext): Promise<HttpInfo<BillingAddon >> {
-        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
-        if (isCodeInRange("200", response.httpStatusCode)) {
-            const body: BillingAddon = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "BillingAddon", ""
-            ) as BillingAddon;
-            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-        if (isCodeInRange("400", response.httpStatusCode)) {
-            const body: string = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "string", ""
-            ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
-        }
-        if (isCodeInRange("500", response.httpStatusCode)) {
-            const body: string = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "string", ""
-            ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "internal error", body, response.headers);
-        }
-
-        // Work around for missing responses in specification, e.g. for petstore.yaml
-        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: BillingAddon = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "BillingAddon", ""
-            ) as BillingAddon;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 

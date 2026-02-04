@@ -10,12 +10,14 @@
  * Do not edit the class manually.
  */
 
+import { ApprovalInfo } from '../models/ApprovalInfo';
 import { AwsProductDimension } from '../models/AwsProductDimension';
 import { AwsRenewalOfferType } from '../models/AwsRenewalOfferType';
 import { CancellationSchedule } from '../models/CancellationSchedule';
 import { Contact } from '../models/Contact';
 import { LastModifiedBy } from '../models/LastModifiedBy';
 import { NotificationEvent } from '../models/NotificationEvent';
+import { OriginalEulaInfo } from '../models/OriginalEulaInfo';
 import { HttpFile } from '../http/http';
 
 export class WorkloadMetaInfo {
@@ -23,6 +25,10 @@ export class WorkloadMetaInfo {
     * The linked ACE ApnCrmUniqueIdentifier of the private offer if available.
     */
     'aceApnCrmUniqueIdentifier'?: string;
+    /**
+    * The approval information for the offer, tracking submission, approval/decline status and decision dates.
+    */
+    'approvalInfo'?: ApprovalInfo;
     /**
     * The AWS SaaS product dimensions. Applicable for AWS SaaS products only. This is used to save price info when creating AWS SaaS product.
     */
@@ -116,6 +122,14 @@ export class WorkloadMetaInfo {
     */
     'offerAcceptDate'?: Date;
     /**
+    * The datetime when the offer was successfully created on the partner\'s marketplace (AWS, Azure, GCP, etc).
+    */
+    'offerCreationSuccessDate'?: Date;
+    /**
+    * Original EULA info of the offer. It is used to store the original EULA info of the offer. used for clone offer.
+    */
+    'originalEulaInfo'?: OriginalEulaInfo;
+    /**
     * The prettified ErrorMessages. Using AI to make it more readable and understandable. The prettified error messages will be used for the offer related UI display.
     */
     'prettifiedErrorMessages'?: Array<string>;
@@ -132,6 +146,10 @@ export class WorkloadMetaInfo {
     */
     'replacedOfferResourceName'?: string;
     /**
+    * The reseller IDs (in the identity.buyer table) associated with this offer. Only applicable for CPPO_OUT & CPPO offers.
+    */
+    'resellerIds'?: Array<string>;
+    /**
     * The Salesforce entitlement URL
     */
     'salesforceEntitlementURL'?: string;
@@ -139,6 +157,10 @@ export class WorkloadMetaInfo {
     * The Salesforce opportunity ID of the private offer if available.
     */
     'salesforceOpportunityId'?: string;
+    /**
+    * The Salesforce Quote ID of the private offer if available.
+    */
+    'salesforceQuoteId'?: string;
     /**
     * The test usage metering end time. It is used for test usage metering only. Required if EnableTestUsageMetering is true.
     */
@@ -157,6 +179,12 @@ export class WorkloadMetaInfo {
             "name": "aceApnCrmUniqueIdentifier",
             "baseName": "aceApnCrmUniqueIdentifier",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "approvalInfo",
+            "baseName": "approvalInfo",
+            "type": "ApprovalInfo",
             "format": ""
         },
         {
@@ -298,6 +326,18 @@ export class WorkloadMetaInfo {
             "format": "date-time"
         },
         {
+            "name": "offerCreationSuccessDate",
+            "baseName": "offerCreationSuccessDate",
+            "type": "Date",
+            "format": "date-time"
+        },
+        {
+            "name": "originalEulaInfo",
+            "baseName": "originalEulaInfo",
+            "type": "OriginalEulaInfo",
+            "format": ""
+        },
+        {
             "name": "prettifiedErrorMessages",
             "baseName": "prettifiedErrorMessages",
             "type": "Array<string>",
@@ -322,6 +362,12 @@ export class WorkloadMetaInfo {
             "format": ""
         },
         {
+            "name": "resellerIds",
+            "baseName": "resellerIds",
+            "type": "Array<string>",
+            "format": ""
+        },
+        {
             "name": "salesforceEntitlementURL",
             "baseName": "salesforceEntitlementURL",
             "type": "string",
@@ -330,6 +376,12 @@ export class WorkloadMetaInfo {
         {
             "name": "salesforceOpportunityId",
             "baseName": "salesforceOpportunityId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "salesforceQuoteId",
+            "baseName": "salesforceQuoteId",
             "type": "string",
             "format": ""
         },

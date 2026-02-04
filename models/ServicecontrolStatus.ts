@@ -41,7 +41,7 @@ export class ServicecontrolStatus {
             "name": "details",
             "baseName": "details",
             "type": "Array<Array<number>>",
-            "format": ""
+            "format": "int32"
         },
         {
             "name": "message",

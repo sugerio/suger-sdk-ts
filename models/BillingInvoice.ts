@@ -14,6 +14,7 @@ import { BillingInvoiceInfo } from '../models/BillingInvoiceInfo';
 import { BillingInvoiceStatus } from '../models/BillingInvoiceStatus';
 import { BillingInvoiceType } from '../models/BillingInvoiceType';
 import { BillingPaymentStatus } from '../models/BillingPaymentStatus';
+import { Partner } from '../models/Partner';
 import { HttpFile } from '../http/http';
 
 export class BillingInvoice {
@@ -21,6 +22,7 @@ export class BillingInvoice {
     'creationTime'?: Date;
     'endDate'?: Date;
     'entitlementID'?: string;
+    'externalID'?: string;
     'id'?: string;
     'info'?: BillingInvoiceInfo;
     /**
@@ -29,6 +31,7 @@ export class BillingInvoice {
     'invoiceURL'?: string;
     'lastUpdateTime'?: Date;
     'organizationID'?: string;
+    'partner'?: Partner;
     'paymentStatus'?: BillingPaymentStatus;
     'startDate'?: Date;
     'status'?: BillingInvoiceStatus;
@@ -64,6 +67,12 @@ export class BillingInvoice {
             "format": ""
         },
         {
+            "name": "externalID",
+            "baseName": "externalID",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "id",
             "baseName": "id",
             "type": "string",
@@ -91,6 +100,12 @@ export class BillingInvoice {
             "name": "organizationID",
             "baseName": "organizationID",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "partner",
+            "baseName": "partner",
+            "type": "Partner",
             "format": ""
         },
         {

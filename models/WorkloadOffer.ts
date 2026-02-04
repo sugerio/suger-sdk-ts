@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus } from '../models/GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus';
 import { OfferInfo } from '../models/OfferInfo';
 import { OfferStatus } from '../models/OfferStatus';
 import { OfferType } from '../models/OfferType';
@@ -45,6 +46,7 @@ export class WorkloadOffer {
     'productID'?: string;
     'service'?: PartnerService;
     'status'?: OfferStatus;
+    'subStatus'?: GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -169,6 +171,12 @@ export class WorkloadOffer {
             "name": "status",
             "baseName": "status",
             "type": "OfferStatus",
+            "format": ""
+        },
+        {
+            "name": "subStatus",
+            "baseName": "subStatus",
+            "type": "GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus",
             "format": ""
         }    ];
 

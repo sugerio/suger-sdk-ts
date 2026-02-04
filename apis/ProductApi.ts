@@ -8,6 +8,7 @@ import {canConsumeForm, isCodeInRange} from '../util';
 import {SecurityAuthentication} from '../auth/auth';
 
 
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct';
 import { MeteringDimension } from '../models/MeteringDimension';
 import { UpdateProductParams } from '../models/UpdateProductParams';
 import { WorkloadMetaInfo } from '../models/WorkloadMetaInfo';
@@ -272,17 +273,27 @@ export class ProductApiRequestFactory extends BaseAPIRequestFactory {
      * list all products under the given organization
      * list products
      * @param orgId Organization ID
-     * @param partner filter by partner
+     * @param partner Filter by partner
      * @param limit List pagination size, default 100, max value is 1000
      * @param offset List pagination offset, default 0
+     * @param view Response format: \&#39;lite\&#39; or \&#39;full\&#39; (default: full). \&#39;lite\&#39; excludes info/metaInfo fields.
+     * @param forCreateOffer Enable product filtering for create offer purpose
+     * @param salesforceOpportunityId Salesforce Opportunity ID for product filtering (used with forCreateOffer&#x3D;true)
+     * @param salesforceQuoteId Salesforce Quote ID for product filtering (used with forCreateOffer&#x3D;true)
+     * @param hubspotDealId HubSpot Deal ID for product filtering (used with forCreateOffer&#x3D;true)
      */
-    public async listProducts(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'STRIPE', limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
+    public async listProducts(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'STRIPE', limit?: number, offset?: number, view?: string, forCreateOffer?: boolean, salesforceOpportunityId?: string, salesforceQuoteId?: string, hubspotDealId?: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
         if (orgId === null || orgId === undefined) {
             throw new RequiredError("ProductApi", "listProducts", "orgId");
         }
+
+
+
+
+
 
 
 
@@ -309,6 +320,31 @@ export class ProductApiRequestFactory extends BaseAPIRequestFactory {
         // Query Params
         if (offset !== undefined) {
             requestContext.setQueryParam("offset", ObjectSerializer.serialize(offset, "number", ""));
+        }
+
+        // Query Params
+        if (view !== undefined) {
+            requestContext.setQueryParam("view", ObjectSerializer.serialize(view, "string", ""));
+        }
+
+        // Query Params
+        if (forCreateOffer !== undefined) {
+            requestContext.setQueryParam("forCreateOffer", ObjectSerializer.serialize(forCreateOffer, "boolean", ""));
+        }
+
+        // Query Params
+        if (salesforceOpportunityId !== undefined) {
+            requestContext.setQueryParam("salesforceOpportunityId", ObjectSerializer.serialize(salesforceOpportunityId, "string", ""));
+        }
+
+        // Query Params
+        if (salesforceQuoteId !== undefined) {
+            requestContext.setQueryParam("salesforceQuoteId", ObjectSerializer.serialize(salesforceQuoteId, "string", ""));
+        }
+
+        // Query Params
+        if (hubspotDealId !== undefined) {
+            requestContext.setQueryParam("hubspotDealId", ObjectSerializer.serialize(hubspotDealId, "string", ""));
         }
 
 
@@ -421,6 +457,79 @@ export class ProductApiRequestFactory extends BaseAPIRequestFactory {
             contentType
         );
         requestContext.setBody(serializedBody);
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["APIKeyAuth"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Query products with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+     * query products
+     * @param orgId Organization ID
+     * @param pageSize Number of items per page (default 100, max 200)
+     * @param pageNumber Page number (default 1)
+     * @param fields Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported.
+     * @param q LISP-style filter expression (e.g., \&#39;(&#x3D; partner \\
+     * @param s Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format
+     */
+    public async queryProducts(orgId: string, pageSize?: number, pageNumber?: number, fields?: string, q?: string, s?: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'orgId' is not null or undefined
+        if (orgId === null || orgId === undefined) {
+            throw new RequiredError("ProductApi", "queryProducts", "orgId");
+        }
+
+
+
+
+
+
+
+        // Path Params
+        const localVarPath = '/org/{orgId}/product/query'
+            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Query Params
+        if (pageSize !== undefined) {
+            requestContext.setQueryParam("page_size", ObjectSerializer.serialize(pageSize, "number", ""));
+        }
+
+        // Query Params
+        if (pageNumber !== undefined) {
+            requestContext.setQueryParam("page_number", ObjectSerializer.serialize(pageNumber, "number", ""));
+        }
+
+        // Query Params
+        if (fields !== undefined) {
+            requestContext.setQueryParam("fields", ObjectSerializer.serialize(fields, "string", ""));
+        }
+
+        // Query Params
+        if (q !== undefined) {
+            requestContext.setQueryParam("q", ObjectSerializer.serialize(q, "string", ""));
+        }
+
+        // Query Params
+        if (s !== undefined) {
+            requestContext.setQueryParam("s", ObjectSerializer.serialize(s, "string", ""));
+        }
+
 
         let authMethod: SecurityAuthentication | undefined;
         // Apply auth methods
@@ -999,6 +1108,49 @@ export class ProductApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "WorkloadProduct", ""
             ) as WorkloadProduct;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to queryProducts
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async queryProductsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct", ""
+            ) as GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
+        }
+        if (isCodeInRange("500", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Internal server error", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct", ""
+            ) as GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 

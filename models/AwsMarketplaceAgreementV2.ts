@@ -30,6 +30,10 @@ export class AwsMarketplaceAgreementV2 {
     */
     'offerId'?: string;
     /**
+    * AWS Marketplace OfferSet Id, available for agreements originated from an offer associated with an offerSet.
+    */
+    'offerSetId'?: string;
+    /**
     * AWS Marketplace Product Id
     */
     'productId'?: string;
@@ -79,6 +83,12 @@ export class AwsMarketplaceAgreementV2 {
         {
             "name": "offerId",
             "baseName": "offerId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "offerSetId",
+            "baseName": "offerSetId",
             "type": "string",
             "format": ""
         },

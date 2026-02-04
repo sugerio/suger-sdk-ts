@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { AwsPaymentTransaction } from '../models/AwsPaymentTransaction';
 import { StripeBalanceTransaction } from '../models/StripeBalanceTransaction';
 import { StripeDispute } from '../models/StripeDispute';
 import { StripeError } from '../models/StripeError';
@@ -18,6 +19,10 @@ import { StripeRefund } from '../models/StripeRefund';
 import { HttpFile } from '../http/http';
 
 export class BillingPaymentTransactionInfo {
+    /**
+    * The aws payment transaction.
+    */
+    'awsPaymentTransaction'?: AwsPaymentTransaction;
     /**
     * The invoice issue date.
     */
@@ -52,6 +57,12 @@ export class BillingPaymentTransactionInfo {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "awsPaymentTransaction",
+            "baseName": "awsPaymentTransaction",
+            "type": "AwsPaymentTransaction",
+            "format": ""
+        },
         {
             "name": "invoiceDate",
             "baseName": "invoiceDate",

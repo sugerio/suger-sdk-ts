@@ -10,10 +10,18 @@
  * Do not edit the class manually.
  */
 
+import { AzureMarketplacePriceFlexibleSchedule } from '../models/AzureMarketplacePriceFlexibleSchedule';
 import { HttpFile } from '../http/http';
 
 export class AzureMarketplaceVmPricePropertyItem {
+    /**
+    * For Azure schema 2025-05-01 flexible billing
+    */
+    'flexibleSchedule'?: AzureMarketplacePriceFlexibleSchedule;
     'quantity'?: number;
+    /**
+    * For VM offer, could be 0
+    */
     'unitPricePerPaymentPeriodInUsd'?: number;
 
     static readonly discriminator: string | undefined = undefined;
@@ -21,6 +29,12 @@ export class AzureMarketplaceVmPricePropertyItem {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "flexibleSchedule",
+            "baseName": "flexibleSchedule",
+            "type": "AzureMarketplacePriceFlexibleSchedule",
+            "format": ""
+        },
         {
             "name": "quantity",
             "baseName": "quantity",

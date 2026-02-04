@@ -1,6 +1,6 @@
 {
   "name": "suger-sdk-ts",
-  "version": "3.14.0",
+  "version": "v3.128.222",
   "description": "OpenAPI client for suger-sdk-ts",
   "author": "OpenAPI-Generator Contributors",
   "repository": {
@@ -20,7 +20,7 @@
   "exports": {
     ".": {
       "import": "./dist/index.js",
-      "types": "./dist/index.d.js"
+      "types": "./dist/index.d.ts"
     }
   },
   "files": [
@@ -29,14 +29,13 @@
   "typings": "./dist/index.d.ts",
   "scripts": {
     "build": "tsc",
-    "prepare": "npm run build",
-    "test": "vitest"
+    "prepare": "npm run build"
   },
   "dependencies": {
     "whatwg-fetch": "^3.0.0",
     "es6-promise": "^4.2.4"
   },
   "devDependencies": {
-    "typescript": "^4.0"
+    "typescript": "^5.0"
   }
 }

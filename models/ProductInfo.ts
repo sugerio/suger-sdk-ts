@@ -11,6 +11,7 @@
  */
 
 import { AlibabaMarketplaceProduct } from '../models/AlibabaMarketplaceProduct';
+import { AwsMarketplacePurchaseConstraints } from '../models/AwsMarketplacePurchaseConstraints';
 import { AwsProduct } from '../models/AwsProduct';
 import { AwsSnsSubscription } from '../models/AwsSnsSubscription';
 import { AzureMarketplaceProductResource } from '../models/AzureMarketplaceProductResource';
@@ -30,11 +31,13 @@ export class ProductInfo {
     'awsContainerProduct'?: AwsProduct;
     'awsMachineLearningProduct'?: AwsProduct;
     'awsProfessionalServicesProduct'?: AwsProduct;
+    'awsPurchaseConstraints'?: AwsMarketplacePurchaseConstraints;
     'awsSaasProduct'?: AwsProduct;
     'awsSnsSubscriptions'?: Array<AwsSnsSubscription>;
     'azureProduct'?: AzureProduct;
     'azureProductResource'?: AzureMarketplaceProductResource;
     'commits'?: Array<CommitDimension>;
+    'companyID'?: string;
     'currency'?: string;
     'dimensions'?: Array<MeteringDimension>;
     /**
@@ -93,6 +96,12 @@ export class ProductInfo {
             "format": ""
         },
         {
+            "name": "awsPurchaseConstraints",
+            "baseName": "awsPurchaseConstraints",
+            "type": "AwsMarketplacePurchaseConstraints",
+            "format": ""
+        },
+        {
             "name": "awsSaasProduct",
             "baseName": "awsSaasProduct",
             "type": "AwsProduct",
@@ -120,6 +129,12 @@ export class ProductInfo {
             "name": "commits",
             "baseName": "commits",
             "type": "Array<CommitDimension>",
+            "format": ""
+        },
+        {
+            "name": "companyID",
+            "baseName": "companyID",
+            "type": "string",
             "format": ""
         },
         {

@@ -2,10 +2,16 @@ import { ResponseContext, RequestContext, HttpFile, HttpInfo } from '../http/htt
 import { Configuration, PromiseConfigurationOptions, wrapOptions } from '../configuration'
 import { PromiseMiddleware, Middleware, PromiseMiddlewareWrapper } from '../middleware';
 
+import { AceEventBridgeEvent } from '../models/AceEventBridgeEvent';
+import { AceEventBridgeEventDetail } from '../models/AceEventBridgeEventDetail';
+import { AceEventEngagementInvitation } from '../models/AceEventEngagementInvitation';
+import { AceEventOpportunity } from '../models/AceEventOpportunity';
 import { AddEntitlementCreditParams } from '../models/AddEntitlementCreditParams';
 import { AddEntitlementCreditResponse } from '../models/AddEntitlementCreditResponse';
 import { AdyenBuyer } from '../models/AdyenBuyer';
 import { AggregatedMeteringUsageRecord } from '../models/AggregatedMeteringUsageRecord';
+import { AlibabaMarketplaceAction } from '../models/AlibabaMarketplaceAction';
+import { AlibabaMarketplaceEvent } from '../models/AlibabaMarketplaceEvent';
 import { AlibabaMarketplaceProduct } from '../models/AlibabaMarketplaceProduct';
 import { AlibabaMarketplaceProductExtra } from '../models/AlibabaMarketplaceProductExtra';
 import { AlibabaMarketplaceProductExtras } from '../models/AlibabaMarketplaceProductExtras';
@@ -23,17 +29,24 @@ import { AlibabaMarketplaceProductSkuModules } from '../models/AlibabaMarketplac
 import { AlibabaMarketplaceProductSkuOrderPeriod } from '../models/AlibabaMarketplaceProductSkuOrderPeriod';
 import { AlibabaMarketplaceProductSkuOrderPeriods } from '../models/AlibabaMarketplaceProductSkuOrderPeriods';
 import { AlibabaMarketplaceProductSkus } from '../models/AlibabaMarketplaceProductSkus';
+import { ApprovalInfo } from '../models/ApprovalInfo';
+import { ApprovalStatus } from '../models/ApprovalStatus';
+import { AuditingEvent } from '../models/AuditingEvent';
 import { AuditingEventPriority } from '../models/AuditingEventPriority';
 import { AwsAccountIdentifier } from '../models/AwsAccountIdentifier';
 import { AwsChannelPartner } from '../models/AwsChannelPartner';
+import { AwsInvoice } from '../models/AwsInvoice';
+import { AwsInvoiceLineItemDetail } from '../models/AwsInvoiceLineItemDetail';
+import { AwsInvoiceLineItems } from '../models/AwsInvoiceLineItems';
+import { AwsInvoiceLinkedAccountAllocation } from '../models/AwsInvoiceLinkedAccountAllocation';
 import { AwsMarketplaceAgreementStatus } from '../models/AwsMarketplaceAgreementStatus';
 import { AwsMarketplaceAgreementV2 } from '../models/AwsMarketplaceAgreementV2';
 import { AwsMarketplaceBuyerAccount } from '../models/AwsMarketplaceBuyerAccount';
+import { AwsMarketplaceCatalogConstraintsEnum } from '../models/AwsMarketplaceCatalogConstraintsEnum';
 import { AwsMarketplaceCatalogLegalTermDocument } from '../models/AwsMarketplaceCatalogLegalTermDocument';
 import { AwsMarketplaceCatalogLegalTermDocumentType } from '../models/AwsMarketplaceCatalogLegalTermDocumentType';
 import { AwsMarketplaceCatalogPricingModel } from '../models/AwsMarketplaceCatalogPricingModel';
 import { AwsMarketplaceCatalogPricingTermRateCard } from '../models/AwsMarketplaceCatalogPricingTermRateCard';
-import { AwsMarketplaceCatalogPricingTermRateCardConstraints } from '../models/AwsMarketplaceCatalogPricingTermRateCardConstraints';
 import { AwsMarketplaceCatalogPricingTermRateCardItem } from '../models/AwsMarketplaceCatalogPricingTermRateCardItem';
 import { AwsMarketplaceCatalogPricingTermRateCardSelector } from '../models/AwsMarketplaceCatalogPricingTermRateCardSelector';
 import { AwsMarketplaceCppoDiscountType } from '../models/AwsMarketplaceCppoDiscountType';
@@ -48,19 +61,29 @@ import { AwsMarketplaceCppoOpportunityRuleType } from '../models/AwsMarketplaceC
 import { AwsMarketplaceCppoOpportunityTerm } from '../models/AwsMarketplaceCppoOpportunityTerm';
 import { AwsMarketplaceCppoOpportunityTermType } from '../models/AwsMarketplaceCppoOpportunityTermType';
 import { AwsMarketplaceCppoOpportunityUpfrontPriceGrant } from '../models/AwsMarketplaceCppoOpportunityUpfrontPriceGrant';
+import { AwsMarketplaceEvent } from '../models/AwsMarketplaceEvent';
+import { AwsMarketplaceEventBridgeEvent } from '../models/AwsMarketplaceEventBridgeEvent';
 import { AwsMarketplaceEventBridgeEventAccount } from '../models/AwsMarketplaceEventBridgeEventAccount';
+import { AwsMarketplaceEventBridgeEventAgreement } from '../models/AwsMarketplaceEventBridgeEventAgreement';
 import { AwsMarketplaceEventBridgeEventDetail } from '../models/AwsMarketplaceEventBridgeEventDetail';
+import { AwsMarketplaceEventBridgeEventLicense } from '../models/AwsMarketplaceEventBridgeEventLicense';
 import { AwsMarketplaceEventBridgeEventOffer } from '../models/AwsMarketplaceEventBridgeEventOffer';
 import { AwsMarketplaceEventBridgeEventProduct } from '../models/AwsMarketplaceEventBridgeEventProduct';
+import { AwsMarketplaceEventBridgeEventResaleAuthorization } from '../models/AwsMarketplaceEventBridgeEventResaleAuthorization';
 import { AwsMarketplaceMeteringBatchMeterUsageInput } from '../models/AwsMarketplaceMeteringBatchMeterUsageInput';
 import { AwsMarketplaceMeteringTag } from '../models/AwsMarketplaceMeteringTag';
 import { AwsMarketplaceMeteringUsageAllocation } from '../models/AwsMarketplaceMeteringUsageAllocation';
 import { AwsMarketplaceMeteringUsageRecord } from '../models/AwsMarketplaceMeteringUsageRecord';
 import { AwsMarketplacePreExistingAgreement } from '../models/AwsMarketplacePreExistingAgreement';
 import { AwsMarketplaceProductVisibility } from '../models/AwsMarketplaceProductVisibility';
+import { AwsMarketplacePurchaseConstraints } from '../models/AwsMarketplacePurchaseConstraints';
+import { AwsPaymentTransaction } from '../models/AwsPaymentTransaction';
 import { AwsProduct } from '../models/AwsProduct';
 import { AwsProductAdditionalResource } from '../models/AwsProductAdditionalResource';
 import { AwsProductDeliveryOption } from '../models/AwsProductDeliveryOption';
+import { AwsProductDeliveryOptionApiEndpoint } from '../models/AwsProductDeliveryOptionApiEndpoint';
+import { AwsProductDeliveryOptionApiEndpointIntegrationProtocol } from '../models/AwsProductDeliveryOptionApiEndpointIntegrationProtocol';
+import { AwsProductDeliveryOptionApiEndpointSchema } from '../models/AwsProductDeliveryOptionApiEndpointSchema';
 import { AwsProductDescription } from '../models/AwsProductDescription';
 import { AwsProductDimension } from '../models/AwsProductDimension';
 import { AwsProductPromotionalResources } from '../models/AwsProductPromotionalResources';
@@ -90,6 +113,8 @@ import { AzureMarketplaceCustomAmendmentTenantManualEntry } from '../models/Azur
 import { AzureMarketplaceCustomerLeads } from '../models/AzureMarketplaceCustomerLeads';
 import { AzureMarketplaceDeprecationSchedule } from '../models/AzureMarketplaceDeprecationSchedule';
 import { AzureMarketplaceDeprecationScheduleAlternative } from '../models/AzureMarketplaceDeprecationScheduleAlternative';
+import { AzureMarketplaceEvent } from '../models/AzureMarketplaceEvent';
+import { AzureMarketplaceEventAction } from '../models/AzureMarketplaceEventAction';
 import { AzureMarketplaceGeneralLink } from '../models/AzureMarketplaceGeneralLink';
 import { AzureMarketplaceGovernmentCertification } from '../models/AzureMarketplaceGovernmentCertification';
 import { AzureMarketplaceIdentity } from '../models/AzureMarketplaceIdentity';
@@ -111,7 +136,6 @@ import { AzureMarketplacePriceAndAvailabilityCustomMeterItem } from '../models/A
 import { AzureMarketplacePriceAndAvailabilityCustomMeterPrice } from '../models/AzureMarketplacePriceAndAvailabilityCustomMeterPrice';
 import { AzureMarketplacePriceAndAvailabilityCustomMeterPriceIncludedQuantityItem } from '../models/AzureMarketplacePriceAndAvailabilityCustomMeterPriceIncludedQuantityItem';
 import { AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItem } from '../models/AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItem';
-import { AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItemPriceItem } from '../models/AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItemPriceItem';
 import { AzureMarketplacePriceAndAvailabilityOffer } from '../models/AzureMarketplacePriceAndAvailabilityOffer';
 import { AzureMarketplacePriceAndAvailabilityPlan } from '../models/AzureMarketplacePriceAndAvailabilityPlan';
 import { AzureMarketplacePriceAndAvailabilityPrice } from '../models/AzureMarketplacePriceAndAvailabilityPrice';
@@ -152,7 +176,6 @@ import { AzureMarketplaceSubscription } from '../models/AzureMarketplaceSubscrip
 import { AzureMarketplaceSubscriptionStatus } from '../models/AzureMarketplaceSubscriptionStatus';
 import { AzureMarketplaceTerm } from '../models/AzureMarketplaceTerm';
 import { AzureMarketplaceValidation } from '../models/AzureMarketplaceValidation';
-import { AzureMarketplaceVmPrice } from '../models/AzureMarketplaceVmPrice';
 import { AzureMarketplaceVmPricePropertyItem } from '../models/AzureMarketplaceVmPricePropertyItem';
 import { AzurePendingUpdateInfo } from '../models/AzurePendingUpdateInfo';
 import { AzurePrice } from '../models/AzurePrice';
@@ -189,10 +212,7 @@ import { BillableMetricFilterOperation } from '../models/BillableMetricFilterOpe
 import { BillableMetricFilterValueType } from '../models/BillableMetricFilterValueType';
 import { BillableMetricInfo } from '../models/BillableMetricInfo';
 import { BillableMetricStatus } from '../models/BillableMetricStatus';
-import { BillingAddon } from '../models/BillingAddon';
-import { BillingAddonInfo } from '../models/BillingAddonInfo';
 import { BillingAddonRecord } from '../models/BillingAddonRecord';
-import { BillingAddonStatus } from '../models/BillingAddonStatus';
 import { BillingCycle } from '../models/BillingCycle';
 import { BillingDiscount } from '../models/BillingDiscount';
 import { BillingDiscountType } from '../models/BillingDiscountType';
@@ -224,34 +244,41 @@ import { ClientDescribeInstanceResponseBodyRelationalData } from '../models/Clie
 import { ClientDescribeOrderResponseBody } from '../models/ClientDescribeOrderResponseBody';
 import { ClientDescribeOrderResponseBodyInstanceIds } from '../models/ClientDescribeOrderResponseBodyInstanceIds';
 import { ClientDescribeOrderResponseBodySupplierTelephones } from '../models/ClientDescribeOrderResponseBodySupplierTelephones';
-import { ClientPushMeteringDataRequest } from '../models/ClientPushMeteringDataRequest';
-import { ClientPushMeteringDataResponseBody } from '../models/ClientPushMeteringDataResponseBody';
+import { ClientPushMeteringDataRequestMeteringData } from '../models/ClientPushMeteringDataRequestMeteringData';
 import { CommitDimension } from '../models/CommitDimension';
 import { CommitDimensionType } from '../models/CommitDimensionType';
 import { CommitRevenueDetail } from '../models/CommitRevenueDetail';
+import { Company } from '../models/Company';
+import { CompanyContact } from '../models/CompanyContact';
+import { CompanyContactInfo } from '../models/CompanyContactInfo';
 import { CompanyInfo } from '../models/CompanyInfo';
+import { CompanyMetaInfo } from '../models/CompanyMetaInfo';
 import { Contact } from '../models/Contact';
-import { CreateAndUpdateAddonParams } from '../models/CreateAndUpdateAddonParams';
 import { CreateBuyerParams } from '../models/CreateBuyerParams';
 import { CreateEntitlementParams } from '../models/CreateEntitlementParams';
 import { CreateUsageRecordGroupParams } from '../models/CreateUsageRecordGroupParams';
 import { DatabaseSqlNullTime } from '../models/DatabaseSqlNullTime';
 import { DivideEntitlementCommitParams } from '../models/DivideEntitlementCommitParams';
+import { EnrichmentDataStatus } from '../models/EnrichmentDataStatus';
 import { EntitlementInfo } from '../models/EntitlementInfo';
 import { EntitlementStatus } from '../models/EntitlementStatus';
 import { EntitlementTermInfo } from '../models/EntitlementTermInfo';
 import { EntitlementTermType } from '../models/EntitlementTermType';
 import { EntityType } from '../models/EntityType';
+import { ErrorCode } from '../models/ErrorCode';
+import { ErrorResponse } from '../models/ErrorResponse';
 import { EulaType } from '../models/EulaType';
 import { GcpAgreementDocument } from '../models/GcpAgreementDocument';
 import { GcpAmountConstraint } from '../models/GcpAmountConstraint';
 import { GcpAmountUnit } from '../models/GcpAmountUnit';
 import { GcpCommitmentAmountPerPeriodTemplate } from '../models/GcpCommitmentAmountPerPeriodTemplate';
+import { GcpMarketplacceEventType } from '../models/GcpMarketplacceEventType';
 import { GcpMarketplaceAgreementDocument } from '../models/GcpMarketplaceAgreementDocument';
 import { GcpMarketplaceConsumer } from '../models/GcpMarketplaceConsumer';
 import { GcpMarketplaceDocument } from '../models/GcpMarketplaceDocument';
 import { GcpMarketplaceEntitlement } from '../models/GcpMarketplaceEntitlement';
 import { GcpMarketplaceEntitlementState } from '../models/GcpMarketplaceEntitlementState';
+import { GcpMarketplaceEvent } from '../models/GcpMarketplaceEvent';
 import { GcpMarketplaceExistingOfferData } from '../models/GcpMarketplaceExistingOfferData';
 import { GcpMarketplaceExistingPrivateOffer } from '../models/GcpMarketplaceExistingPrivateOffer';
 import { GcpMarketplaceExternalGoogleLink } from '../models/GcpMarketplaceExternalGoogleLink';
@@ -347,12 +374,46 @@ import { GcpPriceTier } from '../models/GcpPriceTier';
 import { GcpPriceValue } from '../models/GcpPriceValue';
 import { GcpUserInfo } from '../models/GcpUserInfo';
 import { GetRevenueReportParams } from '../models/GetRevenueReportParams';
+import { GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest } from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest';
+import { GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody } from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody';
+import { GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest } from '../models/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest';
+import { GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody } from '../models/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody';
+import { GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlement';
+import { GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlementValue } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplaceentitlementserviceTypesEntitlementValue';
+import { GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringBatchMeterUsageOutput';
 import { GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesTag } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesTag';
+import { GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageAllocation } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageAllocation';
+import { GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecord } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecord';
+import { GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResult } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResult';
+import { GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResultStatus } from '../models/GithubComAwsAwsSdkGoV2ServiceMarketplacemeteringTypesUsageRecordResultStatus';
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent';
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmGlobalCompany } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmGlobalCompany';
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer';
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact';
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmMarketplaceListing } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmMarketplaceListing';
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct';
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement';
+import { GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer } from '../models/GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer';
 import { GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent } from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent';
 import { GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue } from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue';
 import { GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage } from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage';
 import { GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient } from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient';
 import { GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams } from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams';
+import { GithubComSugerioMarketplaceServicePkgOrmGlobalCompany } from '../models/GithubComSugerioMarketplaceServicePkgOrmGlobalCompany';
+import { GithubComSugerioMarketplaceServicePkgOrmIdentityBuyer } from '../models/GithubComSugerioMarketplaceServicePkgOrmIdentityBuyer';
+import { GithubComSugerioMarketplaceServicePkgOrmIdentityContact } from '../models/GithubComSugerioMarketplaceServicePkgOrmIdentityContact';
+import { GithubComSugerioMarketplaceServicePkgOrmMarketplaceListing } from '../models/GithubComSugerioMarketplaceServicePkgOrmMarketplaceListing';
+import { GithubComSugerioMarketplaceServicePkgOrmNotificationMessage } from '../models/GithubComSugerioMarketplaceServicePkgOrmNotificationMessage';
+import { GithubComSugerioMarketplaceServicePkgOrmNotificationmessageType } from '../models/GithubComSugerioMarketplaceServicePkgOrmNotificationmessageType';
+import { GithubComSugerioMarketplaceServicePkgOrmProduct } from '../models/GithubComSugerioMarketplaceServicePkgOrmProduct';
+import { GithubComSugerioMarketplaceServicePkgOrmProductProductType } from '../models/GithubComSugerioMarketplaceServicePkgOrmProductProductType';
+import { GithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement } from '../models/GithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement';
+import { GithubComSugerioMarketplaceServicePkgOrmWorkloadOffer } from '../models/GithubComSugerioMarketplaceServicePkgOrmWorkloadOffer';
+import { GithubComSugerioMarketplaceServicePkgSearchTag } from '../models/GithubComSugerioMarketplaceServicePkgSearchTag';
+import { GithubComSugerioMarketplaceServicePkgSearchTagType } from '../models/GithubComSugerioMarketplaceServicePkgSearchTagType';
+import { GithubComSugerioMarketplaceServicePkgStructsMarketplaceListingInfo } from '../models/GithubComSugerioMarketplaceServicePkgStructsMarketplaceListingInfo';
+import { GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus } from '../models/GithubComSugerioMarketplaceServicePkgStructsOfferSubStatus';
+import { GithubComSugerioMarketplaceServicePkgStructsPartnerConnectionSearchResult } from '../models/GithubComSugerioMarketplaceServicePkgStructsPartnerConnectionSearchResult';
 import { GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse } from '../models/GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse';
 import { GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageBatchEventOkMessage } from '../models/GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageBatchEventOkMessage';
 import { GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventConflictResponse } from '../models/GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1UsageEventConflictResponse';
@@ -371,13 +432,14 @@ import { InvoiceAdjustOverallMinimumSpend } from '../models/InvoiceAdjustOverall
 import { LastModifiedBy } from '../models/LastModifiedBy';
 import { ListNotificationEventsResponse } from '../models/ListNotificationEventsResponse';
 import { ListNotificationMessagesResponse } from '../models/ListNotificationMessagesResponse';
+import { ListOperationsResponse } from '../models/ListOperationsResponse';
+import { ListOperationsV2Request } from '../models/ListOperationsV2Request';
 import { ListRevenueRecordDetailsResponse } from '../models/ListRevenueRecordDetailsResponse';
 import { ListRevenueRecordsResponse } from '../models/ListRevenueRecordsResponse';
 import { ListSupportTicketsResponse } from '../models/ListSupportTicketsResponse';
 import { ListUsageMeteringDailyRecordsResponse } from '../models/ListUsageMeteringDailyRecordsResponse';
 import { ListUsageRecordGroupsResponse } from '../models/ListUsageRecordGroupsResponse';
 import { ListUsageRecordReportsResponse } from '../models/ListUsageRecordReportsResponse';
-import { MarketplacemeteringBatchMeterUsageOutput } from '../models/MarketplacemeteringBatchMeterUsageOutput';
 import { MeteringDimension } from '../models/MeteringDimension';
 import { MeteringUsageRecord } from '../models/MeteringUsageRecord';
 import { MeteringUsageRecordGroup } from '../models/MeteringUsageRecordGroup';
@@ -390,17 +452,25 @@ import { NotificationChannel } from '../models/NotificationChannel';
 import { NotificationEvent } from '../models/NotificationEvent';
 import { NotificationEventAction } from '../models/NotificationEventAction';
 import { NotificationEventStatus } from '../models/NotificationEventStatus';
-import { NotificationMessage } from '../models/NotificationMessage';
 import { NotificationMessageInfo } from '../models/NotificationMessageInfo';
 import { OfferInfo } from '../models/OfferInfo';
 import { OfferStatus } from '../models/OfferStatus';
 import { OfferType } from '../models/OfferType';
+import { Operation } from '../models/Operation';
+import { OperationEventsResponse } from '../models/OperationEventsResponse';
+import { OperationFilter } from '../models/OperationFilter';
+import { OperationHistoryEvent } from '../models/OperationHistoryEvent';
+import { OperationType } from '../models/OperationType';
+import { OriginalEulaInfo } from '../models/OriginalEulaInfo';
 import { Partner } from '../models/Partner';
 import { PartnerService } from '../models/PartnerService';
 import { PartnerUsageMeteringConfig } from '../models/PartnerUsageMeteringConfig';
 import { PaymentConfig } from '../models/PaymentConfig';
 import { PaymentInstallment } from '../models/PaymentInstallment';
 import { PaymentScheduleType } from '../models/PaymentScheduleType';
+import { PkgHandlerGetEnrichmentProgressResponse } from '../models/PkgHandlerGetEnrichmentProgressResponse';
+import { PkgHandlerValidateQueryRequest } from '../models/PkgHandlerValidateQueryRequest';
+import { PkgHandlerValidateQueryResponse } from '../models/PkgHandlerValidateQueryResponse';
 import { PriceModelBasic } from '../models/PriceModelBasic';
 import { PriceModelBulk } from '../models/PriceModelBulk';
 import { PriceModelCategory } from '../models/PriceModelCategory';
@@ -423,12 +493,19 @@ import { RevenueRecordDetail } from '../models/RevenueRecordDetail';
 import { RevenueRecordInfo } from '../models/RevenueRecordInfo';
 import { RevenueReport } from '../models/RevenueReport';
 import { RevenueReportType } from '../models/RevenueReportType';
+import { SearchResponse } from '../models/SearchResponse';
+import { SearchResultItem } from '../models/SearchResultItem';
+import { ServiceMarketplaceServiceApiAIUsageRecord } from '../models/ServiceMarketplaceServiceApiAIUsageRecord';
+import { ServiceMarketplaceServiceApiGetAIUsageResponse } from '../models/ServiceMarketplaceServiceApiGetAIUsageResponse';
+import { ServiceMarketplaceServiceApiUpdateContactTagsRequest } from '../models/ServiceMarketplaceServiceApiUpdateContactTagsRequest';
 import { ServicecontrolReportError } from '../models/ServicecontrolReportError';
 import { ServicecontrolReportResponse } from '../models/ServicecontrolReportResponse';
 import { ServicecontrolStatus } from '../models/ServicecontrolStatus';
 import { SnowflakeMarketplaceBuyer } from '../models/SnowflakeMarketplaceBuyer';
 import { SnowflakeMarketplaceOffer } from '../models/SnowflakeMarketplaceOffer';
+import { SnowflakeMarketplaceOfferOneTimeOverride } from '../models/SnowflakeMarketplaceOfferOneTimeOverride';
 import { SnowflakeMarketplaceOfferPaymentTerms } from '../models/SnowflakeMarketplaceOfferPaymentTerms';
+import { SnowflakeMarketplaceOfferPricingPlanDetails } from '../models/SnowflakeMarketplaceOfferPricingPlanDetails';
 import { SnowflakeMarketplaceOfferTermsOfService } from '../models/SnowflakeMarketplaceOfferTermsOfService';
 import { SnowflakeMarketplacePlanInstallment } from '../models/SnowflakeMarketplacePlanInstallment';
 import { SnowflakeMarketplacePlanInstallmentSchedule } from '../models/SnowflakeMarketplacePlanInstallmentSchedule';
@@ -438,6 +515,7 @@ import { SnowflakeMarketplaceProductDefaultPricingPlan } from '../models/Snowfla
 import { SnowflakeMarketplaceProductDetailedTargetAccount } from '../models/SnowflakeMarketplaceProductDetailedTargetAccount';
 import { SnowflakeMarketplaceProductMetadata } from '../models/SnowflakeMarketplaceProductMetadata';
 import { SnowflakeMarketplaceProductPricingPlan } from '../models/SnowflakeMarketplaceProductPricingPlan';
+import { SnowflakeMarketplaceProductType } from '../models/SnowflakeMarketplaceProductType';
 import { SnowflakeMarketplaceTrialDetails } from '../models/SnowflakeMarketplaceTrialDetails';
 import { StripeBalanceTransaction } from '../models/StripeBalanceTransaction';
 import { StripeBalanceTransactionFeeDetail } from '../models/StripeBalanceTransactionFeeDetail';
@@ -470,16 +548,12 @@ import { SupportTicketPriority } from '../models/SupportTicketPriority';
 import { SupportTicketStatus } from '../models/SupportTicketStatus';
 import { SupportTicketTaskType } from '../models/SupportTicketTaskType';
 import { SupportTicketUser } from '../models/SupportTicketUser';
+import { TemporalWorkflowAttr } from '../models/TemporalWorkflowAttr';
 import { TimeUnit } from '../models/TimeUnit';
 import { TrackEvent } from '../models/TrackEvent';
 import { TrackEventActionType } from '../models/TrackEventActionType';
 import { TrialConfig } from '../models/TrialConfig';
-import { TypesEntitlement } from '../models/TypesEntitlement';
-import { TypesEntitlementValue } from '../models/TypesEntitlementValue';
-import { TypesUsageAllocation } from '../models/TypesUsageAllocation';
-import { TypesUsageRecord } from '../models/TypesUsageRecord';
-import { TypesUsageRecordResult } from '../models/TypesUsageRecordResult';
-import { TypesUsageRecordResultStatus } from '../models/TypesUsageRecordResultStatus';
+import { TriggerOnDemandEnrichmentResponse } from '../models/TriggerOnDemandEnrichmentResponse';
 import { UniqueCountAggregationResult } from '../models/UniqueCountAggregationResult';
 import { UpdateBillableMetricParams } from '../models/UpdateBillableMetricParams';
 import { UpdateBuyerParams } from '../models/UpdateBuyerParams';
@@ -487,19 +561,72 @@ import { UpdateEntitlementPriceModelParams } from '../models/UpdateEntitlementPr
 import { UpdateInvoiceInfoRequest } from '../models/UpdateInvoiceInfoRequest';
 import { UpdateProductParams } from '../models/UpdateProductParams';
 import { UpdateSupportTicketRequest } from '../models/UpdateSupportTicketRequest';
+import { UsageAllocation } from '../models/UsageAllocation';
+import { UsageAllocationTag } from '../models/UsageAllocationTag';
 import { UsageCount } from '../models/UsageCount';
 import { UsageMeteringConfigInfo } from '../models/UsageMeteringConfigInfo';
 import { UsageMeteringDailyRecord } from '../models/UsageMeteringDailyRecord';
 import { UsageMeteringDimensionMappingMode } from '../models/UsageMeteringDimensionMappingMode';
 import { UsageMeteringDimensionMappingValue } from '../models/UsageMeteringDimensionMappingValue';
+import { UsageRecordAggregated } from '../models/UsageRecordAggregated';
 import { UsageRecordGroupSource } from '../models/UsageRecordGroupSource';
 import { UsageRecordReportStatus } from '../models/UsageRecordReportStatus';
 import { ValueType } from '../models/ValueType';
+import { WorkExperience } from '../models/WorkExperience';
 import { WorkloadEntitlement } from '../models/WorkloadEntitlement';
 import { WorkloadEntitlementTerm } from '../models/WorkloadEntitlementTerm';
 import { WorkloadMetaInfo } from '../models/WorkloadMetaInfo';
 import { WorkloadOffer } from '../models/WorkloadOffer';
 import { WorkloadProduct } from '../models/WorkloadProduct';
+import { ObservableAIUsageApi } from './ObservableAPI';
+
+import { AIUsageApiRequestFactory, AIUsageApiResponseProcessor} from "../apis/AIUsageApi";
+export class PromiseAIUsageApi {
+    private api: ObservableAIUsageApi
+
+    public constructor(
+        configuration: Configuration,
+        requestFactory?: AIUsageApiRequestFactory,
+        responseProcessor?: AIUsageApiResponseProcessor
+    ) {
+        this.api = new ObservableAIUsageApi(configuration, requestFactory, responseProcessor);
+    }
+
+    /**
+     * Returns AI token usage records for the specified time range (max 90 days). Records are hourly aggregates that can be further grouped by the client. Supports pagination via limit and offset parameters.
+     * Get AI usage data
+     * @param orgId Organization ID
+     * @param startTime Start time (RFC3339 format)
+     * @param endTime End time (RFC3339 format)
+     * @param [limit] Maximum number of records to return (default: 1000, max: 10000)
+     * @param [offset] Number of records to skip for pagination (default: 0)
+     */
+    public getAIUsageWithHttpInfo(orgId: string, startTime: string, endTime: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<ServiceMarketplaceServiceApiGetAIUsageResponse>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.getAIUsageWithHttpInfo(orgId, startTime, endTime, limit, offset, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Returns AI token usage records for the specified time range (max 90 days). Records are hourly aggregates that can be further grouped by the client. Supports pagination via limit and offset parameters.
+     * Get AI usage data
+     * @param orgId Organization ID
+     * @param startTime Start time (RFC3339 format)
+     * @param endTime End time (RFC3339 format)
+     * @param [limit] Maximum number of records to return (default: 1000, max: 10000)
+     * @param [offset] Number of records to skip for pagination (default: 0)
+     */
+    public getAIUsage(orgId: string, startTime: string, endTime: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<ServiceMarketplaceServiceApiGetAIUsageResponse> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.getAIUsage(orgId, startTime, endTime, limit, offset, observableOptions);
+        return result.toPromise();
+    }
+
+
+}
+
+
+
 import { ObservableAPIApi } from './ObservableAPI';
 
 import { APIApiRequestFactory, APIApiResponseProcessor} from "../apis/APIApi";
@@ -565,6 +692,55 @@ export class PromiseAPIApi {
 
 
 
+import { ObservableAuditingApi } from './ObservableAPI';
+
+import { AuditingApiRequestFactory, AuditingApiResponseProcessor} from "../apis/AuditingApi";
+export class PromiseAuditingApi {
+    private api: ObservableAuditingApi
+
+    public constructor(
+        configuration: Configuration,
+        requestFactory?: AuditingApiRequestFactory,
+        responseProcessor?: AuditingApiResponseProcessor
+    ) {
+        this.api = new ObservableAuditingApi(configuration, requestFactory, responseProcessor);
+    }
+
+    /**
+     * Query auditing events with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+     * query auditing events
+     * @param orgId Organization ID
+     * @param [pageSize] Number of items per page (default: 20, max: 1000)
+     * @param [pageNumber] Page number (default: 1)
+     * @param [q] LISP-style filter expression (e.g., \&#39;(&#x3D; event_type \\
+     * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,event_type:asc\&#39; or \&#39;-creation_time,event_type\&#39;)
+     */
+    public queryAuditingEventsWithHttpInfo(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.queryAuditingEventsWithHttpInfo(orgId, pageSize, pageNumber, q, s, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Query auditing events with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+     * query auditing events
+     * @param orgId Organization ID
+     * @param [pageSize] Number of items per page (default: 20, max: 1000)
+     * @param [pageNumber] Page number (default: 1)
+     * @param [q] LISP-style filter expression (e.g., \&#39;(&#x3D; event_type \\
+     * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,event_type:asc\&#39; or \&#39;-creation_time,event_type\&#39;)
+     */
+    public queryAuditingEvents(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseAuditingEvent> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.queryAuditingEvents(orgId, pageSize, pageNumber, q, s, observableOptions);
+        return result.toPromise();
+    }
+
+
+}
+
+
+
 import { ObservableBillingApi } from './ObservableAPI';
 
 import { BillingApiRequestFactory, BillingApiResponseProcessor} from "../apis/BillingApi";
@@ -577,30 +753,6 @@ export class PromiseBillingApi {
         responseProcessor?: BillingApiResponseProcessor
     ) {
         this.api = new ObservableBillingApi(configuration, requestFactory, responseProcessor);
-    }
-
-    /**
-     * Create an addon template
-     * create addon
-     * @param orgId Organization ID
-     * @param data CreateAndUpdateAddonParams
-     */
-    public createAddonWithHttpInfo(orgId: string, data: CreateAndUpdateAddonParams, _options?: PromiseConfigurationOptions): Promise<HttpInfo<BillingAddon>> {
-        const observableOptions = wrapOptions(_options);
-        const result = this.api.createAddonWithHttpInfo(orgId, data, observableOptions);
-        return result.toPromise();
-    }
-
-    /**
-     * Create an addon template
-     * create addon
-     * @param orgId Organization ID
-     * @param data CreateAndUpdateAddonParams
-     */
-    public createAddon(orgId: string, data: CreateAndUpdateAddonParams, _options?: PromiseConfigurationOptions): Promise<BillingAddon> {
-        const observableOptions = wrapOptions(_options);
-        const result = this.api.createAddon(orgId, data, observableOptions);
-        return result.toPromise();
     }
 
     /**
@@ -628,54 +780,6 @@ export class PromiseBillingApi {
     public createRefund(orgId: string, buyerId: string, paymentTransactionId: string, amount: number, _options?: PromiseConfigurationOptions): Promise<BillingPaymentTransaction> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.createRefund(orgId, buyerId, paymentTransactionId, amount, observableOptions);
-        return result.toPromise();
-    }
-
-    /**
-     * Soft delete an addon template
-     * delete addon
-     * @param orgId Organization ID
-     * @param addonId Addon ID
-     */
-    public deleteAddonWithHttpInfo(orgId: string, addonId: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<string>> {
-        const observableOptions = wrapOptions(_options);
-        const result = this.api.deleteAddonWithHttpInfo(orgId, addonId, observableOptions);
-        return result.toPromise();
-    }
-
-    /**
-     * Soft delete an addon template
-     * delete addon
-     * @param orgId Organization ID
-     * @param addonId Addon ID
-     */
-    public deleteAddon(orgId: string, addonId: string, _options?: PromiseConfigurationOptions): Promise<string> {
-        const observableOptions = wrapOptions(_options);
-        const result = this.api.deleteAddon(orgId, addonId, observableOptions);
-        return result.toPromise();
-    }
-
-    /**
-     * Get an addon template
-     * get addon
-     * @param orgId Organization ID
-     * @param addonId Addon ID
-     */
-    public getAddonWithHttpInfo(orgId: string, addonId: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<BillingAddon>> {
-        const observableOptions = wrapOptions(_options);
-        const result = this.api.getAddonWithHttpInfo(orgId, addonId, observableOptions);
-        return result.toPromise();
-    }
-
-    /**
-     * Get an addon template
-     * get addon
-     * @param orgId Organization ID
-     * @param addonId Addon ID
-     */
-    public getAddon(orgId: string, addonId: string, _options?: PromiseConfigurationOptions): Promise<BillingAddon> {
-        const observableOptions = wrapOptions(_options);
-        const result = this.api.getAddon(orgId, addonId, observableOptions);
         return result.toPromise();
     }
 
@@ -730,32 +834,6 @@ export class PromiseBillingApi {
     }
 
     /**
-     * List all addon templates
-     * list addons
-     * @param orgId Organization ID
-     * @param [limit] List pagination size, default 1000, max value is 1000
-     * @param [offset] List pagination offset, default 0
-     */
-    public listAddonsWithHttpInfo(orgId: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<BillingAddon>>> {
-        const observableOptions = wrapOptions(_options);
-        const result = this.api.listAddonsWithHttpInfo(orgId, limit, offset, observableOptions);
-        return result.toPromise();
-    }
-
-    /**
-     * List all addon templates
-     * list addons
-     * @param orgId Organization ID
-     * @param [limit] List pagination size, default 1000, max value is 1000
-     * @param [offset] List pagination offset, default 0
-     */
-    public listAddons(orgId: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<Array<BillingAddon>> {
-        const observableOptions = wrapOptions(_options);
-        const result = this.api.listAddons(orgId, limit, offset, observableOptions);
-        return result.toPromise();
-    }
-
-    /**
      * List invoices with pagination and filter by status (optional)
      * list invoices
      * @param orgId Organization ID
@@ -799,7 +877,7 @@ export class PromiseBillingApi {
      * @param [limit] List pagination size, default 1000, max value is 1000
      * @param [offset] List pagination offset, default 0
      */
-    public listPaymentTransactionsWithHttpInfo(orgId: string, buyerId?: string, entitlementId?: string, invoiceId?: string, status?: 'PENDING' | 'PROCESSING' | 'SUCCESS' | 'FAILED', type?: 'CHARGE' | 'REFUND', limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<BillingPaymentTransaction>>> {
+    public listPaymentTransactionsWithHttpInfo(orgId: string, buyerId?: string, entitlementId?: string, invoiceId?: string, status?: 'PENDING' | 'PROCESSING' | 'SUCCESS' | 'FAILED', type?: 'CHARGE' | 'REFUND' | 'CREDIT_MEMO', limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<BillingPaymentTransaction>>> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.listPaymentTransactionsWithHttpInfo(orgId, buyerId, entitlementId, invoiceId, status, type, limit, offset, observableOptions);
         return result.toPromise();
@@ -817,7 +895,7 @@ export class PromiseBillingApi {
      * @param [limit] List pagination size, default 1000, max value is 1000
      * @param [offset] List pagination offset, default 0
      */
-    public listPaymentTransactions(orgId: string, buyerId?: string, entitlementId?: string, invoiceId?: string, status?: 'PENDING' | 'PROCESSING' | 'SUCCESS' | 'FAILED', type?: 'CHARGE' | 'REFUND', limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<Array<BillingPaymentTransaction>> {
+    public listPaymentTransactions(orgId: string, buyerId?: string, entitlementId?: string, invoiceId?: string, status?: 'PENDING' | 'PROCESSING' | 'SUCCESS' | 'FAILED', type?: 'CHARGE' | 'REFUND' | 'CREDIT_MEMO', limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<Array<BillingPaymentTransaction>> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.listPaymentTransactions(orgId, buyerId, entitlementId, invoiceId, status, type, limit, offset, observableOptions);
         return result.toPromise();
@@ -894,32 +972,6 @@ export class PromiseBillingApi {
     public previewInvoiceEmail(orgId: string, invoiceId: string, _options?: PromiseConfigurationOptions): Promise<string> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.previewInvoiceEmail(orgId, invoiceId, observableOptions);
-        return result.toPromise();
-    }
-
-    /**
-     * Update an addon template
-     * update addon
-     * @param orgId Organization ID
-     * @param addonId Addon ID
-     * @param data CreateAndUpdateAddonParams
-     */
-    public updateAddonWithHttpInfo(orgId: string, addonId: string, data: CreateAndUpdateAddonParams, _options?: PromiseConfigurationOptions): Promise<HttpInfo<BillingAddon>> {
-        const observableOptions = wrapOptions(_options);
-        const result = this.api.updateAddonWithHttpInfo(orgId, addonId, data, observableOptions);
-        return result.toPromise();
-    }
-
-    /**
-     * Update an addon template
-     * update addon
-     * @param orgId Organization ID
-     * @param addonId Addon ID
-     * @param data CreateAndUpdateAddonParams
-     */
-    public updateAddon(orgId: string, addonId: string, data: CreateAndUpdateAddonParams, _options?: PromiseConfigurationOptions): Promise<BillingAddon> {
-        const observableOptions = wrapOptions(_options);
-        const result = this.api.updateAddon(orgId, addonId, data, observableOptions);
         return result.toPromise();
     }
 
@@ -1145,14 +1197,14 @@ export class PromiseBuyerApi {
      * list buyers
      * @param orgId Organization ID
      * @param [partner] filter by partner
-     * @param [contactId] filter by contactId
+     * @param [emailDomain] filter by email domain
      * @param [awsAccountId] filter by awsAccountId
      * @param [limit] List pagination size, default 1000, max value is 1000
      * @param [offset] List pagination offset, default 0
      */
-    public listBuyersWithHttpInfo(orgId: string, partner?: string, contactId?: string, awsAccountId?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<IdentityBuyer>>> {
+    public listBuyersWithHttpInfo(orgId: string, partner?: string, emailDomain?: string, awsAccountId?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<IdentityBuyer>>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listBuyersWithHttpInfo(orgId, partner, contactId, awsAccountId, limit, offset, observableOptions);
+        const result = this.api.listBuyersWithHttpInfo(orgId, partner, emailDomain, awsAccountId, limit, offset, observableOptions);
         return result.toPromise();
     }
 
@@ -1161,14 +1213,44 @@ export class PromiseBuyerApi {
      * list buyers
      * @param orgId Organization ID
      * @param [partner] filter by partner
-     * @param [contactId] filter by contactId
+     * @param [emailDomain] filter by email domain
      * @param [awsAccountId] filter by awsAccountId
      * @param [limit] List pagination size, default 1000, max value is 1000
      * @param [offset] List pagination offset, default 0
      */
-    public listBuyers(orgId: string, partner?: string, contactId?: string, awsAccountId?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<Array<IdentityBuyer>> {
+    public listBuyers(orgId: string, partner?: string, emailDomain?: string, awsAccountId?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<Array<IdentityBuyer>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listBuyers(orgId, partner, contactId, awsAccountId, limit, offset, observableOptions);
+        const result = this.api.listBuyers(orgId, partner, emailDomain, awsAccountId, limit, offset, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Query buyers with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+     * query buyers
+     * @param orgId Organization ID
+     * @param [pageSize] Number of items per page (default 20, max 1000)
+     * @param [pageNumber] Page number (default 1)
+     * @param [q] LISP-style filter expression (e.g., \&#39;(&#x3D; partner \\
+     * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,name:asc\&#39; or \&#39;-creation_time,name\&#39;)
+     */
+    public queryBuyersWithHttpInfo(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.queryBuyersWithHttpInfo(orgId, pageSize, pageNumber, q, s, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Query buyers with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+     * query buyers
+     * @param orgId Organization ID
+     * @param [pageSize] Number of items per page (default 20, max 1000)
+     * @param [pageNumber] Page number (default 1)
+     * @param [q] LISP-style filter expression (e.g., \&#39;(&#x3D; partner \\
+     * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,name:asc\&#39; or \&#39;-creation_time,name\&#39;)
+     */
+    public queryBuyers(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityBuyer> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.queryBuyers(orgId, pageSize, pageNumber, q, s, observableOptions);
         return result.toPromise();
     }
 
@@ -1247,6 +1329,184 @@ export class PromiseBuyerApi {
     public updateCreditWallet(orgId: string, buyerId: string, walletId: string, _options?: PromiseConfigurationOptions): Promise<BillingWallet> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.updateCreditWallet(orgId, buyerId, walletId, observableOptions);
+        return result.toPromise();
+    }
+
+
+}
+
+
+
+import { ObservableCRMEnrichmentApi } from './ObservableAPI';
+
+import { CRMEnrichmentApiRequestFactory, CRMEnrichmentApiResponseProcessor} from "../apis/CRMEnrichmentApi";
+export class PromiseCRMEnrichmentApi {
+    private api: ObservableCRMEnrichmentApi
+
+    public constructor(
+        configuration: Configuration,
+        requestFactory?: CRMEnrichmentApiRequestFactory,
+        responseProcessor?: CRMEnrichmentApiResponseProcessor
+    ) {
+        this.api = new ObservableCRMEnrichmentApi(configuration, requestFactory, responseProcessor);
+    }
+
+    /**
+     * Enriches a single CRM record with intelligence data when viewing the record in browser extension
+     * Trigger on-demand CRM record enrichment
+     * @param orgId Organization ID
+     * @param companyDomain Company domain (e.g., acme.com)
+     * @param crmRecordId CRM record ID
+     * @param crmRecordType CRM record type (e.g., Opportunity, deals)
+     * @param [companyName] Company name (fallback if domain lookup fails)
+     */
+    public orgOrgIdCrmEnrichmentOnDemandPostWithHttpInfo(orgId: string, companyDomain: string, crmRecordId: string, crmRecordType: string, companyName?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<TriggerOnDemandEnrichmentResponse>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.orgOrgIdCrmEnrichmentOnDemandPostWithHttpInfo(orgId, companyDomain, crmRecordId, crmRecordType, companyName, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Enriches a single CRM record with intelligence data when viewing the record in browser extension
+     * Trigger on-demand CRM record enrichment
+     * @param orgId Organization ID
+     * @param companyDomain Company domain (e.g., acme.com)
+     * @param crmRecordId CRM record ID
+     * @param crmRecordType CRM record type (e.g., Opportunity, deals)
+     * @param [companyName] Company name (fallback if domain lookup fails)
+     */
+    public orgOrgIdCrmEnrichmentOnDemandPost(orgId: string, companyDomain: string, crmRecordId: string, crmRecordType: string, companyName?: string, _options?: PromiseConfigurationOptions): Promise<TriggerOnDemandEnrichmentResponse> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.orgOrgIdCrmEnrichmentOnDemandPost(orgId, companyDomain, crmRecordId, crmRecordType, companyName, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Returns the progress of enrichment for a specific CRM record type, including cycle status and record counts
+     * Get CRM enrichment progress
+     * @param orgId Organization ID
+     * @param partner Partner (SALESFORCE or HUBSPOT)
+     * @param service Service (CRM)
+     * @param recordType Record type (e.g., Opportunity, Account, deals, companies)
+     */
+    public orgOrgIdIntegrationPartnerServiceEnrichmentProgressGetWithHttpInfo(orgId: string, partner: string, service: string, recordType: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<PkgHandlerGetEnrichmentProgressResponse>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.orgOrgIdIntegrationPartnerServiceEnrichmentProgressGetWithHttpInfo(orgId, partner, service, recordType, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Returns the progress of enrichment for a specific CRM record type, including cycle status and record counts
+     * Get CRM enrichment progress
+     * @param orgId Organization ID
+     * @param partner Partner (SALESFORCE or HUBSPOT)
+     * @param service Service (CRM)
+     * @param recordType Record type (e.g., Opportunity, Account, deals, companies)
+     */
+    public orgOrgIdIntegrationPartnerServiceEnrichmentProgressGet(orgId: string, partner: string, service: string, recordType: string, _options?: PromiseConfigurationOptions): Promise<PkgHandlerGetEnrichmentProgressResponse> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.orgOrgIdIntegrationPartnerServiceEnrichmentProgressGet(orgId, partner, service, recordType, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Validates a SOQL query (Salesforce) or Search API query (HubSpot) by executing it and returning record count
+     * Validate CRM query
+     * @param orgId Organization ID
+     * @param partner Partner (SALESFORCE or HUBSPOT)
+     * @param service Service (CRM)
+     * @param request Query validation request
+     */
+    public orgOrgIdIntegrationPartnerServiceEnrichmentValidateQueryPostWithHttpInfo(orgId: string, partner: string, service: string, request: PkgHandlerValidateQueryRequest, _options?: PromiseConfigurationOptions): Promise<HttpInfo<PkgHandlerValidateQueryResponse>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.orgOrgIdIntegrationPartnerServiceEnrichmentValidateQueryPostWithHttpInfo(orgId, partner, service, request, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Validates a SOQL query (Salesforce) or Search API query (HubSpot) by executing it and returning record count
+     * Validate CRM query
+     * @param orgId Organization ID
+     * @param partner Partner (SALESFORCE or HUBSPOT)
+     * @param service Service (CRM)
+     * @param request Query validation request
+     */
+    public orgOrgIdIntegrationPartnerServiceEnrichmentValidateQueryPost(orgId: string, partner: string, service: string, request: PkgHandlerValidateQueryRequest, _options?: PromiseConfigurationOptions): Promise<PkgHandlerValidateQueryResponse> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.orgOrgIdIntegrationPartnerServiceEnrichmentValidateQueryPost(orgId, partner, service, request, observableOptions);
+        return result.toPromise();
+    }
+
+
+}
+
+
+
+import { ObservableCatalogApi } from './ObservableAPI';
+
+import { CatalogApiRequestFactory, CatalogApiResponseProcessor} from "../apis/CatalogApi";
+export class PromiseCatalogApi {
+    private api: ObservableCatalogApi
+
+    public constructor(
+        configuration: Configuration,
+        requestFactory?: CatalogApiRequestFactory,
+        responseProcessor?: CatalogApiResponseProcessor
+    ) {
+        this.api = new ObservableCatalogApi(configuration, requestFactory, responseProcessor);
+    }
+
+    /**
+     * Get detailed information about a specific vendor by ID.
+     * get vendor details
+     * @param orgId Organization ID
+     * @param vendorId Vendor ID
+     */
+    public getVendorDetailsWithHttpInfo(orgId: string, vendorId: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<GithubComSugerioMarketplaceServicePkgOrmGlobalCompany>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.getVendorDetailsWithHttpInfo(orgId, vendorId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Get detailed information about a specific vendor by ID.
+     * get vendor details
+     * @param orgId Organization ID
+     * @param vendorId Vendor ID
+     */
+    public getVendorDetails(orgId: string, vendorId: string, _options?: PromiseConfigurationOptions): Promise<GithubComSugerioMarketplaceServicePkgOrmGlobalCompany> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.getVendorDetails(orgId, vendorId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * List vendors with advanced filtering, sorting, and pagination using CRUD query language. Returns vendors that have is_vendor=true. Supports complex filters, sorting by multiple fields, and pagination.
+     * list vendors
+     * @param orgId Organization ID
+     * @param [pageSize] Number of items per page (default 20, max 1000)
+     * @param [pageNumber] Page number (default 1)
+     * @param [q] LISP-style filter expression (e.g., \&#39;(and (&#x3D; is_vendor true) (ilike name \\
+     * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;name:asc\&#39; or \&#39;-name\&#39;)
+     */
+    public listVendorsWithHttpInfo(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmGlobalCompany>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.listVendorsWithHttpInfo(orgId, pageSize, pageNumber, q, s, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * List vendors with advanced filtering, sorting, and pagination using CRUD query language. Returns vendors that have is_vendor=true. Supports complex filters, sorting by multiple fields, and pagination.
+     * list vendors
+     * @param orgId Organization ID
+     * @param [pageSize] Number of items per page (default 20, max 1000)
+     * @param [pageNumber] Page number (default 1)
+     * @param [q] LISP-style filter expression (e.g., \&#39;(and (&#x3D; is_vendor true) (ilike name \\
+     * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;name:asc\&#39; or \&#39;-name\&#39;)
+     */
+    public listVendors(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmGlobalCompany> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.listVendors(orgId, pageSize, pageNumber, q, s, observableOptions);
         return result.toPromise();
     }
 
@@ -1394,28 +1654,64 @@ export class PromiseContactApi {
     }
 
     /**
-     * List all contacts under the given organization.
-     * list contacts by organization
+     * List all contacts under the given organization. If contactIds parameter is provided, return only those specific contacts.
+     * list contacts
      * @param orgId Organization ID
-     * @param [limit] List pagination size, default 1000, max value is 1000
-     * @param [offset] List pagination offset, default 0
+     * @param [contactIds] Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs
+     * @param [emailDomain] Email domain to filter contacts
+     * @param [keyword] the keyword string to search contacts by name or email (uses ORM for better performance)
+     * @param [limit] List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided)
+     * @param [offset] List pagination offset, default 0 (ignored when contactIds is provided)
      */
-    public listContactsByOrganizationWithHttpInfo(orgId: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<IdentityContact>>> {
+    public listContactsWithHttpInfo(orgId: string, contactIds?: string, emailDomain?: string, keyword?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<IdentityContact>>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listContactsByOrganizationWithHttpInfo(orgId, limit, offset, observableOptions);
+        const result = this.api.listContactsWithHttpInfo(orgId, contactIds, emailDomain, keyword, limit, offset, observableOptions);
         return result.toPromise();
     }
 
     /**
-     * List all contacts under the given organization.
-     * list contacts by organization
+     * List all contacts under the given organization. If contactIds parameter is provided, return only those specific contacts.
+     * list contacts
      * @param orgId Organization ID
-     * @param [limit] List pagination size, default 1000, max value is 1000
-     * @param [offset] List pagination offset, default 0
+     * @param [contactIds] Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs
+     * @param [emailDomain] Email domain to filter contacts
+     * @param [keyword] the keyword string to search contacts by name or email (uses ORM for better performance)
+     * @param [limit] List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided)
+     * @param [offset] List pagination offset, default 0 (ignored when contactIds is provided)
      */
-    public listContactsByOrganization(orgId: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<Array<IdentityContact>> {
+    public listContacts(orgId: string, contactIds?: string, emailDomain?: string, keyword?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<Array<IdentityContact>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listContactsByOrganization(orgId, limit, offset, observableOptions);
+        const result = this.api.listContacts(orgId, contactIds, emailDomain, keyword, limit, offset, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Query contacts with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+     * query contacts
+     * @param orgId Organization ID
+     * @param [pageSize] Number of items per page (default 20, max 1000)
+     * @param [pageNumber] Page number (default 1)
+     * @param [q] LISP-style filter expression (e.g., \&#39;(&#x3D; name \\
+     * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,name:asc\&#39; or \&#39;-creation_time,name\&#39;)
+     */
+    public queryContactsWithHttpInfo(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.queryContactsWithHttpInfo(orgId, pageSize, pageNumber, q, s, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Query contacts with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+     * query contacts
+     * @param orgId Organization ID
+     * @param [pageSize] Number of items per page (default 20, max 1000)
+     * @param [pageNumber] Page number (default 1)
+     * @param [q] LISP-style filter expression (e.g., \&#39;(&#x3D; name \\
+     * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,name:asc\&#39; or \&#39;-creation_time,name\&#39;)
+     */
+    public queryContacts(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmIdentityContact> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.queryContacts(orgId, pageSize, pageNumber, q, s, observableOptions);
         return result.toPromise();
     }
 
@@ -1472,7 +1768,7 @@ export class PromiseContactApi {
     }
 
     /**
-     * Update the contact for the given organization and contact ID. This endpoint supports partial updates. Only the fields provided in the request body will be updated. To clear a field, provide it with an empty value (e.g., \"\" for name, or {} for info).
+     * Update the contact for the given organization and contact ID. This endpoint supports partial updates. Only the fields provided in the request body will be updated. To clear a field, provide it with an empty value.
      * update contact
      * @param orgId Organization ID
      * @param contactId Contact ID
@@ -1485,7 +1781,7 @@ export class PromiseContactApi {
     }
 
     /**
-     * Update the contact for the given organization and contact ID. This endpoint supports partial updates. Only the fields provided in the request body will be updated. To clear a field, provide it with an empty value (e.g., \"\" for name, or {} for info).
+     * Update the contact for the given organization and contact ID. This endpoint supports partial updates. Only the fields provided in the request body will be updated. To clear a field, provide it with an empty value.
      * update contact
      * @param orgId Organization ID
      * @param contactId Contact ID
@@ -1494,6 +1790,77 @@ export class PromiseContactApi {
     public updateContact(orgId: string, contactId: string, data: IdentityContact, _options?: PromiseConfigurationOptions): Promise<IdentityContact> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.updateContact(orgId, contactId, data, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Update the tags for a contact. Tags must be alphabetic strings, max 10 characters each, max 5 tags total.
+     * update contact tags
+     * @param orgId Organization ID
+     * @param contactId Contact ID
+     * @param data Request Body
+     */
+    public updateContactTagsWithHttpInfo(orgId: string, contactId: string, data: ServiceMarketplaceServiceApiUpdateContactTagsRequest, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<string>>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.updateContactTagsWithHttpInfo(orgId, contactId, data, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Update the tags for a contact. Tags must be alphabetic strings, max 10 characters each, max 5 tags total.
+     * update contact tags
+     * @param orgId Organization ID
+     * @param contactId Contact ID
+     * @param data Request Body
+     */
+    public updateContactTags(orgId: string, contactId: string, data: ServiceMarketplaceServiceApiUpdateContactTagsRequest, _options?: PromiseConfigurationOptions): Promise<Array<string>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.updateContactTags(orgId, contactId, data, observableOptions);
+        return result.toPromise();
+    }
+
+
+}
+
+
+
+import { ObservableCosellApi } from './ObservableAPI';
+
+import { CosellApiRequestFactory, CosellApiResponseProcessor} from "../apis/CosellApi";
+export class PromiseCosellApi {
+    private api: ObservableCosellApi
+
+    public constructor(
+        configuration: Configuration,
+        requestFactory?: CosellApiRequestFactory,
+        responseProcessor?: CosellApiResponseProcessor
+    ) {
+        this.api = new ObservableCosellApi(configuration, requestFactory, responseProcessor);
+    }
+
+    /**
+     * Search for connected partners by name for AWS co-sell
+     * Search partner connections
+     * @param orgId Organization ID
+     * @param query Search query (partner name)
+     * @param [limit] Maximum results (default 20, max 100)
+     */
+    public orgOrgIdCosellPartnerAWSSearchPartnerPostWithHttpInfo(orgId: string, query: string, limit?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<GithubComSugerioMarketplaceServicePkgStructsPartnerConnectionSearchResult>>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.orgOrgIdCosellPartnerAWSSearchPartnerPostWithHttpInfo(orgId, query, limit, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Search for connected partners by name for AWS co-sell
+     * Search partner connections
+     * @param orgId Organization ID
+     * @param query Search query (partner name)
+     * @param [limit] Maximum results (default 20, max 100)
+     */
+    public orgOrgIdCosellPartnerAWSSearchPartnerPost(orgId: string, query: string, limit?: number, _options?: PromiseConfigurationOptions): Promise<Array<GithubComSugerioMarketplaceServicePkgStructsPartnerConnectionSearchResult>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.orgOrgIdCosellPartnerAWSSearchPartnerPost(orgId, query, limit, observableOptions);
         return result.toPromise();
     }
 
@@ -1775,14 +2142,15 @@ export class PromiseEntitlementApi {
      * @param [offerId] filter by offerId
      * @param [buyerId] filter by buyerId
      * @param [externalId] filter by externalId
-     * @param [buyerAccountId] filter by buyerAccountId is currently supported only for AWS
-     * @param [contactId] filter by contactId
+     * @param [awsAccountId] filter by awsAccountId of the entitlement buyer
+     * @param [hubspotDealId] filter by hubspotDealId
+     * @param [salesforceOpportunityId] filter by salesforceOpportunityId
      * @param [limit] List pagination size, default 1000, max value is 1000
      * @param [offset] List pagination offset, default 0
      */
-    public listEntitlementsWithHttpInfo(orgId: string, partner?: string, productId?: string, offerId?: string, buyerId?: string, externalId?: string, buyerAccountId?: string, contactId?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<WorkloadEntitlement>>> {
+    public listEntitlementsWithHttpInfo(orgId: string, partner?: string, productId?: string, offerId?: string, buyerId?: string, externalId?: string, awsAccountId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<WorkloadEntitlement>>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listEntitlementsWithHttpInfo(orgId, partner, productId, offerId, buyerId, externalId, buyerAccountId, contactId, limit, offset, observableOptions);
+        const result = this.api.listEntitlementsWithHttpInfo(orgId, partner, productId, offerId, buyerId, externalId, awsAccountId, hubspotDealId, salesforceOpportunityId, limit, offset, observableOptions);
         return result.toPromise();
     }
 
@@ -1795,14 +2163,45 @@ export class PromiseEntitlementApi {
      * @param [offerId] filter by offerId
      * @param [buyerId] filter by buyerId
      * @param [externalId] filter by externalId
-     * @param [buyerAccountId] filter by buyerAccountId is currently supported only for AWS
-     * @param [contactId] filter by contactId
+     * @param [awsAccountId] filter by awsAccountId of the entitlement buyer
+     * @param [hubspotDealId] filter by hubspotDealId
+     * @param [salesforceOpportunityId] filter by salesforceOpportunityId
      * @param [limit] List pagination size, default 1000, max value is 1000
      * @param [offset] List pagination offset, default 0
      */
-    public listEntitlements(orgId: string, partner?: string, productId?: string, offerId?: string, buyerId?: string, externalId?: string, buyerAccountId?: string, contactId?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<Array<WorkloadEntitlement>> {
+    public listEntitlements(orgId: string, partner?: string, productId?: string, offerId?: string, buyerId?: string, externalId?: string, awsAccountId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<Array<WorkloadEntitlement>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listEntitlements(orgId, partner, productId, offerId, buyerId, externalId, buyerAccountId, contactId, limit, offset, observableOptions);
+        const result = this.api.listEntitlements(orgId, partner, productId, offerId, buyerId, externalId, awsAccountId, hubspotDealId, salesforceOpportunityId, limit, offset, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Query entitlements with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+     * query entitlements
+     * @param orgId Organization ID
+     * @param [pageSize] Number of items per page (default 20, max 1000)
+     * @param [pageNumber] Page number (default 1)
+     * @param [q] LISP-style filter expression (e.g., \&#39;(&#x3D; status \\
+     * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,product_id:asc\&#39; or \&#39;-creation_time,product_id\&#39;)
+     */
+    public queryEntitlementsWithHttpInfo(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.queryEntitlementsWithHttpInfo(orgId, pageSize, pageNumber, q, s, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Query entitlements with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+     * query entitlements
+     * @param orgId Organization ID
+     * @param [pageSize] Number of items per page (default 20, max 1000)
+     * @param [pageNumber] Page number (default 1)
+     * @param [q] LISP-style filter expression (e.g., \&#39;(&#x3D; status \\
+     * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,product_id:asc\&#39; or \&#39;-creation_time,product_id\&#39;)
+     */
+    public queryEntitlements(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadEntitlement> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.queryEntitlements(orgId, pageSize, pageNumber, q, s, observableOptions);
         return result.toPromise();
     }
 
@@ -1977,6 +2376,66 @@ export class PromiseMeteringApi {
         responseProcessor?: MeteringApiResponseProcessor
     ) {
         this.api = new ObservableMeteringApi(configuration, requestFactory, responseProcessor);
+    }
+
+    /**
+     * Aggregate usageRecordGroups by date and dimension key.
+     * aggregate usageRecordGroups
+     * @param orgId Organization ID
+     * @param partner Cloud Partner
+     * @param granularity Granularity
+     * @param startDate Start date (UTC) in YYYY-MM-DD format
+     * @param endDate End date (UTC) in YYYY-MM-DD format
+     */
+    public aggregateUsageRecordGroupsWithHttpInfo(orgId: string, partner: 'AWS' | 'AZURE' | 'GCP' | 'ALIBABA' | 'STRIPE' | 'AWS_CHINA', granularity: 'day' | 'month', startDate: string, endDate: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<UsageRecordAggregated>>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.aggregateUsageRecordGroupsWithHttpInfo(orgId, partner, granularity, startDate, endDate, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Aggregate usageRecordGroups by date and dimension key.
+     * aggregate usageRecordGroups
+     * @param orgId Organization ID
+     * @param partner Cloud Partner
+     * @param granularity Granularity
+     * @param startDate Start date (UTC) in YYYY-MM-DD format
+     * @param endDate End date (UTC) in YYYY-MM-DD format
+     */
+    public aggregateUsageRecordGroups(orgId: string, partner: 'AWS' | 'AZURE' | 'GCP' | 'ALIBABA' | 'STRIPE' | 'AWS_CHINA', granularity: 'day' | 'month', startDate: string, endDate: string, _options?: PromiseConfigurationOptions): Promise<Array<UsageRecordAggregated>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.aggregateUsageRecordGroups(orgId, partner, granularity, startDate, endDate, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Aggregate usageRecordReports by date and dimension key.
+     * aggregate usageRecordReports
+     * @param orgId Organization ID
+     * @param partner Cloud Partner
+     * @param granularity Granularity
+     * @param startDate Start date (UTC) in YYYY-MM-DD format
+     * @param endDate End date (UTC) in YYYY-MM-DD format
+     */
+    public aggregateUsageRecordReportsWithHttpInfo(orgId: string, partner: 'AWS' | 'AZURE' | 'GCP' | 'ALIBABA' | 'STRIPE' | 'AWS_CHINA', granularity: 'day' | 'month', startDate: string, endDate: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<UsageRecordAggregated>>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.aggregateUsageRecordReportsWithHttpInfo(orgId, partner, granularity, startDate, endDate, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Aggregate usageRecordReports by date and dimension key.
+     * aggregate usageRecordReports
+     * @param orgId Organization ID
+     * @param partner Cloud Partner
+     * @param granularity Granularity
+     * @param startDate Start date (UTC) in YYYY-MM-DD format
+     * @param endDate End date (UTC) in YYYY-MM-DD format
+     */
+    public aggregateUsageRecordReports(orgId: string, partner: 'AWS' | 'AZURE' | 'GCP' | 'ALIBABA' | 'STRIPE' | 'AWS_CHINA', granularity: 'day' | 'month', startDate: string, endDate: string, _options?: PromiseConfigurationOptions): Promise<Array<UsageRecordAggregated>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.aggregateUsageRecordReports(orgId, partner, granularity, startDate, endDate, observableOptions);
+        return result.toPromise();
     }
 
     /**
@@ -2352,7 +2811,7 @@ export class PromiseNotificationApi {
      * @param orgId Organization ID
      * @param notificationMessageId Notification Message ID
      */
-    public getNotificationMessageWithHttpInfo(orgId: string, notificationMessageId: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<NotificationMessage>> {
+    public getNotificationMessageWithHttpInfo(orgId: string, notificationMessageId: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<GithubComSugerioMarketplaceServicePkgOrmNotificationMessage>> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.getNotificationMessageWithHttpInfo(orgId, notificationMessageId, observableOptions);
         return result.toPromise();
@@ -2364,7 +2823,7 @@ export class PromiseNotificationApi {
      * @param orgId Organization ID
      * @param notificationMessageId Notification Message ID
      */
-    public getNotificationMessage(orgId: string, notificationMessageId: string, _options?: PromiseConfigurationOptions): Promise<NotificationMessage> {
+    public getNotificationMessage(orgId: string, notificationMessageId: string, _options?: PromiseConfigurationOptions): Promise<GithubComSugerioMarketplaceServicePkgOrmNotificationMessage> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.getNotificationMessage(orgId, notificationMessageId, observableOptions);
         return result.toPromise();
@@ -2435,28 +2894,30 @@ export class PromiseNotificationApi {
     }
 
     /**
-     * List the notification messages of the given organization with pagination.
+     * List or search the notification messages of the given organization with pagination.
      * list notification messages
      * @param orgId Organization ID
      * @param [limit] List pagination size, default 1000, max value is 1000
+     * @param [keyword] Keyword to search in subject/content
      * @param [offset] List pagination offset, default 0
      */
-    public listNotificationMessagesWithHttpInfo(orgId: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<ListNotificationMessagesResponse>> {
+    public listNotificationMessagesWithHttpInfo(orgId: string, limit?: number, keyword?: string, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<ListNotificationMessagesResponse>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listNotificationMessagesWithHttpInfo(orgId, limit, offset, observableOptions);
+        const result = this.api.listNotificationMessagesWithHttpInfo(orgId, limit, keyword, offset, observableOptions);
         return result.toPromise();
     }
 
     /**
-     * List the notification messages of the given organization with pagination.
+     * List or search the notification messages of the given organization with pagination.
      * list notification messages
      * @param orgId Organization ID
      * @param [limit] List pagination size, default 1000, max value is 1000
+     * @param [keyword] Keyword to search in subject/content
      * @param [offset] List pagination offset, default 0
      */
-    public listNotificationMessages(orgId: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<ListNotificationMessagesResponse> {
+    public listNotificationMessages(orgId: string, limit?: number, keyword?: string, offset?: number, _options?: PromiseConfigurationOptions): Promise<ListNotificationMessagesResponse> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listNotificationMessages(orgId, limit, offset, observableOptions);
+        const result = this.api.listNotificationMessages(orgId, limit, keyword, offset, observableOptions);
         return result.toPromise();
     }
 
@@ -2708,14 +3169,15 @@ export class PromiseOfferApi {
      * @param [offerType] filter by offerType
      * @param [productId] filter by productId
      * @param [buyerId] filter by buyerId
-     * @param [hubspotDealId] filter by hubspotDealId
+     * @param [hubspotDealId] filter by hubspot Deal ID
+     * @param [salesforceOpportunityId] filter by salesforce Opportunity ID
      * @param [contactId] filter by contactId
      * @param [limit] List pagination size, default 1000, max value is 1000
      * @param [offset] List pagination offset, default 0
      */
-    public listOffersWithHttpInfo(orgId: string, status?: string, partner?: string, offerType?: string, productId?: string, buyerId?: string, hubspotDealId?: string, contactId?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<WorkloadOffer>>> {
+    public listOffersWithHttpInfo(orgId: string, status?: string, partner?: string, offerType?: string, productId?: string, buyerId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, contactId?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<WorkloadOffer>>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listOffersWithHttpInfo(orgId, status, partner, offerType, productId, buyerId, hubspotDealId, contactId, limit, offset, observableOptions);
+        const result = this.api.listOffersWithHttpInfo(orgId, status, partner, offerType, productId, buyerId, hubspotDealId, salesforceOpportunityId, contactId, limit, offset, observableOptions);
         return result.toPromise();
     }
 
@@ -2728,14 +3190,45 @@ export class PromiseOfferApi {
      * @param [offerType] filter by offerType
      * @param [productId] filter by productId
      * @param [buyerId] filter by buyerId
-     * @param [hubspotDealId] filter by hubspotDealId
+     * @param [hubspotDealId] filter by hubspot Deal ID
+     * @param [salesforceOpportunityId] filter by salesforce Opportunity ID
      * @param [contactId] filter by contactId
      * @param [limit] List pagination size, default 1000, max value is 1000
      * @param [offset] List pagination offset, default 0
      */
-    public listOffers(orgId: string, status?: string, partner?: string, offerType?: string, productId?: string, buyerId?: string, hubspotDealId?: string, contactId?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<Array<WorkloadOffer>> {
+    public listOffers(orgId: string, status?: string, partner?: string, offerType?: string, productId?: string, buyerId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, contactId?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<Array<WorkloadOffer>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listOffers(orgId, status, partner, offerType, productId, buyerId, hubspotDealId, contactId, limit, offset, observableOptions);
+        const result = this.api.listOffers(orgId, status, partner, offerType, productId, buyerId, hubspotDealId, salesforceOpportunityId, contactId, limit, offset, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Query offers with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+     * query offers
+     * @param orgId Organization ID
+     * @param [pageSize] Number of items per page (default 20, max 1000)
+     * @param [pageNumber] Page number (default 1)
+     * @param [q] LISP-style filter expression (e.g., \&#39;(&#x3D; status \\
+     * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,name:asc\&#39; or \&#39;-creation_time,name\&#39;)
+     */
+    public queryOffersWithHttpInfo(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.queryOffersWithHttpInfo(orgId, pageSize, pageNumber, q, s, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Query offers with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+     * query offers
+     * @param orgId Organization ID
+     * @param [pageSize] Number of items per page (default 20, max 1000)
+     * @param [pageNumber] Page number (default 1)
+     * @param [q] LISP-style filter expression (e.g., \&#39;(&#x3D; status \\
+     * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,name:asc\&#39; or \&#39;-creation_time,name\&#39;)
+     */
+    public queryOffers(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmWorkloadOffer> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.queryOffers(orgId, pageSize, pageNumber, q, s, observableOptions);
         return result.toPromise();
     }
 
@@ -2766,6 +3259,28 @@ export class PromiseOfferApi {
     }
 
     /**
+     * sync offer from its partner. Such as AWS marketplace, Azure marketplace or GCP marketplace.
+     * @param orgId Organization ID
+     * @param offerId Offer ID
+     */
+    public syncOfferWithHttpInfo(orgId: string, offerId: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<string>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.syncOfferWithHttpInfo(orgId, offerId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * sync offer from its partner. Such as AWS marketplace, Azure marketplace or GCP marketplace.
+     * @param orgId Organization ID
+     * @param offerId Offer ID
+     */
+    public syncOffer(orgId: string, offerId: string, _options?: PromiseConfigurationOptions): Promise<string> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.syncOffer(orgId, offerId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
      * Update the meta info of the given offer.
      * update offer meta info
      * @param orgId Organization ID
@@ -2788,6 +3303,101 @@ export class PromiseOfferApi {
     public updateOfferMetaInfo(orgId: string, offerId: string, data: WorkloadMetaInfo, _options?: PromiseConfigurationOptions): Promise<WorkloadMetaInfo> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.updateOfferMetaInfo(orgId, offerId, data, observableOptions);
+        return result.toPromise();
+    }
+
+
+}
+
+
+
+import { ObservableOperationApi } from './ObservableAPI';
+
+import { OperationApiRequestFactory, OperationApiResponseProcessor} from "../apis/OperationApi";
+export class PromiseOperationApi {
+    private api: ObservableOperationApi
+
+    public constructor(
+        configuration: Configuration,
+        requestFactory?: OperationApiRequestFactory,
+        responseProcessor?: OperationApiResponseProcessor
+    ) {
+        this.api = new ObservableOperationApi(configuration, requestFactory, responseProcessor);
+    }
+
+    /**
+     * Get the details of a Temporal workflow operation by operation ID. Optionally include child workflow data.
+     * get operation details
+     * @param orgId Organization ID
+     * @param operationId Temporal Workflow ID
+     * @param [runId] Temporal run ID of the workflow
+     * @param [hasChildren] Include data aggregated from all child workflows (1 level), default false
+     */
+    public getOperationV2WithHttpInfo(orgId: string, operationId: string, runId?: string, hasChildren?: boolean, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Operation>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.getOperationV2WithHttpInfo(orgId, operationId, runId, hasChildren, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Get the details of a Temporal workflow operation by operation ID. Optionally include child workflow data.
+     * get operation details
+     * @param orgId Organization ID
+     * @param operationId Temporal Workflow ID
+     * @param [runId] Temporal run ID of the workflow
+     * @param [hasChildren] Include data aggregated from all child workflows (1 level), default false
+     */
+    public getOperationV2(orgId: string, operationId: string, runId?: string, hasChildren?: boolean, _options?: PromiseConfigurationOptions): Promise<Operation> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.getOperationV2(orgId, operationId, runId, hasChildren, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Get the history events for a Temporal workflow operation by operation ID.
+     * get operation history events
+     * @param orgId Organization ID
+     * @param operationId Temporal Workflow ID
+     */
+    public listOperationHistoryV2WithHttpInfo(orgId: string, operationId: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<OperationEventsResponse>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.listOperationHistoryV2WithHttpInfo(orgId, operationId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Get the history events for a Temporal workflow operation by operation ID.
+     * get operation history events
+     * @param orgId Organization ID
+     * @param operationId Temporal Workflow ID
+     */
+    public listOperationHistoryV2(orgId: string, operationId: string, _options?: PromiseConfigurationOptions): Promise<OperationEventsResponse> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.listOperationHistoryV2(orgId, operationId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * List or search Temporal workflow operations with flexible filter expressions.
+     * list operations with filters
+     * @param orgId Organization ID
+     * @param request Supports logical operators (and/or) and comparison operators (&#x3D;, !&#x3D;, in, not_in).
+     */
+    public listOperationsV2WithHttpInfo(orgId: string, request: ListOperationsV2Request, _options?: PromiseConfigurationOptions): Promise<HttpInfo<ListOperationsResponse>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.listOperationsV2WithHttpInfo(orgId, request, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * List or search Temporal workflow operations with flexible filter expressions.
+     * list operations with filters
+     * @param orgId Organization ID
+     * @param request Supports logical operators (and/or) and comparison operators (&#x3D;, !&#x3D;, in, not_in).
+     */
+    public listOperationsV2(orgId: string, request: ListOperationsV2Request, _options?: PromiseConfigurationOptions): Promise<ListOperationsResponse> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.listOperationsV2(orgId, request, observableOptions);
         return result.toPromise();
     }
 
@@ -2934,13 +3544,18 @@ export class PromiseProductApi {
      * list all products under the given organization
      * list products
      * @param orgId Organization ID
-     * @param [partner] filter by partner
+     * @param [partner] Filter by partner
      * @param [limit] List pagination size, default 100, max value is 1000
      * @param [offset] List pagination offset, default 0
+     * @param [view] Response format: \&#39;lite\&#39; or \&#39;full\&#39; (default: full). \&#39;lite\&#39; excludes info/metaInfo fields.
+     * @param [forCreateOffer] Enable product filtering for create offer purpose
+     * @param [salesforceOpportunityId] Salesforce Opportunity ID for product filtering (used with forCreateOffer&#x3D;true)
+     * @param [salesforceQuoteId] Salesforce Quote ID for product filtering (used with forCreateOffer&#x3D;true)
+     * @param [hubspotDealId] HubSpot Deal ID for product filtering (used with forCreateOffer&#x3D;true)
      */
-    public listProductsWithHttpInfo(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'STRIPE', limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<WorkloadProduct>>> {
+    public listProductsWithHttpInfo(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'STRIPE', limit?: number, offset?: number, view?: string, forCreateOffer?: boolean, salesforceOpportunityId?: string, salesforceQuoteId?: string, hubspotDealId?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<WorkloadProduct>>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listProductsWithHttpInfo(orgId, partner, limit, offset, observableOptions);
+        const result = this.api.listProductsWithHttpInfo(orgId, partner, limit, offset, view, forCreateOffer, salesforceOpportunityId, salesforceQuoteId, hubspotDealId, observableOptions);
         return result.toPromise();
     }
 
@@ -2948,13 +3563,18 @@ export class PromiseProductApi {
      * list all products under the given organization
      * list products
      * @param orgId Organization ID
-     * @param [partner] filter by partner
+     * @param [partner] Filter by partner
      * @param [limit] List pagination size, default 100, max value is 1000
      * @param [offset] List pagination offset, default 0
+     * @param [view] Response format: \&#39;lite\&#39; or \&#39;full\&#39; (default: full). \&#39;lite\&#39; excludes info/metaInfo fields.
+     * @param [forCreateOffer] Enable product filtering for create offer purpose
+     * @param [salesforceOpportunityId] Salesforce Opportunity ID for product filtering (used with forCreateOffer&#x3D;true)
+     * @param [salesforceQuoteId] Salesforce Quote ID for product filtering (used with forCreateOffer&#x3D;true)
+     * @param [hubspotDealId] HubSpot Deal ID for product filtering (used with forCreateOffer&#x3D;true)
      */
-    public listProducts(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'STRIPE', limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<Array<WorkloadProduct>> {
+    public listProducts(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'STRIPE', limit?: number, offset?: number, view?: string, forCreateOffer?: boolean, salesforceOpportunityId?: string, salesforceQuoteId?: string, hubspotDealId?: string, _options?: PromiseConfigurationOptions): Promise<Array<WorkloadProduct>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listProducts(orgId, partner, limit, offset, observableOptions);
+        const result = this.api.listProducts(orgId, partner, limit, offset, view, forCreateOffer, salesforceOpportunityId, salesforceQuoteId, hubspotDealId, observableOptions);
         return result.toPromise();
     }
 
@@ -3005,6 +3625,38 @@ export class PromiseProductApi {
     public publishProduct(orgId: string, productId: string, data: WorkloadProduct, _options?: PromiseConfigurationOptions): Promise<WorkloadProduct> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.publishProduct(orgId, productId, data, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Query products with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+     * query products
+     * @param orgId Organization ID
+     * @param [pageSize] Number of items per page (default 100, max 200)
+     * @param [pageNumber] Page number (default 1)
+     * @param [fields] Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported.
+     * @param [q] LISP-style filter expression (e.g., \&#39;(&#x3D; partner \\
+     * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format
+     */
+    public queryProductsWithHttpInfo(orgId: string, pageSize?: number, pageNumber?: number, fields?: string, q?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.queryProductsWithHttpInfo(orgId, pageSize, pageNumber, fields, q, s, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Query products with advanced filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+     * query products
+     * @param orgId Organization ID
+     * @param [pageSize] Number of items per page (default 100, max 200)
+     * @param [pageNumber] Page number (default 1)
+     * @param [fields] Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported.
+     * @param [q] LISP-style filter expression (e.g., \&#39;(&#x3D; partner \\
+     * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format
+     */
+    public queryProducts(orgId: string, pageSize?: number, pageNumber?: number, fields?: string, q?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmProduct> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.queryProducts(orgId, pageSize, pageNumber, fields, q, s, observableOptions);
         return result.toPromise();
     }
 
@@ -3083,6 +3735,47 @@ export class PromiseProductApi {
     public updateProductMetaInfo(orgId: string, productId: string, data: WorkloadMetaInfo, _options?: PromiseConfigurationOptions): Promise<WorkloadMetaInfo> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.updateProductMetaInfo(orgId, productId, data, observableOptions);
+        return result.toPromise();
+    }
+
+
+}
+
+
+
+import { ObservableQuotaApi } from './ObservableAPI';
+
+import { QuotaApiRequestFactory, QuotaApiResponseProcessor} from "../apis/QuotaApi";
+export class PromiseQuotaApi {
+    private api: ObservableQuotaApi
+
+    public constructor(
+        configuration: Configuration,
+        requestFactory?: QuotaApiRequestFactory,
+        responseProcessor?: QuotaApiResponseProcessor
+    ) {
+        this.api = new ObservableQuotaApi(configuration, requestFactory, responseProcessor);
+    }
+
+    /**
+     * Retrieves all service quotas for a specific organization. Creates missing quotas if any are not found.
+     * List organization quotas
+     * @param orgId Organization ID
+     */
+    public orgOrgIdQuotaGetWithHttpInfo(orgId: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<any>>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.orgOrgIdQuotaGetWithHttpInfo(orgId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Retrieves all service quotas for a specific organization. Creates missing quotas if any are not found.
+     * List organization quotas
+     * @param orgId Organization ID
+     */
+    public orgOrgIdQuotaGet(orgId: string, _options?: PromiseConfigurationOptions): Promise<Array<any>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.orgOrgIdQuotaGet(orgId, observableOptions);
         return result.toPromise();
     }
 
@@ -3272,6 +3965,55 @@ export class PromiseReportApi {
     public listUsageMeteringDailyRecords(orgId: string, partner: 'AWS' | 'AZURE' | 'GCP', buyerId?: string, entitlementId?: string, startDate?: string, endDate?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<ListUsageMeteringDailyRecordsResponse> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.listUsageMeteringDailyRecords(orgId, partner, buyerId, entitlementId, startDate, endDate, limit, offset, observableOptions);
+        return result.toPromise();
+    }
+
+
+}
+
+
+
+import { ObservableSearchApi } from './ObservableAPI';
+
+import { SearchApiRequestFactory, SearchApiResponseProcessor} from "../apis/SearchApi";
+export class PromiseSearchApi {
+    private api: ObservableSearchApi
+
+    public constructor(
+        configuration: Configuration,
+        requestFactory?: SearchApiRequestFactory,
+        responseProcessor?: SearchApiResponseProcessor
+    ) {
+        this.api = new ObservableSearchApi(configuration, requestFactory, responseProcessor);
+    }
+
+    /**
+     * Search across products, offers, etc. using fuzzy name + full-text match.
+     * Global search
+     * @param orgId Organization ID
+     * @param q Search query
+     * @param [types] Comma-separated object types (e.g. product,offer)
+     * @param [limit] Page size (default 20)
+     * @param [cursor] Cursor (offset:query base64 encoded)
+     */
+    public listSearchableObjectsWithHttpInfo(orgId: string, q: string, types?: string, limit?: number, cursor?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<SearchResponse>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.listSearchableObjectsWithHttpInfo(orgId, q, types, limit, cursor, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Search across products, offers, etc. using fuzzy name + full-text match.
+     * Global search
+     * @param orgId Organization ID
+     * @param q Search query
+     * @param [types] Comma-separated object types (e.g. product,offer)
+     * @param [limit] Page size (default 20)
+     * @param [cursor] Cursor (offset:query base64 encoded)
+     */
+    public listSearchableObjects(orgId: string, q: string, types?: string, limit?: number, cursor?: string, _options?: PromiseConfigurationOptions): Promise<SearchResponse> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.listSearchableObjects(orgId, q, types, limit, cursor, observableOptions);
         return result.toPromise();
     }
 
@@ -3491,6 +4233,83 @@ export class PromiseSupportApi {
     public updateSupportTicket(orgId: string, ticketId: string, body: UpdateSupportTicketRequest, _options?: PromiseConfigurationOptions): Promise<SupportTicket> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.updateSupportTicket(orgId, ticketId, body, observableOptions);
+        return result.toPromise();
+    }
+
+
+}
+
+
+
+import { ObservableVendorApi } from './ObservableAPI';
+
+import { VendorApiRequestFactory, VendorApiResponseProcessor} from "../apis/VendorApi";
+export class PromiseVendorApi {
+    private api: ObservableVendorApi
+
+    public constructor(
+        configuration: Configuration,
+        requestFactory?: VendorApiRequestFactory,
+        responseProcessor?: VendorApiResponseProcessor
+    ) {
+        this.api = new ObservableVendorApi(configuration, requestFactory, responseProcessor);
+    }
+
+    /**
+     * Get a specific marketplace listing/product for a vendor by its internal UUID. Returns the marketplace listing if it belongs to the specified vendor.
+     * get vendor product
+     * @param orgId Organization ID
+     * @param vendorId Vendor ID (Company ID where is_vendor&#x3D;true)
+     * @param productId Product ID (MarketplaceListing internal UUID)
+     */
+    public getVendorProductWithHttpInfo(orgId: string, vendorId: string, productId: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<GithubComSugerioMarketplaceServicePkgOrmMarketplaceListing>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.getVendorProductWithHttpInfo(orgId, vendorId, productId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Get a specific marketplace listing/product for a vendor by its internal UUID. Returns the marketplace listing if it belongs to the specified vendor.
+     * get vendor product
+     * @param orgId Organization ID
+     * @param vendorId Vendor ID (Company ID where is_vendor&#x3D;true)
+     * @param productId Product ID (MarketplaceListing internal UUID)
+     */
+    public getVendorProduct(orgId: string, vendorId: string, productId: string, _options?: PromiseConfigurationOptions): Promise<GithubComSugerioMarketplaceServicePkgOrmMarketplaceListing> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.getVendorProduct(orgId, vendorId, productId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * List marketplace listings/products for a specific vendor with pagination and filtering. Returns marketplace listings linked to the vendor via company_id.
+     * list vendor products
+     * @param orgId Organization ID
+     * @param vendorId Vendor ID (Company ID where is_vendor&#x3D;true)
+     * @param [pageSize] Number of items per page (default 20, max 1000)
+     * @param [pageNumber] Page number (default 1)
+     * @param [q] LISP-style filter expression (e.g., \&#39;(ilike name \\
+     * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;name:asc\&#39; or \&#39;-name\&#39;)
+     */
+    public listVendorProductsWithHttpInfo(orgId: string, vendorId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmMarketplaceListing>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.listVendorProductsWithHttpInfo(orgId, vendorId, pageSize, pageNumber, q, s, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * List marketplace listings/products for a specific vendor with pagination and filtering. Returns marketplace listings linked to the vendor via company_id.
+     * list vendor products
+     * @param orgId Organization ID
+     * @param vendorId Vendor ID (Company ID where is_vendor&#x3D;true)
+     * @param [pageSize] Number of items per page (default 20, max 1000)
+     * @param [pageNumber] Page number (default 1)
+     * @param [q] LISP-style filter expression (e.g., \&#39;(ilike name \\
+     * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;name:asc\&#39; or \&#39;-name\&#39;)
+     */
+    public listVendorProducts(orgId: string, vendorId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<GithubComSugerioMarketplaceServicePkgCrudListBaseResponseGithubComSugerioMarketplaceServicePkgOrmMarketplaceListing> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.listVendorProducts(orgId, vendorId, pageSize, pageNumber, q, s, observableOptions);
         return result.toPromise();
     }
 

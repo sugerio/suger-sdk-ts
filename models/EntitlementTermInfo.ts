@@ -41,7 +41,7 @@ export class EntitlementTermInfo {
             "name": "dimensionQuantityDecimalParts",
             "baseName": "dimensionQuantityDecimalParts",
             "type": "{ [key: string]: number; }",
-            "format": ""
+            "format": "float64"
         },
         {
             "name": "isCommitDivided",

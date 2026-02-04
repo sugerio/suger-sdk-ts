@@ -11,6 +11,7 @@
  */
 
 import { SnowflakeMarketplaceOfferPaymentTerms } from '../models/SnowflakeMarketplaceOfferPaymentTerms';
+import { SnowflakeMarketplaceOfferPricingPlanDetails } from '../models/SnowflakeMarketplaceOfferPricingPlanDetails';
 import { SnowflakeMarketplaceOfferTermsOfService } from '../models/SnowflakeMarketplaceOfferTermsOfService';
 import { HttpFile } from '../http/http';
 
@@ -34,7 +35,12 @@ export class SnowflakeMarketplaceOffer {
     'isDefault'?: boolean;
     'name'?: string;
     'paymentTerms'?: SnowflakeMarketplaceOfferPaymentTerms;
+    /**
+    * The overrides for the one time offer. It doesn\'t have pricing plan name
+    */
+    'pricingPlanDetails'?: SnowflakeMarketplaceOfferPricingPlanDetails;
     'pricingPlanName'?: string;
+    'salesMotion'?: string;
     'state'?: string;
     'stateUpdatedOn'?: string;
     'targetConsumer'?: string;
@@ -43,6 +49,7 @@ export class SnowflakeMarketplaceOffer {
     */
     'termsOfService'?: SnowflakeMarketplaceOfferTermsOfService;
     'updatedOn'?: string;
+    'version'?: string;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -146,8 +153,20 @@ export class SnowflakeMarketplaceOffer {
             "format": ""
         },
         {
+            "name": "pricingPlanDetails",
+            "baseName": "pricing_plan_details",
+            "type": "SnowflakeMarketplaceOfferPricingPlanDetails",
+            "format": ""
+        },
+        {
             "name": "pricingPlanName",
             "baseName": "pricing_plan_name",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "salesMotion",
+            "baseName": "sales_motion",
             "type": "string",
             "format": ""
         },
@@ -178,6 +197,12 @@ export class SnowflakeMarketplaceOffer {
         {
             "name": "updatedOn",
             "baseName": "updated_on",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "version",
+            "baseName": "version",
             "type": "string",
             "format": ""
         }    ];

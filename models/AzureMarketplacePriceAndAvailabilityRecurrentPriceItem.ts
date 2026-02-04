@@ -22,7 +22,7 @@ export class AzureMarketplacePriceAndAvailabilityRecurrentPriceItem {
     'billingFrequency'?: AzureMarketplaceTerm;
     'billingTerm'?: AzureMarketplaceTerm;
     /**
-    * contractDuration defines the duration of the contract, should always be “year” with value 1 or 2 or 3
+    * contractDuration defines the duration of the contract, should always be \"year\" with value 1 or 2 or 3
     */
     'contractDuration'?: AzureMarketplaceTerm;
     /**
@@ -30,6 +30,9 @@ export class AzureMarketplacePriceAndAvailabilityRecurrentPriceItem {
     */
     'flexibleSchedule'?: AzureMarketplacePriceFlexibleSchedule;
     'paymentOption'?: AzureMarketplaceTerm;
+    /**
+    * Using omitempty
+    */
     'pricePerPaymentInUsd'?: number;
     'prices'?: Array<AzureMarketplacePrice>;
 

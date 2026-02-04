@@ -16,5 +16,6 @@ export enum BillingInvoiceType {
     BillingInvoiceType_COMMIT = 'COMMIT',
     BillingInvoiceType_USAGE = 'USAGE',
     BillingInvoiceType_ADDON = 'ADDON',
-    BillingInvoiceType_INSTALLMENT = 'INSTALLMENT'
+    BillingInvoiceType_INSTALLMENT = 'INSTALLMENT',
+    BillingInvoiceType_UNKNOWN = 'UNKNOWN'
 }

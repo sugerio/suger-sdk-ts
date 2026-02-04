@@ -14,6 +14,7 @@ import { SnowflakeMarketplaceProductDefaultPricingPlan } from '../models/Snowfla
 import { SnowflakeMarketplaceProductDetailedTargetAccount } from '../models/SnowflakeMarketplaceProductDetailedTargetAccount';
 import { SnowflakeMarketplaceProductMetadata } from '../models/SnowflakeMarketplaceProductMetadata';
 import { SnowflakeMarketplaceProductPricingPlan } from '../models/SnowflakeMarketplaceProductPricingPlan';
+import { SnowflakeMarketplaceProductType } from '../models/SnowflakeMarketplaceProductType';
 import { SnowflakeMarketplaceTrialDetails } from '../models/SnowflakeMarketplaceTrialDetails';
 import { HttpFile } from '../http/http';
 
@@ -39,9 +40,11 @@ export class SnowflakeMarketplaceProduct {
     'lastSubmittedOn'?: string;
     'listingType'?: string;
     'metadata'?: SnowflakeMarketplaceProductMetadata;
+    'monetizationVersion'?: string;
     'name'?: string;
     'pricingPlans'?: Array<SnowflakeMarketplaceProductPricingPlan>;
     '_private'?: boolean;
+    'productTypes'?: Array<SnowflakeMarketplaceProductType>;
     'profileName'?: string;
     'publishOnApproval'?: boolean;
     'regions'?: string;
@@ -189,6 +192,12 @@ export class SnowflakeMarketplaceProduct {
             "format": ""
         },
         {
+            "name": "monetizationVersion",
+            "baseName": "monetizationVersion",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "name",
             "baseName": "name",
             "type": "string",
@@ -204,6 +213,12 @@ export class SnowflakeMarketplaceProduct {
             "name": "_private",
             "baseName": "private",
             "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "productTypes",
+            "baseName": "productTypes",
+            "type": "Array<SnowflakeMarketplaceProductType>",
             "format": ""
         },
         {

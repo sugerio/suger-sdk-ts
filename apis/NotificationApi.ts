@@ -8,9 +8,9 @@ import {canConsumeForm, isCodeInRange} from '../util';
 import {SecurityAuthentication} from '../auth/auth';
 
 
+import { GithubComSugerioMarketplaceServicePkgOrmNotificationMessage } from '../models/GithubComSugerioMarketplaceServicePkgOrmNotificationMessage';
 import { ListNotificationEventsResponse } from '../models/ListNotificationEventsResponse';
 import { ListNotificationMessagesResponse } from '../models/ListNotificationMessagesResponse';
-import { NotificationMessage } from '../models/NotificationMessage';
 
 /**
  * no description
@@ -212,19 +212,21 @@ export class NotificationApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * List the notification messages of the given organization with pagination.
+     * List or search the notification messages of the given organization with pagination.
      * list notification messages
      * @param orgId Organization ID
      * @param limit List pagination size, default 1000, max value is 1000
+     * @param keyword Keyword to search in subject/content
      * @param offset List pagination offset, default 0
      */
-    public async listNotificationMessages(orgId: string, limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
+    public async listNotificationMessages(orgId: string, limit?: number, keyword?: string, offset?: number, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
         if (orgId === null || orgId === undefined) {
             throw new RequiredError("NotificationApi", "listNotificationMessages", "orgId");
         }
+
 
 
 
@@ -240,6 +242,11 @@ export class NotificationApiRequestFactory extends BaseAPIRequestFactory {
         // Query Params
         if (limit !== undefined) {
             requestContext.setQueryParam("limit", ObjectSerializer.serialize(limit, "number", ""));
+        }
+
+        // Query Params
+        if (keyword !== undefined) {
+            requestContext.setQueryParam("keyword", ObjectSerializer.serialize(keyword, "string", ""));
         }
 
         // Query Params
@@ -274,13 +281,13 @@ export class NotificationApiResponseProcessor {
      * @params response Response returned by the server for a request to getNotificationMessage
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async getNotificationMessageWithHttpInfo(response: ResponseContext): Promise<HttpInfo<NotificationMessage >> {
+     public async getNotificationMessageWithHttpInfo(response: ResponseContext): Promise<HttpInfo<GithubComSugerioMarketplaceServicePkgOrmNotificationMessage >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
-            const body: NotificationMessage = ObjectSerializer.deserialize(
+            const body: GithubComSugerioMarketplaceServicePkgOrmNotificationMessage = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "NotificationMessage", ""
-            ) as NotificationMessage;
+                "GithubComSugerioMarketplaceServicePkgOrmNotificationMessage", ""
+            ) as GithubComSugerioMarketplaceServicePkgOrmNotificationMessage;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
@@ -300,10 +307,10 @@ export class NotificationApiResponseProcessor {
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
         if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: NotificationMessage = ObjectSerializer.deserialize(
+            const body: GithubComSugerioMarketplaceServicePkgOrmNotificationMessage = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "NotificationMessage", ""
-            ) as NotificationMessage;
+                "GithubComSugerioMarketplaceServicePkgOrmNotificationMessage", ""
+            ) as GithubComSugerioMarketplaceServicePkgOrmNotificationMessage;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 

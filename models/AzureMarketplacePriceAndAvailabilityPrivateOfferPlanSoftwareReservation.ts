@@ -11,13 +11,13 @@
  */
 
 import { AzureMarketplaceTerm } from '../models/AzureMarketplaceTerm';
-import { AzureMarketplaceVmPrice } from '../models/AzureMarketplaceVmPrice';
+import { AzureMarketplaceVmPricePropertyItem } from '../models/AzureMarketplaceVmPricePropertyItem';
 import { HttpFile } from '../http/http';
 
 export class AzureMarketplacePriceAndAvailabilityPrivateOfferPlanSoftwareReservation {
     'paymentSchedule'?: AzureMarketplaceTerm;
     'reservationDuration'?: AzureMarketplaceTerm;
-    'vmPrices'?: AzureMarketplaceVmPrice;
+    'vmPrices'?: { [key: string]: AzureMarketplaceVmPricePropertyItem; };
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -39,7 +39,7 @@ export class AzureMarketplacePriceAndAvailabilityPrivateOfferPlanSoftwareReserva
         {
             "name": "vmPrices",
             "baseName": "vmPrices",
-            "type": "AzureMarketplaceVmPrice",
+            "type": "{ [key: string]: AzureMarketplaceVmPricePropertyItem; }",
             "format": ""
         }    ];
 

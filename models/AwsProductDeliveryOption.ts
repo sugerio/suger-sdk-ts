@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { AwsProductDeliveryOptionApiEndpoint } from '../models/AwsProductDeliveryOptionApiEndpoint';
 import { HttpFile } from '../http/http';
 
 export class AwsProductDeliveryOption {
@@ -17,11 +18,15 @@ export class AwsProductDeliveryOption {
     * Exclusive Fields For AWS AMI Product
     */
     'amiAlias'?: string;
+    'apiType'?: string;
+    'compatibleServices'?: Array<string>;
+    'endpoints'?: Array<AwsProductDeliveryOptionApiEndpoint>;
     /**
     * Exclusive Fields For AWS SaaS Product
     */
     'fulfillmentUrl'?: string;
     'id'?: string;
+    'quickLaunchEnabled'?: boolean;
     'recommendations'?: any;
     'shortDescription'?: string;
     'sourceId'?: string;
@@ -30,6 +35,10 @@ export class AwsProductDeliveryOption {
     */
     'title'?: string;
     'type'?: string;
+    /**
+    * Exclusive Fields For SaaS AI Product
+    */
+    'usageInstructions'?: string;
     'visibility'?: string;
 
     static readonly discriminator: string | undefined = undefined;
@@ -44,6 +53,24 @@ export class AwsProductDeliveryOption {
             "format": ""
         },
         {
+            "name": "apiType",
+            "baseName": "ApiType",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "compatibleServices",
+            "baseName": "CompatibleServices",
+            "type": "Array<string>",
+            "format": ""
+        },
+        {
+            "name": "endpoints",
+            "baseName": "Endpoints",
+            "type": "Array<AwsProductDeliveryOptionApiEndpoint>",
+            "format": ""
+        },
+        {
             "name": "fulfillmentUrl",
             "baseName": "FulfillmentUrl",
             "type": "string",
@@ -53,6 +80,12 @@ export class AwsProductDeliveryOption {
             "name": "id",
             "baseName": "Id",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "quickLaunchEnabled",
+            "baseName": "QuickLaunchEnabled",
+            "type": "boolean",
             "format": ""
         },
         {
@@ -82,6 +115,12 @@ export class AwsProductDeliveryOption {
         {
             "name": "type",
             "baseName": "Type",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "usageInstructions",
+            "baseName": "UsageInstructions",
             "type": "string",
             "format": ""
         },

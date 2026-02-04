@@ -39,6 +39,18 @@ export class RevenueRecordInfo {
     */
     'channel'?: RevenueChannel;
     /**
+    * The Chargebee invoice ID for this revenue record if synced to Chargebee
+    */
+    'chargebeeInvoiceId'?: string;
+    /**
+    * The Chargebee payment transaction ID for this revenue record if a payment was recorded in Chargebee
+    */
+    'chargebeePaymentTransactionId'?: string;
+    /**
+    * The Chargebee refund transaction ID for this revenue record if a refund was recorded in Chargebee
+    */
+    'chargebeeRefundTransactionId'?: string;
+    /**
     * The credit amount used in the revenue record.
     */
     'creditAmount'?: number;
@@ -116,6 +128,24 @@ export class RevenueRecordInfo {
             "name": "channel",
             "baseName": "channel",
             "type": "RevenueChannel",
+            "format": ""
+        },
+        {
+            "name": "chargebeeInvoiceId",
+            "baseName": "chargebeeInvoiceId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "chargebeePaymentTransactionId",
+            "baseName": "chargebeePaymentTransactionId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "chargebeeRefundTransactionId",
+            "baseName": "chargebeeRefundTransactionId",
+            "type": "string",
             "format": ""
         },
         {

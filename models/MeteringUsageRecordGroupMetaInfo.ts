@@ -11,6 +11,7 @@
  */
 
 import { MeteringUsageRecord } from '../models/MeteringUsageRecord';
+import { UsageAllocation } from '../models/UsageAllocation';
 import { UsageRecordGroupSource } from '../models/UsageRecordGroupSource';
 import { HttpFile } from '../http/http';
 
@@ -23,6 +24,10 @@ export class MeteringUsageRecordGroupMetaInfo {
     * for usage metering API v2
     */
     'billableRecords'?: Array<MeteringUsageRecord>;
+    /**
+    * ERP invoice ID for tracking usage against external ERP service.
+    */
+    'erpInvoiceID'?: string;
     /**
     * The lago amount (in dollars) of the customer. This field keeps the largest of the monthly amount. So it can only be updated when the invoice month increases.
     */
@@ -39,6 +44,14 @@ export class MeteringUsageRecordGroupMetaInfo {
     * The metronome daily cost amount (in dollars) of the customer.
     */
     'metronomeDailyCostAmount'?: number;
+    /**
+    * Whether the metronome invoice has been credited back.
+    */
+    'metronomeInvoiceCreditBack'?: boolean;
+    /**
+    * The metronome invoice amount (in dollars) of the customer.
+    */
+    'metronomeInvoiceCreditBackAmount'?: number;
     /**
     * The metronome invoice ID of the customer.
     */
@@ -75,6 +88,10 @@ export class MeteringUsageRecordGroupMetaInfo {
     * The timestamp (UTC)) of when the usage records were generated. Optional, if not provided, the current report timestamp will be used.
     */
     'timestamp'?: Date;
+    /**
+    * usage allocation information, dimension key -> UsageAllocation array. Only supported for AWS marketplace usage metering at this moment.
+    */
+    'usageAllocations'?: { [key: string]: Array<UsageAllocation>; };
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -91,6 +108,12 @@ export class MeteringUsageRecordGroupMetaInfo {
             "name": "billableRecords",
             "baseName": "billableRecords",
             "type": "Array<MeteringUsageRecord>",
+            "format": ""
+        },
+        {
+            "name": "erpInvoiceID",
+            "baseName": "erpInvoiceID",
+            "type": "string",
             "format": ""
         },
         {
@@ -118,6 +141,18 @@ export class MeteringUsageRecordGroupMetaInfo {
             "format": ""
         },
         {
+            "name": "metronomeInvoiceCreditBack",
+            "baseName": "metronomeInvoiceCreditBack",
+            "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "metronomeInvoiceCreditBackAmount",
+            "baseName": "metronomeInvoiceCreditBackAmount",
+            "type": "number",
+            "format": ""
+        },
+        {
             "name": "metronomeInvoiceID",
             "baseName": "metronomeInvoiceID",
             "type": "string",
@@ -139,7 +174,7 @@ export class MeteringUsageRecordGroupMetaInfo {
             "name": "originRecords",
             "baseName": "originRecords",
             "type": "{ [key: string]: number; }",
-            "format": ""
+            "format": "float64"
         },
         {
             "name": "source",
@@ -188,6 +223,12 @@ export class MeteringUsageRecordGroupMetaInfo {
             "baseName": "timestamp",
             "type": "Date",
             "format": "date-time"
+        },
+        {
+            "name": "usageAllocations",
+            "baseName": "usageAllocations",
+            "type": "{ [key: string]: Array<UsageAllocation>; }",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {
