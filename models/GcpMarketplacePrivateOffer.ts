@@ -13,6 +13,7 @@
 import { GcpMarketplaceAgreementDocument } from '../models/GcpMarketplaceAgreementDocument';
 import { GcpMarketplaceEntitlement } from '../models/GcpMarketplaceEntitlement';
 import { GcpMarketplaceExistingOfferData } from '../models/GcpMarketplaceExistingOfferData';
+import { GcpMarketplaceOfferProration } from '../models/GcpMarketplaceOfferProration';
 import { GcpMarketplacePrivateOfferCustomerInfo } from '../models/GcpMarketplacePrivateOfferCustomerInfo';
 import { GcpMarketplacePrivateOfferInstallmentTimeline } from '../models/GcpMarketplacePrivateOfferInstallmentTimeline';
 import { GcpMarketplacePrivateOfferMetricInformation } from '../models/GcpMarketplacePrivateOfferMetricInformation';
@@ -28,6 +29,7 @@ import { GcpMarketplacePrivateOfferTerm } from '../models/GcpMarketplacePrivateO
 import { GcpMarketplaceProductFeatureValue } from '../models/GcpMarketplaceProductFeatureValue';
 import { GcpMarketplacePurchaseChannel } from '../models/GcpMarketplacePurchaseChannel';
 import { GcpMarketplaceResellerInfo } from '../models/GcpMarketplaceResellerInfo';
+import { GcpMarketplaceUserLabel } from '../models/GcpMarketplaceUserLabel';
 import { PaymentScheduleType } from '../models/PaymentScheduleType';
 import { HttpFile } from '../http/http';
 
@@ -87,6 +89,10 @@ export class GcpMarketplacePrivateOffer {
     * Revenue share information for this private offer
     */
     'privateOfferRevenueShare'?: GcpMarketplacePrivateOfferRevenueShare;
+    /**
+    * Proration controls whether GCP prorates the first installment on monthly-billed offers. When absent from the outbound payload GCP falls back to a plan-specific default, which for some commitment-discount plans is PRORATED and can surprise sellers (see CS-86474).  Send it explicitly on monthly, non-USAGE_DISCOUNT_ONLY offers. It is deliberately left unset — and dropped from the wire by omitempty — for non-monthly cadences and for USAGE_DISCOUNT_ONLY, where GCP has no prorated variant to ask for, and on an amendment that carries no policy of its own. resolveOutboundProration decides.
+    */
+    'proration'?: GcpMarketplaceOfferProration;
     'providerCancellationInternalNote'?: string;
     'providerInfo'?: GcpMarketplacePrivateOfferProviderInfo;
     'providerInternalNote'?: string;
@@ -104,7 +110,10 @@ export class GcpMarketplacePrivateOffer {
     'serviceLevel'?: string;
     'updateTime'?: Date;
     'useLegacyPartnerEula'?: boolean;
-    'userLabels'?: Array<string>;
+    /**
+    * UserLabels are the key/value labels GCP attaches to the offer. Archiving an offer in the Producer Portal adds \"cloudmarketplace.googleapis.com/archive\": \"true\". This must stay an array of objects: it was typed []string, which made every archived offer\'s payload fail to unmarshal and silently stop syncing (PE-12366).
+    */
+    'userLabels'?: Array<GcpMarketplaceUserLabel>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -262,6 +271,12 @@ export class GcpMarketplacePrivateOffer {
             "format": ""
         },
         {
+            "name": "proration",
+            "baseName": "proration",
+            "type": "GcpMarketplaceOfferProration",
+            "format": ""
+        },
+        {
             "name": "providerCancellationInternalNote",
             "baseName": "providerCancellationInternalNote",
             "type": "string",
@@ -330,7 +345,7 @@ export class GcpMarketplacePrivateOffer {
         {
             "name": "userLabels",
             "baseName": "userLabels",
-            "type": "Array<string>",
+            "type": "Array<GcpMarketplaceUserLabel>",
             "format": ""
         }    ];
 

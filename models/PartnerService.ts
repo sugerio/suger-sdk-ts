@@ -15,10 +15,12 @@ import { HttpFile } from '../http/http';
 export enum PartnerService {
     PartnerService_DEFAULT = 'DEFAULT',
     PartnerService_ACE = 'ACE',
-    PartnerService_ANTHROPIC = 'ANTHROPIC',
     PartnerService_BIGQUERY = 'BIGQUERY',
     PartnerService_BILLING = 'BILLING',
+    PartnerService_CALENDAR = 'CALENDAR',
     PartnerService_CHATBOT = 'CHATBOT',
+    PartnerService_CLAUDE = 'CLAUDE',
+    PartnerService_CODEX = 'CODEX',
     PartnerService_COSELL = 'COSELL',
     PartnerService_CRM = 'CRM',
     PartnerService_CPQ = 'CPQ',
@@ -26,10 +28,14 @@ export enum PartnerService {
     PartnerService_DRIVE = 'DRIVE',
     PartnerService_EMAIL = 'EMAIL',
     PartnerService_GEMINI = 'GEMINI',
+    PartnerService_LLM = 'LLM',
     PartnerService_MARKETPLACE = 'MARKETPLACE',
+    PartnerService_MCP = 'MCP',
     PartnerService_NETSUITE = 'NETSUITE',
     PartnerService_PAYMENT = 'PAYMENT',
     PartnerService_QUICKBOOKS = 'QUICKBOOKS',
     PartnerService_STORAGE = 'STORAGE',
+    PartnerService_S3 = 'S3',
+    PartnerService_SUPPORT = 'SUPPORT',
     PartnerService_TEAMS = 'TEAMS'
 }

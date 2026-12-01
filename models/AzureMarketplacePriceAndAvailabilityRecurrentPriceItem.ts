@@ -22,7 +22,7 @@ export class AzureMarketplacePriceAndAvailabilityRecurrentPriceItem {
     'billingFrequency'?: AzureMarketplaceTerm;
     'billingTerm'?: AzureMarketplaceTerm;
     /**
-    * contractDuration defines the duration of the contract, should always be “year” with value 1 or 2 or 3
+    * contractDuration defines the duration of the contract: month terms 1-120 (excluding multiples of 12 — use the year unit instead) or year terms 1-10. Custom (non-plan-derived) values require the early-access pricing schema 2026-07-01-preview1.
     */
     'contractDuration'?: AzureMarketplaceTerm;
     /**
@@ -30,8 +30,17 @@ export class AzureMarketplacePriceAndAvailabilityRecurrentPriceItem {
     */
     'flexibleSchedule'?: AzureMarketplacePriceFlexibleSchedule;
     'paymentOption'?: AzureMarketplaceTerm;
+    /**
+    * Using omitempty
+    */
     'pricePerPaymentInUsd'?: number;
     'prices'?: Array<AzureMarketplacePrice>;
+    /**
+    * renewalBehavior controls what the subscription renews into when its term ends (pricing schema 2026-07-01, SaaS only). Values: \"renewToPrivateOffer\" (renew on the private offer terms while it is active, then fall back to the selected public offer term), \"renewToPublicOffer\" (renew directly to the selected public offer term). The 2026-07-01-preview1 names renewToBaseAtEndOfPrivateOffer / renewToBaseAtEndOfSubscription are accepted on input and normalized to the GA values on write. Pair it with renewalContractDuration (the term the subscription renews into, which must be a term published on the base public plan) and renewalBillingFrequency (a billing frequency published with that term: month or year — flexible is not allowed for a renewal). All three travel together; payloads carrying them are stamped with the 2026-07-01 pricing schema.
+    */
+    'renewalBehavior'?: AzureMarketplacePriceAndAvailabilityRecurrentPriceItemRenewalBehaviorEnum;
+    'renewalBillingFrequency'?: AzureMarketplaceTerm;
+    'renewalContractDuration'?: AzureMarketplaceTerm;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -79,6 +88,24 @@ export class AzureMarketplacePriceAndAvailabilityRecurrentPriceItem {
             "baseName": "prices",
             "type": "Array<AzureMarketplacePrice>",
             "format": ""
+        },
+        {
+            "name": "renewalBehavior",
+            "baseName": "renewalBehavior",
+            "type": "AzureMarketplacePriceAndAvailabilityRecurrentPriceItemRenewalBehaviorEnum",
+            "format": ""
+        },
+        {
+            "name": "renewalBillingFrequency",
+            "baseName": "renewalBillingFrequency",
+            "type": "AzureMarketplaceTerm",
+            "format": ""
+        },
+        {
+            "name": "renewalContractDuration",
+            "baseName": "renewalContractDuration",
+            "type": "AzureMarketplaceTerm",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {
@@ -88,3 +115,9 @@ export class AzureMarketplacePriceAndAvailabilityRecurrentPriceItem {
     public constructor() {
     }
 }
+
+export enum AzureMarketplacePriceAndAvailabilityRecurrentPriceItemRenewalBehaviorEnum {
+    RenewToPrivateOffer = 'renewToPrivateOffer',
+    RenewToPublicOffer = 'renewToPublicOffer'
+}
+

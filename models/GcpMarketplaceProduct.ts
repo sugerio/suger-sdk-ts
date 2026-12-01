@@ -13,6 +13,8 @@
 import { GcpMarketplaceProductDerivedDiscoveryState } from '../models/GcpMarketplaceProductDerivedDiscoveryState';
 import { GcpMarketplaceProductListingSpec } from '../models/GcpMarketplaceProductListingSpec';
 import { GcpMarketplaceProductServiceConfig } from '../models/GcpMarketplaceProductServiceConfig';
+import { GcpMarketplaceProductValidationSummary } from '../models/GcpMarketplaceProductValidationSummary';
+import { GcpMarketplaceStandardOffer } from '../models/GcpMarketplaceStandardOffer';
 import { HttpFile } from '../http/http';
 
 export class GcpMarketplaceProduct {
@@ -37,9 +39,13 @@ export class GcpMarketplaceProduct {
     'service'?: string;
     'serviceConfig'?: GcpMarketplaceProductServiceConfig;
     /**
-    * TODO: add type
+    * StandardOffers holds the currently-effective standard offers for this service, refreshed by SyncServicesViaAPI. They are the base offer used when creating a private offer via the Commerce Producer SDK, so create can resolve the base offer without a live lookup.
     */
-    'validationSummary'?: any;
+    'standardOffers'?: Array<GcpMarketplaceStandardOffer>;
+    /**
+    * ValidationSummary is Google\'s own publish-readiness summary for the listing, mirrored verbatim from the Commerce Producer API response. Suger never computes or edits it.
+    */
+    'validationSummary'?: GcpMarketplaceProductValidationSummary;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -113,9 +119,15 @@ export class GcpMarketplaceProduct {
             "format": ""
         },
         {
+            "name": "standardOffers",
+            "baseName": "standardOffers",
+            "type": "Array<GcpMarketplaceStandardOffer>",
+            "format": ""
+        },
+        {
             "name": "validationSummary",
             "baseName": "validationSummary",
-            "type": "any",
+            "type": "GcpMarketplaceProductValidationSummary",
             "format": ""
         }    ];
 

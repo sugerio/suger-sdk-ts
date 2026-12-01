@@ -10,16 +10,35 @@
  * Do not edit the class manually.
  */
 
+import { CompanyContact } from '../models/CompanyContact';
+import { CosellPartnerContactMetrics } from '../models/CosellPartnerContactMetrics';
 import { Partner } from '../models/Partner';
 import { HttpFile } from '../http/http';
 
 export class IdentityConctactInfo {
     'companyLocation'?: string;
     'companyName'?: string;
+    /**
+    * CosellPartnerMetrics holds computed metrics for partner contacts (AWS PDMs, Azure PMs, GCP contacts). Only populated for contacts with tags containing \"partner\".
+    */
+    'cosellPartnerMetrics'?: CosellPartnerContactMetrics;
+    /**
+    * Enriched contact information from enrichment service
+    */
+    'enrichedContactInfo'?: CompanyContact;
     'lastModifiedBy'?: string;
     'partner'?: Partner;
     'phoneNumber'?: string;
     'role'?: string;
+    /**
+    * SalesforceAccountIDs and SalesforceOpportunityIDs are the Salesforce Accounts and Opportunities this contact was added to from that record\'s contact panel, which then lists them. Each CRM\'s records go under keys of their own.
+    */
+    'salesforceAccountIds'?: Array<string>;
+    'salesforceOpportunityIds'?: Array<string>;
+    /**
+    * Sources records how Suger learned of this contact (ContactSource* values). It is an append-only set: writers add a value only when absent through AddContactSource, a targeted jsonb_set on this key, and never replace or remove values. Unrelated to CosellPartnerMetrics.Source, which is a co-sell field.
+    */
+    'sources'?: Array<string>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -36,6 +55,18 @@ export class IdentityConctactInfo {
             "name": "companyName",
             "baseName": "companyName",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "cosellPartnerMetrics",
+            "baseName": "cosellPartnerMetrics",
+            "type": "CosellPartnerContactMetrics",
+            "format": ""
+        },
+        {
+            "name": "enrichedContactInfo",
+            "baseName": "enrichedContactInfo",
+            "type": "CompanyContact",
             "format": ""
         },
         {
@@ -60,6 +91,24 @@ export class IdentityConctactInfo {
             "name": "role",
             "baseName": "role",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "salesforceAccountIds",
+            "baseName": "salesforceAccountIds",
+            "type": "Array<string>",
+            "format": ""
+        },
+        {
+            "name": "salesforceOpportunityIds",
+            "baseName": "salesforceOpportunityIds",
+            "type": "Array<string>",
+            "format": ""
+        },
+        {
+            "name": "sources",
+            "baseName": "sources",
+            "type": "Array<string>",
             "format": ""
         }    ];
 

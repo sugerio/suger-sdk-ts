@@ -21,5 +21,6 @@ export enum AwsMarketplaceCppoOpportunityTermType {
     AwsMarketplaceCppoOpportunityTermType_ResaleUsageBasedPricingTerm = 'ResaleUsageBasedPricingTerm',
     AwsMarketplaceCppoOpportunityTermType_ResaleConfigurableUpfrontPricingTerm = 'ResaleConfigurableUpfrontPricingTerm',
     AwsMarketplaceCppoOpportunityTermType_ResaleFixedUpfrontPricingTerm = 'ResaleFixedUpfrontPricingTerm',
-    AwsMarketplaceCppoOpportunityTermType_ResalePaymentScheduleTerm = 'ResalePaymentScheduleTerm'
+    AwsMarketplaceCppoOpportunityTermType_ResalePaymentScheduleTerm = 'ResalePaymentScheduleTerm',
+    AwsMarketplaceCppoOpportunityTermType_ResaleNetPaymentTerm = 'ResaleNetPaymentTerm'
 }

@@ -15,6 +15,7 @@ import { HttpFile } from '../http/http';
 export enum UsageRecordGroupSource {
     UsageRecordGroupSourceUNKNOWN = '',
     UsageRecordGroupSourceAPI = 'API',
+    UsageRecordGroupSourceCHARGEBEE = 'CHARGEBEE',
     UsageRecordGroupSourceINTERNAL = 'INTERNAL',
     UsageRecordGroupSourceLAGO = 'LAGO',
     UsageRecordGroupSourceMETRONOME = 'METRONOME',

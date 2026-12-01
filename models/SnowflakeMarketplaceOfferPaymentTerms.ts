@@ -15,11 +15,19 @@ import { HttpFile } from '../http/http';
 
 export class SnowflakeMarketplaceOfferPaymentTerms {
     /**
+    * Allowed payment methods. Accepted values are CREDIT_CARD, INVOICE.
+    */
+    'allowedPaymentMethods'?: Array<string>;
+    /**
     * The installment schedule for the offer.
     */
     'installmentSchedule'?: SnowflakeMarketplacePlanInstallmentSchedule;
     /**
-    * The pricing plan payment types. Accepted values are INVOICE, CREDIT_CARD, INSTALLMENT.
+    * Net payment terms in days. Accepted values are 30, 60, 90. Omit for \"Due on receipt\".
+    */
+    'netPaymentTermsDays'?: number;
+    /**
+    * The payment type. Accepted values are FULL, UPFRONT, INSTALLMENT.
     */
     'paymentType'?: SnowflakeMarketplaceOfferPaymentTermsPaymentTypeEnum;
 
@@ -29,9 +37,21 @@ export class SnowflakeMarketplaceOfferPaymentTerms {
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
+            "name": "allowedPaymentMethods",
+            "baseName": "allowed_payment_methods",
+            "type": "Array<string>",
+            "format": ""
+        },
+        {
             "name": "installmentSchedule",
             "baseName": "installment_schedule",
             "type": "SnowflakeMarketplacePlanInstallmentSchedule",
+            "format": ""
+        },
+        {
+            "name": "netPaymentTermsDays",
+            "baseName": "net_payment_terms_days",
+            "type": "number",
             "format": ""
         },
         {
@@ -50,8 +70,8 @@ export class SnowflakeMarketplaceOfferPaymentTerms {
 }
 
 export enum SnowflakeMarketplaceOfferPaymentTermsPaymentTypeEnum {
-    Invoice = 'INVOICE',
-    CreditCard = 'CREDIT_CARD',
+    Full = 'FULL',
+    Upfront = 'UPFRONT',
     Installment = 'INSTALLMENT'
 }
 

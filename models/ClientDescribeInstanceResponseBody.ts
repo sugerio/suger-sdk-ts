@@ -15,24 +15,68 @@ import { ClientDescribeInstanceResponseBodyRelationalData } from '../models/Clie
 import { HttpFile } from '../http/http';
 
 export class ClientDescribeInstanceResponseBody {
+    'activeAddress'?: string;
+    /**
+    * example:  {\"frontEndUrl\":\"https://_****.aliyundoc.com\",\"password\":\"Sjtv***\",\"adminUrl\":\"https://_****.aliyundoc.com\",\"username\":\"aliyun***\"}
+    */
     'appJson'?: string;
     'autoRenewal'?: string;
+    /**
+    * example:  1570634021000
+    */
     'beganOn'?: number;
+    /**
+    * example:  {\"package_version\":\"yuncode000111\"}
+    */
     'componentJson'?: string;
+    /**
+    * example:  {}
+    */
     'constraints'?: string;
+    /**
+    * example:  1570634018000
+    */
     'createdOn'?: number;
+    /**
+    * example:  1602259200000
+    */
     'endOn'?: number;
     'extendJson'?: string;
+    /**
+    * example:  {\"password\":\"***\",\"ip\":\"118.31.***.41\",\"innerIp\":\"118.31.***.41\",\"region\":\"\",\"username\":\"***\",\"beianInfo\":\"\"}
+    */
     'hostJson'?: string;
+    /**
+    * example:  1551111111
+    */
     'instanceId'?: number;
+    /**
+    * example:  true
+    */
     'isTrial'?: boolean;
+    'licenseCode'?: string;
     'modules'?: ClientDescribeInstanceResponseBodyModules;
+    /**
+    * example:  204211111111111
+    */
     'orderId'?: number;
+    /**
+    * example:  cmgj00**11
+    */
     'productCode'?: string;
     'productName'?: string;
+    /**
+    * example:  cmgj00**11-prepay
+    */
     'productSkuCode'?: string;
+    /**
+    * example:  APP
+    */
     'productType'?: string;
     'relationalData'?: ClientDescribeInstanceResponseBodyRelationalData;
+    /**
+    * example:  OPENED
+    */
     'status'?: string;
     'supplierName'?: string;
 
@@ -41,6 +85,12 @@ export class ClientDescribeInstanceResponseBody {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "activeAddress",
+            "baseName": "ActiveAddress",
+            "type": "string",
+            "format": ""
+        },
         {
             "name": "appJson",
             "baseName": "AppJson",
@@ -105,6 +155,12 @@ export class ClientDescribeInstanceResponseBody {
             "name": "isTrial",
             "baseName": "IsTrial",
             "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "licenseCode",
+            "baseName": "LicenseCode",
+            "type": "string",
             "format": ""
         },
         {

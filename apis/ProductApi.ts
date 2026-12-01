@@ -8,8 +8,13 @@ import {canConsumeForm, isCodeInRange} from '../util';
 import {SecurityAuthentication} from '../auth/auth';
 
 
+import { CrudListBaseResponseOrmProduct } from '../models/CrudListBaseResponseOrmProduct';
 import { MeteringDimension } from '../models/MeteringDimension';
+import { OperationExecutionDetails } from '../models/OperationExecutionDetails';
 import { UpdateProductParams } from '../models/UpdateProductParams';
+import { UpdateProductPriceRequest } from '../models/UpdateProductPriceRequest';
+import { UpdateProductPriceResponse } from '../models/UpdateProductPriceResponse';
+import { UpdateProductTargetingRequest } from '../models/UpdateProductTargetingRequest';
 import { WorkloadMetaInfo } from '../models/WorkloadMetaInfo';
 import { WorkloadProduct } from '../models/WorkloadProduct';
 
@@ -19,7 +24,7 @@ import { WorkloadProduct } from '../models/WorkloadProduct';
 export class ProductApiRequestFactory extends BaseAPIRequestFactory {
 
     /**
-     * Create a new draft product or update the existing draft product. When updating draft product, the product.ID is required.
+     * Create a new draft product or update the existing draft product. When updating draft product, the product.ID is required. For Azure products, put all product data in info.azureProductResource. Do not send info.azureProduct (legacy format); a payload with only info.azureProduct is rejected with 400.
      * create or update draft product
      * @param orgId Organization ID
      * @param data the draft product to create
@@ -75,7 +80,7 @@ export class ProductApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * create a new product in the marketplace
+     * create a new product in the marketplace. For Azure products, put all product data in info.azureProductResource. Do not send info.azureProduct (legacy format); a payload with only info.azureProduct is rejected with 400.
      * create product
      * @param orgId Organization ID
      * @param data the product to create
@@ -181,8 +186,9 @@ export class ProductApiRequestFactory extends BaseAPIRequestFactory {
      * get product
      * @param orgId Organization ID
      * @param productId Product ID
+     * @param view Response format: \&#39;lite\&#39; or \&#39;full\&#39; (default: full). \&#39;lite\&#39; drops Info.Dimensions, which can be several MB for an aggregator-shaped product (e.g. a bundle with thousands of GCP metering dimensions). It also skips the optional AWS publish lookup. Full Limited AWS SaaS responses enrich info.pendingSubmission using a 1-minute cache and a 30-second lookup deadline; lookup failures omit this optional metadata.
      */
-    public async getProduct(orgId: string, productId: string, _options?: Configuration): Promise<RequestContext> {
+    public async getProduct(orgId: string, productId: string, view?: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
@@ -197,6 +203,7 @@ export class ProductApiRequestFactory extends BaseAPIRequestFactory {
         }
 
 
+
         // Path Params
         const localVarPath = '/org/{orgId}/product/{productId}'
             .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)))
@@ -205,6 +212,11 @@ export class ProductApiRequestFactory extends BaseAPIRequestFactory {
         // Make Request Context
         const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
         requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Query Params
+        if (view !== undefined) {
+            requestContext.setQueryParam("view", ObjectSerializer.serialize(view, "string", ""));
+        }
 
 
         let authMethod: SecurityAuthentication | undefined;
@@ -269,20 +281,34 @@ export class ProductApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * list all products under the given organization
+     * List products under the given organization. NOTE: limit defaults to 100 (max 1000) — always pass one, and a single call returns at most one page, never the whole catalogue. Use QueryProducts when you need to select fields, sort, or filter: this endpoint returns whole records in no particular order.
      * list products
      * @param orgId Organization ID
-     * @param partner filter by partner
+     * @param partner Filter by partner
      * @param limit List pagination size, default 100, max value is 1000
      * @param offset List pagination offset, default 0
+     * @param view Response format: \&#39;lite\&#39; or \&#39;full\&#39; (default: full). \&#39;lite\&#39; excludes info/metaInfo fields.
+     * @param forCreateOffer Enable product filtering for create offer purpose
+     * @param salesforceOpportunityId Salesforce Opportunity ID for product filtering (used with forCreateOffer&#x3D;true)
+     * @param salesforceQuoteId Salesforce Quote ID for product filtering (used with forCreateOffer&#x3D;true)
+     * @param hubspotDealId HubSpot Deal ID for product filtering (used with forCreateOffer&#x3D;true)
+     * @param dynamics365OpportunityId Microsoft Dynamics 365 Opportunity GUID for product filtering (used with forCreateOffer&#x3D;true)
+     * @param listProductFilterScript Admin only, with forCreateOffer&#x3D;true: preview this unsaved List Products Filter script; the saved one is not used for this request. Preview does not fall back: a script that matches nothing returns [] and a script that throws or sets a non-string-array productIds returns 400 with the JavaScript error. The URL-encoded script must fit the 16 KB request-line-plus-headers limit.
      */
-    public async listProducts(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'STRIPE', limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
+    public async listProducts(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'STRIPE', limit?: number, offset?: number, view?: string, forCreateOffer?: boolean, salesforceOpportunityId?: string, salesforceQuoteId?: string, hubspotDealId?: string, dynamics365OpportunityId?: string, listProductFilterScript?: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
         if (orgId === null || orgId === undefined) {
             throw new RequiredError("ProductApi", "listProducts", "orgId");
         }
+
+
+
+
+
+
+
 
 
 
@@ -311,6 +337,41 @@ export class ProductApiRequestFactory extends BaseAPIRequestFactory {
             requestContext.setQueryParam("offset", ObjectSerializer.serialize(offset, "number", ""));
         }
 
+        // Query Params
+        if (view !== undefined) {
+            requestContext.setQueryParam("view", ObjectSerializer.serialize(view, "string", ""));
+        }
+
+        // Query Params
+        if (forCreateOffer !== undefined) {
+            requestContext.setQueryParam("forCreateOffer", ObjectSerializer.serialize(forCreateOffer, "boolean", ""));
+        }
+
+        // Query Params
+        if (salesforceOpportunityId !== undefined) {
+            requestContext.setQueryParam("salesforceOpportunityId", ObjectSerializer.serialize(salesforceOpportunityId, "string", ""));
+        }
+
+        // Query Params
+        if (salesforceQuoteId !== undefined) {
+            requestContext.setQueryParam("salesforceQuoteId", ObjectSerializer.serialize(salesforceQuoteId, "string", ""));
+        }
+
+        // Query Params
+        if (hubspotDealId !== undefined) {
+            requestContext.setQueryParam("hubspotDealId", ObjectSerializer.serialize(hubspotDealId, "string", ""));
+        }
+
+        // Query Params
+        if (dynamics365OpportunityId !== undefined) {
+            requestContext.setQueryParam("dynamics365OpportunityId", ObjectSerializer.serialize(dynamics365OpportunityId, "string", ""));
+        }
+
+        // Query Params
+        if (listProductFilterScript !== undefined) {
+            requestContext.setQueryParam("listProductFilterScript", ObjectSerializer.serialize(listProductFilterScript, "string", ""));
+        }
+
 
         let authMethod: SecurityAuthentication | undefined;
         // Apply auth methods
@@ -328,7 +389,7 @@ export class ProductApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * list all products under the given organization and cloud partner
+     * List all products under the given organization and cloud partner. Returns every matching product with every field and takes NO pagination. Use QueryProducts with q=(= partner \"AZURE\") and page_size — the partner filter is the only thing this endpoint adds, and q expresses it with a limit.
      * list products by partner
      * @param orgId Organization ID
      * @param partner Cloud Partner
@@ -421,6 +482,114 @@ export class ProductApiRequestFactory extends BaseAPIRequestFactory {
             contentType
         );
         requestContext.setBody(serializedBody);
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["APIKeyAuth"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Query products with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+     * query products
+     * @param orgId Organization ID
+     * @param pageSize Number of items per page (default 100, max 200)
+     * @param pageNumber Page number (default 1)
+     * @param fields Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported. Ignored when forCreateOffer&#x3D;true.
+     * @param q LISP-style filter expression (e.g., \&#39;(&#x3D; partner \\
+     * @param s Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format
+     * @param forCreateOffer When true, runs the per-org JS filter (FilterProductsForCreateOffer) on the page. fields&#x3D; is ignored at the DB-SELECT level so the JS sandbox sees complete records.
+     * @param salesforceOpportunityId Forwarded to the JS sandbox as $salesforceOpportunityId. Only used when forCreateOffer&#x3D;true.
+     * @param salesforceQuoteId Forwarded to the JS sandbox as $salesforceQuoteId. Only used when forCreateOffer&#x3D;true.
+     * @param hubspotDealId Forwarded to the JS sandbox as $hubspotDealId. Only used when forCreateOffer&#x3D;true.
+     * @param dynamics365OpportunityId Forwarded to the JS sandbox as $dynamics365OpportunityId (Dataverse opportunity GUID). Only used when forCreateOffer&#x3D;true.
+     */
+    public async queryProducts(orgId: string, pageSize?: number, pageNumber?: number, fields?: string, q?: string, s?: string, forCreateOffer?: boolean, salesforceOpportunityId?: string, salesforceQuoteId?: string, hubspotDealId?: string, dynamics365OpportunityId?: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'orgId' is not null or undefined
+        if (orgId === null || orgId === undefined) {
+            throw new RequiredError("ProductApi", "queryProducts", "orgId");
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+        // Path Params
+        const localVarPath = '/org/{orgId}/product/query'
+            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Query Params
+        if (pageSize !== undefined) {
+            requestContext.setQueryParam("page_size", ObjectSerializer.serialize(pageSize, "number", ""));
+        }
+
+        // Query Params
+        if (pageNumber !== undefined) {
+            requestContext.setQueryParam("page_number", ObjectSerializer.serialize(pageNumber, "number", ""));
+        }
+
+        // Query Params
+        if (fields !== undefined) {
+            requestContext.setQueryParam("fields", ObjectSerializer.serialize(fields, "string", ""));
+        }
+
+        // Query Params
+        if (q !== undefined) {
+            requestContext.setQueryParam("q", ObjectSerializer.serialize(q, "string", ""));
+        }
+
+        // Query Params
+        if (s !== undefined) {
+            requestContext.setQueryParam("s", ObjectSerializer.serialize(s, "string", ""));
+        }
+
+        // Query Params
+        if (forCreateOffer !== undefined) {
+            requestContext.setQueryParam("forCreateOffer", ObjectSerializer.serialize(forCreateOffer, "boolean", ""));
+        }
+
+        // Query Params
+        if (salesforceOpportunityId !== undefined) {
+            requestContext.setQueryParam("salesforceOpportunityId", ObjectSerializer.serialize(salesforceOpportunityId, "string", ""));
+        }
+
+        // Query Params
+        if (salesforceQuoteId !== undefined) {
+            requestContext.setQueryParam("salesforceQuoteId", ObjectSerializer.serialize(salesforceQuoteId, "string", ""));
+        }
+
+        // Query Params
+        if (hubspotDealId !== undefined) {
+            requestContext.setQueryParam("hubspotDealId", ObjectSerializer.serialize(hubspotDealId, "string", ""));
+        }
+
+        // Query Params
+        if (dynamics365OpportunityId !== undefined) {
+            requestContext.setQueryParam("dynamics365OpportunityId", ObjectSerializer.serialize(dynamics365OpportunityId, "string", ""));
+        }
+
 
         let authMethod: SecurityAuthentication | undefined;
         // Apply auth methods
@@ -610,6 +779,198 @@ export class ProductApiRequestFactory extends BaseAPIRequestFactory {
         requestContext.setHeaderParam("Content-Type", contentType);
         const serializedBody = ObjectSerializer.stringify(
             ObjectSerializer.serialize(data, "WorkloadMetaInfo", ""),
+            contentType
+        );
+        requestContext.setBody(serializedBody);
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["APIKeyAuth"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Update AWS or Azure product pricing with one partner-agnostic request (plans[] with commits + dimensions). Azure auto-goes-live. Set skipProductUpdate (without plans) to leave the list price unchanged and instead re-apply each AWS private offer\'s stored discount to the current list price of the product\'s usage dimensions; offers priced with committed or upfront terms are not re-priced.
+     * Update product pricing (unified format)
+     * @param orgId Organization ID
+     * @param productId Product ID
+     * @param data the unified pricing changes
+     */
+    public async updateProductPrice(orgId: string, productId: string, data: UpdateProductPriceRequest, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'orgId' is not null or undefined
+        if (orgId === null || orgId === undefined) {
+            throw new RequiredError("ProductApi", "updateProductPrice", "orgId");
+        }
+
+
+        // verify required parameter 'productId' is not null or undefined
+        if (productId === null || productId === undefined) {
+            throw new RequiredError("ProductApi", "updateProductPrice", "productId");
+        }
+
+
+        // verify required parameter 'data' is not null or undefined
+        if (data === null || data === undefined) {
+            throw new RequiredError("ProductApi", "updateProductPrice", "data");
+        }
+
+
+        // Path Params
+        const localVarPath = '/org/{orgId}/product/{productId}/price'
+            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)))
+            .replace('{' + 'productId' + '}', encodeURIComponent(String(productId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.PATCH);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+
+        // Body Params
+        const contentType = ObjectSerializer.getPreferredMediaType([
+            "application/json"
+        ]);
+        requestContext.setHeaderParam("Content-Type", contentType);
+        const serializedBody = ObjectSerializer.stringify(
+            ObjectSerializer.serialize(data, "UpdateProductPriceRequest", ""),
+            contentType
+        );
+        requestContext.setBody(serializedBody);
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["APIKeyAuth"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * update product pricing/terms info.
+     * update product pricing
+     * @param orgId Organization ID
+     * @param productId Product ID
+     * @param data the product with updated pricing
+     */
+    public async updateProductPricing(orgId: string, productId: string, data: WorkloadProduct, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'orgId' is not null or undefined
+        if (orgId === null || orgId === undefined) {
+            throw new RequiredError("ProductApi", "updateProductPricing", "orgId");
+        }
+
+
+        // verify required parameter 'productId' is not null or undefined
+        if (productId === null || productId === undefined) {
+            throw new RequiredError("ProductApi", "updateProductPricing", "productId");
+        }
+
+
+        // verify required parameter 'data' is not null or undefined
+        if (data === null || data === undefined) {
+            throw new RequiredError("ProductApi", "updateProductPricing", "data");
+        }
+
+
+        // Path Params
+        const localVarPath = '/org/{orgId}/product/{productId}/pricing'
+            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)))
+            .replace('{' + 'productId' + '}', encodeURIComponent(String(productId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.PATCH);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+
+        // Body Params
+        const contentType = ObjectSerializer.getPreferredMediaType([
+            "application/json"
+        ]);
+        requestContext.setHeaderParam("Content-Type", contentType);
+        const serializedBody = ObjectSerializer.stringify(
+            ObjectSerializer.serialize(data, "WorkloadProduct", ""),
+            contentType
+        );
+        requestContext.setBody(serializedBody);
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["APIKeyAuth"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Replace the buyer AWS accounts allowlisted to view and subscribe to a Limited-visibility AWS SaaS listing. buyerAwsAccountIds is required and is the complete allowlist: accounts not in it are removed, and an explicit empty array clears every account the seller added. Supported for AWS SaaS listings only, and only while the listing is still Limited. AWS keeps no allowlist for professional services listings, and AMI, container and machine-learning listings are not supported yet. The change is applied asynchronously; the product is marked PENDING_UPDATE and the workflow writes the terminal status.
+     * update product allowlist
+     * @param orgId Organization ID
+     * @param productId Product ID
+     * @param data the complete buyer allowlist
+     */
+    public async updateProductTargeting(orgId: string, productId: string, data: UpdateProductTargetingRequest, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'orgId' is not null or undefined
+        if (orgId === null || orgId === undefined) {
+            throw new RequiredError("ProductApi", "updateProductTargeting", "orgId");
+        }
+
+
+        // verify required parameter 'productId' is not null or undefined
+        if (productId === null || productId === undefined) {
+            throw new RequiredError("ProductApi", "updateProductTargeting", "productId");
+        }
+
+
+        // verify required parameter 'data' is not null or undefined
+        if (data === null || data === undefined) {
+            throw new RequiredError("ProductApi", "updateProductTargeting", "data");
+        }
+
+
+        // Path Params
+        const localVarPath = '/org/{orgId}/product/{productId}/targeting'
+            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)))
+            .replace('{' + 'productId' + '}', encodeURIComponent(String(productId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.PATCH);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+
+        // Body Params
+        const contentType = ObjectSerializer.getPreferredMediaType([
+            "application/json"
+        ]);
+        requestContext.setHeaderParam("Content-Type", contentType);
+        const serializedBody = ObjectSerializer.stringify(
+            ObjectSerializer.serialize(data, "UpdateProductTargetingRequest", ""),
             contentType
         );
         requestContext.setBody(serializedBody);
@@ -890,7 +1251,21 @@ export class ProductApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "string", ""
             ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
+            throw new ApiException<string>(response.httpStatusCode, "Bad request error, or the JavaScript error of a listProductFilterScript preview", body, response.headers);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "listProductFilterScript requires the org ADMIN role", body, response.headers);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Too many concurrent listProductFilterScript previews", body, response.headers);
         }
         if (isCodeInRange("500", response.httpStatusCode)) {
             const body: string = ObjectSerializer.deserialize(
@@ -898,6 +1273,13 @@ export class ProductApiResponseProcessor {
                 "string", ""
             ) as string;
             throw new ApiException<string>(response.httpStatusCode, "Internal server error", body, response.headers);
+        }
+        if (isCodeInRange("503", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "The script engine is saturated; retry the listProductFilterScript preview", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -999,6 +1381,49 @@ export class ProductApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "WorkloadProduct", ""
             ) as WorkloadProduct;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to queryProducts
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async queryProductsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<CrudListBaseResponseOrmProduct >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: CrudListBaseResponseOrmProduct = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "CrudListBaseResponseOrmProduct", ""
+            ) as CrudListBaseResponseOrmProduct;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
+        }
+        if (isCodeInRange("500", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Internal server error", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: CrudListBaseResponseOrmProduct = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "CrudListBaseResponseOrmProduct", ""
+            ) as CrudListBaseResponseOrmProduct;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 
@@ -1117,6 +1542,149 @@ export class ProductApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "WorkloadMetaInfo", ""
             ) as WorkloadMetaInfo;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to updateProductPrice
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async updateProductPriceWithHttpInfo(response: ResponseContext): Promise<HttpInfo<UpdateProductPriceResponse >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: UpdateProductPriceResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "UpdateProductPriceResponse", ""
+            ) as UpdateProductPriceResponse;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
+        }
+        if (isCodeInRange("409", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Conflict: a change to this product is still being processed by the marketplace", body, response.headers);
+        }
+        if (isCodeInRange("500", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Internal server error", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: UpdateProductPriceResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "UpdateProductPriceResponse", ""
+            ) as UpdateProductPriceResponse;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to updateProductPricing
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async updateProductPricingWithHttpInfo(response: ResponseContext): Promise<HttpInfo<WorkloadProduct >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: WorkloadProduct = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "WorkloadProduct", ""
+            ) as WorkloadProduct;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
+        }
+        if (isCodeInRange("500", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Internal server error", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: WorkloadProduct = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "WorkloadProduct", ""
+            ) as WorkloadProduct;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to updateProductTargeting
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async updateProductTargetingWithHttpInfo(response: ResponseContext): Promise<HttpInfo<OperationExecutionDetails >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: OperationExecutionDetails = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "OperationExecutionDetails", ""
+            ) as OperationExecutionDetails;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
+        }
+        if (isCodeInRange("409", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "An update to this product is already in progress", body, response.headers);
+        }
+        if (isCodeInRange("500", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Internal server error", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: OperationExecutionDetails = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "OperationExecutionDetails", ""
+            ) as OperationExecutionDetails;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 

@@ -16,6 +16,7 @@ import { AwsProductPromotionalResources } from '../models/AwsProductPromotionalR
 import { AwsProductRepository } from '../models/AwsProductRepository';
 import { AwsProductSignatureVerificationKey } from '../models/AwsProductSignatureVerificationKey';
 import { AwsProductSupportInformation } from '../models/AwsProductSupportInformation';
+import { AwsProductTargeting } from '../models/AwsProductTargeting';
 import { AwsProductVersion } from '../models/AwsProductVersion';
 import { HttpFile } from '../http/http';
 
@@ -26,11 +27,19 @@ export class AwsProduct {
     'repositories'?: Array<AwsProductRepository>;
     'signatureVerificationKeys'?: Array<AwsProductSignatureVerificationKey>;
     'supportInformation'?: AwsProductSupportInformation;
+    /**
+    * Targeting is the allowlist of a Limited-visibility product: the buyer AWS accounts that can view and subscribe to it before it goes Public. Read from DescribeEntity; written with UpdateTargeting.
+    */
+    'targeting'?: AwsProductTargeting;
     'versions'?: Array<AwsProductVersion>;
     /**
     * The product Id in AWS Marketplace Data Feed Service.
     */
     'dataFeedProductId'?: string;
+    /**
+    * The listing ID in AWS Marketplace.
+    */
+    'listingId'?: string;
     /**
     * AWS Product ID
     */
@@ -78,6 +87,12 @@ export class AwsProduct {
             "format": ""
         },
         {
+            "name": "targeting",
+            "baseName": "Targeting",
+            "type": "AwsProductTargeting",
+            "format": ""
+        },
+        {
             "name": "versions",
             "baseName": "Versions",
             "type": "Array<AwsProductVersion>",
@@ -86,6 +101,12 @@ export class AwsProduct {
         {
             "name": "dataFeedProductId",
             "baseName": "dataFeedProductId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "listingId",
+            "baseName": "listingId",
             "type": "string",
             "format": ""
         },

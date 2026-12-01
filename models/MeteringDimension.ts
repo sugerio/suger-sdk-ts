@@ -12,6 +12,7 @@
 
 import { AzureIncludedBaseQuantity } from '../models/AzureIncludedBaseQuantity';
 import { GcpPriceTier } from '../models/GcpPriceTier';
+import { RegionalRate } from '../models/RegionalRate';
 import { UsageCount } from '../models/UsageCount';
 import { ValueType } from '../models/ValueType';
 import { HttpFile } from '../http/http';
@@ -47,6 +48,10 @@ export class MeteringDimension {
     * The unit price of this usage metering dimension.
     */
     'rate'?: number;
+    /**
+    * Per-region overrides of Rate. AWS Marketplace prices a dimension at Rate in every region unless a region is listed here, in which case that region is charged the override instead. Empty when the dimension has no regional overrides (one flat price everywhere). Applicable to AWS Marketplace.
+    */
+    'regionalRates'?: Array<RegionalRate>;
     /**
     * The SKU ID of the metering dimension. Applicable to GCP Marketplace only.
     */
@@ -118,6 +123,12 @@ export class MeteringDimension {
             "name": "rate",
             "baseName": "rate",
             "type": "number",
+            "format": ""
+        },
+        {
+            "name": "regionalRates",
+            "baseName": "regionalRates",
+            "type": "Array<RegionalRate>",
             "format": ""
         },
         {

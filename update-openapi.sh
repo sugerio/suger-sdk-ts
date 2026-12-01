@@ -1,67 +1,69 @@
 #!/bin/bash
 
-# Script to regenerate OpenAPI specification from [marketplace-service] and update TypeScript SDK
-# This script automates the process of:
-# 1. Copy OpenAPI spec from [marketplace-service]
-# 2. Converting Swagger 2.0 to OpenAPI 3.0 format
+# Regenerate api/openapi.yaml from [marketplace-service].
+#
+# marketplace-service no longer commits a Swagger 2.0 spec (it publishes OAS 3.1),
+# so this script builds one from its source with swag:
+# 1. swag init (Swagger 2.0, public-tagged operations only) into a temp dir
+# 2. Drop the "public" tag from each operation, so the generator does not emit a
+#    PublicApi class that duplicates every other API class
+# 3. Convert Swagger 2.0 to OpenAPI 3.0 with openapi-generator
+#
+# Swagger 2.0 is deliberate: body parameters keep their names (e.g. `data`) through
+# x-codegen-request-body-name, so existing callers keep working.
+#
+# Needs: go, swag v2 (go install github.com/swaggo/swag/v2/cmd/swag@v2.0.0-rc5),
+# python3, and docker (or OPENAPI_GENERATOR set to a local openapi-generator).
 
-set -e  # Exit on any error
+set -euo pipefail
 
-# Configuration
-GO_SERVER_PATH="../marketplace-service"
-TS_SDK_PATH="../suger-sdk-ts"
-SWAGGER_SOURCE="$GO_SERVER_PATH/service/marketplace_service/api/files/swagger.yaml"
+GO_SERVER_PATH="${GO_SERVER_PATH:-../marketplace-service}"
+TS_SDK_PATH="$(cd "$(dirname "$0")" && pwd)"
 OPENAPI_TARGET="$TS_SDK_PATH/api/openapi.yaml"
+SWAG="${SWAG:-$(go env GOPATH)/bin/swag}"
+OPENAPI_GENERATOR_IMAGE="${OPENAPI_GENERATOR_IMAGE:-openapitools/openapi-generator-cli:v7.20.0}"
 
-echo "🚀 Starting OpenAPI specification update process..."
+WORK_DIR="$(mktemp -d)"
+trap 'rm -rf "$WORK_DIR"' EXIT
 
-# Step 1: Check if openapi-generator is available for conversion
-if ! command -v openapi-generator &> /dev/null; then
-    echo "❌ Error: 'openapi-generator' command not found."
-    echo "Install it with: npm install @openapitools/openapi-generator-cli -g"
-    echo "Or: brew install openapi-generator"
+if [ ! -d "$GO_SERVER_PATH/services/marketplace" ]; then
+    echo "Error: marketplace-service not found at $GO_SERVER_PATH (set GO_SERVER_PATH)"
     exit 1
 fi
 
-# Step 2: Check if the Swagger file exists
-if [ ! -f "$SWAGGER_SOURCE" ]; then
-    echo "❌ Error: Swagger specification was not generated at $SWAGGER_SOURCE"
-    exit 1
+echo "Generating Swagger 2.0 spec (public operations) with swag..."
+(
+    cd "$GO_SERVER_PATH/services/marketplace"
+    GOFLAGS=-mod=readonly "$SWAG" init \
+        -g cmd/marketplace-service/main.go \
+        --parseDependency --parseInternal --parseDepth 10 \
+        --tags public \
+        -o "$WORK_DIR/swag" \
+        --outputTypes json
+)
+
+echo "Dropping the 'public' tag from operations..."
+python3 - "$WORK_DIR/swag/swagger.json" "$WORK_DIR/swagger-sdk.json" <<'EOF'
+import json, sys
+
+spec = json.load(open(sys.argv[1]))
+for path in spec["paths"].values():
+    for op in path.values():
+        if isinstance(op, dict) and "tags" in op:
+            op["tags"] = [t for t in op["tags"] if t != "public"] or op["tags"]
+json.dump(spec, open(sys.argv[2], "w"), indent=2)
+EOF
+
+echo "Converting Swagger 2.0 to OpenAPI 3.0..."
+if [ -n "${OPENAPI_GENERATOR:-}" ]; then
+    "$OPENAPI_GENERATOR" generate -i "$WORK_DIR/swagger-sdk.json" -g openapi-yaml \
+        -o "$WORK_DIR/conversion" --skip-validate-spec
+else
+    docker run --rm --user "$(id -u):$(id -g)" -v "$WORK_DIR:/work" -w /work \
+        "$OPENAPI_GENERATOR_IMAGE" generate -i swagger-sdk.json -g openapi-yaml \
+        -o /work/conversion --skip-validate-spec
 fi
 
-# Step 3: Convert Swagger 2.0 to OpenAPI 3.0
-echo "🔄 Converting Swagger 2.0 to OpenAPI 3.0 format..."
-openapi-generator generate \
-  -i "$SWAGGER_SOURCE" \
-  -g openapi-yaml \
-  -o "/tmp/openapi-conversion" \
-  --skip-validate-spec
-
-# The converted file will be in the output directory
-CONVERTED_FILE="/tmp/openapi-conversion/openapi/openapi.yaml"
-if [ ! -f "$CONVERTED_FILE" ]; then
-    echo "❌ Error: OpenAPI 3.0 conversion failed"
-    exit 1
-fi
-
-echo "✅ Successfully converted to OpenAPI 3.0 format"
-
-# Step 4: Copy the converted OpenAPI spec to TypeScript SDK project
-echo "📋 Copying converted OpenAPI specification to TypeScript SDK project..."
-cp "$CONVERTED_FILE" "$OPENAPI_TARGET"
-
-echo "✅ OpenAPI 3.0 specification copied to $OPENAPI_TARGET"
-
-# Step 5: Cleanup
-echo "🧹 Cleaning up temporary files..."
-rm -rf "/tmp/openapi-conversion"
-
-echo ""
-echo "🎉 OpenAPI specification update completed!"
-echo ""
-echo "📋 Summary of changes:"
-echo "  - Converted Swagger 2.0 to OpenAPI 3.0 format"
-echo "  - Updated: $OPENAPI_TARGET"
-echo ""
-echo "📝 Next steps:"
-echo "  Regenerated TypeScript SDK code"
+cp "$WORK_DIR/conversion/openapi/openapi.yaml" "$OPENAPI_TARGET"
+echo "Updated $OPENAPI_TARGET"
+echo "Next: ./regenerate.sh --version <version>"

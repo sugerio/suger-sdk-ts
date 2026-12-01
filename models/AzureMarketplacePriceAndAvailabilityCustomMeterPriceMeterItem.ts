@@ -10,8 +10,8 @@
  * Do not edit the class manually.
  */
 
+import { AzureMarketplacePrice } from '../models/AzureMarketplacePrice';
 import { AzureMarketplacePriceAndAvailabilityCustomMeterPriceIncludedQuantityItem } from '../models/AzureMarketplacePriceAndAvailabilityCustomMeterPriceIncludedQuantityItem';
-import { AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItemPriceItem } from '../models/AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItemPriceItem';
 import { AzureMarketplaceTerm } from '../models/AzureMarketplaceTerm';
 import { HttpFile } from '../http/http';
 
@@ -20,7 +20,7 @@ export class AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItem {
     'includedQuantities'?: Array<AzureMarketplacePriceAndAvailabilityCustomMeterPriceIncludedQuantityItem>;
     'paymentOption'?: AzureMarketplaceTerm;
     'pricePerPaymentInUsd'?: number;
-    'prices'?: Array<AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItemPriceItem>;
+    'prices'?: Array<AzureMarketplacePrice>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -54,7 +54,7 @@ export class AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItem {
         {
             "name": "prices",
             "baseName": "prices",
-            "type": "Array<AzureMarketplacePriceAndAvailabilityCustomMeterPriceMeterItemPriceItem>",
+            "type": "Array<AzureMarketplacePrice>",
             "format": ""
         }    ];
 

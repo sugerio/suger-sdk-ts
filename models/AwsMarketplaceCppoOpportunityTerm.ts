@@ -27,7 +27,11 @@ export class AwsMarketplaceCppoOpportunityTerm {
     'duration'?: string;
     'grants'?: Array<AwsMarketplaceCppoOpportunityUpfrontPriceGrant>;
     'id'?: string;
-    'maximumAgreementStartDate'?: string;
+    'maximumAgreementStartDate'?: Date;
+    /**
+    * For ResaleNetPaymentTerm
+    */
+    'paymentDuePeriod'?: string;
     'positiveTargeting'?: AwsMarketplaceCppoOpportunityPositiveTargeting;
     /**
     * For ResaleFixedUpfrontPricingTerm
@@ -78,6 +82,12 @@ export class AwsMarketplaceCppoOpportunityTerm {
         {
             "name": "maximumAgreementStartDate",
             "baseName": "MaximumAgreementStartDate",
+            "type": "Date",
+            "format": "date-time"
+        },
+        {
+            "name": "paymentDuePeriod",
+            "baseName": "PaymentDuePeriod",
             "type": "string",
             "format": ""
         },

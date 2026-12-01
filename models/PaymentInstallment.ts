@@ -10,6 +10,9 @@
  * Do not edit the class manually.
  */
 
+import { GcpOfferSkuDiscount } from '../models/GcpOfferSkuDiscount';
+import { GcpPreviousCreditBalancePolicy } from '../models/GcpPreviousCreditBalancePolicy';
+import { OfferDiscountGroupApplication } from '../models/OfferDiscountGroupApplication';
 import { HttpFile } from '../http/http';
 
 export class PaymentInstallment {
@@ -30,13 +33,29 @@ export class PaymentInstallment {
     */
     'credit'?: number;
     /**
-    * The discount percentage off the original price. For GCP Marketplace, it can be discount off the commitment amount or discount off the usage price. The value is between 0 to 100. For example, 20 means 20% off. Default as zero if there is no discount.
+    * DiscountGroupApplications is the per-installment tag-based discount configuration (front-end-computed, backend store-only). It mirrors OfferInfo.DiscountGroupApplications but is scoped to this installment so GCP PREPAY offers can carry different metric discounts per installment under the dimension-tag (\"ON\") mode. It is an audit / re-render / re-resolve input — NOT the price source of truth (the submitted price is SkuDiscounts + DiscountPercentage).  Unlike the offer-level OfferInfo.DiscountGroupApplications (retained across marketplace sync), this per-installment field is BEST-EFFORT: preserved on Suger-side info writes (draft save / edit), but the GCP marketplace-sync path rebuilds PaymentInstallments from GCP-derived fields and may drop it. After such a sync the panel re-hydrates flat from SkuDiscounts, so the price is always correct and only the group-structure fidelity degrades. Do not assume durability through GCP sync.
+    */
+    'discountGroupApplications'?: Array<OfferDiscountGroupApplication>;
+    /**
+    * The discount percentage off the original price. For GCP Marketplace, it can be discount off the commitment amount or discount off the usage price. The value is between 0 to 100. For example, 20 means 20% off. Absent if it was never set; a saved 0 is returned as 0.
     */
     'discountPercentage'?: number;
+    /**
+    * For AWS agreement-based offers, invoice on acceptance instead of on a fixed date. The charge date is resolved to UTC today when the draft is submitted.
+    */
+    'invoiceOnAcceptance'?: boolean;
     /**
     * The original amount before discount if there is a discount off the original price. nil if there is no discount.
     */
     'originalAmount'?: number;
+    /**
+    * PreviousCreditBalancePolicy decides whether the unused commitment balance and free credit carried from the PRIOR installment survive into this one. GCP exposes it as a property of the commitment, so it only applies to a committed-use (CUD) usage plan on Custom payment recurrence; it is meaningless on the first installment, which has no prior balance.  The empty zero value is equivalent to GcpPreviousCreditBalancePolicy_UNSPECIFIED — every offer predating this field carries it, and both mean the balance rolls over.
+    */
+    'previousCreditBalancePolicy'?: GcpPreviousCreditBalancePolicy;
+    /**
+    * SkuDiscounts contains per-metric discount percentages for GCP marketplace offers (PREPAY). Each entry specifies a discount for a specific usage metric identified by its metricId (from the plan\'s priceInfo.usageFees). When specified, these per-SKU discounts are applied instead of the general DiscountPercentage for the corresponding metrics. The general DiscountPercentage still applies to metrics not listed in SkuDiscounts.
+    */
+    'skuDiscounts'?: Array<GcpOfferSkuDiscount>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -68,15 +87,39 @@ export class PaymentInstallment {
             "format": ""
         },
         {
+            "name": "discountGroupApplications",
+            "baseName": "discountGroupApplications",
+            "type": "Array<OfferDiscountGroupApplication>",
+            "format": ""
+        },
+        {
             "name": "discountPercentage",
             "baseName": "discountPercentage",
             "type": "number",
             "format": ""
         },
         {
+            "name": "invoiceOnAcceptance",
+            "baseName": "invoiceOnAcceptance",
+            "type": "boolean",
+            "format": ""
+        },
+        {
             "name": "originalAmount",
             "baseName": "originalAmount",
             "type": "number",
+            "format": ""
+        },
+        {
+            "name": "previousCreditBalancePolicy",
+            "baseName": "previousCreditBalancePolicy",
+            "type": "GcpPreviousCreditBalancePolicy",
+            "format": ""
+        },
+        {
+            "name": "skuDiscounts",
+            "baseName": "skuDiscounts",
+            "type": "Array<GcpOfferSkuDiscount>",
             "format": ""
         }    ];
 
@@ -87,3 +130,5 @@ export class PaymentInstallment {
     public constructor() {
     }
 }
+
+

@@ -14,5 +14,6 @@ import { HttpFile } from '../http/http';
 
 export enum GcpPeriodDurationUnit {
     GcpPeriodDurationUnit_MONTHLY_PERIOD = 'MONTHLY_PERIOD',
+    GcpPeriodDurationUnit_QUARTERLY_PERIOD = 'QUARTERLY_PERIOD',
     GcpPeriodDurationUnit_YEARLY_PERIOD = 'YEARLY_PERIOD'
 }

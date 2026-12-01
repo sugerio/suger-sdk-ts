@@ -15,5 +15,8 @@ import { HttpFile } from '../http/http';
 export enum AzureMarketplacePrivateOfferSubState {
     AzureMarketplacePrivateOfferSubState_pendingAcceptance = 'pendingAcceptance',
     AzureMarketplacePrivateOfferSubState_accepted = 'accepted',
-    AzureMarketplacePrivateOfferSubState_pendingPartnerAction = 'pendingPartnerAction'
+    AzureMarketplacePrivateOfferSubState_pendingPartnerAction = 'pendingPartnerAction',
+    AzureMarketplacePrivateOfferSubState_pendingPurchase = 'pendingPurchase',
+    AzureMarketplacePrivateOfferSubState_purchased = 'purchased',
+    AzureMarketplacePrivateOfferSubState_purchaseIncomplete = 'purchaseIncomplete'
 }

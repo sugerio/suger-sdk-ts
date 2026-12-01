@@ -16,11 +16,184 @@ import { MeteringUsageRecordGroup } from '../models/MeteringUsageRecordGroup';
 import { NewUsageRecordGroup } from '../models/NewUsageRecordGroup';
 import { UpdateBillableMetricParams } from '../models/UpdateBillableMetricParams';
 import { UsageMeteringConfigInfo } from '../models/UsageMeteringConfigInfo';
+import { UsageRecordAggregated } from '../models/UsageRecordAggregated';
 
 /**
  * no description
  */
 export class MeteringApiRequestFactory extends BaseAPIRequestFactory {
+
+    /**
+     * Aggregate usageRecordGroups by date and dimension key.
+     * aggregate usageRecordGroups
+     * @param orgId Organization ID
+     * @param partner Cloud Partner
+     * @param granularity Granularity
+     * @param startDate Start date (UTC) in YYYY-MM-DD format
+     * @param endDate End date (UTC) in YYYY-MM-DD format
+     */
+    public async aggregateUsageRecordGroups(orgId: string, partner: 'AWS' | 'AZURE' | 'GCP' | 'ALIBABA' | 'STRIPE' | 'AWS_CHINA' | 'ORACLE', granularity: 'day' | 'month', startDate: string, endDate: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'orgId' is not null or undefined
+        if (orgId === null || orgId === undefined) {
+            throw new RequiredError("MeteringApi", "aggregateUsageRecordGroups", "orgId");
+        }
+
+
+        // verify required parameter 'partner' is not null or undefined
+        if (partner === null || partner === undefined) {
+            throw new RequiredError("MeteringApi", "aggregateUsageRecordGroups", "partner");
+        }
+
+
+        // verify required parameter 'granularity' is not null or undefined
+        if (granularity === null || granularity === undefined) {
+            throw new RequiredError("MeteringApi", "aggregateUsageRecordGroups", "granularity");
+        }
+
+
+        // verify required parameter 'startDate' is not null or undefined
+        if (startDate === null || startDate === undefined) {
+            throw new RequiredError("MeteringApi", "aggregateUsageRecordGroups", "startDate");
+        }
+
+
+        // verify required parameter 'endDate' is not null or undefined
+        if (endDate === null || endDate === undefined) {
+            throw new RequiredError("MeteringApi", "aggregateUsageRecordGroups", "endDate");
+        }
+
+
+        // Path Params
+        const localVarPath = '/org/{orgId}/usageRecordGroup/aggregate'
+            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Query Params
+        if (partner !== undefined) {
+            requestContext.setQueryParam("partner", ObjectSerializer.serialize(partner, "'AWS' | 'AZURE' | 'GCP' | 'ALIBABA' | 'STRIPE' | 'AWS_CHINA' | 'ORACLE'", ""));
+        }
+
+        // Query Params
+        if (granularity !== undefined) {
+            requestContext.setQueryParam("granularity", ObjectSerializer.serialize(granularity, "'day' | 'month'", ""));
+        }
+
+        // Query Params
+        if (startDate !== undefined) {
+            requestContext.setQueryParam("startDate", ObjectSerializer.serialize(startDate, "string", ""));
+        }
+
+        // Query Params
+        if (endDate !== undefined) {
+            requestContext.setQueryParam("endDate", ObjectSerializer.serialize(endDate, "string", ""));
+        }
+
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["APIKeyAuth"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Aggregate usageRecordReports by date and dimension key.
+     * aggregate usageRecordReports
+     * @param orgId Organization ID
+     * @param partner Cloud Partner
+     * @param granularity Granularity
+     * @param startDate Start date (UTC) in YYYY-MM-DD format
+     * @param endDate End date (UTC) in YYYY-MM-DD format
+     */
+    public async aggregateUsageRecordReports(orgId: string, partner: 'AWS' | 'AZURE' | 'GCP' | 'ALIBABA' | 'STRIPE' | 'AWS_CHINA' | 'ORACLE', granularity: 'day' | 'month', startDate: string, endDate: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'orgId' is not null or undefined
+        if (orgId === null || orgId === undefined) {
+            throw new RequiredError("MeteringApi", "aggregateUsageRecordReports", "orgId");
+        }
+
+
+        // verify required parameter 'partner' is not null or undefined
+        if (partner === null || partner === undefined) {
+            throw new RequiredError("MeteringApi", "aggregateUsageRecordReports", "partner");
+        }
+
+
+        // verify required parameter 'granularity' is not null or undefined
+        if (granularity === null || granularity === undefined) {
+            throw new RequiredError("MeteringApi", "aggregateUsageRecordReports", "granularity");
+        }
+
+
+        // verify required parameter 'startDate' is not null or undefined
+        if (startDate === null || startDate === undefined) {
+            throw new RequiredError("MeteringApi", "aggregateUsageRecordReports", "startDate");
+        }
+
+
+        // verify required parameter 'endDate' is not null or undefined
+        if (endDate === null || endDate === undefined) {
+            throw new RequiredError("MeteringApi", "aggregateUsageRecordReports", "endDate");
+        }
+
+
+        // Path Params
+        const localVarPath = '/org/{orgId}/usageRecordReport/aggregate'
+            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Query Params
+        if (partner !== undefined) {
+            requestContext.setQueryParam("partner", ObjectSerializer.serialize(partner, "'AWS' | 'AZURE' | 'GCP' | 'ALIBABA' | 'STRIPE' | 'AWS_CHINA' | 'ORACLE'", ""));
+        }
+
+        // Query Params
+        if (granularity !== undefined) {
+            requestContext.setQueryParam("granularity", ObjectSerializer.serialize(granularity, "'day' | 'month'", ""));
+        }
+
+        // Query Params
+        if (startDate !== undefined) {
+            requestContext.setQueryParam("startDate", ObjectSerializer.serialize(startDate, "string", ""));
+        }
+
+        // Query Params
+        if (endDate !== undefined) {
+            requestContext.setQueryParam("endDate", ObjectSerializer.serialize(endDate, "string", ""));
+        }
+
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["APIKeyAuth"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        return requestContext;
+    }
 
     /**
      * Batch report new usage record groups.
@@ -381,19 +554,21 @@ export class MeteringApiRequestFactory extends BaseAPIRequestFactory {
      * @param entitlementId filter by entitlement ID, default no filter by entitlementId if not provided
      * @param status The status of the usage record group, default no filter by status if not provided
      * @param source The source of the usage record group, default no filter by source if not provided
+     * @param ids comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
      * @param metaInfo metaInfo filter
      * @param startDate start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
      * @param endDate end date (UTC) in YYYY-MM-DD format, default is today
      * @param limit List pagination size, default 1000, max value is 1000
      * @param offset List pagination offset, default 0
      */
-    public async listUsageRecordGroups(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP', buyerId?: string, entitlementId?: string, status?: 'CREATED' | 'DELETED' | 'INVALID' | 'REPORTED' | 'REPORT_PENDING' | 'REPORT_FAILED', source?: '' | 'API' | 'INTERNAL' | 'LAGO' | 'METRONOME' | 'ORB' | 'STRIPE', metaInfo?: string, startDate?: string, endDate?: string, limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
+    public async listUsageRecordGroups(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'ORACLE', buyerId?: string, entitlementId?: string, status?: 'CREATED' | 'DELETED' | 'INVALID' | 'REPORTED' | 'REPORT_PENDING' | 'REPORT_FAILED', source?: '' | 'API' | 'CHARGEBEE' | 'INTERNAL' | 'LAGO' | 'METRONOME' | 'ORB' | 'STRIPE', ids?: string, metaInfo?: string, startDate?: string, endDate?: string, limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
         if (orgId === null || orgId === undefined) {
             throw new RequiredError("MeteringApi", "listUsageRecordGroups", "orgId");
         }
+
 
 
 
@@ -416,7 +591,7 @@ export class MeteringApiRequestFactory extends BaseAPIRequestFactory {
 
         // Query Params
         if (partner !== undefined) {
-            requestContext.setQueryParam("partner", ObjectSerializer.serialize(partner, "'AWS' | 'AZURE' | 'GCP'", ""));
+            requestContext.setQueryParam("partner", ObjectSerializer.serialize(partner, "'AWS' | 'AZURE' | 'GCP' | 'ORACLE'", ""));
         }
 
         // Query Params
@@ -436,7 +611,12 @@ export class MeteringApiRequestFactory extends BaseAPIRequestFactory {
 
         // Query Params
         if (source !== undefined) {
-            requestContext.setQueryParam("source", ObjectSerializer.serialize(source, "'' | 'API' | 'INTERNAL' | 'LAGO' | 'METRONOME' | 'ORB' | 'STRIPE'", ""));
+            requestContext.setQueryParam("source", ObjectSerializer.serialize(source, "'' | 'API' | 'CHARGEBEE' | 'INTERNAL' | 'LAGO' | 'METRONOME' | 'ORB' | 'STRIPE'", ""));
+        }
+
+        // Query Params
+        if (ids !== undefined) {
+            requestContext.setQueryParam("ids", ObjectSerializer.serialize(ids, "string", ""));
         }
 
         // Query Params
@@ -492,7 +672,7 @@ export class MeteringApiRequestFactory extends BaseAPIRequestFactory {
      * @param limit List pagination size, default 1000, max value is 1000
      * @param offset List pagination offset, default 0
      */
-    public async listUsageRecordReports(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP', buyerId?: string, entitlementId?: string, startDate?: string, endDate?: string, limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
+    public async listUsageRecordReports(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'ORACLE', buyerId?: string, entitlementId?: string, startDate?: string, endDate?: string, limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
@@ -518,7 +698,7 @@ export class MeteringApiRequestFactory extends BaseAPIRequestFactory {
 
         // Query Params
         if (partner !== undefined) {
-            requestContext.setQueryParam("partner", ObjectSerializer.serialize(partner, "'AWS' | 'AZURE' | 'GCP'", ""));
+            requestContext.setQueryParam("partner", ObjectSerializer.serialize(partner, "'AWS' | 'AZURE' | 'GCP' | 'ORACLE'", ""));
         }
 
         // Query Params
@@ -568,7 +748,7 @@ export class MeteringApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * It is recommended to provide the ID in the request body CreateUsageRecordGroupParams, so the report can be deduplicated. All duplicate report will return error code 409.
+     * Provide the ID in the request body CreateUsageRecordGroupParams so the report can be deduplicated. A report whose ID was already reported for the same entitlement in the last 15 days returns error code 409.
      * report usageRecordGroup
      * @param orgId Organization ID
      * @param entitlementId Entitlement ID
@@ -632,7 +812,7 @@ export class MeteringApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * Retry the given UsageRecordGroup by setting from status \"REPORT_FAILED\" to \"CREATED\", and it will be ready for the next hourly report. Only usageRecordGroup with status \"REPORT_FAILED\" can be retried.
+     * Retry the given UsageRecordGroup by setting from status \"REPORT_FAILED\" to \"CREATED\", and it will be ready for the next hourly report. Only usageRecordGroup with status \"REPORT_FAILED\" that the next hourly report can still pick up (created in the last 13 days 22 hours, or 4 hours for Snowflake) can be retried. For an older one, report the usage again with a new usageRecordGroup ID.
      * retry usageRecordGroup
      * @param orgId Organization ID
      * @param usageRecordGroupId UsageRecordGroup ID
@@ -807,6 +987,92 @@ export class MeteringApiRequestFactory extends BaseAPIRequestFactory {
 }
 
 export class MeteringApiResponseProcessor {
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to aggregateUsageRecordGroups
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async aggregateUsageRecordGroupsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<UsageRecordAggregated> >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: Array<UsageRecordAggregated> = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "Array<UsageRecordAggregated>", ""
+            ) as Array<UsageRecordAggregated>;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
+        }
+        if (isCodeInRange("500", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Internal server error", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: Array<UsageRecordAggregated> = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "Array<UsageRecordAggregated>", ""
+            ) as Array<UsageRecordAggregated>;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to aggregateUsageRecordReports
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async aggregateUsageRecordReportsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<UsageRecordAggregated> >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: Array<UsageRecordAggregated> = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "Array<UsageRecordAggregated>", ""
+            ) as Array<UsageRecordAggregated>;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
+        }
+        if (isCodeInRange("500", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Internal server error", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: Array<UsageRecordAggregated> = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "Array<UsageRecordAggregated>", ""
+            ) as Array<UsageRecordAggregated>;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
 
     /**
      * Unwraps the actual response sent by the server from the response context and deserializes the response content
@@ -1231,6 +1497,13 @@ export class MeteringApiResponseProcessor {
                 "string", ""
             ) as string;
             throw new ApiException<string>(response.httpStatusCode, "all the quantity of usage records are zero", body, response.headers);
+        }
+        if (isCodeInRange("409", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "usage record group already reported in the last 15 days", body, response.headers);
         }
         if (isCodeInRange("500", response.httpStatusCode)) {
             const body: string = ObjectSerializer.deserialize(

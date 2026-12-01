@@ -14,6 +14,7 @@ import { GcpMarketplacePrivateOfferPriceModelCommitment } from '../models/GcpMar
 import { GcpMarketplacePrivateOfferPriceModelFixed } from '../models/GcpMarketplacePrivateOfferPriceModelFixed';
 import { GcpMarketplacePrivateOfferPriceModelOverage } from '../models/GcpMarketplacePrivateOfferPriceModelOverage';
 import { GcpMarketplacePrivateOfferPriceModelPayg } from '../models/GcpMarketplacePrivateOfferPriceModelPayg';
+import { GcpPreviousCreditBalancePolicy } from '../models/GcpPreviousCreditBalancePolicy';
 import { GcpPriceValue } from '../models/GcpPriceValue';
 import { HttpFile } from '../http/http';
 
@@ -34,9 +35,9 @@ export class GcpMarketplacePrivateOfferPriceModel {
     */
     'payg'?: GcpMarketplacePrivateOfferPriceModelPayg;
     /**
-    * such as \"PREVIOUS_CREDIT_BALANCE_POLICY_UNSPECIFIED\"
+    * What happens to the unused commitment balance and free credit carried from the prior installment when this one starts.
     */
-    'previousCreditBalancePolicy'?: string;
+    'previousCreditBalancePolicy'?: GcpPreviousCreditBalancePolicy;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -82,7 +83,7 @@ export class GcpMarketplacePrivateOfferPriceModel {
         {
             "name": "previousCreditBalancePolicy",
             "baseName": "previousCreditBalancePolicy",
-            "type": "string",
+            "type": "GcpPreviousCreditBalancePolicy",
             "format": ""
         }    ];
 
@@ -93,3 +94,5 @@ export class GcpMarketplacePrivateOfferPriceModel {
     public constructor() {
     }
 }
+
+

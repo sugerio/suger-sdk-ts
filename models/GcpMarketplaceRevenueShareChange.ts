@@ -17,7 +17,7 @@ import { HttpFile } from '../http/http';
 export class GcpMarketplaceRevenueShareChange {
     'revenueShare'?: GcpMarketplaceRevenueShareValue;
     'revenueShareType'?: GcpMarketplaceRevenueShareType;
-    'startTime'?: string;
+    'startTime'?: Date;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -39,8 +39,8 @@ export class GcpMarketplaceRevenueShareChange {
         {
             "name": "startTime",
             "baseName": "startTime",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         }    ];
 
     static getAttributeTypeMap() {

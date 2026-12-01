@@ -47,11 +47,11 @@ export class GcpMarketplaceEntitlement {
     /**
     * Output only. The end time of the new offer. Field is empty if the pending plan change is not moving to an offer. If the offer was created with a term instead of a specified end date, this field is empty.
     */
-    'newOfferEndTime'?: string;
+    'newOfferEndTime'?: Date;
     /**
     * Output only. The start time of the new offer. Field is empty if the pending plan change is not moving to an offer.
     */
-    'newOfferStartTime'?: string;
+    'newOfferStartTime'?: Date;
     /**
     * The name of the offer the entitlement is switching to upon a pending plan change. Only exists if the pending plan change is moving to an offer. Format: \'projects/{project}/services/{service}/privateOffers/{offer-id}\' OR \'projects/{project}/services/{service}/standardOffers/{offer-id}\', depending on whether the offer is private or public.
     */
@@ -177,14 +177,14 @@ export class GcpMarketplaceEntitlement {
         {
             "name": "newOfferEndTime",
             "baseName": "newOfferEndTime",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "newOfferStartTime",
             "baseName": "newOfferStartTime",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "newPendingOffer",

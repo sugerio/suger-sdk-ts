@@ -18,11 +18,21 @@ export class RevenueRecord {
     * The revenue amount for the revenue report
     */
     'amount'?: number;
+    /**
+    * AwsTaxAmount is buyer tax collected and remitted by AWS. AWS classifies an AWS_TAX_SHARE row as buyer tax when buyer_transaction_reference_id equals transaction_reference_id. It is informational to the seller and does not affect the seller balance; tax on AWS\'s listing-fee seller invoice is stored separately in Info.AwsListingFeeTaxAmount.
+    */
+    'awsTaxAmount'?: number;
     'buyerID'?: string;
+    /**
+    * ChannelFeeAmount is the marketplace commission/fee for this record per F16 / data-model.md. Nullable pointer so partner handlers can leave it unset (post-sync normalization respects nil and skips the URR write, preserving any previous value). Azure derives = RevenueUsd − EarningUsd; AWS derives = -SUM(AWS_REV_SHARE rows) per invoice relationship; listing-fee tax is stored separately in Info.AwsListingFeeTaxAmount and buyer tax in TaxAmount. GCP derives = charges − prepay credits − due vendor.
+    */
+    'channelFeeAmount'?: number;
     /**
     * The revenue amount that the seller/ISV can collect.
     */
     'collectableAmount'?: number;
+    'collectedAmount'?: number;
+    'collectedDate'?: Date;
     /**
     * The currency of the revenue in ISO 4217 format, such as \"USD\".
     */
@@ -44,11 +54,17 @@ export class RevenueRecord {
     */
     'partner'?: string;
     'paymentDueDate'?: Date;
+    'paymentStatus'?: string;
     'productID'?: string;
     'refundDisburseAmount'?: number;
     'refundDisburseDate'?: Date;
     'refundInvoiceAmount'?: number;
     'refundInvoiceDate'?: Date;
+    'refundStatus'?: string;
+    /**
+    * SellerTaxAmount is tax collected by the marketplace and disbursed to the seller, who is responsible for remitting it.
+    */
+    'sellerTaxAmount'?: number;
     'taxAmount'?: number;
 
     static readonly discriminator: string | undefined = undefined;
@@ -63,9 +79,21 @@ export class RevenueRecord {
             "format": ""
         },
         {
+            "name": "awsTaxAmount",
+            "baseName": "awsTaxAmount",
+            "type": "number",
+            "format": ""
+        },
+        {
             "name": "buyerID",
             "baseName": "buyerID",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "channelFeeAmount",
+            "baseName": "channelFeeAmount",
+            "type": "number",
             "format": ""
         },
         {
@@ -73,6 +101,18 @@ export class RevenueRecord {
             "baseName": "collectableAmount",
             "type": "number",
             "format": ""
+        },
+        {
+            "name": "collectedAmount",
+            "baseName": "collectedAmount",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "collectedDate",
+            "baseName": "collectedDate",
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "currency",
@@ -147,6 +187,12 @@ export class RevenueRecord {
             "format": "date-time"
         },
         {
+            "name": "paymentStatus",
+            "baseName": "paymentStatus",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "productID",
             "baseName": "productID",
             "type": "string",
@@ -175,6 +221,18 @@ export class RevenueRecord {
             "baseName": "refundInvoiceDate",
             "type": "Date",
             "format": "date-time"
+        },
+        {
+            "name": "refundStatus",
+            "baseName": "refundStatus",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "sellerTaxAmount",
+            "baseName": "sellerTaxAmount",
+            "type": "number",
+            "format": ""
         },
         {
             "name": "taxAmount",

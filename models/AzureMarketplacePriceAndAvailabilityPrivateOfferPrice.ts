@@ -12,11 +12,14 @@
 
 import { AzureMarketplacePriceAndAvailabilityPrivateOfferCustomMeters } from '../models/AzureMarketplacePriceAndAvailabilityPrivateOfferCustomMeters';
 import { AzureMarketplacePriceAndAvailabilityRecurrentPrice } from '../models/AzureMarketplacePriceAndAvailabilityRecurrentPrice';
+import { AzureMarketplacePriceAndAvailabilitySystemMeterPrice } from '../models/AzureMarketplacePriceAndAvailabilitySystemMeterPrice';
 import { HttpFile } from '../http/http';
 
 export class AzureMarketplacePriceAndAvailabilityPrivateOfferPrice {
     'customMeters'?: AzureMarketplacePriceAndAvailabilityPrivateOfferCustomMeters;
+    'licenseModel'?: AzureMarketplacePriceAndAvailabilityPrivateOfferPriceLicenseModelEnum;
     'recurrentPrice'?: AzureMarketplacePriceAndAvailabilityRecurrentPrice;
+    'systemMeterPricing'?: AzureMarketplacePriceAndAvailabilitySystemMeterPrice;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -30,9 +33,21 @@ export class AzureMarketplacePriceAndAvailabilityPrivateOfferPrice {
             "format": ""
         },
         {
+            "name": "licenseModel",
+            "baseName": "licenseModel",
+            "type": "AzureMarketplacePriceAndAvailabilityPrivateOfferPriceLicenseModelEnum",
+            "format": ""
+        },
+        {
             "name": "recurrentPrice",
             "baseName": "recurrentPrice",
             "type": "AzureMarketplacePriceAndAvailabilityRecurrentPrice",
+            "format": ""
+        },
+        {
+            "name": "systemMeterPricing",
+            "baseName": "systemMeterPricing",
+            "type": "AzureMarketplacePriceAndAvailabilitySystemMeterPrice",
             "format": ""
         }    ];
 
@@ -43,3 +58,9 @@ export class AzureMarketplacePriceAndAvailabilityPrivateOfferPrice {
     public constructor() {
     }
 }
+
+export enum AzureMarketplacePriceAndAvailabilityPrivateOfferPriceLicenseModelEnum {
+    Byol = 'byol',
+    PayAsYouGo = 'payAsYouGo'
+}
+

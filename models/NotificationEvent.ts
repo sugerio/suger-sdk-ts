@@ -11,6 +11,7 @@
  */
 
 import { AuditingEventPriority } from '../models/AuditingEventPriority';
+import { CreatedBySource } from '../models/CreatedBySource';
 import { EntityType } from '../models/EntityType';
 import { LastModifiedBy } from '../models/LastModifiedBy';
 import { NotificationChannel } from '../models/NotificationChannel';
@@ -27,7 +28,7 @@ export class NotificationEvent {
     */
     'ccContactIds'?: Array<string>;
     /**
-    * The list of channels this event will be sent to, e.g., [\"SLACK\", \"EMAIL\"]
+    * Channels lists where this event is delivered, e.g., [\"SLACK\", \"EMAIL\"]. Empty + RequireAudit=true means audit-only: the event reaches the Activity timeline but no outbound channel. Delivery handlers MUST gate their Match on Channels for that contract to hold.
     */
     'channels'?: Array<NotificationChannel>;
     /**
@@ -42,6 +43,10 @@ export class NotificationEvent {
     * Who originally created or triggered this notification event. It can be user or API client.
     */
     'createdBy'?: LastModifiedBy;
+    /**
+    * CreatedBySource is the channel the operation came through — one of the six event-side values (USER, SALESFORCE, HUBSPOT, API, SUGER_AI, SUGER_BACKEND), fixed at recording time. Empty only on rows persisted before source tracking existed or on payloads that crossed a deployment window; readers render empty as \"no source\", never coerce it (docs/design/api-user-tracking).
+    */
+    'createdBySource'?: CreatedBySource;
     /**
     * Custom fields of the notification event.
     */
@@ -105,6 +110,10 @@ export class NotificationEvent {
     * The track events of the notification event.
     */
     'trackEvents'?: Array<TrackEvent>;
+    /**
+    * Version identifies the schema version of this envelope. Consumers reject unknown versions (leave for redelivery to DLQ) so a future shape change doesn\'t silently poison old consumers. Missing/0 → v1 (default).
+    */
+    'version'?: number;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -145,6 +154,12 @@ export class NotificationEvent {
             "name": "createdBy",
             "baseName": "createdBy",
             "type": "LastModifiedBy",
+            "format": ""
+        },
+        {
+            "name": "createdBySource",
+            "baseName": "createdBySource",
+            "type": "CreatedBySource",
             "format": ""
         },
         {
@@ -253,6 +268,12 @@ export class NotificationEvent {
             "name": "trackEvents",
             "baseName": "trackEvents",
             "type": "Array<TrackEvent>",
+            "format": ""
+        },
+        {
+            "name": "version",
+            "baseName": "version",
+            "type": "number",
             "format": ""
         }    ];
 

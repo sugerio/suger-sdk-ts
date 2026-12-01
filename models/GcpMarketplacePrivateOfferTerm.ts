@@ -17,6 +17,7 @@ import { HttpFile } from '../http/http';
 export class GcpMarketplacePrivateOfferTerm {
     'enableScheduledStartTimes'?: boolean;
     'endTime'?: Date;
+    'paymentRecurrence'?: string;
     'startPolicy'?: GcpMarketplaceOfferStartPolicy;
     'startTime'?: Date;
     'termDuration'?: GcpPeriodDuration;
@@ -37,6 +38,12 @@ export class GcpMarketplacePrivateOfferTerm {
             "baseName": "endTime",
             "type": "Date",
             "format": "date-time"
+        },
+        {
+            "name": "paymentRecurrence",
+            "baseName": "paymentRecurrence",
+            "type": "string",
+            "format": ""
         },
         {
             "name": "startPolicy",

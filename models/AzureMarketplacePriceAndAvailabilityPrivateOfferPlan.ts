@@ -13,12 +13,25 @@
 import { AzureMarketplaceOfferPricingType } from '../models/AzureMarketplaceOfferPricingType';
 import { AzureMarketplacePriceAndAvailabilityPrivateOfferPlanSoftwareReservation } from '../models/AzureMarketplacePriceAndAvailabilityPrivateOfferPlanSoftwareReservation';
 import { AzureMarketplacePriceAndAvailabilityPrivateOfferPrice } from '../models/AzureMarketplacePriceAndAvailabilityPrivateOfferPrice';
+import { AzureMarketplacePrivateOfferPlanAutoActivationConfiguration } from '../models/AzureMarketplacePrivateOfferPlanAutoActivationConfiguration';
 import { AzureMarketplaceResourceLifecycleState } from '../models/AzureMarketplaceResourceLifecycleState';
 import { AzureMarketplaceValidation } from '../models/AzureMarketplaceValidation';
 import { HttpFile } from '../http/http';
 
 export class AzureMarketplacePriceAndAvailabilityPrivateOfferPlan {
     'schema'?: string;
+    /**
+    * Requests that Azure activate the SaaS subscription automatically when the customer purchases the private offer. Defined on the 2026-07-01(-preview1)+ pricing schema, which every outbound plan resource is created on. omitempty keeps the field out of payloads that must not carry it: VM software reservations and container system-meter plans, which price no SaaS subscription for Azure to activate.
+    */
+    'autoActivation'?: boolean;
+    /**
+    * When the subscription activates and billing starts, for a single-click purchase offer (private-offer plan schema 2026-09-01+). Absent: at purchase (\"Immediate start\"). Set: on activationDate, which Partner Center requires to be after the offer\'s expiry date and at most one year ahead (\"Future start date\"). Only sent on a plan that requests auto-activation under single-click purchase; dropped elsewhere.
+    */
+    'autoActivationConfiguration'?: AzureMarketplacePrivateOfferPlanAutoActivationConfiguration;
+    /**
+    * The azure plan external ID (e.g., the plan slug visible in the marketplace URL).
+    */
+    'externalId'?: string;
     'id'?: string;
     'lifecycleState'?: AzureMarketplaceResourceLifecycleState;
     /**
@@ -34,6 +47,10 @@ export class AzureMarketplacePriceAndAvailabilityPrivateOfferPlan {
     'product'?: string;
     'resourceName'?: string;
     'softwareReservation'?: AzureMarketplacePriceAndAvailabilityPrivateOfferPlanSoftwareReservation;
+    /**
+    * The plan subType for AzureApplication-type products (e.g., \"solution-template\", \"managed-application\"). Preserved from the AzureProductVariant.SubType during product sync.
+    */
+    'subType'?: string;
     'validations'?: Array<AzureMarketplaceValidation>;
     /**
     * default \"visible\"
@@ -48,6 +65,24 @@ export class AzureMarketplacePriceAndAvailabilityPrivateOfferPlan {
         {
             "name": "schema",
             "baseName": "$schema",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "autoActivation",
+            "baseName": "autoActivation",
+            "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "autoActivationConfiguration",
+            "baseName": "autoActivationConfiguration",
+            "type": "AzureMarketplacePrivateOfferPlanAutoActivationConfiguration",
+            "format": ""
+        },
+        {
+            "name": "externalId",
+            "baseName": "externalId",
             "type": "string",
             "format": ""
         },
@@ -103,6 +138,12 @@ export class AzureMarketplacePriceAndAvailabilityPrivateOfferPlan {
             "name": "softwareReservation",
             "baseName": "softwareReservation",
             "type": "AzureMarketplacePriceAndAvailabilityPrivateOfferPlanSoftwareReservation",
+            "format": ""
+        },
+        {
+            "name": "subType",
+            "baseName": "subType",
+            "type": "string",
             "format": ""
         },
         {

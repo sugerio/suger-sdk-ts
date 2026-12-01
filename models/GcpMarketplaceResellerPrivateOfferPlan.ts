@@ -22,6 +22,7 @@ import { GcpMarketplaceResellerPrivateOfferPlanInstallmentTimelineTemplate } fro
 import { GcpMarketplaceResellerPrivateOfferPlanMargin } from '../models/GcpMarketplaceResellerPrivateOfferPlanMargin';
 import { GcpMarketplaceResellerPrivateOfferPlanMetainfo } from '../models/GcpMarketplaceResellerPrivateOfferPlanMetainfo';
 import { GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplate } from '../models/GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplate';
+import { GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata } from '../models/GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata';
 import { GcpMarketplaceResellerPrivateOfferPlanReusePolicy } from '../models/GcpMarketplaceResellerPrivateOfferPlanReusePolicy';
 import { GcpMarketplaceResellerPrivateOfferPlanState } from '../models/GcpMarketplaceResellerPrivateOfferPlanState';
 import { GcpMarketplaceResellerPrivateOfferPlanStateTransition } from '../models/GcpMarketplaceResellerPrivateOfferPlanStateTransition';
@@ -56,7 +57,7 @@ export class GcpMarketplaceResellerPrivateOfferPlan {
     */
     'priceModelTemplate'?: GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplate;
     'productInfo'?: GcpMarketplaceProductInfo;
-    'replacementMetadata'?: any;
+    'replacementMetadata'?: GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata;
     /**
     * in format of \"resellOfferTemplates/{resellOfferTemplateId}\"
     */
@@ -178,7 +179,7 @@ export class GcpMarketplaceResellerPrivateOfferPlan {
         {
             "name": "replacementMetadata",
             "baseName": "replacementMetadata",
-            "type": "any",
+            "type": "GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata",
             "format": ""
         },
         {

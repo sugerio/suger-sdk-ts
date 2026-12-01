@@ -10,11 +10,20 @@
  * Do not edit the class manually.
  */
 
+import { AzureMarketplacePrice } from '../models/AzureMarketplacePrice';
 import { HttpFile } from '../http/http';
 
 export class AzureMarketplacePriceInitialCharge {
     'note'?: string;
+    /**
+    * For non-VM offers (SaaS, etc.) could be 0 for the amount
+    */
     'pricePerPaymentInUsd'?: number;
+    'prices'?: Array<AzureMarketplacePrice>;
+    /**
+    * For VM offers with flexible billing could be 0 for the amount
+    */
+    'unitPricePerPaymentPeriodInUsd'?: number;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -30,6 +39,18 @@ export class AzureMarketplacePriceInitialCharge {
         {
             "name": "pricePerPaymentInUsd",
             "baseName": "pricePerPaymentInUsd",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "prices",
+            "baseName": "prices",
+            "type": "Array<AzureMarketplacePrice>",
+            "format": ""
+        },
+        {
+            "name": "unitPricePerPaymentPeriodInUsd",
+            "baseName": "unitPricePerPaymentPeriodInUsd",
             "type": "number",
             "format": ""
         }    ];

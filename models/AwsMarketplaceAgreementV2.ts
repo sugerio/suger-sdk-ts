@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { AwsEndTimeBehavior } from '../models/AwsEndTimeBehavior';
 import { AwsMarketplaceAgreementStatus } from '../models/AwsMarketplaceAgreementStatus';
 import { HttpFile } from '../http/http';
 
@@ -26,9 +27,29 @@ export class AwsMarketplaceAgreementV2 {
     'buyerAccountId'?: string;
     'endTime'?: Date;
     /**
+    * Renewal end-of-term behavior for pre-authorized auto-renewal (PAR), read from DescribeAgreement. Present only while ACTIVE with an end time; nil for terminal/perpetual.
+    */
+    'endTimeBehavior'?: AwsEndTimeBehavior;
+    /**
+    * When the agreement\'s free trial ends, from the AWS Agreement API (SearchAgreements FreeTrialEndTime / DescribeAgreement FreeTrialSummary.TrialEndTime). nil when the agreement has no trial, or when it was built from an EventBridge event. For a legacy trial it equals EndTime.
+    */
+    'freeTrialEndTime'?: Date;
+    /**
+    * Root of the agreement provenance chain (DescribeAgreement.InitialAgreementId). Present on every agreement incl. terminal ones; equals the agreement\'s own id for standalone agreements, or the chain root for renewals. The single stored renewal-chain grouping key — predecessor and cycle \"N of M\" are DERIVED at read time from this + StartTime ordering (data-model Entity 3).
+    */
+    'initialAgreementId'?: string;
+    /**
+    * AWS License Manager license ARN associated with this agreement (Concurrent Agreement support).
+    */
+    'licenseArn'?: string;
+    /**
     * AWS Marketplace Offer Id
     */
     'offerId'?: string;
+    /**
+    * AWS Marketplace OfferSet Id, available for agreements originated from an offer associated with an offerSet.
+    */
+    'offerSetId'?: string;
     /**
     * AWS Marketplace Product Id
     */
@@ -77,8 +98,38 @@ export class AwsMarketplaceAgreementV2 {
             "format": "date-time"
         },
         {
+            "name": "endTimeBehavior",
+            "baseName": "endTimeBehavior",
+            "type": "AwsEndTimeBehavior",
+            "format": ""
+        },
+        {
+            "name": "freeTrialEndTime",
+            "baseName": "freeTrialEndTime",
+            "type": "Date",
+            "format": "date-time"
+        },
+        {
+            "name": "initialAgreementId",
+            "baseName": "initialAgreementId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "licenseArn",
+            "baseName": "licenseArn",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "offerId",
             "baseName": "offerId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "offerSetId",
+            "baseName": "offerSetId",
             "type": "string",
             "format": ""
         },

@@ -41,7 +41,7 @@ export class SnowflakeMarketplaceProductPricingPlan {
     * state of pricing plan
     */
     'state'?: string;
-    'updatedOn'?: string;
+    'updatedOn'?: Date;
     'usageDetails'?: SnowflakeMarketplacePricingPlanUsageDetails;
     'visibility'?: string;
 
@@ -125,8 +125,8 @@ export class SnowflakeMarketplaceProductPricingPlan {
         {
             "name": "updatedOn",
             "baseName": "updated_on",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "usageDetails",

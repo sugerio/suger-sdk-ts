@@ -15,6 +15,10 @@ import { HttpFile } from '../http/http';
 
 export class TypesEntitlement {
     /**
+    * The CustomerAWSAccountId parameter specifies the AWS account ID of the buyer.
+    */
+    'customerAWSAccountId'?: string;
+    /**
     * The customer identifier is a handle to each unique customer in an application. Customer identifiers are obtained through the ResolveCustomer operation in AWS Marketplace Metering Service.
     */
     'customerIdentifier'?: string;
@@ -26,6 +30,10 @@ export class TypesEntitlement {
     * The expiration date represents the minimum date through which this entitlement is expected to remain valid. For contractual products listed on AWS Marketplace, the expiration date is the date at which the customer will renew or cancel their contract. Customers who are opting to renew their contract will still have entitlements with an expiration date.
     */
     'expirationDate'?: string;
+    /**
+    * The LicenseArn is a unique identifier for a specific granted license. These are used for software purchased through AWS Marketplace.
+    */
+    'licenseArn'?: string;
     /**
     * The product code for which the given entitlement applies. Product codes are provided by AWS Marketplace when the product listing is created.
     */
@@ -41,6 +49,12 @@ export class TypesEntitlement {
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
+            "name": "customerAWSAccountId",
+            "baseName": "customerAWSAccountId",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "customerIdentifier",
             "baseName": "customerIdentifier",
             "type": "string",
@@ -55,6 +69,12 @@ export class TypesEntitlement {
         {
             "name": "expirationDate",
             "baseName": "expirationDate",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "licenseArn",
+            "baseName": "licenseArn",
             "type": "string",
             "format": ""
         },
