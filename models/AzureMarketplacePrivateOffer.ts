@@ -28,18 +28,22 @@ export class AzureMarketplacePrivateOffer {
     /**
     * in format YYYY-MM-DD
     */
-    'acceptBy'?: Date;
+    'acceptBy'?: string;
     'acceptanceLinks'?: Array<AzureMarketplacePrivateOfferAcceptanceLink>;
     'beneficiaries'?: Array<AzureMarketplacePrivateOfferBeneficiary>;
     /**
     * If true, it is a renewal offer for an existing customer.
     */
     'customerContractRenewal'?: boolean;
+    /**
+    * Up to 5 customer email addresses Microsoft notifies about the private offer (private-offer schema 2026-09-01+). Read back from Azure; Suger does not set it.
+    */
+    'customerNotificationContacts'?: Array<string>;
     'eTag'?: string;
     /**
     * in format YYYY-MM-DD
     */
-    'end'?: Date;
+    'end'?: string;
     /**
     * in format of \"private-offer/private-offer-durable-id\"
     */
@@ -63,9 +67,13 @@ export class AzureMarketplacePrivateOffer {
     'privateOfferType'?: AzureMarketplacePrivateOfferType;
     'resourceName'?: string;
     /**
-    * in format YYYY-MM-DD, if VariableStartDate = true, this field should be empty.
+    * Microsoft\'s single-click purchase (private-offer schema 2026-09-01+): the customer accepts and buys in one step in the Azure Portal, and the subscription auto-activates and starts billing at purchase or on the plan\'s activationDate. Under it the offer has a variable start and no start or end date, and its acceptBy is the purchase deadline. Always sent, explicitly false when off: Partner Center defaults it on for new private offers and the API\'s default when the field is omitted is not documented.
     */
-    'start'?: Date;
+    'singleClickPurchaseEnabled'?: boolean;
+    /**
+    * NOTE: Azure private offer dates are date-only (YYYY-MM-DD), NOT date-time. Azure requires Start to be the first day of a month and End to be the last day of a month. Do NOT add format:\"date-time\" tag — it causes the TS SDK (orval useDates:true) to generate Date type, which then gets serialized as \"2027-04-30T00:00:00.000Z\" and breaks Go backend validation that parses with time.Parse(\"2006-01-02\", ...).
+    */
+    'start'?: string;
     'state'?: AzureMarketplacePrivateOfferState;
     'subState'?: AzureMarketplacePrivateOfferSubState;
     /**
@@ -94,8 +102,8 @@ export class AzureMarketplacePrivateOffer {
         {
             "name": "acceptBy",
             "baseName": "acceptBy",
-            "type": "Date",
-            "format": "date-time"
+            "type": "string",
+            "format": ""
         },
         {
             "name": "acceptanceLinks",
@@ -116,6 +124,12 @@ export class AzureMarketplacePrivateOffer {
             "format": ""
         },
         {
+            "name": "customerNotificationContacts",
+            "baseName": "customerNotificationContacts",
+            "type": "Array<string>",
+            "format": ""
+        },
+        {
             "name": "eTag",
             "baseName": "eTag",
             "type": "string",
@@ -124,8 +138,8 @@ export class AzureMarketplacePrivateOffer {
         {
             "name": "end",
             "baseName": "end",
-            "type": "Date",
-            "format": "date-time"
+            "type": "string",
+            "format": ""
         },
         {
             "name": "id",
@@ -188,10 +202,16 @@ export class AzureMarketplacePrivateOffer {
             "format": ""
         },
         {
+            "name": "singleClickPurchaseEnabled",
+            "baseName": "singleClickPurchaseEnabled",
+            "type": "boolean",
+            "format": ""
+        },
+        {
             "name": "start",
             "baseName": "start",
-            "type": "Date",
-            "format": "date-time"
+            "type": "string",
+            "format": ""
         },
         {
             "name": "state",

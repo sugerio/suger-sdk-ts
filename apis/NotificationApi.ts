@@ -10,12 +10,51 @@ import {SecurityAuthentication} from '../auth/auth';
 
 import { ListNotificationEventsResponse } from '../models/ListNotificationEventsResponse';
 import { ListNotificationMessagesResponse } from '../models/ListNotificationMessagesResponse';
-import { NotificationMessage } from '../models/NotificationMessage';
+import { NotificationConfigInfo } from '../models/NotificationConfigInfo';
+import { OrmNotificationMessage } from '../models/OrmNotificationMessage';
 
 /**
  * no description
  */
 export class NotificationApiRequestFactory extends BaseAPIRequestFactory {
+
+    /**
+     * Get the notification config info of the given organization.
+     * get notification config info
+     * @param orgId Organization ID
+     */
+    public async getNotificationConfigInfo(orgId: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'orgId' is not null or undefined
+        if (orgId === null || orgId === undefined) {
+            throw new RequiredError("NotificationApi", "getNotificationConfigInfo", "orgId");
+        }
+
+
+        // Path Params
+        const localVarPath = '/org/{orgId}/notificationConfigInfo'
+            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["APIKeyAuth"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        return requestContext;
+    }
 
     /**
      * Get the notification message of the organization & notification message ID.
@@ -212,19 +251,21 @@ export class NotificationApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * List the notification messages of the given organization with pagination.
+     * List or search the notification messages of the given organization with pagination.
      * list notification messages
      * @param orgId Organization ID
      * @param limit List pagination size, default 1000, max value is 1000
+     * @param keyword Keyword to search in subject/content
      * @param offset List pagination offset, default 0
      */
-    public async listNotificationMessages(orgId: string, limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
+    public async listNotificationMessages(orgId: string, limit?: number, keyword?: string, offset?: number, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
         if (orgId === null || orgId === undefined) {
             throw new RequiredError("NotificationApi", "listNotificationMessages", "orgId");
         }
+
 
 
 
@@ -243,10 +284,71 @@ export class NotificationApiRequestFactory extends BaseAPIRequestFactory {
         }
 
         // Query Params
+        if (keyword !== undefined) {
+            requestContext.setQueryParam("keyword", ObjectSerializer.serialize(keyword, "string", ""));
+        }
+
+        // Query Params
         if (offset !== undefined) {
             requestContext.setQueryParam("offset", ObjectSerializer.serialize(offset, "number", ""));
         }
 
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["APIKeyAuth"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Update the notification config info of the given organization.
+     * update notification config info
+     * @param orgId Organization ID
+     * @param body Notification config info
+     */
+    public async updateNotificationConfigInfo(orgId: string, body: NotificationConfigInfo, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'orgId' is not null or undefined
+        if (orgId === null || orgId === undefined) {
+            throw new RequiredError("NotificationApi", "updateNotificationConfigInfo", "orgId");
+        }
+
+
+        // verify required parameter 'body' is not null or undefined
+        if (body === null || body === undefined) {
+            throw new RequiredError("NotificationApi", "updateNotificationConfigInfo", "body");
+        }
+
+
+        // Path Params
+        const localVarPath = '/org/{orgId}/notificationConfigInfo'
+            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.PATCH);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+
+        // Body Params
+        const contentType = ObjectSerializer.getPreferredMediaType([
+            "application/json"
+        ]);
+        requestContext.setHeaderParam("Content-Type", contentType);
+        const serializedBody = ObjectSerializer.stringify(
+            ObjectSerializer.serialize(body, "NotificationConfigInfo", ""),
+            contentType
+        );
+        requestContext.setBody(serializedBody);
 
         let authMethod: SecurityAuthentication | undefined;
         // Apply auth methods
@@ -271,16 +373,16 @@ export class NotificationApiResponseProcessor {
      * Unwraps the actual response sent by the server from the response context and deserializes the response content
      * to the expected objects
      *
-     * @params response Response returned by the server for a request to getNotificationMessage
+     * @params response Response returned by the server for a request to getNotificationConfigInfo
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async getNotificationMessageWithHttpInfo(response: ResponseContext): Promise<HttpInfo<NotificationMessage >> {
+     public async getNotificationConfigInfoWithHttpInfo(response: ResponseContext): Promise<HttpInfo<NotificationConfigInfo >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
-            const body: NotificationMessage = ObjectSerializer.deserialize(
+            const body: NotificationConfigInfo = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "NotificationMessage", ""
-            ) as NotificationMessage;
+                "NotificationConfigInfo", ""
+            ) as NotificationConfigInfo;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
@@ -300,10 +402,53 @@ export class NotificationApiResponseProcessor {
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
         if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: NotificationMessage = ObjectSerializer.deserialize(
+            const body: NotificationConfigInfo = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "NotificationMessage", ""
-            ) as NotificationMessage;
+                "NotificationConfigInfo", ""
+            ) as NotificationConfigInfo;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to getNotificationMessage
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async getNotificationMessageWithHttpInfo(response: ResponseContext): Promise<HttpInfo<OrmNotificationMessage >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: OrmNotificationMessage = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "OrmNotificationMessage", ""
+            ) as OrmNotificationMessage;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
+        }
+        if (isCodeInRange("500", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Internal server error", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: OrmNotificationMessage = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "OrmNotificationMessage", ""
+            ) as OrmNotificationMessage;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 
@@ -433,6 +578,49 @@ export class NotificationApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "ListNotificationMessagesResponse", ""
             ) as ListNotificationMessagesResponse;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to updateNotificationConfigInfo
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async updateNotificationConfigInfoWithHttpInfo(response: ResponseContext): Promise<HttpInfo<NotificationConfigInfo >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: NotificationConfigInfo = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "NotificationConfigInfo", ""
+            ) as NotificationConfigInfo;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
+        }
+        if (isCodeInRange("500", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Internal server error", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: NotificationConfigInfo = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "NotificationConfigInfo", ""
+            ) as NotificationConfigInfo;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 

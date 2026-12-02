@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { StructsSupportContentOperation } from '../models/StructsSupportContentOperation';
 import { SupportTicketAttachment } from '../models/SupportTicketAttachment';
 import { SupportTicketComment } from '../models/SupportTicketComment';
 import { SupportTicketPriority } from '../models/SupportTicketPriority';
@@ -18,19 +19,54 @@ import { SupportTicketTaskType } from '../models/SupportTicketTaskType';
 import { HttpFile } from '../http/http';
 
 export class SupportTicket {
+    /**
+    * Assignee is the Suger identity.user id assigned by staff (cs-github-issues US4). Additive to the response; empty when unassigned.
+    */
+    'assignee'?: string;
+    /**
+    * AssigneeName is Assignee resolved to a person — \"First Last\", else the email, else the raw id. Read-only, filled by the staff list/detail handlers: the cockpit lists tickets across every org, and an assignee is a SUGER staffer who is frequently not a member of the org whose ticket they hold, so the console cannot resolve the id from any one org\'s directory.
+    */
+    'assigneeName'?: string;
     'attachments'?: Array<SupportTicketAttachment>;
-    'closeTime'?: string;
+    'closeTime'?: Date;
     'comments'?: Array<SupportTicketComment>;
-    'creationTime'?: string;
+    'contentErrorCode'?: string;
+    'contentOperation'?: StructsSupportContentOperation;
+    'contentState'?: SupportTicketContentStateEnum;
+    'creationTime'?: Date;
     'creator'?: string;
+    /**
+    * CreatorName is Creator resolved to a person — \"First Last\", else the email, else the raw id. Read-only, filled by the staff list/detail handlers so the cockpit shows who opened the ticket rather than an opaque identity.user id.
+    */
+    'creatorName'?: string;
     'description'?: string;
-    'dueTime'?: string;
+    'dueTime'?: Date;
+    /**
+    * GithubIssueNumber is the number of the GitHub issue behind the ticket, which the internal console shows in place of the ticket\'s UUID. Staff responses only; absent until the issue exists.
+    */
+    'githubIssueNumber'?: number;
     'id'?: string;
     'name'?: string;
     'organizationId'?: string;
+    /**
+    * OrganizationName is OrganizationID resolved to the customer\'s name, for the same reason: the cross-org cockpit would otherwise render an opaque id per row.
+    */
+    'organizationName'?: string;
     'priority'?: SupportTicketPriority;
+    'productManagerId'?: string | null;
+    'productManagerName'?: string | null;
+    'sprintNumber'?: number | null;
     'status'?: SupportTicketStatus;
+    'syncState'?: string;
+    /**
+    * Tags are the ticket\'s lowercase labels ([a-z0-9-]), mirrored from/to the GitHub issue\'s labels and cached on the index for filtering. Nil/empty when the ticket has no tags.
+    */
+    'tags'?: Array<string>;
     'taskType'?: SupportTicketTaskType;
+    /**
+    * WatcherNames is Watchers resolved to people, positionally aligned with Watchers — each entry is \"First Last\", else the email, else the raw id when it resolves to nobody. Read-only, filled by the same staff list/detail name batch as AssigneeName so the cockpit\'s Watcher column renders people rather than opaque user ids. Nil/empty when the ticket has no watchers.
+    */
+    'watcherNames'?: Array<string>;
     'watchers'?: Array<string>;
 
     static readonly discriminator: string | undefined = undefined;
@@ -38,6 +74,18 @@ export class SupportTicket {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "assignee",
+            "baseName": "assignee",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "assigneeName",
+            "baseName": "assigneeName",
+            "type": "string",
+            "format": ""
+        },
         {
             "name": "attachments",
             "baseName": "attachments",
@@ -47,8 +95,8 @@ export class SupportTicket {
         {
             "name": "closeTime",
             "baseName": "closeTime",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "comments",
@@ -57,14 +105,38 @@ export class SupportTicket {
             "format": ""
         },
         {
-            "name": "creationTime",
-            "baseName": "creationTime",
+            "name": "contentErrorCode",
+            "baseName": "contentErrorCode",
             "type": "string",
             "format": ""
         },
         {
+            "name": "contentOperation",
+            "baseName": "contentOperation",
+            "type": "StructsSupportContentOperation",
+            "format": ""
+        },
+        {
+            "name": "contentState",
+            "baseName": "contentState",
+            "type": "SupportTicketContentStateEnum",
+            "format": ""
+        },
+        {
+            "name": "creationTime",
+            "baseName": "creationTime",
+            "type": "Date",
+            "format": "date-time"
+        },
+        {
             "name": "creator",
             "baseName": "creator",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "creatorName",
+            "baseName": "creatorName",
             "type": "string",
             "format": ""
         },
@@ -77,7 +149,13 @@ export class SupportTicket {
         {
             "name": "dueTime",
             "baseName": "dueTime",
-            "type": "string",
+            "type": "Date",
+            "format": "date-time"
+        },
+        {
+            "name": "githubIssueNumber",
+            "baseName": "githubIssueNumber",
+            "type": "number",
             "format": ""
         },
         {
@@ -99,9 +177,33 @@ export class SupportTicket {
             "format": ""
         },
         {
+            "name": "organizationName",
+            "baseName": "organizationName",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "priority",
             "baseName": "priority",
             "type": "SupportTicketPriority",
+            "format": ""
+        },
+        {
+            "name": "productManagerId",
+            "baseName": "productManagerId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "productManagerName",
+            "baseName": "productManagerName",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "sprintNumber",
+            "baseName": "sprintNumber",
+            "type": "number",
             "format": ""
         },
         {
@@ -111,9 +213,27 @@ export class SupportTicket {
             "format": ""
         },
         {
+            "name": "syncState",
+            "baseName": "syncState",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "tags",
+            "baseName": "tags",
+            "type": "Array<string>",
+            "format": ""
+        },
+        {
             "name": "taskType",
             "baseName": "taskType",
             "type": "SupportTicketTaskType",
+            "format": ""
+        },
+        {
+            "name": "watcherNames",
+            "baseName": "watcherNames",
+            "type": "Array<string>",
             "format": ""
         },
         {
@@ -131,4 +251,8 @@ export class SupportTicket {
     }
 }
 
+export enum SupportTicketContentStateEnum {
+    Available = 'available',
+    Unavailable = 'unavailable'
+}
 

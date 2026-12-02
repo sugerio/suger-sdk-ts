@@ -20,7 +20,7 @@ import { AwsProductDimension } from '../models/AwsProductDimension';
 import { HttpFile } from '../http/http';
 
 export class AwsMarketplaceCppoOpportunity {
-    'createdDate'?: string;
+    'createdDate'?: Date;
     'description'?: string;
     'dimensions'?: Array<AwsProductDimension>;
     'manufacturerAccountId'?: string;
@@ -37,9 +37,17 @@ export class AwsMarketplaceCppoOpportunity {
     * The following fields are not from aws catalog API, only used for cppo_out offer create. They shouldn\'t be read in other places because they will absent when fetch opportunity from aws catalog API.
     */
     'discountType'?: AwsMarketplaceCppoDiscountType;
+    /**
+    * Use this field to modify and control the product agreement duration.
+    */
+    'maximumAgreementStartDate'?: Date;
     'opportunityDurationType'?: AwsMarketplaceCppoDurationType;
     'opportunityId'?: string;
     'partnerId'?: string;
+    /**
+    * The role of the reseller that receives the authorization: ChannelPartner or Distributor. Defaults to ChannelPartner when omitted. ChannelPartner: the channel partner uses the authorization to create CPPOs for buyers. Distributor: for AWS Brazil 2P only. partnerId must be AWS Brazil (664418980131), which creates the offer for the buyer. AWS Brazil accepts no other role. A Distributor authorization requires a SaaS product, opportunityDurationType ONE_TIME, one buyerAwsAccountIds entry, currency USD, eulaType CUSTOM, and the BR entry of metaInfo.awsCppoAcknowledgments with both acknowledgments true. Unsupported fields, such as info.awsNetPaymentTerm, are removed on create.
+    */
+    'resellerRole'?: AwsMarketplaceCppoOpportunityResellerRoleEnum;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -49,8 +57,8 @@ export class AwsMarketplaceCppoOpportunity {
         {
             "name": "createdDate",
             "baseName": "CreatedDate",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "description",
@@ -131,6 +139,12 @@ export class AwsMarketplaceCppoOpportunity {
             "format": ""
         },
         {
+            "name": "maximumAgreementStartDate",
+            "baseName": "maximumAgreementStartDate",
+            "type": "Date",
+            "format": "date-time"
+        },
+        {
             "name": "opportunityDurationType",
             "baseName": "opportunityDurationType",
             "type": "AwsMarketplaceCppoDurationType",
@@ -147,6 +161,12 @@ export class AwsMarketplaceCppoOpportunity {
             "baseName": "partnerId",
             "type": "string",
             "format": ""
+        },
+        {
+            "name": "resellerRole",
+            "baseName": "resellerRole",
+            "type": "AwsMarketplaceCppoOpportunityResellerRoleEnum",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {
@@ -161,5 +181,9 @@ export enum AwsMarketplaceCppoOpportunityStatusEnum {
     Active = 'Active',
     Restricted = 'Restricted',
     Complete = 'Complete'
+}
+export enum AwsMarketplaceCppoOpportunityResellerRoleEnum {
+    ChannelPartner = 'ChannelPartner',
+    Distributor = 'Distributor'
 }
 

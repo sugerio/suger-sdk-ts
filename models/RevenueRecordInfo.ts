@@ -10,22 +10,37 @@
  * Do not edit the class manually.
  */
 
-import { GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent } from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent';
-import { GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue } from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue';
-import { GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage } from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage';
+import { AwsMarketplaceNetPaymentTerm } from '../models/AwsMarketplaceNetPaymentTerm';
+import { LibBillingAwsBillingEvent } from '../models/LibBillingAwsBillingEvent';
+import { LibBillingAzureCmaRevenue } from '../models/LibBillingAzureCmaRevenue';
+import { LibBillingGcpChargeUsage } from '../models/LibBillingGcpChargeUsage';
 import { RevenueBillingModel } from '../models/RevenueBillingModel';
 import { RevenueChannel } from '../models/RevenueChannel';
+import { RevenueRecordTaxReceipt } from '../models/RevenueRecordTaxReceipt';
+import { StructsGcpRevenuePayout } from '../models/StructsGcpRevenuePayout';
 import { HttpFile } from '../http/http';
 
 export class RevenueRecordInfo {
     /**
+    * AwsListingFeeTaxAmount is the net VAT AWS charges the seller on its listing fee. It is stored separately from ChannelFeeAmount and added only when a tax-inclusive marketplace charge is needed.
+    */
+    'awsListingFeeTaxAmount'?: number;
+    /**
+    * AwsNetPaymentTerm is the buyer term for purchase records and the maximum for resale authorizations. Downstream offers store only their buyer term; revenue stores only the accepted buyer term, while the linked authorization retains its maximum.
+    */
+    'awsNetPaymentTerm'?: AwsMarketplaceNetPaymentTerm | null;
+    /**
+    * AWS original seller invoice including seller tax, before credits; nil means unavailable.
+    */
+    'awsOriginalInvoiceAmount'?: number | null;
+    /**
     * For raw revenue records in AWS Marketplace
     */
-    'awsRevenueRecords'?: Array<GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent>;
+    'awsRevenueRecords'?: Array<LibBillingAwsBillingEvent>;
     /**
     * For raw revenue records in Azure Marketplace
     */
-    'azureRevenueRecords'?: Array<GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue>;
+    'azureRevenueRecords'?: Array<LibBillingAzureCmaRevenue>;
     /**
     * The bank trace ID of the revenue record if applicable
     */
@@ -35,13 +50,61 @@ export class RevenueRecordInfo {
     */
     'billingModel'?: RevenueBillingModel;
     /**
+    * CancellationEffectiveDate is the date a subscription was actually terminated (ISO 8601 date or date-time string). Used by the analytics waterfall churn rule (F30) to distinguish records that were active at a measurement date but later canceled — those still count toward starting ARR and contribute to churn. Empty string means no explicit cancellation date; downstream code falls back to recognition_trigger_date when payment_status=CANCELED.
+    */
+    'cancellationEffectiveDate'?: string;
+    /**
     * The channel of revenue record.
     */
     'channel'?: RevenueChannel;
     /**
+    * The Chargebee invoice ID for this revenue record if synced to Chargebee
+    */
+    'chargebeeInvoiceId'?: string;
+    /**
+    * The Chargebee payment transaction ID for this revenue record if a payment was recorded in Chargebee
+    */
+    'chargebeePaymentTransactionId'?: string;
+    /**
+    * The Chargebee refund transaction ID for this revenue record if a refund was recorded in Chargebee
+    */
+    'chargebeeRefundTransactionId'?: string;
+    /**
+    * Stable audited identity for the CREATE digest batch. It survives activity retries so a successful enqueue followed by an acknowledgement failure is deduplicated on replay.
+    */
+    'createNotificationDigestId'?: string;
+    /**
+    * Whether this record still needs to be included in the human-channel CREATE digest after its invoice projection has completed successfully.
+    */
+    'createNotificationDigestPending'?: boolean;
+    /**
+    * Whether the per-record CREATE notification still needs to be delivered. Persisting this with the revenue row makes notification delivery retryable after a partially-completed sync.
+    */
+    'createNotificationPending'?: boolean;
+    /**
     * The credit amount used in the revenue record.
     */
     'creditAmount'?: number;
+    /**
+    * Human-readable CRM deal/opportunity name for unbilled queue display.
+    */
+    'crmDealName'?: string;
+    /**
+    * Native CRM opportunity/deal identifier used for idempotent booking upsert and later cancellation/invoice matching.
+    */
+    'crmOpportunityId'?: string;
+    /**
+    * CRM source that produced a booking-stage revenue record. V1 CRM inbound stores booking facts here because billing.revenue_record remains the canonical lifecycle record and no separate CRM booking table exists.
+    */
+    'crmPartner'?: string;
+    /**
+    * Native CRM stage at the time Suger last polled the deal.
+    */
+    'crmStage'?: string;
+    /**
+    * DealNotInvoicedAlertedAt is the RFC3339 timestamp of the last fired DEAL_NOT_INVOICED alert for this record (D07 durable dedup). Prevents the alert from re-firing daily for the same long-unbilled deal — the alert fires once, then suppressed until manually cleared.
+    */
+    'dealNotInvoicedAlertedAt'?: string;
     /**
     * The disbursement ID of the revenue record if applicable
     */
@@ -51,13 +114,38 @@ export class RevenueRecordInfo {
     */
     'disbursementNotificationSent'?: boolean;
     /**
+    * The disbursement reference number generated by AWS upon creating each disbursement request. It can be used to correlate seller bank-provided deposit notifications and reports to invoices in AWS Marketplace reports.
+    */
+    'disbursementReferenceNumber'?: string;
+    /**
+    * DismissReason is the free-text reason recorded on manual dismiss (D03).
+    */
+    'dismissReason'?: string;
+    /**
+    * DismissedBy is the user ID that performed the manual dismiss (D03 audit).
+    */
+    'dismissedBy'?: string;
+    /**
+    * DismissedFromQueueAt is the RFC3339 timestamp at which a CRM booking record was manually removed from the unbilled queue (D03). Only valid for direct/Stripe deals with no linked marketplace offer in ACCEPTED state; the dismiss handler rejects marketplace-accepted deals because those can only exit via auto-removal on entitlement provisioning (F27).
+    */
+    'dismissedFromQueueAt'?: string;
+    /**
     * The earning ID of the revenue record if applicable
     */
     'earningId'?: string;
+    'gcpAbandonedAmount'?: number;
+    'gcpFeeBase'?: number;
+    'gcpFeeSource'?: string;
+    'gcpPayouts'?: Array<StructsGcpRevenuePayout>;
+    'gcpReleasedAmount'?: number;
     /**
     * For raw revenue records in GCP Marketplace
     */
-    'gcpRevenueRecords'?: Array<GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage>;
+    'gcpRevenueRecords'?: Array<LibBillingGcpChargeUsage>;
+    /**
+    * GCP payout adjustments are separate from the marketplace fee and do not create new invoices.
+    */
+    'gcpWithheldAmount'?: number;
     /**
     * Source of the revenue record ID.
     */
@@ -71,6 +159,18 @@ export class RevenueRecordInfo {
     */
     'paymentId'?: string;
     /**
+    * The prepay credit amount drawn down on this revenue record. Applicable only to GCP Marketplace. Sourced from the \"Prepay Credits\" column of the GCP Charges and Usage V2 report.
+    */
+    'prepayCreditAmount'?: number;
+    /**
+    * QueueAutoRemovedAt is the RFC3339 timestamp at which the unbilled queue reconciliation removed a marketplace CRM booking because its linked offer was provisioned into an active entitlement (F27 auto-removal). Distinct from DismissedFromQueueAt so the audit trail differentiates manual finance action from automatic system reconciliation.
+    */
+    'queueAutoRemovedAt'?: string;
+    /**
+    * RelatedEntitlementIDs is populated on aggregated invoice projections when one provider invoice contains revenue relationships for multiple contracts.
+    */
+    'relatedEntitlementIDs'?: Array<string>;
+    /**
     * The reseller ID of the revenue record if applicable
     */
     'resellerId'?: string;
@@ -82,6 +182,23 @@ export class RevenueRecordInfo {
     * Resource name for the revenue record. Applicable only to GCP Marketplace.
     */
     'resource'?: string;
+    'stripeAmountPaid'?: number;
+    /**
+    * Stripe\'s authoritative remaining invoice balance; nil identifies historical snapshots without this evidence.
+    */
+    'stripeAmountRemaining'?: number;
+    /**
+    * Tax is the receipt the tax audit stamps onto info->\'tax\' after a successful provider write-back (PE-11062 T134). It is a RECEIPT only — tax matching stays list-transactions-driven and never reads it.  The AI service owns writing it, out of band; no provider mapper here ever populates this field. TWO revenue-record upsert paths in pkg/rds_db/billing_revenue_record.go can otherwise overwrite it, and each preserves it a DIFFERENT, deliberate way — do not \"simplify\" one to match the other:   - CreateOrUpdateBillingRevenueRecord needs no Go-side carry: it routes     through the UpdateRevenueRecordInfo query, whose own UPDATE preserves     the whole info->\'tax\' subtree atomically (PE-11062 T140/D28) — a     Go-side read-modify-write here WOULD reintroduce a race (a read that     goes stale before this transaction\'s later write).   - CreateOrUpdateBillingRevenueRecordWithProjection writes a raw     `info = EXCLUDED.info` upsert with no such SQL-side preservation, so it     DOES carry `persistedInfo.Tax` forward in Go — safely, because it reads     the existing row under `SELECT ... FOR UPDATE` in the same transaction,     which closes the race the other path avoids by not reading at all     (PE-11062 review-pr Round 3 — this path was missed when T140/D28 landed     and silently wiped the receipt on the next ordinary revenue sync).  The JSON tags below are snake_case, unlike the rest of this struct. That is deliberate and load-bearing: the AI service writes those exact keys (services/ai/src/tax/store.ts), so renaming them silently orphans every receipt already in the column.
+    */
+    'tax'?: RevenueRecordTaxReceipt;
+    /**
+    * The end of the usage period covered by this revenue record, if applicable.
+    */
+    'usagePeriodEndDate'?: Date;
+    /**
+    * The start of the usage period covered by this revenue record, if applicable.
+    */
+    'usagePeriodStartDate'?: Date;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -89,15 +206,33 @@ export class RevenueRecordInfo {
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
+            "name": "awsListingFeeTaxAmount",
+            "baseName": "awsListingFeeTaxAmount",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "awsNetPaymentTerm",
+            "baseName": "awsNetPaymentTerm",
+            "type": "AwsMarketplaceNetPaymentTerm",
+            "format": ""
+        },
+        {
+            "name": "awsOriginalInvoiceAmount",
+            "baseName": "awsOriginalInvoiceAmount",
+            "type": "number",
+            "format": ""
+        },
+        {
             "name": "awsRevenueRecords",
             "baseName": "awsRevenueRecords",
-            "type": "Array<GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent>",
+            "type": "Array<LibBillingAwsBillingEvent>",
             "format": ""
         },
         {
             "name": "azureRevenueRecords",
             "baseName": "azureRevenueRecords",
-            "type": "Array<GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue>",
+            "type": "Array<LibBillingAzureCmaRevenue>",
             "format": ""
         },
         {
@@ -113,15 +248,87 @@ export class RevenueRecordInfo {
             "format": ""
         },
         {
+            "name": "cancellationEffectiveDate",
+            "baseName": "cancellationEffectiveDate",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "channel",
             "baseName": "channel",
             "type": "RevenueChannel",
             "format": ""
         },
         {
+            "name": "chargebeeInvoiceId",
+            "baseName": "chargebeeInvoiceId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "chargebeePaymentTransactionId",
+            "baseName": "chargebeePaymentTransactionId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "chargebeeRefundTransactionId",
+            "baseName": "chargebeeRefundTransactionId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "createNotificationDigestId",
+            "baseName": "createNotificationDigestId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "createNotificationDigestPending",
+            "baseName": "createNotificationDigestPending",
+            "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "createNotificationPending",
+            "baseName": "createNotificationPending",
+            "type": "boolean",
+            "format": ""
+        },
+        {
             "name": "creditAmount",
             "baseName": "creditAmount",
             "type": "number",
+            "format": ""
+        },
+        {
+            "name": "crmDealName",
+            "baseName": "crmDealName",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "crmOpportunityId",
+            "baseName": "crmOpportunityId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "crmPartner",
+            "baseName": "crmPartner",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "crmStage",
+            "baseName": "crmStage",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "dealNotInvoicedAlertedAt",
+            "baseName": "dealNotInvoicedAlertedAt",
+            "type": "string",
             "format": ""
         },
         {
@@ -137,15 +344,75 @@ export class RevenueRecordInfo {
             "format": ""
         },
         {
+            "name": "disbursementReferenceNumber",
+            "baseName": "disbursementReferenceNumber",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "dismissReason",
+            "baseName": "dismissReason",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "dismissedBy",
+            "baseName": "dismissedBy",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "dismissedFromQueueAt",
+            "baseName": "dismissedFromQueueAt",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "earningId",
             "baseName": "earningId",
             "type": "string",
             "format": ""
         },
         {
+            "name": "gcpAbandonedAmount",
+            "baseName": "gcpAbandonedAmount",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "gcpFeeBase",
+            "baseName": "gcpFeeBase",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "gcpFeeSource",
+            "baseName": "gcpFeeSource",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "gcpPayouts",
+            "baseName": "gcpPayouts",
+            "type": "Array<StructsGcpRevenuePayout>",
+            "format": ""
+        },
+        {
+            "name": "gcpReleasedAmount",
+            "baseName": "gcpReleasedAmount",
+            "type": "number",
+            "format": ""
+        },
+        {
             "name": "gcpRevenueRecords",
             "baseName": "gcpRevenueRecords",
-            "type": "Array<GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage>",
+            "type": "Array<LibBillingGcpChargeUsage>",
+            "format": ""
+        },
+        {
+            "name": "gcpWithheldAmount",
+            "baseName": "gcpWithheldAmount",
+            "type": "number",
             "format": ""
         },
         {
@@ -167,6 +434,24 @@ export class RevenueRecordInfo {
             "format": ""
         },
         {
+            "name": "prepayCreditAmount",
+            "baseName": "prepayCreditAmount",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "queueAutoRemovedAt",
+            "baseName": "queueAutoRemovedAt",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "relatedEntitlementIDs",
+            "baseName": "relatedEntitlementIDs",
+            "type": "Array<string>",
+            "format": ""
+        },
+        {
             "name": "resellerId",
             "baseName": "resellerId",
             "type": "string",
@@ -183,6 +468,36 @@ export class RevenueRecordInfo {
             "baseName": "resource",
             "type": "string",
             "format": ""
+        },
+        {
+            "name": "stripeAmountPaid",
+            "baseName": "stripeAmountPaid",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "stripeAmountRemaining",
+            "baseName": "stripeAmountRemaining",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "tax",
+            "baseName": "tax",
+            "type": "RevenueRecordTaxReceipt",
+            "format": ""
+        },
+        {
+            "name": "usagePeriodEndDate",
+            "baseName": "usagePeriodEndDate",
+            "type": "Date",
+            "format": "date-time"
+        },
+        {
+            "name": "usagePeriodStartDate",
+            "baseName": "usagePeriodStartDate",
+            "type": "Date",
+            "format": "date-time"
         }    ];
 
     static getAttributeTypeMap() {

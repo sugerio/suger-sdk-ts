@@ -11,6 +11,7 @@
  */
 
 import { AlibabaMarketplaceProduct } from '../models/AlibabaMarketplaceProduct';
+import { AwsMarketplacePurchaseConstraints } from '../models/AwsMarketplacePurchaseConstraints';
 import { AwsProduct } from '../models/AwsProduct';
 import { AwsSnsSubscription } from '../models/AwsSnsSubscription';
 import { AzureMarketplaceProductResource } from '../models/AzureMarketplaceProductResource';
@@ -19,6 +20,8 @@ import { CommitDimension } from '../models/CommitDimension';
 import { EulaType } from '../models/EulaType';
 import { GcpMarketplaceProduct } from '../models/GcpMarketplaceProduct';
 import { MeteringDimension } from '../models/MeteringDimension';
+import { OracleMarketplaceProduct } from '../models/OracleMarketplaceProduct';
+import { PendingSubmission } from '../models/PendingSubmission';
 import { SnowflakeMarketplaceProduct } from '../models/SnowflakeMarketplaceProduct';
 import { StripeProduct } from '../models/StripeProduct';
 import { HttpFile } from '../http/http';
@@ -30,11 +33,13 @@ export class ProductInfo {
     'awsContainerProduct'?: AwsProduct;
     'awsMachineLearningProduct'?: AwsProduct;
     'awsProfessionalServicesProduct'?: AwsProduct;
+    'awsPurchaseConstraints'?: AwsMarketplacePurchaseConstraints;
     'awsSaasProduct'?: AwsProduct;
     'awsSnsSubscriptions'?: Array<AwsSnsSubscription>;
     'azureProduct'?: AzureProduct;
     'azureProductResource'?: AzureMarketplaceProductResource;
     'commits'?: Array<CommitDimension>;
+    'companyID'?: string;
     'currency'?: string;
     'dimensions'?: Array<MeteringDimension>;
     /**
@@ -46,6 +51,11 @@ export class ProductInfo {
     */
     'eulaUrl'?: string;
     'gcpProduct'?: GcpMarketplaceProduct;
+    'oracleProduct'?: OracleMarketplaceProduct;
+    /**
+    * PendingSubmission reflects whether the product currently has an in-review or staged-but-not-live pricing/listing update. Azure sync persists this; full AWS SaaS GetProduct reads enrich it from open publish change sets without persisting it. Nil when no pending update is found or the optional lookup fails; omission does not establish publication or completion.
+    */
+    'pendingSubmission'?: PendingSubmission;
     'refundCancellationPolicy'?: string;
     'sellerNotes'?: string;
     'snowflakeProduct'?: SnowflakeMarketplaceProduct;
@@ -93,6 +103,12 @@ export class ProductInfo {
             "format": ""
         },
         {
+            "name": "awsPurchaseConstraints",
+            "baseName": "awsPurchaseConstraints",
+            "type": "AwsMarketplacePurchaseConstraints",
+            "format": ""
+        },
+        {
             "name": "awsSaasProduct",
             "baseName": "awsSaasProduct",
             "type": "AwsProduct",
@@ -123,6 +139,12 @@ export class ProductInfo {
             "format": ""
         },
         {
+            "name": "companyID",
+            "baseName": "companyID",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "currency",
             "baseName": "currency",
             "type": "string",
@@ -150,6 +172,18 @@ export class ProductInfo {
             "name": "gcpProduct",
             "baseName": "gcpProduct",
             "type": "GcpMarketplaceProduct",
+            "format": ""
+        },
+        {
+            "name": "oracleProduct",
+            "baseName": "oracleProduct",
+            "type": "OracleMarketplaceProduct",
+            "format": ""
+        },
+        {
+            "name": "pendingSubmission",
+            "baseName": "pendingSubmission",
+            "type": "PendingSubmission",
             "format": ""
         },
         {

@@ -31,6 +31,7 @@ export class WorkloadProduct {
     'partner'?: Partner;
     'partnerID'?: string;
     'productType'?: WorkloadProductProductTypeEnum;
+    'sellerID'?: string;
     'service'?: PartnerService;
     'status'?: string;
 
@@ -124,6 +125,12 @@ export class WorkloadProduct {
             "format": ""
         },
         {
+            "name": "sellerID",
+            "baseName": "sellerID",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "service",
             "baseName": "service",
             "type": "PartnerService",
@@ -150,6 +157,17 @@ export enum WorkloadProductProductTypeEnum {
     Contract = 'CONTRACT',
     FlatRate = 'FLAT_RATE',
     PerUser = 'PER_USER',
-    UsageBased = 'USAGE_BASED'
+    UsageBased = 'USAGE_BASED',
+    Ami = 'AMI',
+    AmazonMachineImage = 'AMAZON_MACHINE_IMAGE',
+    Application = 'APPLICATION',
+    Container = 'CONTAINER',
+    Data = 'DATA',
+    MachineLearning = 'MACHINE_LEARNING',
+    ProfessionalServices = 'PROFESSIONAL_SERVICES',
+    Saas = 'SAAS',
+    KubernetesApp = 'KUBERNETES_APP',
+    Vm = 'VM',
+    NonTransactional = 'NON_TRANSACTIONAL'
 }
 

@@ -10,21 +10,31 @@
  * Do not edit the class manually.
  */
 
+import { AzureMarketplaceContainerPlanTechnicalConfiguration } from '../models/AzureMarketplaceContainerPlanTechnicalConfiguration';
 import { AzureMarketplacePlan } from '../models/AzureMarketplacePlan';
 import { AzureMarketplacePlanListing } from '../models/AzureMarketplacePlanListing';
 import { AzureMarketplacePriceAndAvailabilityPlan } from '../models/AzureMarketplacePriceAndAvailabilityPlan';
+import { AzureMarketplaceVMPlanTechnicalConfiguration } from '../models/AzureMarketplaceVMPlanTechnicalConfiguration';
 import { HttpFile } from '../http/http';
 
 export class AzureMarketplacePlanResource {
+    'containerTechnicalConfiguration'?: AzureMarketplaceContainerPlanTechnicalConfiguration;
     'plan'?: AzureMarketplacePlan;
     'planListing'?: AzureMarketplacePlanListing;
     'priceAndAvailabilityPlan'?: AzureMarketplacePriceAndAvailabilityPlan;
+    'vmTechnicalConfiguration'?: AzureMarketplaceVMPlanTechnicalConfiguration;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "containerTechnicalConfiguration",
+            "baseName": "containerTechnicalConfiguration",
+            "type": "AzureMarketplaceContainerPlanTechnicalConfiguration",
+            "format": ""
+        },
         {
             "name": "plan",
             "baseName": "plan",
@@ -41,6 +51,12 @@ export class AzureMarketplacePlanResource {
             "name": "priceAndAvailabilityPlan",
             "baseName": "priceAndAvailabilityPlan",
             "type": "AzureMarketplacePriceAndAvailabilityPlan",
+            "format": ""
+        },
+        {
+            "name": "vmTechnicalConfiguration",
+            "baseName": "vmTechnicalConfiguration",
+            "type": "AzureMarketplaceVMPlanTechnicalConfiguration",
             "format": ""
         }    ];
 

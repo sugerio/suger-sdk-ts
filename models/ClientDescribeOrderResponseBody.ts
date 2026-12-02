@@ -15,27 +15,78 @@ import { ClientDescribeOrderResponseBodySupplierTelephones } from '../models/Cli
 import { HttpFile } from '../http/http';
 
 export class ClientDescribeOrderResponseBody {
+    /**
+    * example:  0
+    */
     'accountQuantity'?: number;
+    /**
+    * example:  190311111111****
+    */
     'aliUid'?: number;
     'components'?: { [key: string]: any; };
+    /**
+    * example:  0.0
+    */
     'couponPrice'?: number;
+    /**
+    * example:  1531191564000
+    */
     'createdOn'?: number;
     'instanceIds'?: ClientDescribeOrderResponseBodyInstanceIds;
+    /**
+    * example:  202211111111111
+    */
     'orderId'?: number;
+    /**
+    * example:  NORMAL
+    */
     'orderStatus'?: string;
+    /**
+    * example:  NEW
+    */
     'orderType'?: string;
+    /**
+    * example:  10.0
+    */
     'originalPrice'?: number;
+    /**
+    * example:  1531191675000
+    */
     'paidOn'?: number;
+    /**
+    * example:  PAID
+    */
     'payStatus'?: string;
+    /**
+    * example:  0.0
+    */
     'paymentPrice'?: number;
+    /**
+    * example:  MONTH
+    */
     'periodType'?: string;
+    /**
+    * example:  cmgj02****
+    */
     'productCode'?: string;
     'productName'?: string;
+    /**
+    * example:  cmgj02****-prepay
+    */
     'productSkuCode'?: string;
+    /**
+    * example:  1
+    */
     'quantity'?: number;
+    /**
+    * example:  6EF60BEC-0242-43AF-BB20-270359FB54A7
+    */
     'requestId'?: string;
     'supplierCompanyName'?: string;
     'supplierTelephones'?: ClientDescribeOrderResponseBodySupplierTelephones;
+    /**
+    * example:  0.0
+    */
     'totalPrice'?: number;
 
     static readonly discriminator: string | undefined = undefined;

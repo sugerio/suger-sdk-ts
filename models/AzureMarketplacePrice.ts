@@ -22,9 +22,13 @@ export class AzureMarketplacePrice {
     */
     'markets'?: Array<string>;
     /**
-    * Prices   interface{} `json:\"prices,omitempty\"`
+    * default 0, for other pricing models
     */
     'price'?: number;
+    /**
+    * For perMarketAndCoreSize pricing model
+    */
+    'prices'?: { [key: string]: any; };
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -47,6 +51,12 @@ export class AzureMarketplacePrice {
             "name": "price",
             "baseName": "price",
             "type": "number",
+            "format": ""
+        },
+        {
+            "name": "prices",
+            "baseName": "prices",
+            "type": "{ [key: string]: any; }",
             "format": ""
         }    ];
 

@@ -10,16 +10,21 @@
  * Do not edit the class manually.
  */
 
+import { ChannelType } from '../models/ChannelType';
 import { OfferInfo } from '../models/OfferInfo';
 import { OfferStatus } from '../models/OfferStatus';
+import { OfferSubStatus } from '../models/OfferSubStatus';
 import { OfferType } from '../models/OfferType';
 import { Partner } from '../models/Partner';
 import { PartnerService } from '../models/PartnerService';
+import { PricingType } from '../models/PricingType';
+import { ProductType } from '../models/ProductType';
 import { WorkloadMetaInfo } from '../models/WorkloadMetaInfo';
 import { HttpFile } from '../http/http';
 
 export class WorkloadOffer {
     'buyerID'?: string;
+    'channelType'?: ChannelType;
     'contactIds'?: Array<string>;
     'createdBy'?: string;
     'creationTime'?: Date;
@@ -32,6 +37,10 @@ export class WorkloadOffer {
     */
     'expireTime'?: Date;
     'externalID'?: string;
+    /**
+    * ExternalStatus is the raw status/state AWS reports on the offer entity (e.g. \"Draft\", \"Released\"), stored verbatim -- distinct from Status, which Suger derives for its own business logic. Mirrors WorkloadEntitlement.ExternalStatus.
+    */
+    'externalStatus'?: string;
     'id'?: string;
     'info'?: OfferInfo;
     'lastUpdateTime'?: Date;
@@ -42,9 +51,12 @@ export class WorkloadOffer {
     'organizationID'?: string;
     'partner'?: Partner;
     'partnerID'?: string;
+    'pricingType'?: PricingType;
     'productID'?: string;
+    'productType'?: ProductType;
     'service'?: PartnerService;
     'status'?: OfferStatus;
+    'subStatus'?: OfferSubStatus;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -55,6 +67,12 @@ export class WorkloadOffer {
             "name": "buyerID",
             "baseName": "buyerID",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "channelType",
+            "baseName": "channelType",
+            "type": "ChannelType",
             "format": ""
         },
         {
@@ -90,6 +108,12 @@ export class WorkloadOffer {
         {
             "name": "externalID",
             "baseName": "externalID",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "externalStatus",
+            "baseName": "externalStatus",
             "type": "string",
             "format": ""
         },
@@ -154,9 +178,21 @@ export class WorkloadOffer {
             "format": ""
         },
         {
+            "name": "pricingType",
+            "baseName": "pricingType",
+            "type": "PricingType",
+            "format": ""
+        },
+        {
             "name": "productID",
             "baseName": "productID",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "productType",
+            "baseName": "productType",
+            "type": "ProductType",
             "format": ""
         },
         {
@@ -169,6 +205,12 @@ export class WorkloadOffer {
             "name": "status",
             "baseName": "status",
             "type": "OfferStatus",
+            "format": ""
+        },
+        {
+            "name": "subStatus",
+            "baseName": "subStatus",
+            "type": "OfferSubStatus",
             "format": ""
         }    ];
 

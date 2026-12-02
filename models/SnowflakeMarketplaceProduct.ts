@@ -14,6 +14,7 @@ import { SnowflakeMarketplaceProductDefaultPricingPlan } from '../models/Snowfla
 import { SnowflakeMarketplaceProductDetailedTargetAccount } from '../models/SnowflakeMarketplaceProductDetailedTargetAccount';
 import { SnowflakeMarketplaceProductMetadata } from '../models/SnowflakeMarketplaceProductMetadata';
 import { SnowflakeMarketplaceProductPricingPlan } from '../models/SnowflakeMarketplaceProductPricingPlan';
+import { SnowflakeMarketplaceProductType } from '../models/SnowflakeMarketplaceProductType';
 import { SnowflakeMarketplaceTrialDetails } from '../models/SnowflakeMarketplaceTrialDetails';
 import { HttpFile } from '../http/http';
 
@@ -23,39 +24,41 @@ export class SnowflakeMarketplaceProduct {
     'attachedShare'?: string;
     'autofulfillment'?: boolean;
     'comment'?: string;
-    'createdOn'?: string;
+    'createdOn'?: Date;
     'customizedContactInfo'?: string;
     'defaultPricingPlan'?: SnowflakeMarketplaceProductDefaultPricingPlan;
     'detailedTargetAccounts'?: Array<SnowflakeMarketplaceProductDetailedTargetAccount>;
     'distribution'?: string;
     'evaluationPlan'?: string;
-    'firstPublishedOn'?: string;
+    'firstPublishedOn'?: Date;
     'flags'?: string;
     'fulfillmentType'?: string;
     'globalName'?: string;
     'isMountlessQueryable'?: boolean;
-    'lastApprovedOn'?: string;
-    'lastPublishedOn'?: string;
-    'lastSubmittedOn'?: string;
+    'lastApprovedOn'?: Date;
+    'lastPublishedOn'?: Date;
+    'lastSubmittedOn'?: Date;
     'listingType'?: string;
     'metadata'?: SnowflakeMarketplaceProductMetadata;
+    'monetizationVersion'?: string;
     'name'?: string;
     'pricingPlans'?: Array<SnowflakeMarketplaceProductPricingPlan>;
     '_private'?: boolean;
+    'productTypes'?: Array<SnowflakeMarketplaceProductType>;
     'profileName'?: string;
     'publishOnApproval'?: boolean;
     'regions'?: string;
-    'rejectedOn'?: string;
+    'rejectedOn'?: Date;
     'rejectedReason'?: string;
     'replicationSchedule'?: string;
-    'retiredOn'?: string;
-    'scheduledDropTime'?: string;
+    'retiredOn'?: Date;
+    'scheduledDropTime'?: Date;
     'shareType'?: string;
     'state'?: string;
     'targetAccounts'?: string;
     'trialDetails'?: SnowflakeMarketplaceTrialDetails;
     'unpublishedByAdminReason'?: string;
-    'updatedOn'?: string;
+    'updatedOn'?: Date;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -95,8 +98,8 @@ export class SnowflakeMarketplaceProduct {
         {
             "name": "createdOn",
             "baseName": "createdOn",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "customizedContactInfo",
@@ -131,8 +134,8 @@ export class SnowflakeMarketplaceProduct {
         {
             "name": "firstPublishedOn",
             "baseName": "firstPublishedOn",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "flags",
@@ -161,20 +164,20 @@ export class SnowflakeMarketplaceProduct {
         {
             "name": "lastApprovedOn",
             "baseName": "lastApprovedOn",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "lastPublishedOn",
             "baseName": "lastPublishedOn",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "lastSubmittedOn",
             "baseName": "lastSubmittedOn",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "listingType",
@@ -186,6 +189,12 @@ export class SnowflakeMarketplaceProduct {
             "name": "metadata",
             "baseName": "metadata",
             "type": "SnowflakeMarketplaceProductMetadata",
+            "format": ""
+        },
+        {
+            "name": "monetizationVersion",
+            "baseName": "monetizationVersion",
+            "type": "string",
             "format": ""
         },
         {
@@ -204,6 +213,12 @@ export class SnowflakeMarketplaceProduct {
             "name": "_private",
             "baseName": "private",
             "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "productTypes",
+            "baseName": "productTypes",
+            "type": "Array<SnowflakeMarketplaceProductType>",
             "format": ""
         },
         {
@@ -227,8 +242,8 @@ export class SnowflakeMarketplaceProduct {
         {
             "name": "rejectedOn",
             "baseName": "rejectedOn",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "rejectedReason",
@@ -245,14 +260,14 @@ export class SnowflakeMarketplaceProduct {
         {
             "name": "retiredOn",
             "baseName": "retiredOn",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "scheduledDropTime",
             "baseName": "scheduledDropTime",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "shareType",
@@ -287,8 +302,8 @@ export class SnowflakeMarketplaceProduct {
         {
             "name": "updatedOn",
             "baseName": "updatedOn",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         }    ];
 
     static getAttributeTypeMap() {

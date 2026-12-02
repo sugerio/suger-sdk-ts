@@ -8,8 +8,10 @@ import {canConsumeForm, isCodeInRange} from '../util';
 import {SecurityAuthentication} from '../auth/auth';
 
 
+import { CrudListBaseResponseOrmIdentityContact } from '../models/CrudListBaseResponseOrmIdentityContact';
 import { IdentityBuyer } from '../models/IdentityBuyer';
 import { IdentityContact } from '../models/IdentityContact';
+import { UpdateContactTagsRequest } from '../models/UpdateContactTagsRequest';
 
 /**
  * no description
@@ -283,19 +285,25 @@ export class ContactApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * List all contacts under the given organization.
-     * list contacts by organization
+     * List all contacts under the given organization. If contactIds parameter is provided, return only those specific contacts. Results come back in no particular order and this operation takes no sort parameter, so it cannot answer \"top N by ...\" questions; QueryContacts covers ordering, numeric comparisons, and the co-sell metric fields such as open pipeline.
+     * list contacts
      * @param orgId Organization ID
-     * @param limit List pagination size, default 1000, max value is 1000
-     * @param offset List pagination offset, default 0
+     * @param contactIds Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs
+     * @param emailDomain Email domain to filter contacts
+     * @param keyword keyword to search contacts by name or email
+     * @param limit List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided)
+     * @param offset List pagination offset, default 0 (ignored when contactIds is provided)
      */
-    public async listContactsByOrganization(orgId: string, limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
+    public async listContacts(orgId: string, contactIds?: string, emailDomain?: string, keyword?: string, limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
         if (orgId === null || orgId === undefined) {
-            throw new RequiredError("ContactApi", "listContactsByOrganization", "orgId");
+            throw new RequiredError("ContactApi", "listContacts", "orgId");
         }
+
+
+
 
 
 
@@ -309,6 +317,21 @@ export class ContactApiRequestFactory extends BaseAPIRequestFactory {
         requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
 
         // Query Params
+        if (contactIds !== undefined) {
+            requestContext.setQueryParam("contactIds", ObjectSerializer.serialize(contactIds, "string", ""));
+        }
+
+        // Query Params
+        if (emailDomain !== undefined) {
+            requestContext.setQueryParam("emailDomain", ObjectSerializer.serialize(emailDomain, "string", ""));
+        }
+
+        // Query Params
+        if (keyword !== undefined) {
+            requestContext.setQueryParam("keyword", ObjectSerializer.serialize(keyword, "string", ""));
+        }
+
+        // Query Params
         if (limit !== undefined) {
             requestContext.setQueryParam("limit", ObjectSerializer.serialize(limit, "number", ""));
         }
@@ -316,6 +339,86 @@ export class ContactApiRequestFactory extends BaseAPIRequestFactory {
         // Query Params
         if (offset !== undefined) {
             requestContext.setQueryParam("offset", ObjectSerializer.serialize(offset, "number", ""));
+        }
+
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["APIKeyAuth"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Query contacts with filtering, sorting, and pagination using the CRUD query language. Use it to rank or narrow contacts by a stored value, such as the top 10 AWS sales reps by open pipeline. Filtering and sorting are applied across the whole result set before pagination, so page 1 holds the global top N. Filters go in q, with qs=json selecting a tree of {\"operator\",\"field\",\"value\"} nodes combined by and/or; operators include =, !=, >, >=, <, <=, between, in, like, ilike, contains, exists and is_null. Sorts go in s, with ss=json selecting [{\"field\":\"...\",\"direction\":\"DESC\",\"type\":\"numeric\",\"nullsLast\":true}]. Set type=numeric when ordering by a number, so 1000000 orders above 72000, and nullsLast=true so contacts with no value for that field collect at the end in both directions. Set type=numeric only on a field that holds numbers: a numeric sort over text values is rejected with an invalid-input-syntax error, so order text fields with the default type=text. Cloud partner reps carry co-sell metrics under info.cosellPartnerMetrics: accountCount, inboundReferralCount, outboundReferralCount, closedWonCount, closedLostCount, successRate (win rate from 0 to 100), lastActiveTime, managedDomains, industries, plus pipeline and closedWonAmount. Those last two are objects keyed by currency, so address one currency per query, as in info.cosellPartnerMetrics.pipeline.USD; a contact whose pipeline is held in another currency will not match. A cloud partner rep is identified by the tags array, which carries \"partner\" together with one of \"aws\", \"azure\" or \"gcp\". The console\'s Cloud Contacts view narrows further to reps holding a cloud-provider email address, so include that clause to reproduce the same set of rows it shows. Worked example for the top 10 AWS reps by open pipeline: qs=json, q={\"operator\":\"and\",\"args\":[{\"operator\":\"contains\",\"field\":\"tags\",\"value\":\"partner\"},{\"operator\":\"contains\",\"field\":\"tags\",\"value\":\"aws\"},{\"operator\":\"ilike\",\"field\":\"email_address\",\"value\":\"@amazon.\"}]}, ss=json, s=[{\"field\":\"info.cosellPartnerMetrics.pipeline.USD\",\"direction\":\"DESC\",\"type\":\"numeric\",\"nullsLast\":true}], page_size=10. ListContacts looks contacts up by keyword, email domain, or explicit IDs and returns them without ordering; ordering and the metric fields described above are available on this operation.
+     * query contacts
+     * @param orgId Organization ID
+     * @param pageSize Number of items per page (default 20, max 1000)
+     * @param pageNumber Page number (default 1)
+     * @param qs Query style: \&#39;json\&#39; or \&#39;lisp\&#39; (default \&#39;lisp\&#39;)
+     * @param q Filter expression in the format specified by qs param. Numeric comparisons (&gt;, &gt;&#x3D;, &lt;, &lt;&#x3D;, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
+     * @param ss Sort style: \&#39;json\&#39; or \&#39;simple\&#39; (default \&#39;simple\&#39;). Use \&#39;json\&#39; to set type&#x3D;numeric and nullsLast, which the \&#39;simple\&#39; style cannot express.
+     * @param s Sort expression in the format specified by ss param. With ss&#x3D;json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation\&#39;s description for a worked example.
+     */
+    public async queryContacts(orgId: string, pageSize?: number, pageNumber?: number, qs?: string, q?: string, ss?: string, s?: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'orgId' is not null or undefined
+        if (orgId === null || orgId === undefined) {
+            throw new RequiredError("ContactApi", "queryContacts", "orgId");
+        }
+
+
+
+
+
+
+
+
+        // Path Params
+        const localVarPath = '/org/{orgId}/contact/query'
+            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Query Params
+        if (pageSize !== undefined) {
+            requestContext.setQueryParam("page_size", ObjectSerializer.serialize(pageSize, "number", ""));
+        }
+
+        // Query Params
+        if (pageNumber !== undefined) {
+            requestContext.setQueryParam("page_number", ObjectSerializer.serialize(pageNumber, "number", ""));
+        }
+
+        // Query Params
+        if (qs !== undefined) {
+            requestContext.setQueryParam("qs", ObjectSerializer.serialize(qs, "string", ""));
+        }
+
+        // Query Params
+        if (q !== undefined) {
+            requestContext.setQueryParam("q", ObjectSerializer.serialize(q, "string", ""));
+        }
+
+        // Query Params
+        if (ss !== undefined) {
+            requestContext.setQueryParam("ss", ObjectSerializer.serialize(ss, "string", ""));
+        }
+
+        // Query Params
+        if (s !== undefined) {
+            requestContext.setQueryParam("s", ObjectSerializer.serialize(s, "string", ""));
         }
 
 
@@ -443,7 +546,7 @@ export class ContactApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * Update the contact for the given organization and contact ID. This endpoint supports partial updates. Only the fields provided in the request body will be updated. To clear a field, provide it with an empty value (e.g., \"\" for name, or {} for info).
+     * Update the contact for the given organization and contact ID. This endpoint supports partial updates. Only the fields provided in the request body will be updated. To clear a field, provide it with an empty value.
      * update contact
      * @param orgId Organization ID
      * @param contactId Contact ID
@@ -487,6 +590,70 @@ export class ContactApiRequestFactory extends BaseAPIRequestFactory {
         requestContext.setHeaderParam("Content-Type", contentType);
         const serializedBody = ObjectSerializer.stringify(
             ObjectSerializer.serialize(data, "IdentityContact", ""),
+            contentType
+        );
+        requestContext.setBody(serializedBody);
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["APIKeyAuth"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Update the tags for a contact. Tags must be alphabetic strings, max 10 characters each, max 5 tags total.
+     * update contact tags
+     * @param orgId Organization ID
+     * @param contactId Contact ID
+     * @param data Request Body
+     */
+    public async updateContactTags(orgId: string, contactId: string, data: UpdateContactTagsRequest, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'orgId' is not null or undefined
+        if (orgId === null || orgId === undefined) {
+            throw new RequiredError("ContactApi", "updateContactTags", "orgId");
+        }
+
+
+        // verify required parameter 'contactId' is not null or undefined
+        if (contactId === null || contactId === undefined) {
+            throw new RequiredError("ContactApi", "updateContactTags", "contactId");
+        }
+
+
+        // verify required parameter 'data' is not null or undefined
+        if (data === null || data === undefined) {
+            throw new RequiredError("ContactApi", "updateContactTags", "data");
+        }
+
+
+        // Path Params
+        const localVarPath = '/org/{orgId}/contact/{contactId}/tag'
+            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)))
+            .replace('{' + 'contactId' + '}', encodeURIComponent(String(contactId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.PATCH);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+
+        // Body Params
+        const contentType = ObjectSerializer.getPreferredMediaType([
+            "application/json"
+        ]);
+        requestContext.setHeaderParam("Content-Type", contentType);
+        const serializedBody = ObjectSerializer.stringify(
+            ObjectSerializer.serialize(data, "UpdateContactTagsRequest", ""),
             contentType
         );
         requestContext.setBody(serializedBody);
@@ -729,10 +896,10 @@ export class ContactApiResponseProcessor {
      * Unwraps the actual response sent by the server from the response context and deserializes the response content
      * to the expected objects
      *
-     * @params response Response returned by the server for a request to listContactsByOrganization
+     * @params response Response returned by the server for a request to listContacts
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async listContactsByOrganizationWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<IdentityContact> >> {
+     public async listContactsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<IdentityContact> >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
             const body: Array<IdentityContact> = ObjectSerializer.deserialize(
@@ -762,6 +929,49 @@ export class ContactApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "Array<IdentityContact>", ""
             ) as Array<IdentityContact>;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to queryContacts
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async queryContactsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<CrudListBaseResponseOrmIdentityContact >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: CrudListBaseResponseOrmIdentityContact = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "CrudListBaseResponseOrmIdentityContact", ""
+            ) as CrudListBaseResponseOrmIdentityContact;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
+        }
+        if (isCodeInRange("500", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Internal server error", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: CrudListBaseResponseOrmIdentityContact = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "CrudListBaseResponseOrmIdentityContact", ""
+            ) as CrudListBaseResponseOrmIdentityContact;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 
@@ -891,6 +1101,49 @@ export class ContactApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "IdentityContact", ""
             ) as IdentityContact;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to updateContactTags
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async updateContactTagsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<string> >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: Array<string> = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "Array<string>", ""
+            ) as Array<string>;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
+        }
+        if (isCodeInRange("500", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Internal server error", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: Array<string> = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "Array<string>", ""
+            ) as Array<string>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 

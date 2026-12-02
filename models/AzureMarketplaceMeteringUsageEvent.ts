@@ -20,7 +20,7 @@ export class AzureMarketplaceMeteringUsageEvent {
     /**
     * Time in UTC when the usage event occurred
     */
-    'effectiveStartTime'?: string;
+    'effectiveStartTime'?: Date;
     /**
     * Plan associated with the purchased offer
     */
@@ -52,8 +52,8 @@ export class AzureMarketplaceMeteringUsageEvent {
         {
             "name": "effectiveStartTime",
             "baseName": "effectiveStartTime",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "planId",

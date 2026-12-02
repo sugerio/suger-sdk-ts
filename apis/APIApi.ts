@@ -8,7 +8,7 @@ import {canConsumeForm, isCodeInRange} from '../util';
 import {SecurityAuthentication} from '../auth/auth';
 
 
-import { GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient } from '../models/GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient';
+import { LibIdentityApiClient } from '../models/LibIdentityApiClient';
 
 /**
  * no description
@@ -110,13 +110,13 @@ export class APIApiResponseProcessor {
      * @params response Response returned by the server for a request to getApiClient
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async getApiClientWithHttpInfo(response: ResponseContext): Promise<HttpInfo<GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient >> {
+     public async getApiClientWithHttpInfo(response: ResponseContext): Promise<HttpInfo<LibIdentityApiClient >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
-            const body: GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient = ObjectSerializer.deserialize(
+            const body: LibIdentityApiClient = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient", ""
-            ) as GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient;
+                "LibIdentityApiClient", ""
+            ) as LibIdentityApiClient;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
@@ -136,10 +136,10 @@ export class APIApiResponseProcessor {
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
         if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient = ObjectSerializer.deserialize(
+            const body: LibIdentityApiClient = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient", ""
-            ) as GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient;
+                "LibIdentityApiClient", ""
+            ) as LibIdentityApiClient;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 
@@ -153,13 +153,13 @@ export class APIApiResponseProcessor {
      * @params response Response returned by the server for a request to listApiClients
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async listApiClientsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient> >> {
+     public async listApiClientsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<Array<LibIdentityApiClient> >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
-            const body: Array<GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient> = ObjectSerializer.deserialize(
+            const body: Array<LibIdentityApiClient> = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "Array<GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient>", ""
-            ) as Array<GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient>;
+                "Array<LibIdentityApiClient>", ""
+            ) as Array<LibIdentityApiClient>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
         if (isCodeInRange("400", response.httpStatusCode)) {
@@ -179,10 +179,10 @@ export class APIApiResponseProcessor {
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
         if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: Array<GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient> = ObjectSerializer.deserialize(
+            const body: Array<LibIdentityApiClient> = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "Array<GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient>", ""
-            ) as Array<GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient>;
+                "Array<LibIdentityApiClient>", ""
+            ) as Array<LibIdentityApiClient>;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 

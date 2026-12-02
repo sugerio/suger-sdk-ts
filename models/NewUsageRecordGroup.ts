@@ -12,6 +12,7 @@
 
 import { MeteringUsageRecord } from '../models/MeteringUsageRecord';
 import { MeteringUsageRecordGroupMetaInfo } from '../models/MeteringUsageRecordGroupMetaInfo';
+import { UsageAllocation } from '../models/UsageAllocation';
 import { HttpFile } from '../http/http';
 
 export class NewUsageRecordGroup {
@@ -32,6 +33,10 @@ export class NewUsageRecordGroup {
     * The timestamp of when the usage records were generated. Optional, if not provided, the current report timestamp will be used. This is not the timestamp of when the usage records were reported to Suger.
     */
     'timestamp'?: Date;
+    /**
+    * usage allocation information, dimension key -> usageAllocation array. Only supported for AWS marketplace usage metering at this moment.
+    */
+    'usageAllocations'?: { [key: string]: Array<UsageAllocation>; };
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -67,6 +72,12 @@ export class NewUsageRecordGroup {
             "baseName": "timestamp",
             "type": "Date",
             "format": "date-time"
+        },
+        {
+            "name": "usageAllocations",
+            "baseName": "usageAllocations",
+            "type": "{ [key: string]: Array<UsageAllocation>; }",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {

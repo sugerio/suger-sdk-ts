@@ -18,6 +18,10 @@ import { HttpFile } from '../http/http';
 * The commit dimension. There may be one or more commit dimensions defined in single product, offer or entitlement.
 */
 export class CommitDimension {
+    /**
+    * Whether the buyer must choose the quantity when accepting the offer.
+    */
+    'buyerQuantityConfigurable'?: boolean;
     'category'?: string;
     'description'?: string;
     /**
@@ -59,7 +63,7 @@ export class CommitDimension {
     /**
     * The end time of the commit term.
     */
-    'termEndTime'?: string;
+    'termEndTime'?: Date;
     /**
     * The term unit for the commit amount.
     */
@@ -78,6 +82,12 @@ export class CommitDimension {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "buyerQuantityConfigurable",
+            "baseName": "buyerQuantityConfigurable",
+            "type": "boolean",
+            "format": ""
+        },
         {
             "name": "category",
             "baseName": "category",
@@ -147,8 +157,8 @@ export class CommitDimension {
         {
             "name": "termEndTime",
             "baseName": "termEndTime",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "timeUnit",

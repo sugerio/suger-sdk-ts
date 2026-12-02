@@ -17,11 +17,11 @@ export class CancellationSchedule {
     /**
     * The cancellation date of the entitlement. It is required when the type is SpecificDate.
     */
-    'cancelDate'?: string;
+    'cancelDate'?: Date;
     /**
     * When this cancellation schedule is created.
     */
-    'creationDate'?: string;
+    'creationDate'?: Date;
     /**
     * The cancellation note. Max 500 characters.
     */
@@ -39,14 +39,14 @@ export class CancellationSchedule {
         {
             "name": "cancelDate",
             "baseName": "cancelDate",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "creationDate",
             "baseName": "creationDate",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "note",

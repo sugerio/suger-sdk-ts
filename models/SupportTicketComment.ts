@@ -25,7 +25,15 @@ export class SupportTicketComment {
     */
     'creator'?: SupportTicketUser;
     'date'?: string;
+    /**
+    * Edited is set when the comment was changed after it was posted (GitHub\'s updated_at is after its created_at). Response-only; comments are never stored on our side.
+    */
+    'edited'?: boolean;
     'id'?: string;
+    /**
+    * Replies holds the threaded replies to this comment, oldest first.
+    */
+    'replies'?: Array<SupportTicketComment>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -57,9 +65,21 @@ export class SupportTicketComment {
             "format": ""
         },
         {
+            "name": "edited",
+            "baseName": "edited",
+            "type": "boolean",
+            "format": ""
+        },
+        {
             "name": "id",
             "baseName": "id",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "replies",
+            "baseName": "replies",
+            "type": "Array<SupportTicketComment>",
             "format": ""
         }    ];
 

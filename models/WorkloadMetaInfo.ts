@@ -10,12 +10,17 @@
  * Do not edit the class manually.
  */
 
+import { ApprovalInfo } from '../models/ApprovalInfo';
 import { AwsProductDimension } from '../models/AwsProductDimension';
+import { AwsRenewalAdjustedUplift } from '../models/AwsRenewalAdjustedUplift';
 import { AwsRenewalOfferType } from '../models/AwsRenewalOfferType';
 import { CancellationSchedule } from '../models/CancellationSchedule';
 import { Contact } from '../models/Contact';
+import { CreatedBySource } from '../models/CreatedBySource';
 import { LastModifiedBy } from '../models/LastModifiedBy';
 import { NotificationEvent } from '../models/NotificationEvent';
+import { OfferReference } from '../models/OfferReference';
+import { OriginalEulaInfo } from '../models/OriginalEulaInfo';
 import { HttpFile } from '../http/http';
 
 export class WorkloadMetaInfo {
@@ -24,17 +29,49 @@ export class WorkloadMetaInfo {
     */
     'aceApnCrmUniqueIdentifier'?: string;
     /**
+    * The approval information for the offer, tracking submission, approval/decline status and decision dates.
+    */
+    'approvalInfo'?: ApprovalInfo;
+    /**
+    * The acknowledgments the seller gave for an AWS CPPO_OUT, one per country whose program asks for them; each item is that country\'s variant. An AWS Brazil 2P Distributor authorization is created only with the BR entry and both of its acknowledgments true; a draft saves without them, e.g. [{\"country\": \"BR\", \"sellerTermsAccepted\": true, \"withholdingTaxAcknowledged\": true}].
+    */
+    'awsCppoAcknowledgments'?: Array<any>;
+    /**
+    * Applicable for AWS Marketplace pre-authorized renewals (PAR). Records the seller\'s finalized in-range uplift for the next renewal, set when an adjust-uplift succeeds. Stored on MetaInfo (not Info) so it survives every sync — sync rebuilds Info from the agreement/offer but leaves MetaInfo intact. AdjustedBy records who applied it (audit); the UI surfaces only the percentage.
+    */
+    'awsRenewalAdjustedUplift'?: AwsRenewalAdjustedUplift;
+    /**
     * The AWS SaaS product dimensions. Applicable for AWS SaaS products only. This is used to save price info when creating AWS SaaS product.
     */
     'awsSaasProductDimensions'?: Array<AwsProductDimension>;
+    /**
+    * The Azure billing account ID of the buyer for this entitlement. It is populated when syncing Azure private offers or subscriptions.
+    */
+    'azureBillingAccountID'?: string;
     /**
     * Original offer ID for Azure Upgrade
     */
     'azureOriginalOfferIDForUpgrade'?: string;
     /**
+    * BackfillLinks holds the links the Salesforce offer sync has yet to write, already resolved: keyed by the lookup field on Suger__Offer__c, valued by the 18-character record ID that belongs in it, e.g. {\"Suger__Invoice__c\": \"a0Y...\"}. The sync writes each field the value beside it and resolves no setting of its own, so a later settings change cannot re-target an offer that is already linked. Once Salesforce accepts the record the sync removes the entry: the field is Salesforce\'s from then on, so an edit made there is not reverted.  Server-owned: the offer bulk link adds entries and the offer sync removes them. The three lookups that already have a slot above (Suger__Opportunity__c, Suger__QuoteLookup__c, Suger__Account__c) are never mirrored here, so every destination field has exactly one source. Offers created from Salesforce never need an entry: the Salesforce app writes their lookup directly.
+    */
+    'backfillLinks'?: { [key: string]: string; };
+    /**
     * Applicable for AWS Marketplace only, when the IsAgreementBasedOffer is true.
     */
     'baseAgreementId'?: string;
+    /**
+    * The externalId of the entitlement this offer amends (the ID the marketplace assigns, not the Suger entitlement ID): an AWS agreement based offer, an Azure upgrade offer or a GCP replacement offer. A private offer field mapping can set it so the Salesforce app skips the entitlement picker.
+    */
+    'baseEntitlementExternalId'?: string;
+    /**
+    * BulkLinkSyncedAt is transient and never stored. The bulk-link sync sets it only on the copy of MetaInfo it writes into Suger__Offer__c.Suger__Offer_Meta_Info__c. Setting the Opportunity there makes the Salesforce app send that copy back through the metaInfo PATCH; the marker lets Suger recognise the echo, apply only the opportunity from it, and skip the notification and re-sync a user\'s edit would get. Every Suger writer drops it.
+    */
+    'bulkLinkSyncedAt'?: Date;
+    /**
+    * Buyer-supplied per-commit quantities used when accepting a ConfigurableUpfront AWS offer. Keyed by commit dimension key. Only set on offers where at least one commit allows buyer quantity configuration. Consumed by the chromedp accept flow to fill AWS\'s Unit configuration inputs before clicking Accept. Offer-scoped: it stays on the offer as the accept-time record and is stripped from entitlement transfer by CleanForTransfer.
+    */
+    'buyerCommitQuantities'?: { [key: string]: number; };
     /**
     * The Suger buyer IDs of the private offer if available.
     */
@@ -48,6 +85,10 @@ export class WorkloadMetaInfo {
     */
     'contacts'?: Array<Contact>;
     /**
+    * The ID of the Suger co-sell referral this offer is linked to, set when the offer is linked to a co-sell (channel deal registration).
+    */
+    'cosellReferralId'?: string;
+    /**
     * The Suger CPPO_IN offer ID.
     */
     'cppoInOfferId'?: string;
@@ -60,9 +101,29 @@ export class WorkloadMetaInfo {
     */
     'cppoOutOfferId'?: string;
     /**
+    * CreateRetryAttempts counts the out-of-process create retries scheduled for this offer after the partner worker\'s own in-process retries were exhausted with a retryable failure. Server-owned and bounded; see partner/gcp/marketplace_offer_retry_temporal.go for the delay ladder and PE-11626 for the background. Currently written only by the GCP create path.
+    */
+    'createRetryAttempts'?: number;
+    /**
+    * The email address of the user who created the offer. This field is immutable after creation. Especially useful for offers created from Salesforce/HubSpot integrations where the creator may not have a Suger account yet.
+    */
+    'createdByEmail'?: string;
+    /**
+    * The source system that created the offer (CONSOLE, SALESFORCE, HUBSPOT, API). This field is immutable after creation, auto-detected from the authentication context.
+    */
+    'createdBySource'?: CreatedBySource;
+    /**
     * The custom meta info of the offer can be updated by seller via API or console.
     */
     'customMetaInfo'?: { [key: string]: string; };
+    /**
+    * Discount is the private offer\'s uniform discount percentage relative to the product\'s public/list price, in 0-100 (e.g. 20 means the negotiated per-dimension rate is 20% off list), matching the Azure / GCP / DiscountGroup convention. AWS-only: unlike Azure percentage / GCP offers, AWS stores only absolute rates, so Suger persists this percentage so a later product list-price change can be re-applied to the private offer as listRate*(1-Discount/100). Set by the caller in the create-offer or updateMetaInfo request (or a backfill script); nil when unset (offer is skipped by discount propagation). A future per-dimension discount map can be added alongside this field, falling back to it.
+    */
+    'discount'?: number | null;
+    /**
+    * Microsoft Dynamics 365 opportunity GUID (lowercased, no braces) linked to this offer. Persisted into workload_offer.meta_info JSONB; filtered by the dynamics365OpportunityId query parameter on the offer/entitlement list endpoints. Additive to SalesforceOpportunityId / HubspotDealId — an offer may carry any combination of the three.
+    */
+    'dynamics365OpportunityId'?: string;
     /**
     * If enabled, Suger will test metering the usage for this entitlement hourly.
     */
@@ -76,11 +137,15 @@ export class WorkloadMetaInfo {
     */
     'errorMessages'?: Array<string>;
     /**
+    * The GCP billing account ID of the buyer for this entitlement. It is populated when syncing GCP Marketplace entitlements.
+    */
+    'gcpBillingAccountID'?: string;
+    /**
     * Hubsport deal ID of the private offer if available.
     */
     'hubspotDealId'?: string;
     /**
-    * The Internal note of the private offer. It is only visible to the seller/ISV, not visible to the buyer. Up to 1000 characters.
+    * The Internal note of the private offer. It is only visible to the seller/ISV, not visible to the buyer. Up to MaxInternalNoteLength characters.
     */
     'internalNote'?: string;
     /**
@@ -96,7 +161,7 @@ export class WorkloadMetaInfo {
     */
     'isGrossRevenueFullSync'?: boolean;
     /**
-    * Applicable for AWS Marketplace only. If this offer is renewal offer of existing agreement. The existing agreement can be within or outside AWS Marketplace. AWS may audit and verify your offer is a renewal. If AWS is unable to verify your offer, then AWS may revoke the offer and entitlements from your customer.
+    * Applicable for AWS Marketplace only. If this offer is renewal offer of existing agreement. The existing agreement can be within or outside AWS Marketplace. AWS may audit and verify your offer is a renewal. If AWS is unable to verify your offer, then AWS may revoke the offer and entitlements from your customer. Ignored for an agreement-based offer (isAgreementBasedOffer with a baseAgreementId): it never sends a renewal declaration to AWS, because the offer already names the agreement it replaces.
     */
     'isRenewalOffer'?: boolean;
     /**
@@ -108,6 +173,10 @@ export class WorkloadMetaInfo {
     */
     'lastModifiedBy'?: LastModifiedBy;
     /**
+    * NextCreateRetryAt is when the requeue Temporal workflow will resubmit the SQS create message. It is set only while the offer is PENDING_CREATE with a retry in flight, and is what distinguishes \"still retrying\" from a fresh submit; it is cleared once the offer is created, gives up, or the retry is abandoned. Best-effort: a terminated or timed-out requeue workflow can leave it stale, so treat Temporal as the source of truth.
+    */
+    'nextCreateRetryAt'?: Date;
+    /**
     * The notifications of the offer if any updates. In most cases, it is to notify contacts/buyers when the offer is pending acceptance.
     */
     'notifications'?: Array<NotificationEvent>;
@@ -116,11 +185,27 @@ export class WorkloadMetaInfo {
     */
     'offerAcceptDate'?: Date;
     /**
+    * The datetime when the offer was successfully created on the partner\'s marketplace (AWS, Azure, GCP, etc).
+    */
+    'offerCreationSuccessDate'?: Date;
+    /**
+    * Map of Orb credit ledger entry ID -> applied dollar amount, used to dedup usage-driven credit decrements already mirrored into the entitlement term credit (Orb credit netting). Written via targeted jsonb_set on the orbAppliedCreditLedgerEntries.{entryId} sub-key only — never full meta_info replace (cross-service JSONB rule). UpdateEntitlementMetaInfo retains it from the current row for the same reason: losing a key re-applies that decrement and double-credits the buyer, silently under-reporting usage to the cloud marketplace.
+    */
+    'orbAppliedCreditLedgerEntries'?: { [key: string]: number; };
+    /**
+    * Original EULA info of the offer. It is used to store the original EULA info of the offer. used for clone offer.
+    */
+    'originalEulaInfo'?: OriginalEulaInfo;
+    /**
+    * OverrideDuplicateActiveOfferSameProduct signals that the seller has been warned about an existing active offer on the same (billing account, product) pair and wants to proceed with a second concurrent offer anyway. Suger\'s pre-flight guardrail (checkExistingActiveOffers in partner/gcp) rejects a second same-product offer by default because GCP\'s default Procurement API path rejects it with PRIVATE_OFFER_MUST_AMEND_EXISTING_OFFER at publish time. GCP\'s April 2025 \"multiple concurrent orders\" announcement made the second offer legitimate for some SaaS products (business-unit-specific subscriptions), so the seller must be able to override the guardrail after confirming the intent. Applicable for GCP Marketplace private offer only.
+    */
+    'overrideDuplicateActiveOfferSameProduct'?: boolean;
+    /**
     * The prettified ErrorMessages. Using AI to make it more readable and understandable. The prettified error messages will be used for the offer related UI display.
     */
     'prettifiedErrorMessages'?: Array<string>;
     /**
-    * Applicable for AWS Marketplace only, required when the IsRenewalOffer is true.
+    * Applicable for AWS Marketplace only, required when the IsRenewalOffer is true. Ignored for an agreement-based offer, like IsRenewalOffer.
     */
     'renewalOfferType'?: AwsRenewalOfferType;
     /**
@@ -128,9 +213,25 @@ export class WorkloadMetaInfo {
     */
     'replacedOfferEndTime'?: Date;
     /**
+    * The payment recurrence of the replaced (base) offer, captured when the replacement draft is saved. The draft edit page rebuilds the allowed payment-recurrence options from it, since that page navigates without an entitlement and cannot re-derive the base cadence. Applicable for GCP Marketplace replacement offer only.
+    */
+    'replacedOfferPaymentRecurrence'?: string;
+    /**
     * The resource name of the GCP Marketplace offer that this offer is replacing. In format of \"projects/{gcpProjectNumber}/services/{productServiceName}/privateOffers/{privateOfferId}\" Applicable for GCP Marketplace replacement offer only.
     */
     'replacedOfferResourceName'?: string;
+    /**
+    * The resource name of the GCP marketplace reseller private offer plan that this offer is replacing. In format of \"resellerPrivateOfferPlans/{resellerOfferPrivatePlanId}\"
+    */
+    'replacedResellerPrivateOfferPlan'?: string;
+    /**
+    * The reseller IDs (in the identity.buyer table) associated with this offer. Only applicable for CPPO_OUT & CPPO offers.
+    */
+    'resellerIds'?: Array<string>;
+    /**
+    * The Salesforce account ID directly linked to the private offer if available. Lets a user associate an offer with a Salesforce Account without going through an opportunity. Surfaced alongside opportunity-linked offers in the Salesforce app\'s account insights panel (AccountController.getActiveAndAcceptedOffersForAccount).
+    */
+    'salesforceAccountId'?: string;
     /**
     * The Salesforce entitlement URL
     */
@@ -140,6 +241,30 @@ export class WorkloadMetaInfo {
     */
     'salesforceOpportunityId'?: string;
     /**
+    * The Salesforce Quote ID of the private offer if available.
+    */
+    'salesforceQuoteId'?: string;
+    /**
+    * SourceOfferCancelAfterPublishAt is the time the source-offer cancellation was last attempted.
+    */
+    'sourceOfferCancelAfterPublishAt'?: Date;
+    /**
+    * SourceOfferCancelAfterPublishError is the error/skip reason recorded when the source-offer cancellation did not succeed. Internal audit field.
+    */
+    'sourceOfferCancelAfterPublishError'?: string;
+    /**
+    * SourceOfferCancelAfterPublishStatus tracks the outcome of the source-offer cancellation triggered after this offer reached PENDING_ACCEPTANCE: \"\" (not attempted), \"PENDING\", \"SENT\", \"SKIPPED\" or \"FAILED\". Internal audit field; not shown to buyers.
+    */
+    'sourceOfferCancelAfterPublishStatus'?: string;
+    /**
+    * SourceOfferIdToCancelAfterPublish is the Suger offer ID of the source GCP private offer that should be cancelled once this (cloned) offer reaches PENDING_ACCEPTANCE. Set by the console clone flow; consumed by the GCP create-response sync. Applicable for GCP Marketplace clone-and-cancel offers only.
+    */
+    'sourceOfferIdToCancelAfterPublish'?: string;
+    /**
+    * The ACCEPTED Azure offers whose upgradedFrom points at this offer, newest first: the amendments that replaced it. Azure\'s upgradedFrom is held only by the amendment, so the Azure offer sync copies it here and an offer page can show \"Superseded By\" without searching every offer. Server-owned: only the sync writes it, through a write scoped to this key, and the metaInfo PATCH keeps the stored value.
+    */
+    'supersededByOffers'?: Array<OfferReference>;
+    /**
     * The test usage metering end time. It is used for test usage metering only. Required if EnableTestUsageMetering is true.
     */
     'testUsageMeteringEndTime'?: Date;
@@ -147,6 +272,10 @@ export class WorkloadMetaInfo {
     * The message to notify when the offer is updated.
     */
     'updateMessage'?: string;
+    /**
+    * Warning messages for non-blocking issues that were auto-fixed. For example, deal type auto-fix when Native Renewal eligibility criteria are not met.
+    */
+    'warningMessages'?: Array<string>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -160,9 +289,33 @@ export class WorkloadMetaInfo {
             "format": ""
         },
         {
+            "name": "approvalInfo",
+            "baseName": "approvalInfo",
+            "type": "ApprovalInfo",
+            "format": ""
+        },
+        {
+            "name": "awsCppoAcknowledgments",
+            "baseName": "awsCppoAcknowledgments",
+            "type": "Array<any>",
+            "format": ""
+        },
+        {
+            "name": "awsRenewalAdjustedUplift",
+            "baseName": "awsRenewalAdjustedUplift",
+            "type": "AwsRenewalAdjustedUplift",
+            "format": ""
+        },
+        {
             "name": "awsSaasProductDimensions",
             "baseName": "awsSaasProductDimensions",
             "type": "Array<AwsProductDimension>",
+            "format": ""
+        },
+        {
+            "name": "azureBillingAccountID",
+            "baseName": "azureBillingAccountID",
+            "type": "string",
             "format": ""
         },
         {
@@ -172,9 +325,33 @@ export class WorkloadMetaInfo {
             "format": ""
         },
         {
+            "name": "backfillLinks",
+            "baseName": "backfillLinks",
+            "type": "{ [key: string]: string; }",
+            "format": ""
+        },
+        {
             "name": "baseAgreementId",
             "baseName": "baseAgreementId",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "baseEntitlementExternalId",
+            "baseName": "baseEntitlementExternalId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "bulkLinkSyncedAt",
+            "baseName": "bulkLinkSyncedAt",
+            "type": "Date",
+            "format": "date-time"
+        },
+        {
+            "name": "buyerCommitQuantities",
+            "baseName": "buyerCommitQuantities",
+            "type": "{ [key: string]: number; }",
             "format": ""
         },
         {
@@ -196,6 +373,12 @@ export class WorkloadMetaInfo {
             "format": ""
         },
         {
+            "name": "cosellReferralId",
+            "baseName": "cosellReferralId",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "cppoInOfferId",
             "baseName": "cppoInOfferId",
             "type": "string",
@@ -214,9 +397,39 @@ export class WorkloadMetaInfo {
             "format": ""
         },
         {
+            "name": "createRetryAttempts",
+            "baseName": "createRetryAttempts",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "createdByEmail",
+            "baseName": "createdByEmail",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "createdBySource",
+            "baseName": "createdBySource",
+            "type": "CreatedBySource",
+            "format": ""
+        },
+        {
             "name": "customMetaInfo",
             "baseName": "customMetaInfo",
             "type": "{ [key: string]: string; }",
+            "format": ""
+        },
+        {
+            "name": "discount",
+            "baseName": "discount",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "dynamics365OpportunityId",
+            "baseName": "dynamics365OpportunityId",
+            "type": "string",
             "format": ""
         },
         {
@@ -235,6 +448,12 @@ export class WorkloadMetaInfo {
             "name": "errorMessages",
             "baseName": "errorMessages",
             "type": "Array<string>",
+            "format": ""
+        },
+        {
+            "name": "gcpBillingAccountID",
+            "baseName": "gcpBillingAccountID",
+            "type": "string",
             "format": ""
         },
         {
@@ -286,6 +505,12 @@ export class WorkloadMetaInfo {
             "format": ""
         },
         {
+            "name": "nextCreateRetryAt",
+            "baseName": "nextCreateRetryAt",
+            "type": "Date",
+            "format": "date-time"
+        },
+        {
             "name": "notifications",
             "baseName": "notifications",
             "type": "Array<NotificationEvent>",
@@ -296,6 +521,30 @@ export class WorkloadMetaInfo {
             "baseName": "offerAcceptDate",
             "type": "Date",
             "format": "date-time"
+        },
+        {
+            "name": "offerCreationSuccessDate",
+            "baseName": "offerCreationSuccessDate",
+            "type": "Date",
+            "format": "date-time"
+        },
+        {
+            "name": "orbAppliedCreditLedgerEntries",
+            "baseName": "orbAppliedCreditLedgerEntries",
+            "type": "{ [key: string]: number; }",
+            "format": ""
+        },
+        {
+            "name": "originalEulaInfo",
+            "baseName": "originalEulaInfo",
+            "type": "OriginalEulaInfo",
+            "format": ""
+        },
+        {
+            "name": "overrideDuplicateActiveOfferSameProduct",
+            "baseName": "overrideDuplicateActiveOfferSameProduct",
+            "type": "boolean",
+            "format": ""
         },
         {
             "name": "prettifiedErrorMessages",
@@ -316,8 +565,32 @@ export class WorkloadMetaInfo {
             "format": "date-time"
         },
         {
+            "name": "replacedOfferPaymentRecurrence",
+            "baseName": "replacedOfferPaymentRecurrence",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "replacedOfferResourceName",
             "baseName": "replacedOfferResourceName",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "replacedResellerPrivateOfferPlan",
+            "baseName": "replacedResellerPrivateOfferPlan",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "resellerIds",
+            "baseName": "resellerIds",
+            "type": "Array<string>",
+            "format": ""
+        },
+        {
+            "name": "salesforceAccountId",
+            "baseName": "salesforceAccountId",
             "type": "string",
             "format": ""
         },
@@ -334,6 +607,42 @@ export class WorkloadMetaInfo {
             "format": ""
         },
         {
+            "name": "salesforceQuoteId",
+            "baseName": "salesforceQuoteId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "sourceOfferCancelAfterPublishAt",
+            "baseName": "sourceOfferCancelAfterPublishAt",
+            "type": "Date",
+            "format": "date-time"
+        },
+        {
+            "name": "sourceOfferCancelAfterPublishError",
+            "baseName": "sourceOfferCancelAfterPublishError",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "sourceOfferCancelAfterPublishStatus",
+            "baseName": "sourceOfferCancelAfterPublishStatus",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "sourceOfferIdToCancelAfterPublish",
+            "baseName": "sourceOfferIdToCancelAfterPublish",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "supersededByOffers",
+            "baseName": "supersededByOffers",
+            "type": "Array<OfferReference>",
+            "format": ""
+        },
+        {
             "name": "testUsageMeteringEndTime",
             "baseName": "testUsageMeteringEndTime",
             "type": "Date",
@@ -343,6 +652,12 @@ export class WorkloadMetaInfo {
             "name": "updateMessage",
             "baseName": "updateMessage",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "warningMessages",
+            "baseName": "warningMessages",
+            "type": "Array<string>",
             "format": ""
         }    ];
 

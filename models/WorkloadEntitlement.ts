@@ -28,6 +28,7 @@ export class WorkloadEntitlement {
     'externalBuyerID'?: string;
     'externalID'?: string;
     'externalProductID'?: string;
+    'externalStatus'?: string;
     'id'?: string;
     'info'?: EntitlementInfo;
     'lastUpdateTime'?: Date;
@@ -87,6 +88,12 @@ export class WorkloadEntitlement {
         {
             "name": "externalProductID",
             "baseName": "externalProductID",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "externalStatus",
+            "baseName": "externalStatus",
             "type": "string",
             "format": ""
         },

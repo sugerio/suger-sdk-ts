@@ -13,12 +13,18 @@
 import { AggregatedMeteringUsageRecord } from '../models/AggregatedMeteringUsageRecord';
 import { AwsMarketplaceMeteringBatchMeterUsageInput } from '../models/AwsMarketplaceMeteringBatchMeterUsageInput';
 import { AzureMarketplaceMeteringBatchUsageEvent } from '../models/AzureMarketplaceMeteringBatchUsageEvent';
-import { ClientPushMeteringDataRequest } from '../models/ClientPushMeteringDataRequest';
-import { ClientPushMeteringDataResponseBody } from '../models/ClientPushMeteringDataResponseBody';
 import { GcpMarketplaceMeteringOperation } from '../models/GcpMarketplaceMeteringOperation';
-import { GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse } from '../models/GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse';
+import { GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest } from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest';
+import { GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody } from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody';
+import { GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest } from '../models/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest';
+import { GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody } from '../models/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody';
 import { MarketplacemeteringBatchMeterUsageOutput } from '../models/MarketplacemeteringBatchMeterUsageOutput';
+import { Marketplacemeteringv1BatchUsageEventOkResponse } from '../models/Marketplacemeteringv1BatchUsageEventOkResponse';
+import { OracleMeteringRequest } from '../models/OracleMeteringRequest';
+import { OracleMeteringResponse } from '../models/OracleMeteringResponse';
 import { ServicecontrolReportResponse } from '../models/ServicecontrolReportResponse';
+import { SnowflakeMeteringCharge } from '../models/SnowflakeMeteringCharge';
+import { UsageAllocation } from '../models/UsageAllocation';
 import { UsageRecordReportStatus } from '../models/UsageRecordReportStatus';
 import { HttpFile } from '../http/http';
 
@@ -28,13 +34,25 @@ export class MeteringUsageRecordReportInfo {
     */
     'aggregatedBillableRecords'?: Array<AggregatedMeteringUsageRecord>;
     /**
+    * The aggregated usage allocations
+    */
+    'aggregatedUsageAllocations'?: { [key: string]: Array<UsageAllocation>; };
+    /**
+    * The raw request to call Alibaba International metering service.
+    */
+    'alibabaInternationalMeteringRequest'?: GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest;
+    /**
+    * The raw response from Alibaba International metering service.
+    */
+    'alibabaInternationalMeteringResponse'?: GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody;
+    /**
     * The raw request to call Alibaba metering service.
     */
-    'alibabaMeteringRequest'?: ClientPushMeteringDataRequest;
+    'alibabaMeteringRequest'?: GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest;
     /**
     * The raw response from Alibaba metering service.
     */
-    'alibabaMeteringResponse'?: ClientPushMeteringDataResponseBody;
+    'alibabaMeteringResponse'?: GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody;
     /**
     * The raw request to call AWS metering service.
     */
@@ -50,7 +68,7 @@ export class MeteringUsageRecordReportInfo {
     /**
     * The raw response from Azure metering service.
     */
-    'azureMeteringResponse'?: GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse;
+    'azureMeteringResponse'?: Marketplacemeteringv1BatchUsageEventOkResponse;
     /**
     * The amount of the commit if applicable.
     */
@@ -101,6 +119,16 @@ export class MeteringUsageRecordReportInfo {
     */
     'newDecimalParts'?: { [key: string]: number; };
     /**
+    * Oracle: the raw submitUsageRecords request/response for this report (audit parity with the other partners). Oracle has a synchronous batch API, so one submit per report.
+    */
+    'oracleMeteringRequest'?: OracleMeteringRequest;
+    'oracleMeteringResponse'?: OracleMeteringResponse;
+    'oracleTimeUsageEnded'?: string;
+    /**
+    * OracleTimeUsageStarted / OracleTimeUsageEnded are the span of the usage this report bills, taken from the contributing groups\' usage timestamps, and are what OCI is sent as TimeUsageStarted / TimeUsageEnded. OCI SELF only requires started < ended, so the span needs no hour alignment — that is an AWS/GCP bucket-API requirement, not Oracle\'s.  Kept separate from StartTime/EndTime for the same reason as SnowflakeEventTimestamp above: those two are the CreationTime-based usage-record-group status window, and narrowing them to the usage span makes BatchUpdateUsageRecordGroupStatus (and the shared post-metering update) miss the very groups the report claims — a silent zero-row write that leaves them CREATED for the next run to bill again.
+    */
+    'oracleTimeUsageStarted'?: string;
+    /**
     * The partner where this usage record report is sent to. Such as AWS, AZURE or GCP.
     */
     'partner'?: string;
@@ -112,6 +140,14 @@ export class MeteringUsageRecordReportInfo {
     * The reported usage records in the map of <DimensionKey, Count> for usage metering API v1.
     */
     'reportedRecords'?: { [key: string]: number; };
+    /**
+    * SnowflakeEventTimestamp is the report-generation time (now) captured when the report is aggregated; the reporter grounds it to the hour to derive a stable, recent event_timestamp for SYSTEM$CREATE_MARKETPLACE_CHARGE — never a customer-supplied usage time, which could exceed Snowflake\'s 6h backfill window. Kept separate from EndTime so the CreationTime-based usage-record-group status window stays correct.
+    */
+    'snowflakeEventTimestamp'?: string;
+    /**
+    * Per-event SYSTEM$CREATE_MARKETPLACE_CHARGE calls emitted for this report. Snowflake has no batch metering API, so one entry is recorded per dimension.
+    */
+    'snowflakeMeteringCharges'?: Array<SnowflakeMeteringCharge>;
     /**
     * time in UTC when the UsageRecordReport starts
     */
@@ -150,15 +186,33 @@ export class MeteringUsageRecordReportInfo {
             "format": ""
         },
         {
+            "name": "aggregatedUsageAllocations",
+            "baseName": "aggregatedUsageAllocations",
+            "type": "{ [key: string]: Array<UsageAllocation>; }",
+            "format": ""
+        },
+        {
+            "name": "alibabaInternationalMeteringRequest",
+            "baseName": "alibabaInternationalMeteringRequest",
+            "type": "GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest",
+            "format": ""
+        },
+        {
+            "name": "alibabaInternationalMeteringResponse",
+            "baseName": "alibabaInternationalMeteringResponse",
+            "type": "GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody",
+            "format": ""
+        },
+        {
             "name": "alibabaMeteringRequest",
             "baseName": "alibabaMeteringRequest",
-            "type": "ClientPushMeteringDataRequest",
+            "type": "GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest",
             "format": ""
         },
         {
             "name": "alibabaMeteringResponse",
             "baseName": "alibabaMeteringResponse",
-            "type": "ClientPushMeteringDataResponseBody",
+            "type": "GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody",
             "format": ""
         },
         {
@@ -182,7 +236,7 @@ export class MeteringUsageRecordReportInfo {
         {
             "name": "azureMeteringResponse",
             "baseName": "azureMeteringResponse",
-            "type": "GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse",
+            "type": "Marketplacemeteringv1BatchUsageEventOkResponse",
             "format": ""
         },
         {
@@ -264,6 +318,30 @@ export class MeteringUsageRecordReportInfo {
             "format": ""
         },
         {
+            "name": "oracleMeteringRequest",
+            "baseName": "oracleMeteringRequest",
+            "type": "OracleMeteringRequest",
+            "format": ""
+        },
+        {
+            "name": "oracleMeteringResponse",
+            "baseName": "oracleMeteringResponse",
+            "type": "OracleMeteringResponse",
+            "format": ""
+        },
+        {
+            "name": "oracleTimeUsageEnded",
+            "baseName": "oracleTimeUsageEnded",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "oracleTimeUsageStarted",
+            "baseName": "oracleTimeUsageStarted",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "partner",
             "baseName": "partner",
             "type": "string",
@@ -279,6 +357,18 @@ export class MeteringUsageRecordReportInfo {
             "name": "reportedRecords",
             "baseName": "reportedRecords",
             "type": "{ [key: string]: number; }",
+            "format": ""
+        },
+        {
+            "name": "snowflakeEventTimestamp",
+            "baseName": "snowflakeEventTimestamp",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "snowflakeMeteringCharges",
+            "baseName": "snowflakeMeteringCharges",
+            "type": "Array<SnowflakeMeteringCharge>",
             "format": ""
         },
         {

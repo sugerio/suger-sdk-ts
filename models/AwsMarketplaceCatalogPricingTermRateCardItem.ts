@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { AwsMarketplaceCatalogRegionalPrice } from '../models/AwsMarketplaceCatalogRegionalPrice';
 import { HttpFile } from '../http/http';
 
 export class AwsMarketplaceCatalogPricingTermRateCardItem {
@@ -21,6 +22,10 @@ export class AwsMarketplaceCatalogPricingTermRateCardItem {
     'displayName'?: string;
     'price'?: string;
     'quantity'?: string;
+    /**
+    * RegionalPrices overrides Price for specific regions. AWS charges Price in every region unless a region appears here, in which case that region is charged the override. Omitted by AWS when the dimension is priced the same in all regions.
+    */
+    'regionalPrices'?: Array<AwsMarketplaceCatalogRegionalPrice>;
     'unit'?: string;
 
     static readonly discriminator: string | undefined = undefined;
@@ -56,6 +61,12 @@ export class AwsMarketplaceCatalogPricingTermRateCardItem {
             "name": "quantity",
             "baseName": "Quantity",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "regionalPrices",
+            "baseName": "RegionalPrices",
+            "type": "Array<AwsMarketplaceCatalogRegionalPrice>",
             "format": ""
         },
         {

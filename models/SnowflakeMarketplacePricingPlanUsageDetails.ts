@@ -10,12 +10,17 @@
  * Do not edit the class manually.
  */
 
+import { SnowflakeProviderUsageCharge } from '../models/SnowflakeProviderUsageCharge';
 import { HttpFile } from '../http/http';
 
 export class SnowflakeMarketplacePricingPlanUsageDetails {
     'freeUnitKind'?: string;
     'freeUnits'?: number;
     'maxFee'?: number;
+    /**
+    * ProviderUsageCharges is the catalog of billable event types for a Connected App listing, reported via SYSTEM$CREATE_MARKETPLACE_CHARGE. Authored by the provider on the listing pricing plan; Suger reads it (it is never written back).
+    */
+    'providerUsageCharges'?: Array<SnowflakeProviderUsageCharge>;
     'usageUnitKind'?: string;
     'usageUnitPrice'?: number;
 
@@ -40,6 +45,12 @@ export class SnowflakeMarketplacePricingPlanUsageDetails {
             "name": "maxFee",
             "baseName": "max_fee",
             "type": "number",
+            "format": ""
+        },
+        {
+            "name": "providerUsageCharges",
+            "baseName": "provider_usage_charges",
+            "type": "Array<SnowflakeProviderUsageCharge>",
             "format": ""
         },
         {

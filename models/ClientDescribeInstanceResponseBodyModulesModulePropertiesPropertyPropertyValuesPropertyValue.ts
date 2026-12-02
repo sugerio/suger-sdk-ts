@@ -13,12 +13,33 @@
 import { HttpFile } from '../http/http';
 
 export class ClientDescribeInstanceResponseBodyModulesModulePropertiesPropertyPropertyValuesPropertyValue {
+    /**
+    * example:  12
+    */
     'displayName'?: string;
+    /**
+    * example:  12
+    */
     'max'?: string;
+    /**
+    * example:  12
+    */
     'min'?: string;
+    /**
+    * example:  12
+    */
     'remark'?: string;
+    /**
+    * example:  12
+    */
     'step'?: string;
+    /**
+    * example:  12
+    */
     'type'?: string;
+    /**
+    * example:  12
+    */
     'value'?: string;
 
     static readonly discriminator: string | undefined = undefined;

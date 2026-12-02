@@ -11,14 +11,12 @@
  */
 
 import { GcpMarketplacePrivateOfferPriceModelDiscount } from '../models/GcpMarketplacePrivateOfferPriceModelDiscount';
+import { GcpPrivateOfferSkuDiscount } from '../models/GcpPrivateOfferSkuDiscount';
 import { HttpFile } from '../http/http';
 
 export class GcpMarketplacePrivateOfferPriceModelOverage {
     'discount'?: GcpMarketplacePrivateOfferPriceModelDiscount;
-    /**
-    * TODO: need to define the type
-    */
-    'skuDiscounts'?: Array<any>;
+    'skuDiscounts'?: Array<GcpPrivateOfferSkuDiscount>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -34,7 +32,7 @@ export class GcpMarketplacePrivateOfferPriceModelOverage {
         {
             "name": "skuDiscounts",
             "baseName": "skuDiscounts",
-            "type": "Array<any>",
+            "type": "Array<GcpPrivateOfferSkuDiscount>",
             "format": ""
         }    ];
 

@@ -17,13 +17,13 @@ export class CreateEntitlementParams {
     /**
     * The end date of the entitlement. If it is null, the entitlement will ends based on the offer. If it is in the past, the entitlement will be created as CANCELLED status.
     */
-    'endDate'?: string;
+    'endDate'?: Date;
     'offerId'?: string;
     'organizationId'?: string;
     /**
     * The start date of the entitlement. If it is null, the entitlement starts immediately. It can be in the future or in the past.
     */
-    'startDate'?: string;
+    'startDate'?: Date;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -39,8 +39,8 @@ export class CreateEntitlementParams {
         {
             "name": "endDate",
             "baseName": "endDate",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "offerId",
@@ -57,8 +57,8 @@ export class CreateEntitlementParams {
         {
             "name": "startDate",
             "baseName": "startDate",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         }    ];
 
     static getAttributeTypeMap() {

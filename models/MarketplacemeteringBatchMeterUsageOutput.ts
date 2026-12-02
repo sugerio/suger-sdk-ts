@@ -20,7 +20,7 @@ export class MarketplacemeteringBatchMeterUsageOutput {
     */
     'resultMetadata'?: any;
     /**
-    * Contains all UsageRecords processed by BatchMeterUsage . These records were either honored by AWS Marketplace Metering Service or were invalid. Invalid records should be fixed before being resubmitted.
+    * Contains all UsageRecords processed by BatchMeterUsage . These records were either honored by Amazon Web Services Marketplace Metering Service or were invalid. Invalid records should be fixed before being resubmitted.
     */
     'results'?: Array<TypesUsageRecordResult>;
     /**

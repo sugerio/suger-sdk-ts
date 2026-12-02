@@ -15,7 +15,7 @@ import { CommitDimension } from '../models/CommitDimension';
 import { HttpFile } from '../http/http';
 
 export class UpdateEntitlementPriceModelParams {
-    'applyTime'?: string;
+    'applyTime'?: Date;
     'billableDimensions'?: Array<BillableDimension>;
     'commits'?: Array<CommitDimension>;
 
@@ -27,8 +27,8 @@ export class UpdateEntitlementPriceModelParams {
         {
             "name": "applyTime",
             "baseName": "applyTime",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "billableDimensions",

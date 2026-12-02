@@ -10,19 +10,40 @@
  * Do not edit the class manually.
  */
 
+import { AwsMarketplaceEventBridgeEndTimeBehavior } from '../models/AwsMarketplaceEventBridgeEndTimeBehavior';
 import { AwsMarketplaceEventBridgeEventAccount } from '../models/AwsMarketplaceEventBridgeEventAccount';
+import { AwsMarketplaceEventBridgeEventAgreement } from '../models/AwsMarketplaceEventBridgeEventAgreement';
+import { AwsMarketplaceEventBridgeEventLicense } from '../models/AwsMarketplaceEventBridgeEventLicense';
 import { AwsMarketplaceEventBridgeEventOffer } from '../models/AwsMarketplaceEventBridgeEventOffer';
 import { AwsMarketplaceEventBridgeEventProduct } from '../models/AwsMarketplaceEventBridgeEventProduct';
+import { AwsMarketplaceEventBridgeEventRenewalSummary } from '../models/AwsMarketplaceEventBridgeEventRenewalSummary';
+import { AwsMarketplaceEventBridgeEventResaleAuthorization } from '../models/AwsMarketplaceEventBridgeEventResaleAuthorization';
 import { HttpFile } from '../http/http';
 
 export class AwsMarketplaceEventBridgeEventDetail {
+    /**
+    * The ID of the change set the event announces.
+    */
+    'changeSetId'?: string;
+    /**
+    * The name the submitter gave the change set.
+    */
+    'changeSetName'?: string;
+    /**
+    * When the change set finished.
+    */
+    'endTime'?: Date;
+    'acceptor'?: AwsMarketplaceEventBridgeEventAccount;
+    'agreement'?: AwsMarketplaceEventBridgeEventAgreement;
     'catalog'?: string;
+    'endTimeBehavior'?: AwsMarketplaceEventBridgeEndTimeBehavior;
     'eventCategory'?: string;
     'eventID'?: string;
     'eventName'?: string;
     'eventSource'?: string;
     'eventType'?: string;
     'eventVersion'?: string;
+    'license'?: AwsMarketplaceEventBridgeEventLicense;
     'managementEvent'?: boolean;
     /**
     * The seller/ISV\'s AWS Account Id.
@@ -30,8 +51,11 @@ export class AwsMarketplaceEventBridgeEventDetail {
     'manufacturer'?: AwsMarketplaceEventBridgeEventAccount;
     'offer'?: AwsMarketplaceEventBridgeEventOffer;
     'product'?: AwsMarketplaceEventBridgeEventProduct;
+    'proposer'?: AwsMarketplaceEventBridgeEventAccount;
+    'renewalSummary'?: AwsMarketplaceEventBridgeEventRenewalSummary;
     'requestID'?: string;
     'requestParameters'?: any;
+    'resaleAuthorization'?: AwsMarketplaceEventBridgeEventResaleAuthorization;
     'responseElements'?: any;
     /**
     * For private offer created by a channel partner, this is the channel partner\'s AWS Account Id. For private offer created by a seller/ISV, this is the seller/ISV\'s AWS Account Id.
@@ -45,9 +69,45 @@ export class AwsMarketplaceEventBridgeEventDetail {
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
+            "name": "changeSetId",
+            "baseName": "ChangeSetId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "changeSetName",
+            "baseName": "ChangeSetName",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "endTime",
+            "baseName": "EndTime",
+            "type": "Date",
+            "format": "date-time"
+        },
+        {
+            "name": "acceptor",
+            "baseName": "acceptor",
+            "type": "AwsMarketplaceEventBridgeEventAccount",
+            "format": ""
+        },
+        {
+            "name": "agreement",
+            "baseName": "agreement",
+            "type": "AwsMarketplaceEventBridgeEventAgreement",
+            "format": ""
+        },
+        {
             "name": "catalog",
             "baseName": "catalog",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "endTimeBehavior",
+            "baseName": "endTimeBehavior",
+            "type": "AwsMarketplaceEventBridgeEndTimeBehavior",
             "format": ""
         },
         {
@@ -87,6 +147,12 @@ export class AwsMarketplaceEventBridgeEventDetail {
             "format": ""
         },
         {
+            "name": "license",
+            "baseName": "license",
+            "type": "AwsMarketplaceEventBridgeEventLicense",
+            "format": ""
+        },
+        {
             "name": "managementEvent",
             "baseName": "managementEvent",
             "type": "boolean",
@@ -111,6 +177,18 @@ export class AwsMarketplaceEventBridgeEventDetail {
             "format": ""
         },
         {
+            "name": "proposer",
+            "baseName": "proposer",
+            "type": "AwsMarketplaceEventBridgeEventAccount",
+            "format": ""
+        },
+        {
+            "name": "renewalSummary",
+            "baseName": "renewalSummary",
+            "type": "AwsMarketplaceEventBridgeEventRenewalSummary",
+            "format": ""
+        },
+        {
             "name": "requestID",
             "baseName": "requestID",
             "type": "string",
@@ -120,6 +198,12 @@ export class AwsMarketplaceEventBridgeEventDetail {
             "name": "requestParameters",
             "baseName": "requestParameters",
             "type": "any",
+            "format": ""
+        },
+        {
+            "name": "resaleAuthorization",
+            "baseName": "resaleAuthorization",
+            "type": "AwsMarketplaceEventBridgeEventResaleAuthorization",
             "format": ""
         },
         {

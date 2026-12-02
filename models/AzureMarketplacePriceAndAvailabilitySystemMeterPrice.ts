@@ -15,10 +15,13 @@ import { HttpFile } from '../http/http';
 
 export class AzureMarketplacePriceAndAvailabilitySystemMeterPrice {
     /**
-    * default 0
+    * Monthly USD price per billing unit. Only one of Price or Prices should be set.
     */
     'price'?: number;
     'priceInputOption'?: AzureMarketplacePriceAndAvailabilitySystemMeterPricePriceInputOptionEnum;
+    /**
+    * Only set for perMarket pricing. minItems: 1 when present.
+    */
     'prices'?: Array<AzureMarketplacePrice>;
 
     static readonly discriminator: string | undefined = undefined;

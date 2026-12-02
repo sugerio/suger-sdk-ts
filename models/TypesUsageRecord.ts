@@ -15,19 +15,27 @@ import { HttpFile } from '../http/http';
 
 export class TypesUsageRecord {
     /**
-    * The CustomerIdentifier is obtained through the ResolveCustomer operation and represents an individual buyer in your application.  This member is required.
+    * The CustomerAWSAccountId parameter specifies the AWS account ID of the buyer.  For existing integrations, to access your CustomerIdentifier to CustomerAWSAccountId mapping, see [Account Feeds].  [Account Feeds]: https://docs.aws.amazon.com/marketplace/latest/userguide/data-feed-account.html
+    */
+    'customerAWSAccountId'?: string;
+    /**
+    * The CustomerIdentifier is obtained through the ResolveCustomer operation and represents an individual buyer in your application.
     */
     'customerIdentifier'?: string;
     /**
-    * During the process of registering a product on AWS Marketplace, dimensions are specified. These represent different units of value in your application.  This member is required.
+    * During the process of registering a product on Amazon Web Services Marketplace, dimensions are specified. These represent different units of value in your application.  This member is required.
     */
     'dimension'?: string;
+    /**
+    * The LicenseArn is a unique identifier for a specific granted license. These are used for software purchased through Amazon Web Services Marketplace.  To access your CustomerAWSAccountId and LicenseArn mapping, visit [Agreements Feeds].  [Agreements Feeds]: https://docs.aws.amazon.com/marketplace/latest/userguide/data-feed-agreements.html
+    */
+    'licenseArn'?: string;
     /**
     * The quantity of usage consumed by the customer for the given dimension and time. Defaults to 0 if not specified.
     */
     'quantity'?: number;
     /**
-    * Timestamp, in UTC, for which the usage is being reported. Your application can meter usage for up to one hour in the past. Make sure the timestamp value is not before the start of the software usage.  This member is required.
+    * Timestamp, in UTC, for which the usage is being reported.  Your application can meter usage for up to six hours in the past. Make sure the timestamp value is not before the start of the software usage.  This member is required.
     */
     'timestamp'?: string;
     /**
@@ -41,6 +49,12 @@ export class TypesUsageRecord {
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
+            "name": "customerAWSAccountId",
+            "baseName": "customerAWSAccountId",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "customerIdentifier",
             "baseName": "customerIdentifier",
             "type": "string",
@@ -49,6 +63,12 @@ export class TypesUsageRecord {
         {
             "name": "dimension",
             "baseName": "dimension",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "licenseArn",
+            "baseName": "licenseArn",
             "type": "string",
             "format": ""
         },

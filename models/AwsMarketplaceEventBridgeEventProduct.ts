@@ -14,6 +14,7 @@ import { HttpFile } from '../http/http';
 
 export class AwsMarketplaceEventBridgeEventProduct {
     'arn'?: string;
+    'code'?: string;
     'id'?: string;
     'title'?: string;
 
@@ -25,6 +26,12 @@ export class AwsMarketplaceEventBridgeEventProduct {
         {
             "name": "arn",
             "baseName": "arn",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "code",
+            "baseName": "code",
             "type": "string",
             "format": ""
         },

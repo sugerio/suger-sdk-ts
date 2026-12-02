@@ -2,7 +2,10 @@ import {expect, test} from "vitest";
 import * as api from "../index";
 import {createConfiguration, OfferApi, ServerConfiguration} from "../index";
 
-test("test get offer by offerId", async () => {
+// Live test against api.dev.suger.cloud. Set SUGER_API_KEY ("Key <api key>") to run it.
+const apiKey = process.env.SUGER_API_KEY
+
+test.skipIf(!apiKey)("test get offer by offerId", async () => {
 
     // Implements a simple middleware to modify requests before (`pre`) they are sent
     // and after (`post`) they have been received
@@ -19,9 +22,8 @@ test("test get offer by offerId", async () => {
     }
 
     const server = new ServerConfiguration<{}>("https://api.dev.suger.cloud", {})
-    const apiKey = "Key 95d2983ca68bd6f9655b9d026b05e9afbdb6a601a700c18007f9eb3accec7a067b306e8233278dd36f88d028c6007053cfe3fc7a585ed2aef4f3cf14b99482ca"
     const authConfig: api.AuthMethodsConfiguration = {
-        APIKeyAuth: apiKey,
+        APIKeyAuth: apiKey!,
     }
 
     // Create configuration parameter object

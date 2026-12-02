@@ -10,16 +10,16 @@
  * Do not edit the class manually.
  */
 
-import { AwsMarketplaceCatalogPricingTermRateCardConstraints } from '../models/AwsMarketplaceCatalogPricingTermRateCardConstraints';
 import { AwsMarketplaceCatalogPricingTermRateCardItem } from '../models/AwsMarketplaceCatalogPricingTermRateCardItem';
 import { AwsMarketplaceCatalogPricingTermRateCardSelector } from '../models/AwsMarketplaceCatalogPricingTermRateCardSelector';
+import { AwsMarketplacePurchaseConstraints } from '../models/AwsMarketplacePurchaseConstraints';
 import { HttpFile } from '../http/http';
 
 export class AwsMarketplaceCatalogPricingTermRateCard {
     /**
     * Defines constraints on how the term can be configured by acceptors. Applicable only to ConfigurableUpfrontPricingTerm.
     */
-    'constraints'?: AwsMarketplaceCatalogPricingTermRateCardConstraints;
+    'constraints'?: AwsMarketplacePurchaseConstraints;
     'rateCard'?: Array<AwsMarketplaceCatalogPricingTermRateCardItem>;
     /**
     * Selector is used to differentiate between the mutually exclusive rate cards in the same pricing term, to be selected by the buyer. Applicable only to ConfigurableUpfrontPricingTerm.
@@ -34,7 +34,7 @@ export class AwsMarketplaceCatalogPricingTermRateCard {
         {
             "name": "constraints",
             "baseName": "Constraints",
-            "type": "AwsMarketplaceCatalogPricingTermRateCardConstraints",
+            "type": "AwsMarketplacePurchaseConstraints",
             "format": ""
         },
         {

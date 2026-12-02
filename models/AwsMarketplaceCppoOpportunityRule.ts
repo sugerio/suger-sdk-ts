@@ -13,10 +13,11 @@
 import { AwsMarketplaceCppoOpportunityNegativeTargeting } from '../models/AwsMarketplaceCppoOpportunityNegativeTargeting';
 import { AwsMarketplaceCppoOpportunityPositiveTargeting } from '../models/AwsMarketplaceCppoOpportunityPositiveTargeting';
 import { AwsMarketplaceCppoOpportunityRuleType } from '../models/AwsMarketplaceCppoOpportunityRuleType';
+import { AwsMarketplaceResellerRole } from '../models/AwsMarketplaceResellerRole';
 import { HttpFile } from '../http/http';
 
 export class AwsMarketplaceCppoOpportunityRule {
-    'availabilityEndDate'?: string;
+    'availabilityEndDate'?: Date;
     /**
     * Output only.
     */
@@ -32,6 +33,7 @@ export class AwsMarketplaceCppoOpportunityRule {
     'positiveTargeting'?: AwsMarketplaceCppoOpportunityPositiveTargeting;
     'resellerAccountId'?: string;
     'resellerLegalName'?: string;
+    'resellerRole'?: AwsMarketplaceResellerRole;
     'type'?: AwsMarketplaceCppoOpportunityRuleType;
     'usage'?: string;
 
@@ -43,8 +45,8 @@ export class AwsMarketplaceCppoOpportunityRule {
         {
             "name": "availabilityEndDate",
             "baseName": "AvailabilityEndDate",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "id",
@@ -80,6 +82,12 @@ export class AwsMarketplaceCppoOpportunityRule {
             "name": "resellerLegalName",
             "baseName": "ResellerLegalName",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "resellerRole",
+            "baseName": "ResellerRole",
+            "type": "AwsMarketplaceResellerRole",
             "format": ""
         },
         {

@@ -19,7 +19,7 @@ import { HttpFile } from '../http/http';
 export class WorkloadEntitlementTerm {
     'buyerID'?: string;
     'commitAmount'?: number;
-    'creationTime'?: string;
+    'creationTime'?: Date;
     'creditAmount'?: number;
     /**
     * nullable
@@ -30,7 +30,7 @@ export class WorkloadEntitlementTerm {
     'externalEntitlementID'?: string;
     'id'?: string;
     'info'?: EntitlementTermInfo;
-    'lastUpdateTime'?: string;
+    'lastUpdateTime'?: Date;
     'offerID'?: string;
     'organizationID'?: string;
     'partner'?: Partner;
@@ -61,8 +61,8 @@ export class WorkloadEntitlementTerm {
         {
             "name": "creationTime",
             "baseName": "creationTime",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "creditAmount",
@@ -109,8 +109,8 @@ export class WorkloadEntitlementTerm {
         {
             "name": "lastUpdateTime",
             "baseName": "lastUpdateTime",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "offerID",

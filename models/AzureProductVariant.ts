@@ -12,6 +12,7 @@
 
 import { AzureGovernmentCertification } from '../models/AzureGovernmentCertification';
 import { AzureProductFeatureAvailability } from '../models/AzureProductFeatureAvailability';
+import { AzureProductVariantSubType } from '../models/AzureProductVariantSubType';
 import { AzureTypeValue } from '../models/AzureTypeValue';
 import { HttpFile } from '../http/http';
 
@@ -31,6 +32,7 @@ export class AzureProductVariant {
     'referenceVariantID'?: string;
     'resourceType'?: AzureProductVariantResourceTypeEnum;
     'state'?: AzureProductVariantStateEnum;
+    'subType'?: AzureProductVariantSubType;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -107,6 +109,12 @@ export class AzureProductVariant {
             "name": "state",
             "baseName": "state",
             "type": "AzureProductVariantStateEnum",
+            "format": ""
+        },
+        {
+            "name": "subType",
+            "baseName": "subType",
+            "type": "AzureProductVariantSubType",
             "format": ""
         }    ];
 

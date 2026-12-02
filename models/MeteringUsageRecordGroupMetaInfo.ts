@@ -11,6 +11,7 @@
  */
 
 import { MeteringUsageRecord } from '../models/MeteringUsageRecord';
+import { UsageAllocation } from '../models/UsageAllocation';
 import { UsageRecordGroupSource } from '../models/UsageRecordGroupSource';
 import { HttpFile } from '../http/http';
 
@@ -23,6 +24,42 @@ export class MeteringUsageRecordGroupMetaInfo {
     * for usage metering API v2
     */
     'billableRecords'?: Array<MeteringUsageRecord>;
+    /**
+    * The credit this record granted, as a Chargebee currency amount, added to the entitlement term\'s credit as-is. Set only on credit markers.
+    */
+    'chargebeeCreditAmount'?: number;
+    /**
+    * Whether the credit in ChargebeeCreditAmount was actually granted on the entitlement term. The marker is written before the grant, so a record carrying an amount with this false is an interrupted grant that the next sync completes rather than leaving the buyer over-billed.
+    */
+    'chargebeeCreditGranted'?: boolean;
+    /**
+    * The running total accounted for so far for the window, major units. Settlement lowers it to the net invoiced figure, so it is not what the live step diffs against.
+    */
+    'chargebeeCumulativeAmount'?: number;
+    /**
+    * The gross Chargebee figure this record was built from, major units. The live counter is gross and never moves when a discount or a void lowers the cumulative, so the live step diffs against this to tell real new usage from an accounting adjustment.
+    */
+    'chargebeeGrossAmount'?: number;
+    /**
+    * The Chargebee invoice this record settled. Empty on records the hourly step wrote, which read the usage counter before any invoice existed.
+    */
+    'chargebeeInvoiceID'?: string;
+    /**
+    * The Chargebee metered addon item price the usage belongs to.
+    */
+    'chargebeeMeteredItemPriceID'?: string;
+    /**
+    * The Chargebee subscription the usage belongs to. Set on records with source CHARGEBEE.
+    */
+    'chargebeeSubscriptionID'?: string;
+    /**
+    * The start of the Chargebee billing window as unix seconds, matched as an integer.
+    */
+    'chargebeeUsageDateFrom'?: number;
+    /**
+    * ERP invoice ID for tracking usage against external ERP service.
+    */
+    'erpInvoiceID'?: string;
     /**
     * The lago amount (in dollars) of the customer. This field keeps the largest of the monthly amount. So it can only be updated when the invoice month increases.
     */
@@ -40,6 +77,14 @@ export class MeteringUsageRecordGroupMetaInfo {
     */
     'metronomeDailyCostAmount'?: number;
     /**
+    * Whether the metronome invoice has been credited back.
+    */
+    'metronomeInvoiceCreditBack'?: boolean;
+    /**
+    * The metronome invoice amount (in dollars) of the customer.
+    */
+    'metronomeInvoiceCreditBackAmount'?: number;
+    /**
     * The metronome invoice ID of the customer.
     */
     'metronomeInvoiceID'?: string;
@@ -52,9 +97,29 @@ export class MeteringUsageRecordGroupMetaInfo {
     */
     'metronomeMonthlyInvoiceAmountAdjusted'?: number;
     /**
+    * Whether the void orb invoice has been credited back.
+    */
+    'orbInvoiceCreditBack'?: boolean;
+    /**
+    * The credited-back amount (in dollars) for a voided orb invoice.
+    */
+    'orbInvoiceCreditBackAmount'?: number;
+    /**
+    * The orb invoice ID of the customer.
+    */
+    'orbInvoiceID'?: string;
+    /**
+    * The Orb subscriptions whose usage this record holds. Set on records with source ORB.
+    */
+    'orbSubscriptionIDs'?: Array<string>;
+    /**
     * The original records reported by the customer before convertion. If no dimension mapping is applied, this field is the same as the records field.
     */
     'originRecords'?: { [key: string]: number; };
+    /**
+    * The marketplace error from the hourly report that last failed for this group. Set when the group becomes REPORT_FAILED and cleared on the next status change.
+    */
+    'reportErrorMessage'?: string;
     /**
     * The source of the usage record group. Can be from Suger API or other third party services, such as Metronome.
     */
@@ -75,6 +140,10 @@ export class MeteringUsageRecordGroupMetaInfo {
     * The timestamp (UTC)) of when the usage records were generated. Optional, if not provided, the current report timestamp will be used.
     */
     'timestamp'?: Date;
+    /**
+    * usage allocation information, dimension key -> UsageAllocation array. Only supported for AWS marketplace usage metering at this moment.
+    */
+    'usageAllocations'?: { [key: string]: Array<UsageAllocation>; };
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -91,6 +160,60 @@ export class MeteringUsageRecordGroupMetaInfo {
             "name": "billableRecords",
             "baseName": "billableRecords",
             "type": "Array<MeteringUsageRecord>",
+            "format": ""
+        },
+        {
+            "name": "chargebeeCreditAmount",
+            "baseName": "chargebeeCreditAmount",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "chargebeeCreditGranted",
+            "baseName": "chargebeeCreditGranted",
+            "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "chargebeeCumulativeAmount",
+            "baseName": "chargebeeCumulativeAmount",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "chargebeeGrossAmount",
+            "baseName": "chargebeeGrossAmount",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "chargebeeInvoiceID",
+            "baseName": "chargebeeInvoiceID",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "chargebeeMeteredItemPriceID",
+            "baseName": "chargebeeMeteredItemPriceID",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "chargebeeSubscriptionID",
+            "baseName": "chargebeeSubscriptionID",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "chargebeeUsageDateFrom",
+            "baseName": "chargebeeUsageDateFrom",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "erpInvoiceID",
+            "baseName": "erpInvoiceID",
+            "type": "string",
             "format": ""
         },
         {
@@ -118,6 +241,18 @@ export class MeteringUsageRecordGroupMetaInfo {
             "format": ""
         },
         {
+            "name": "metronomeInvoiceCreditBack",
+            "baseName": "metronomeInvoiceCreditBack",
+            "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "metronomeInvoiceCreditBackAmount",
+            "baseName": "metronomeInvoiceCreditBackAmount",
+            "type": "number",
+            "format": ""
+        },
+        {
             "name": "metronomeInvoiceID",
             "baseName": "metronomeInvoiceID",
             "type": "string",
@@ -136,9 +271,39 @@ export class MeteringUsageRecordGroupMetaInfo {
             "format": ""
         },
         {
+            "name": "orbInvoiceCreditBack",
+            "baseName": "orbInvoiceCreditBack",
+            "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "orbInvoiceCreditBackAmount",
+            "baseName": "orbInvoiceCreditBackAmount",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "orbInvoiceID",
+            "baseName": "orbInvoiceID",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "orbSubscriptionIDs",
+            "baseName": "orbSubscriptionIDs",
+            "type": "Array<string>",
+            "format": ""
+        },
+        {
             "name": "originRecords",
             "baseName": "originRecords",
             "type": "{ [key: string]: number; }",
+            "format": ""
+        },
+        {
+            "name": "reportErrorMessage",
+            "baseName": "reportErrorMessage",
+            "type": "string",
             "format": ""
         },
         {
@@ -188,6 +353,12 @@ export class MeteringUsageRecordGroupMetaInfo {
             "baseName": "timestamp",
             "type": "Date",
             "format": "date-time"
+        },
+        {
+            "name": "usageAllocations",
+            "baseName": "usageAllocations",
+            "type": "{ [key: string]: Array<UsageAllocation>; }",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {

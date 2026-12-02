@@ -14,10 +14,22 @@ import { ClientDescribeInstanceResponseBodyModulesModulePropertiesPropertyProper
 import { HttpFile } from '../http/http';
 
 export class ClientDescribeInstanceResponseBodyModulesModulePropertiesProperty {
+    /**
+    * example:  12
+    */
     'displayUnit'?: string;
+    /**
+    * example:  12
+    */
     'key'?: string;
+    /**
+    * example:  12
+    */
     'name'?: string;
     'propertyValues'?: ClientDescribeInstanceResponseBodyModulesModulePropertiesPropertyPropertyValues;
+    /**
+    * example:  12
+    */
     'showType'?: string;
 
     static readonly discriminator: string | undefined = undefined;

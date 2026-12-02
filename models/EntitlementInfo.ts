@@ -10,8 +10,11 @@
  * Do not edit the class manually.
  */
 
+import { AwsBuyerContactResult } from '../models/AwsBuyerContactResult';
 import { AwsChannelPartner } from '../models/AwsChannelPartner';
 import { AwsMarketplaceAgreementV2 } from '../models/AwsMarketplaceAgreementV2';
+import { AwsMarketplaceNetPaymentTerm } from '../models/AwsMarketplaceNetPaymentTerm';
+import { AwsRenewalTerm } from '../models/AwsRenewalTerm';
 import { AzureMarketplaceSubscription } from '../models/AzureMarketplaceSubscription';
 import { BillableDimension } from '../models/BillableDimension';
 import { BillingAddonRecord } from '../models/BillingAddonRecord';
@@ -23,6 +26,9 @@ import { EulaType } from '../models/EulaType';
 import { GcpMarketplaceEntitlement } from '../models/GcpMarketplaceEntitlement';
 import { GcpMarketplaceProductPurchaseOptionSpec } from '../models/GcpMarketplaceProductPurchaseOptionSpec';
 import { MeteringDimension } from '../models/MeteringDimension';
+import { OfferDeliveryMethod } from '../models/OfferDeliveryMethod';
+import { OfferVisibility } from '../models/OfferVisibility';
+import { OracleMarketplaceOffer } from '../models/OracleMarketplaceOffer';
 import { PaymentInstallment } from '../models/PaymentInstallment';
 import { PaymentScheduleType } from '../models/PaymentScheduleType';
 import { SnowflakeMarketplaceOffer } from '../models/SnowflakeMarketplaceOffer';
@@ -48,6 +54,10 @@ export class EntitlementInfo {
     */
     'alibabaOrders'?: Array<ClientDescribeOrderResponseBody>;
     /**
+    * AnnualizedAmount is the recurring contract value normalized to one year in Currency. Analytics converts this snapshot to USD before aggregation. A nil value means that the entitlement is usage-based, one-time, or cannot be annualized from authoritative contract terms. It is copied into entitlement-term snapshots so historical SaaS metrics do not depend on invoice frequency or payment timing.
+    */
+    'annualizedAmount'?: number;
+    /**
     * Is this Entitlement Auto Renew enabled.
     */
     'autoRenew'?: boolean;
@@ -56,6 +66,14 @@ export class EntitlementInfo {
     */
     'awsAgreement'?: AwsMarketplaceAgreementV2;
     /**
+    * AwsAgreementPdfURL is the S3 URL of the AWS Marketplace Agreement PDF.
+    */
+    'awsAgreementPdfURL'?: string;
+    /**
+    * AwsBuyerContact is saved through the targeted entitlement writer. Normal full-info updates retain the stored result; its presence means checked, even without a contact.
+    */
+    'awsBuyerContact'?: AwsBuyerContactResult;
+    /**
     * The AWS channel partner (reseller), only applicable if this entitlement is based on AWS CPPO offer.
     */
     'awsChannelPartner'?: AwsChannelPartner;
@@ -63,6 +81,26 @@ export class EntitlementInfo {
     * Nullable. AWS Entitlements from AWS Marketplace.
     */
     'awsEntitlements'?: Array<TypesEntitlement>;
+    /**
+    * AwsLicenseArn for AWS concurrent agreement support
+    */
+    'awsLicenseArn'?: string;
+    /**
+    * AwsNetPaymentTerm is the buyer term for purchase records and the maximum for resale authorizations. Downstream offers store only their buyer term; revenue stores only the accepted buyer term, while the linked authorization retains its maximum.
+    */
+    'awsNetPaymentTerm'?: AwsMarketplaceNetPaymentTerm | null;
+    /**
+    * AwsOfferSetID is the AWS Marketplace OfferSet Id, available for agreements originated from an offer associated with an offerSet.
+    */
+    'awsOfferSetId'?: string;
+    /**
+    * Accepted pre-authorized auto-renewal (PAR) terms, projected from GetAgreementTerms (data-model Entity 2b). The runtime truth — carries the buyer\'s live opt-in and may diverge from the originating offer for amended agreements. Reuses Entity 1\'s type.
+    */
+    'awsRenewalTerm'?: AwsRenewalTerm;
+    /**
+    * AzureAssetID is the Azure CMA AssetId (order identifier) for this entitlement. For VM offers, this differs from Entitlement.ExternalID (which stores ReferenceId for Metered Usage matching). Revenue matching uses this field as a fallback when ExternalID lookup fails.
+    */
+    'azureAssetID'?: string;
     /**
     * Nullable. Azure Subscriptions from Azure Marketplace.
     */
@@ -100,6 +138,10 @@ export class EntitlementInfo {
     */
     'currency'?: string;
     /**
+    * The public/private delivery method of the entitlement, derived from the linked offer\'s OfferType at creation time (see DeriveOfferDeliveryMethod). This is the user-facing rename of OfferVisibility; both carry the same value and OfferVisibility is retained for backwards compatibility.
+    */
+    'deliveryMethod'?: OfferDeliveryMethod;
+    /**
     * The dimensions for usage-based metering. It\'s for usage metering in cloud marketplaces. The max size of dimensions is 50. The oversized dimensions won\'t be saved in the EntitlementInfo. But the dimensions can be accessed from the connected offer info or product info.
     */
     'dimensions'?: Array<MeteringDimension>;
@@ -113,6 +155,10 @@ export class EntitlementInfo {
     'disbursedAmount'?: number;
     'eulaType'?: EulaType;
     'eulaUrl'?: string;
+    /**
+    * A flag indicates that the current entitlement info is from offer (private or default/public), not awsAgreementTerms from AWS Marketplace.
+    */
+    'fallbackFromOffer'?: boolean;
     /**
     * Nullable. GCP Entitlements from GCP Marketplace.
     */
@@ -142,6 +188,14 @@ export class EntitlementInfo {
     */
     'netTermsInDays'?: number;
     /**
+    * The public/private origin of the entitlement, derived from the linked offer\'s OfferType at creation time (see DeriveOfferVisibility): PUBLIC if the entitlement came through a public marketplace listing offer, PRIVATE if through a negotiated private offer.
+    */
+    'offerVisibility'?: OfferVisibility;
+    /**
+    * Oracle accepted private-offer info, copied from the offer when it became ACTIVE. Oracle has no separate entitlement object; this is the derived copy.
+    */
+    'oracleAcceptedOffer'?: OracleMarketplaceOffer;
+    /**
     * For flexible payment schedules
     */
     'paymentInstallments'?: Array<PaymentInstallment>;
@@ -163,6 +217,10 @@ export class EntitlementInfo {
     * The trial configuration for the offer. It is same as the TrialConfig in DirectOfferInfo. But can be overridden at the entitlement level.
     */
     'trialConfig'?: TrialConfig;
+    /**
+    * VendorName is the name of the vendor/manufacturer of the product. It is populated from the product metadata (e.g., aws_marketplace_manufacturer_name attribute or AwsProduct.Description.Manufacturer).
+    */
+    'vendorName'?: string;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -194,6 +252,12 @@ export class EntitlementInfo {
             "format": ""
         },
         {
+            "name": "annualizedAmount",
+            "baseName": "annualizedAmount",
+            "type": "number",
+            "format": ""
+        },
+        {
             "name": "autoRenew",
             "baseName": "autoRenew",
             "type": "boolean",
@@ -206,6 +270,18 @@ export class EntitlementInfo {
             "format": ""
         },
         {
+            "name": "awsAgreementPdfURL",
+            "baseName": "awsAgreementPdfURL",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "awsBuyerContact",
+            "baseName": "awsBuyerContact",
+            "type": "AwsBuyerContactResult",
+            "format": ""
+        },
+        {
             "name": "awsChannelPartner",
             "baseName": "awsChannelPartner",
             "type": "AwsChannelPartner",
@@ -215,6 +291,36 @@ export class EntitlementInfo {
             "name": "awsEntitlements",
             "baseName": "awsEntitlements",
             "type": "Array<TypesEntitlement>",
+            "format": ""
+        },
+        {
+            "name": "awsLicenseArn",
+            "baseName": "awsLicenseArn",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "awsNetPaymentTerm",
+            "baseName": "awsNetPaymentTerm",
+            "type": "AwsMarketplaceNetPaymentTerm",
+            "format": ""
+        },
+        {
+            "name": "awsOfferSetId",
+            "baseName": "awsOfferSetId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "awsRenewalTerm",
+            "baseName": "awsRenewalTerm",
+            "type": "AwsRenewalTerm",
+            "format": ""
+        },
+        {
+            "name": "azureAssetID",
+            "baseName": "azureAssetID",
+            "type": "string",
             "format": ""
         },
         {
@@ -272,6 +378,12 @@ export class EntitlementInfo {
             "format": ""
         },
         {
+            "name": "deliveryMethod",
+            "baseName": "deliveryMethod",
+            "type": "OfferDeliveryMethod",
+            "format": ""
+        },
+        {
             "name": "dimensions",
             "baseName": "dimensions",
             "type": "Array<MeteringDimension>",
@@ -299,6 +411,12 @@ export class EntitlementInfo {
             "name": "eulaUrl",
             "baseName": "eulaUrl",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "fallbackFromOffer",
+            "baseName": "fallbackFromOffer",
+            "type": "boolean",
             "format": ""
         },
         {
@@ -344,6 +462,18 @@ export class EntitlementInfo {
             "format": ""
         },
         {
+            "name": "offerVisibility",
+            "baseName": "offerVisibility",
+            "type": "OfferVisibility",
+            "format": ""
+        },
+        {
+            "name": "oracleAcceptedOffer",
+            "baseName": "oracleAcceptedOffer",
+            "type": "OracleMarketplaceOffer",
+            "format": ""
+        },
+        {
             "name": "paymentInstallments",
             "baseName": "paymentInstallments",
             "type": "Array<PaymentInstallment>",
@@ -383,6 +513,12 @@ export class EntitlementInfo {
             "name": "trialConfig",
             "baseName": "trialConfig",
             "type": "TrialConfig",
+            "format": ""
+        },
+        {
+            "name": "vendorName",
+            "baseName": "vendorName",
+            "type": "string",
             "format": ""
         }    ];
 

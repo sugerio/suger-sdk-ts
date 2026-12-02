@@ -13,9 +13,13 @@
 import { AwsChannelPartner } from '../models/AwsChannelPartner';
 import { AwsMarketplaceCppoOpportunity } from '../models/AwsMarketplaceCppoOpportunity';
 import { AwsMarketplaceEventBridgeEventDetail } from '../models/AwsMarketplaceEventBridgeEventDetail';
+import { AwsMarketplaceNetPaymentTerm } from '../models/AwsMarketplaceNetPaymentTerm';
+import { AwsRenewalTerm } from '../models/AwsRenewalTerm';
 import { AzureAudience } from '../models/AzureAudience';
 import { AzureMarketplacePriceAndAvailabilityPrivateOfferPlan } from '../models/AzureMarketplacePriceAndAvailabilityPrivateOfferPlan';
+import { AzureMarketplacePriceAndAvailabilitySoftwareReservation } from '../models/AzureMarketplacePriceAndAvailabilitySoftwareReservation';
 import { AzureMarketplacePrivateOffer } from '../models/AzureMarketplacePrivateOffer';
+import { AzureMarketplaceResaleEnabledOfferAuthorization } from '../models/AzureMarketplaceResaleEnabledOfferAuthorization';
 import { AzureProductVariant } from '../models/AzureProductVariant';
 import { BillableDimension } from '../models/BillableDimension';
 import { BillingCycle } from '../models/BillingCycle';
@@ -26,14 +30,22 @@ import { GcpMarketplaceOfferDealType } from '../models/GcpMarketplaceOfferDealTy
 import { GcpMarketplacePrivateOffer } from '../models/GcpMarketplacePrivateOffer';
 import { GcpMarketplacePrivateOfferCustomerInfo } from '../models/GcpMarketplacePrivateOfferCustomerInfo';
 import { GcpMarketplacePrivateOfferProviderInfo } from '../models/GcpMarketplacePrivateOfferProviderInfo';
+import { GcpMarketplaceProductFeatureValue } from '../models/GcpMarketplaceProductFeatureValue';
 import { GcpMarketplaceProductMeteringMetric } from '../models/GcpMarketplaceProductMeteringMetric';
 import { GcpMarketplaceProductPurchaseOptionSpec } from '../models/GcpMarketplaceProductPurchaseOptionSpec';
 import { GcpMarketplaceResellerPrivateOfferPlan } from '../models/GcpMarketplaceResellerPrivateOfferPlan';
 import { GcpMarketplaceUsagePlanPriceModel } from '../models/GcpMarketplaceUsagePlanPriceModel';
+import { GcpOfferSkuDiscount } from '../models/GcpOfferSkuDiscount';
 import { MeteringDimension } from '../models/MeteringDimension';
+import { OfferDeliveryMethod } from '../models/OfferDeliveryMethod';
+import { OfferDiscountGroupApplication } from '../models/OfferDiscountGroupApplication';
+import { OracleMarketplaceOffer } from '../models/OracleMarketplaceOffer';
 import { PaymentInstallment } from '../models/PaymentInstallment';
 import { PaymentScheduleType } from '../models/PaymentScheduleType';
 import { SnowflakeMarketplaceOffer } from '../models/SnowflakeMarketplaceOffer';
+import { StructsGcpMarketplaceCotermAlignment } from '../models/StructsGcpMarketplaceCotermAlignment';
+import { StructsGcpMarketplacePaymentRecurrence } from '../models/StructsGcpMarketplacePaymentRecurrence';
+import { StructsGcpOfferDataSource } from '../models/StructsGcpOfferDataSource';
 import { TrialConfig } from '../models/TrialConfig';
 import { HttpFile } from '../http/http';
 
@@ -51,7 +63,7 @@ export class OfferInfo {
     */
     'attachEulaType'?: EulaType;
     /**
-    * Is this offer Auto Renew enabled.
+    * Is this offer Auto Renew enabled. Coarse/back-compat flag, derivable from AwsRenewalTerm != nil.
     */
     'autoRenew'?: boolean;
     /**
@@ -79,6 +91,18 @@ export class OfferInfo {
     */
     'awsMarkupPercentage'?: number;
     /**
+    * AwsNetPaymentTerm is the buyer term for purchase records and the maximum for resale authorizations. Downstream offers store only their buyer term; revenue stores only the accepted buyer term, while the linked authorization retains its maximum.
+    */
+    'awsNetPaymentTerm'?: AwsMarketplaceNetPaymentTerm | null;
+    /**
+    * For AWS Offer Set feature. If this offer is linked to an offer set, save the OfferSet ID in this field. An offer set is a collection of offers that can be shared with a customer.
+    */
+    'awsOfferSetId'?: string;
+    /**
+    * Pre-authorized auto-renewal (PAR) config for AWS Contract offers — the seller\'s proposed renewal template, fixed at offer creation (data-model Entity 1). nil = no renewal term.
+    */
+    'awsRenewalTerm'?: AwsRenewalTerm;
+    /**
     * AWS ResaleAuthorizationId(CPPO_IN offer id) for CPPO offers of the reseller.
     */
     'awsResaleAuthorizationId'?: string;
@@ -87,6 +111,10 @@ export class OfferInfo {
     */
     'azureOriginalPlan'?: AzureMarketplacePriceAndAvailabilityPrivateOfferPlan;
     /**
+    * All software reservation billing term options from the Azure plan (e.g., monthly, 1-year, 3-year with different discounts). Only applicable for Azure Marketplace VM offers with software reservations.
+    */
+    'azurePlanSoftwareReservations'?: Array<AzureMarketplacePriceAndAvailabilitySoftwareReservation>;
+    /**
     * The private offer for Azure Marketplace. Only applicable for Azure Marketplace private offers.
     */
     'azurePrivateOffer'?: AzureMarketplacePrivateOffer;
@@ -94,6 +122,14 @@ export class OfferInfo {
     * For Azure marketplace only.
     */
     'azureProductVariant'?: AzureProductVariant;
+    /**
+    * The resale-enabled offer authorization for Azure Marketplace: set when this Partner_AZURE + OfferType_CPPO_OUT offer is a publisher\'s standing grant to a resale partner rather than a private offer. Mutually exclusive with AzurePrivateOffer — the Azure offer routes, validation, workflows and sync all branch on this being non-nil. See partner/azure/marketplace_resale_authorization.go for the design note.
+    */
+    'azureResaleEnabledOfferAuthorization'?: AzureMarketplaceResaleEnabledOfferAuthorization;
+    /**
+    * VM image SKU ids associated with this VM plan (gen1/gen2/arm64 variants). Azure billing reports each customer\'s deployment as one of these skuId values in the CMA PlanId, so revenue matching uses this list to resolve a suffixed PlanId back to the base plan\'s offer. Only applicable for Azure Marketplace VM default offers.
+    */
+    'azureVmImageSkuIds'?: Array<string>;
     /**
     * Usage based metering dimensions based on Billable Metrics, managed by Suger only.
     */
@@ -115,7 +151,11 @@ export class OfferInfo {
     */
     'buyerAzureTenants'?: Array<AzureAudience>;
     /**
-    * The amount that the buyer has committed to pay, before discount if applicable. It can be monthly commitment or total commitment. For frontend display or analysis purposes, not used for billing.
+    * The buyer region availability of this AWS private offer, as ISO 3166-1 alpha-2 country codes. When set, the buyer can only accept the offer from one of these countries. Empty means no region restriction. Not applicable to CPPO_OUT (resale authorization) offers.
+    */
+    'buyerCountryCodes'?: Array<string>;
+    /**
+    * The amount that the buyer has committed to pay, before discount if applicable. It can be monthly commitment or total commitment. When you create a GCP private offer or reseller private offer plan without paymentInstallments, set this to the flat fee (or commitment) for one billing period of gcpPaymentRecurrence, in USD: it is the only field sent to GCP, and a fee left only on commits[].rate is rejected. On an offer read back from GCP Marketplace this same field is the total over the offer term, not the per-period fee. Elsewhere it is for display or analysis and not used for billing.
     */
     'commitAmount'?: number;
     /**
@@ -127,15 +167,23 @@ export class OfferInfo {
     */
     'commits'?: Array<CommitDimension>;
     /**
-    * The currency code of the offer. ISO 4217 format.
+    * The currency code of the offer. ISO 4217 format. GCP Marketplace private offers are USD only; any other value is rejected.
     */
     'currency'?: string;
+    /**
+    * The public/private delivery method of the offer, derived from OfferType at persistence time (see DeriveOfferDeliveryMethod). This is the user-facing rename of Visibility; both carry the same value and Visibility is retained for backwards compatibility.
+    */
+    'deliveryMethod'?: OfferDeliveryMethod;
     /**
     * Usage based metering dimensions defined on cloud marketplaces, managed by Cloud marketplaces only.
     */
     'dimensions'?: Array<MeteringDimension>;
     /**
-    * The discount percentage off the original price. For example, 20 means 20% off. 0 means no discount. It can be discount off the commitment amount or discount off the usage price.
+    * Discount groups applied to this offer\'s metering dimensions (Dimension Tagging & Discount Groups). Suger-managed: retained across marketplace sync. The slice order is the precedence (first match wins). This is an audit/re-render/re-resolve record — the submitted prices live in Dimensions[].Rate (AWS/Azure) / GcpSkuDiscounts (GCP).
+    */
+    'discountGroupApplications'?: Array<OfferDiscountGroupApplication>;
+    /**
+    * The discount percentage off the original price. For example, 20 means 20% off. 0 means no discount. Absent if it was never set; a saved 0 is returned as 0. It can be discount off the commitment amount or discount off the usage price.
     */
     'discountPercentage'?: number;
     /**
@@ -149,6 +197,10 @@ export class OfferInfo {
     'eulaType'?: EulaType;
     'eulaUrl'?: string;
     /**
+    * GcpCotermAlignment controls the end-time relationship between a GCP Marketplace replacement offer and the offer it replaces. ALIGN_END_TIME inherits the replaced offer\'s end time (coterming); COTERM_ALIGNMENT_UNSPECIFIED (the default) lets the provider set an explicit end time. Only applicable to GCP Marketplace replacement offers.
+    */
+    'gcpCotermAlignment'?: StructsGcpMarketplaceCotermAlignment;
+    /**
     * Only required when creating GCP Marketplace private offer.
     */
     'gcpCustomerInfo'?: GcpMarketplacePrivateOfferCustomerInfo;
@@ -157,15 +209,35 @@ export class OfferInfo {
     */
     'gcpDuration'?: number;
     /**
+    * Optional when creating GCP Marketplace private offer. Custom feature values to set for the private offer. Each feature name must exist in the product\'s feature list. The feature list is available at product.Info.GcpProduct.ListingSpec.PurchaseSpec.Features.
+    */
+    'gcpFeatures'?: Array<GcpMarketplaceProductFeatureValue>;
+    /**
+    * Optional when creating a GCP Marketplace private offer with AutoRenew enabled. The number of times the customer can renew the offer after its first term. The first term plus every renewal cannot exceed 84 months (7 years), so a 12-month term renews at most 6 times. 0 (unset) means 1 renewal. Ignored when AutoRenew is false, and for CUSTOM_PERIOD (installment) offers, which cannot renew.
+    */
+    'gcpMaxRenewalTimes'?: number;
+    /**
     * Only applicable for GCP Marketplace Offers (the default or private offer)
     */
     'gcpMetrics'?: Array<GcpMarketplaceProductMeteringMetric>;
+    /**
+    * GcpOfferDataSource records which channel CREATED this offer — the Commerce Producer SDK (API) or gcp-chrome (CHROME) — and is what cancel/extend route on. Only the SDK create path sets it; sync never claims ownership of an offer it merely discovered, and an offer predating the SDK path carries no value (treated as CHROME).
+    */
+    'gcpOfferDataSource'?: StructsGcpOfferDataSource;
     /**
     * Optional when creating GCP Marketplace private offer and replacement offer.
     */
     'gcpOfferDealType'?: GcpMarketplaceOfferDealType;
     /**
-    * Only required when creating GCP Marketplace private offer, to specify the payment schedule for the private offer. TODO: It will be deprecated in the future and replaced by PaymentSchedule.
+    * GcpOfferEndTimeExclusive is a server-owned presentation boundary for the matching GCP resource: EndTime for a retained exclusive checkpoint, or one UTC calendar day after a duration-derived inclusive EndTime from SDK readback. It never changes a term or entitlement end. Create and draft requests cannot set it.
+    */
+    'gcpOfferEndTimeExclusive'?: Date;
+    /**
+    * GcpPaymentRecurrence is the billing cadence selected by the provider when creating a GCP Marketplace private offer or amendment/replacement offer. One of MONTHLY_PERIOD, QUARTERLY_PERIOD, YEARLY_PERIOD, or CUSTOM_PERIOD. CUSTOM_PERIOD is the only value that pairs with PaymentInstallments; the other three denote GCP-managed billing on that cadence within the offer term.  This field is authoritative on submission: GcpPaymentSchedule is derived from it server-side, and ValidateGcpPaymentRecurrenceAndInstallments enforces the installments↔recurrence invariant before any payload reaches GCP.
+    */
+    'gcpPaymentRecurrence'?: StructsGcpMarketplacePaymentRecurrence;
+    /**
+    * GcpPaymentSchedule was previously set by the GCP private offer creation/amendment forms (PREPAY / POSTPAY). The forms now expose GcpPaymentRecurrence instead, and the marketplace service derives this field server-side from (GcpPaymentRecurrence, GcpPlans, GcpUsagePlanPriceModel) before sending the offer to GCP. The field is retained because downstream readers (pkg/etl, pkg/structs/gcp_util, pkg/structs/rds_db_util, and the legacy PREPAY/POSTPAY branching in partner/gcp/marketplace_private_offer.go) still consume it. TODO: It will be deprecated in the future and replaced by PaymentSchedule.
     */
     'gcpPaymentSchedule'?: PaymentScheduleType;
     /**
@@ -190,6 +262,10 @@ export class OfferInfo {
     'gcpProviderPublicNote'?: string;
     'gcpResellerPrivateOfferPlan'?: GcpMarketplaceResellerPrivateOfferPlan;
     /**
+    * GcpSkuDiscounts contains per-metric discount percentages for GCP POSTPAY offers. Each entry specifies a discount for a specific usage metric identified by its metricId (from the plan\'s priceInfo.usageFees). For PREPAY offers, use PaymentInstallment.SkuDiscounts instead.
+    */
+    'gcpSkuDiscounts'?: Array<GcpOfferSkuDiscount>;
+    /**
     * Optional when creating GCP Marketplace private offer for professional services.
     */
     'gcpSowAgreementDocument'?: GcpAgreementDocument;
@@ -209,6 +285,10 @@ export class OfferInfo {
     * The net terms in days for the offer. This is the number of days the buyer has to pay the invoice. This filed can be overridden at the entitlement level.
     */
     'netTermsInDays'?: number;
+    /**
+    * The private offer for Oracle Cloud Marketplace. Only applicable for Oracle Marketplace private offers.
+    */
+    'oracleOffer'?: OracleMarketplaceOffer;
     /**
     * For flexible payment schedule, managed by cloud marketplaces or Suger.
     */
@@ -261,7 +341,7 @@ export class OfferInfo {
     */
     'usageBillingIntervalInMonths'?: number;
     /**
-    * The default visibility of offer is PRIVATE.
+    * The public/private origin of the offer, derived from OfferType at persistence time (see DeriveOfferVisibility): PUBLIC for the marketplace default/free-trial listing offer, PRIVATE for negotiated private offers.
     */
     'visibility'?: OfferInfoVisibilityEnum;
 
@@ -331,6 +411,24 @@ export class OfferInfo {
             "format": ""
         },
         {
+            "name": "awsNetPaymentTerm",
+            "baseName": "awsNetPaymentTerm",
+            "type": "AwsMarketplaceNetPaymentTerm",
+            "format": ""
+        },
+        {
+            "name": "awsOfferSetId",
+            "baseName": "awsOfferSetId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "awsRenewalTerm",
+            "baseName": "awsRenewalTerm",
+            "type": "AwsRenewalTerm",
+            "format": ""
+        },
+        {
             "name": "awsResaleAuthorizationId",
             "baseName": "awsResaleAuthorizationId",
             "type": "string",
@@ -343,6 +441,12 @@ export class OfferInfo {
             "format": ""
         },
         {
+            "name": "azurePlanSoftwareReservations",
+            "baseName": "azurePlanSoftwareReservations",
+            "type": "Array<AzureMarketplacePriceAndAvailabilitySoftwareReservation>",
+            "format": ""
+        },
+        {
             "name": "azurePrivateOffer",
             "baseName": "azurePrivateOffer",
             "type": "AzureMarketplacePrivateOffer",
@@ -352,6 +456,18 @@ export class OfferInfo {
             "name": "azureProductVariant",
             "baseName": "azureProductVariant",
             "type": "AzureProductVariant",
+            "format": ""
+        },
+        {
+            "name": "azureResaleEnabledOfferAuthorization",
+            "baseName": "azureResaleEnabledOfferAuthorization",
+            "type": "AzureMarketplaceResaleEnabledOfferAuthorization",
+            "format": ""
+        },
+        {
+            "name": "azureVmImageSkuIds",
+            "baseName": "azureVmImageSkuIds",
+            "type": "Array<string>",
             "format": ""
         },
         {
@@ -385,6 +501,12 @@ export class OfferInfo {
             "format": ""
         },
         {
+            "name": "buyerCountryCodes",
+            "baseName": "buyerCountryCodes",
+            "type": "Array<string>",
+            "format": ""
+        },
+        {
             "name": "commitAmount",
             "baseName": "commitAmount",
             "type": "number",
@@ -409,9 +531,21 @@ export class OfferInfo {
             "format": ""
         },
         {
+            "name": "deliveryMethod",
+            "baseName": "deliveryMethod",
+            "type": "OfferDeliveryMethod",
+            "format": ""
+        },
+        {
             "name": "dimensions",
             "baseName": "dimensions",
             "type": "Array<MeteringDimension>",
+            "format": ""
+        },
+        {
+            "name": "discountGroupApplications",
+            "baseName": "discountGroupApplications",
+            "type": "Array<OfferDiscountGroupApplication>",
             "format": ""
         },
         {
@@ -445,6 +579,12 @@ export class OfferInfo {
             "format": ""
         },
         {
+            "name": "gcpCotermAlignment",
+            "baseName": "gcpCotermAlignment",
+            "type": "StructsGcpMarketplaceCotermAlignment",
+            "format": ""
+        },
+        {
             "name": "gcpCustomerInfo",
             "baseName": "gcpCustomerInfo",
             "type": "GcpMarketplacePrivateOfferCustomerInfo",
@@ -457,15 +597,45 @@ export class OfferInfo {
             "format": ""
         },
         {
+            "name": "gcpFeatures",
+            "baseName": "gcpFeatures",
+            "type": "Array<GcpMarketplaceProductFeatureValue>",
+            "format": ""
+        },
+        {
+            "name": "gcpMaxRenewalTimes",
+            "baseName": "gcpMaxRenewalTimes",
+            "type": "number",
+            "format": ""
+        },
+        {
             "name": "gcpMetrics",
             "baseName": "gcpMetrics",
             "type": "Array<GcpMarketplaceProductMeteringMetric>",
             "format": ""
         },
         {
+            "name": "gcpOfferDataSource",
+            "baseName": "gcpOfferDataSource",
+            "type": "StructsGcpOfferDataSource",
+            "format": ""
+        },
+        {
             "name": "gcpOfferDealType",
             "baseName": "gcpOfferDealType",
             "type": "GcpMarketplaceOfferDealType",
+            "format": ""
+        },
+        {
+            "name": "gcpOfferEndTimeExclusive",
+            "baseName": "gcpOfferEndTimeExclusive",
+            "type": "Date",
+            "format": "date-time"
+        },
+        {
+            "name": "gcpPaymentRecurrence",
+            "baseName": "gcpPaymentRecurrence",
+            "type": "StructsGcpMarketplacePaymentRecurrence",
             "format": ""
         },
         {
@@ -511,6 +681,12 @@ export class OfferInfo {
             "format": ""
         },
         {
+            "name": "gcpSkuDiscounts",
+            "baseName": "gcpSkuDiscounts",
+            "type": "Array<GcpOfferSkuDiscount>",
+            "format": ""
+        },
+        {
             "name": "gcpSowAgreementDocument",
             "baseName": "gcpSowAgreementDocument",
             "type": "GcpAgreementDocument",
@@ -538,6 +714,12 @@ export class OfferInfo {
             "name": "netTermsInDays",
             "baseName": "netTermsInDays",
             "type": "number",
+            "format": ""
+        },
+        {
+            "name": "oracleOffer",
+            "baseName": "oracleOffer",
+            "type": "OracleMarketplaceOffer",
             "format": ""
         },
         {

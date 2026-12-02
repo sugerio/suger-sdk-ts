@@ -19,5 +19,6 @@ export enum EntitlementTermType {
     EntitlementTermTypePlanChange = 'PlanChange',
     EntitlementTermTypeQuantityChange = 'QuantityChange',
     EntitlementTermTypeSignup = 'Signup',
-    EntitlementTermTypeDivideCommit = 'DivideCommit'
+    EntitlementTermTypeDivideCommit = 'DivideCommit',
+    EntitlementTermTypeFreeTrialConverted = 'FreeTrialConverted'
 }

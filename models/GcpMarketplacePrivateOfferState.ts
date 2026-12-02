@@ -23,5 +23,6 @@ export enum GcpMarketplacePrivateOfferState {
     GcpMarketplacePrivateOfferState_OFFER_CANCELLED = 'OFFER_CANCELLED',
     GcpMarketplacePrivateOfferState_OFFER_UNAVAILABLE = 'OFFER_UNAVAILABLE',
     GcpMarketplacePrivateOfferState_OFFER_DRAFT = 'OFFER_DRAFT',
+    GcpMarketplacePrivateOfferState_PENDING_MARKETPLACE_APPROVAL = 'OFFER_PENDING_GOOGLE_APPROVAL',
     GcpMarketplacePrivateOfferState_OFFER_APPROVAL_FAILED = 'OFFER_APPROVAL_FAILED'
 }

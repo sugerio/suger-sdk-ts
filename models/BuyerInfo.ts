@@ -13,8 +13,10 @@
 import { AdyenBuyer } from '../models/AdyenBuyer';
 import { AwsAccountIdentifier } from '../models/AwsAccountIdentifier';
 import { AzureADIdentifier } from '../models/AzureADIdentifier';
+import { Company } from '../models/Company';
 import { CompanyInfo } from '../models/CompanyInfo';
 import { GcpMarketplaceUserAccount } from '../models/GcpMarketplaceUserAccount';
+import { OracleMarketplaceBuyer } from '../models/OracleMarketplaceBuyer';
 import { PaymentConfig } from '../models/PaymentConfig';
 import { SnowflakeMarketplaceBuyer } from '../models/SnowflakeMarketplaceBuyer';
 import { StripeCustomer } from '../models/StripeCustomer';
@@ -41,7 +43,18 @@ export class BuyerInfo {
     * The amount that the seller can collect. It excludes the marketplace commision fee.
     */
     'collectableAmount'?: number;
+    /**
+    * The buyer\'s company information synced from the cloud marketplaces.
+    */
     'companyInfo'?: CompanyInfo;
+    /**
+    * The number of CPPO_IN offers related to the buyer.
+    */
+    'cppoInOfferCount'?: number;
+    /**
+    * The number of CPPO_OUT offers related to the buyer.
+    */
+    'cppoOutOfferCount'?: number;
     /**
     * customerID of buyer on seller\'s side
     */
@@ -54,6 +67,14 @@ export class BuyerInfo {
     * The email address of the buyer. This was copied from the new client signup form.
     */
     'emailAddress'?: string;
+    /**
+    * These fields are only used in the buyer detail api response. The enriched company information from 3rd party services.
+    */
+    'enrichedCompanyInfo'?: Company;
+    /**
+    * The number of entitlements related to the buyer.
+    */
+    'entitlementCount'?: number;
     /**
     * Fields to store key-value pairs of buyer information.
     */
@@ -82,6 +103,14 @@ export class BuyerInfo {
     * The metronome customer ID for the buyer if it is connected to a metronome customer.
     */
     'metronomeCustomerId'?: string;
+    /**
+    * The number of offers related to the buyer.
+    */
+    'offerCount'?: number;
+    /**
+    * Buyer tenancy on Oracle Cloud Marketplace
+    */
+    'oracleBuyer'?: OracleMarketplaceBuyer;
     /**
     * The orb customer ID for the buyer if it is connected to a orb customer.
     */
@@ -153,6 +182,18 @@ export class BuyerInfo {
             "format": ""
         },
         {
+            "name": "cppoInOfferCount",
+            "baseName": "cppoInOfferCount",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "cppoOutOfferCount",
+            "baseName": "cppoOutOfferCount",
+            "type": "number",
+            "format": ""
+        },
+        {
             "name": "customerId",
             "baseName": "customerId",
             "type": "string",
@@ -168,6 +209,18 @@ export class BuyerInfo {
             "name": "emailAddress",
             "baseName": "emailAddress",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "enrichedCompanyInfo",
+            "baseName": "enrichedCompanyInfo",
+            "type": "Company",
+            "format": ""
+        },
+        {
+            "name": "entitlementCount",
+            "baseName": "entitlementCount",
+            "type": "number",
             "format": ""
         },
         {
@@ -210,6 +263,18 @@ export class BuyerInfo {
             "name": "metronomeCustomerId",
             "baseName": "metronomeCustomerId",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "offerCount",
+            "baseName": "offerCount",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "oracleBuyer",
+            "baseName": "oracleBuyer",
+            "type": "OracleMarketplaceBuyer",
             "format": ""
         },
         {

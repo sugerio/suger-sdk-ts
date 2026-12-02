@@ -10,39 +10,56 @@
  * Do not edit the class manually.
  */
 
+import { SnowflakeMarketplaceOfferAttachment } from '../models/SnowflakeMarketplaceOfferAttachment';
 import { SnowflakeMarketplaceOfferPaymentTerms } from '../models/SnowflakeMarketplaceOfferPaymentTerms';
+import { SnowflakeMarketplaceOfferPricingPlanDetails } from '../models/SnowflakeMarketplaceOfferPricingPlanDetails';
 import { SnowflakeMarketplaceOfferTermsOfService } from '../models/SnowflakeMarketplaceOfferTermsOfService';
+import { SnowflakeProviderUsageCharge } from '../models/SnowflakeProviderUsageCharge';
 import { HttpFile } from '../http/http';
 
 export class SnowflakeMarketplaceOffer {
-    'accessEndTime'?: string;
+    'accessEndTime'?: Date;
     'accessStartDatePreference'?: string;
-    'accessStartTime'?: string;
+    'accessStartTime'?: Date;
     'additionalInformation'?: string;
+    /**
+    * Attachments are the PDF files the consumer can download while viewing the private offer (offer manifest `attachments`). Snowflake allows up to 5 per offer, 5 MB each; they are uploaded to the listing stage under offers/<offer_name>/attachments/.
+    */
+    'attachments'?: Array<SnowflakeMarketplaceOfferAttachment>;
     'comment'?: string;
     'contractDurationMonths'?: number;
     'contractType'?: string;
     'contractValue'?: string;
     'discount'?: number;
     'displayName'?: string;
-    'expirationTime'?: string;
+    'expirationTime'?: Date;
     /**
     * invoice start date preference: FIRST_DAY_NEXT_MONTH, OFFER_ACCEPTED_DATE
     */
     'invoiceStartDatePreference'?: string;
-    'invoiceStartTime'?: string;
+    'invoiceStartTime'?: Date;
     'isDefault'?: boolean;
     'name'?: string;
     'paymentTerms'?: SnowflakeMarketplaceOfferPaymentTerms;
+    /**
+    * The overrides for the one time offer. It doesn\'t have pricing plan name
+    */
+    'pricingPlanDetails'?: SnowflakeMarketplaceOfferPricingPlanDetails;
     'pricingPlanName'?: string;
+    /**
+    * ProviderUsageCharges is the Connected App billable-event catalog, snapshotted from the referenced pricing plan at offer build time so the metering reporter can map usage dimensions to event names. Not part of the offer manifest.
+    */
+    'providerUsageCharges'?: Array<SnowflakeProviderUsageCharge>;
+    'salesMotion'?: string;
     'state'?: string;
-    'stateUpdatedOn'?: string;
+    'stateUpdatedOn'?: Date;
     'targetConsumer'?: string;
     /**
     * terms of service: {\"type\":\"DEFAULT\"}
     */
     'termsOfService'?: SnowflakeMarketplaceOfferTermsOfService;
-    'updatedOn'?: string;
+    'updatedOn'?: Date;
+    'version'?: string;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -52,8 +69,8 @@ export class SnowflakeMarketplaceOffer {
         {
             "name": "accessEndTime",
             "baseName": "access_end_time",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "accessStartDatePreference",
@@ -64,13 +81,19 @@ export class SnowflakeMarketplaceOffer {
         {
             "name": "accessStartTime",
             "baseName": "access_start_time",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "additionalInformation",
             "baseName": "additional_information",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "attachments",
+            "baseName": "attachments",
+            "type": "Array<SnowflakeMarketplaceOfferAttachment>",
             "format": ""
         },
         {
@@ -112,8 +135,8 @@ export class SnowflakeMarketplaceOffer {
         {
             "name": "expirationTime",
             "baseName": "expiration_time",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "invoiceStartDatePreference",
@@ -124,8 +147,8 @@ export class SnowflakeMarketplaceOffer {
         {
             "name": "invoiceStartTime",
             "baseName": "invoice_start_time",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "isDefault",
@@ -146,8 +169,26 @@ export class SnowflakeMarketplaceOffer {
             "format": ""
         },
         {
+            "name": "pricingPlanDetails",
+            "baseName": "pricing_plan_details",
+            "type": "SnowflakeMarketplaceOfferPricingPlanDetails",
+            "format": ""
+        },
+        {
             "name": "pricingPlanName",
             "baseName": "pricing_plan_name",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "providerUsageCharges",
+            "baseName": "provider_usage_charges",
+            "type": "Array<SnowflakeProviderUsageCharge>",
+            "format": ""
+        },
+        {
+            "name": "salesMotion",
+            "baseName": "sales_motion",
             "type": "string",
             "format": ""
         },
@@ -160,8 +201,8 @@ export class SnowflakeMarketplaceOffer {
         {
             "name": "stateUpdatedOn",
             "baseName": "state_updated_on",
-            "type": "string",
-            "format": ""
+            "type": "Date",
+            "format": "date-time"
         },
         {
             "name": "targetConsumer",
@@ -178,6 +219,12 @@ export class SnowflakeMarketplaceOffer {
         {
             "name": "updatedOn",
             "baseName": "updated_on",
+            "type": "Date",
+            "format": "date-time"
+        },
+        {
+            "name": "version",
+            "baseName": "version",
             "type": "string",
             "format": ""
         }    ];

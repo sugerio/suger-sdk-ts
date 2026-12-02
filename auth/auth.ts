@@ -41,7 +41,6 @@ export class APIKeyAuthAuthentication implements SecurityAuthentication {
     }
 }
 
-
 export type AuthMethods = {
     "default"?: SecurityAuthentication,
     "APIKeyAuth"?: SecurityAuthentication
