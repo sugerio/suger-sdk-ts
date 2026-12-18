@@ -1,7 +1,6 @@
 export * from '../models/AIBillingConfig';
 export * from '../models/AIBillingDisabledReason';
 export * from '../models/AIConfig';
-export * from '../models/AIUsageRecord';
 export * from '../models/AccountFieldMapping';
 export * from '../models/AccountInfo';
 export * from '../models/AceEventBridgeEvent';
@@ -500,9 +499,7 @@ export * from '../models/GcpPriceTier';
 export * from '../models/GcpPriceValue';
 export * from '../models/GcpPrivateOfferSkuDiscount';
 export * from '../models/GcpUserInfo';
-export * from '../models/GetAIUsageResponse';
 export * from '../models/GetOrganizationLicensesAndServicesResponse';
-export * from '../models/GetRevenueReportParams';
 export * from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest';
 export * from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody';
 export * from '../models/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest';
@@ -544,10 +541,6 @@ export * from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceType
 export * from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation';
 export * from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers';
 export * from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue';
-export * from '../models/GroupByInterval';
-export * from '../models/HandlerGetEnrichmentProgressResponse';
-export * from '../models/HandlerValidateQueryRequest';
-export * from '../models/HandlerValidateQueryResponse';
 export * from '../models/HubspotList';
 export * from '../models/IdentityBuyer';
 export * from '../models/IdentityConctactInfo';
@@ -576,7 +569,6 @@ export * from '../models/ListNotificationMessagesResponse';
 export * from '../models/ListOperationsResponse';
 export * from '../models/ListOperationsV2Request';
 export * from '../models/ListOrganizationsByUserRow';
-export * from '../models/ListRevenueRecordDetailsResponse';
 export * from '../models/ListRevenueRecordsResponse';
 export * from '../models/ListSupportTicketsResponse';
 export * from '../models/ListUsageMeteringDailyRecordsResponse';
@@ -709,7 +701,6 @@ export * from '../models/OracleMeteringResponse';
 export * from '../models/OracleNamedLink';
 export * from '../models/OracleOfferPricing';
 export * from '../models/OracleOfferResourceBundle';
-export * from '../models/OracleRevenueRecordDetail';
 export * from '../models/OracleSupportContact';
 export * from '../models/OracleUsageRecordSubmission';
 export * from '../models/OrganizationConfigInfo';
@@ -778,27 +769,17 @@ export * from '../models/RegionalRate';
 export * from '../models/RevenueBillingModel';
 export * from '../models/RevenueChannel';
 export * from '../models/RevenueRecord';
-export * from '../models/RevenueRecordDetail';
 export * from '../models/RevenueRecordInfo';
 export * from '../models/RevenueRecordTaxReceipt';
-export * from '../models/RevenueReport';
-export * from '../models/RevenueReportSeriesPoint';
-export * from '../models/RevenueReportType';
 export * from '../models/RoleGroupOption';
 export * from '../models/RoleGroupRecipient';
 export * from '../models/SSOConfigInfo';
 export * from '../models/SSOConnectionInfo';
-export * from '../models/SearchResponse';
-export * from '../models/SearchResultItem';
-export * from '../models/SearchTag';
-export * from '../models/SearchTagType';
 export * from '../models/SendEngagementInvitationRequest';
 export * from '../models/ServicecontrolReportError';
 export * from '../models/ServicecontrolReportResponse';
 export * from '../models/ServicecontrolStatus';
 export * from '../models/SharedBatchCreateCosellReferralsRequest';
-export * from '../models/SnowflakeDisbursementDetail';
-export * from '../models/SnowflakeInvoiceDetail';
 export * from '../models/SnowflakeListingAccess';
 export * from '../models/SnowflakeListingPricingPlan';
 export * from '../models/SnowflakeMarketplaceBuyer';
@@ -1033,7 +1014,6 @@ export * from '../models/WorkloadProduct';
 import { AIBillingConfig      } from '../models/AIBillingConfig';
 import { AIBillingDisabledReason } from '../models/AIBillingDisabledReason';
 import { AIConfig } from '../models/AIConfig';
-import { AIUsageRecord } from '../models/AIUsageRecord';
 import { AccountFieldMapping } from '../models/AccountFieldMapping';
 import { AccountInfo } from '../models/AccountInfo';
 import { AceEventBridgeEvent } from '../models/AceEventBridgeEvent';
@@ -1532,9 +1512,7 @@ import { GcpPriceTier } from '../models/GcpPriceTier';
 import { GcpPriceValue } from '../models/GcpPriceValue';
 import { GcpPrivateOfferSkuDiscount } from '../models/GcpPrivateOfferSkuDiscount';
 import { GcpUserInfo } from '../models/GcpUserInfo';
-import { GetAIUsageResponse } from '../models/GetAIUsageResponse';
 import { GetOrganizationLicensesAndServicesResponse } from '../models/GetOrganizationLicensesAndServicesResponse';
-import { GetRevenueReportParams    , GetRevenueReportParamsPartnerEnum    , GetRevenueReportParamsServiceEnum   } from '../models/GetRevenueReportParams';
 import { GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest } from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest';
 import { GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody } from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody';
 import { GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest } from '../models/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest';
@@ -1576,10 +1554,6 @@ import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesReceiver } from
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue';
-import { GroupByInterval } from '../models/GroupByInterval';
-import { HandlerGetEnrichmentProgressResponse } from '../models/HandlerGetEnrichmentProgressResponse';
-import { HandlerValidateQueryRequest } from '../models/HandlerValidateQueryRequest';
-import { HandlerValidateQueryResponse } from '../models/HandlerValidateQueryResponse';
 import { HubspotList } from '../models/HubspotList';
 import { IdentityBuyer              } from '../models/IdentityBuyer';
 import { IdentityConctactInfo             } from '../models/IdentityConctactInfo';
@@ -1608,7 +1582,6 @@ import { ListNotificationMessagesResponse } from '../models/ListNotificationMess
 import { ListOperationsResponse } from '../models/ListOperationsResponse';
 import { ListOperationsV2Request } from '../models/ListOperationsV2Request';
 import { ListOrganizationsByUserRow                     } from '../models/ListOrganizationsByUserRow';
-import { ListRevenueRecordDetailsResponse } from '../models/ListRevenueRecordDetailsResponse';
 import { ListRevenueRecordsResponse } from '../models/ListRevenueRecordsResponse';
 import { ListSupportTicketsResponse } from '../models/ListSupportTicketsResponse';
 import { ListUsageMeteringDailyRecordsResponse } from '../models/ListUsageMeteringDailyRecordsResponse';
@@ -1741,7 +1714,6 @@ import { OracleMeteringResponse } from '../models/OracleMeteringResponse';
 import { OracleNamedLink } from '../models/OracleNamedLink';
 import { OracleOfferPricing } from '../models/OracleOfferPricing';
 import { OracleOfferResourceBundle } from '../models/OracleOfferResourceBundle';
-import { OracleRevenueRecordDetail } from '../models/OracleRevenueRecordDetail';
 import { OracleSupportContact } from '../models/OracleSupportContact';
 import { OracleUsageRecordSubmission } from '../models/OracleUsageRecordSubmission';
 import { OrganizationConfigInfo         } from '../models/OrganizationConfigInfo';
@@ -1810,27 +1782,17 @@ import { RegionalRate } from '../models/RegionalRate';
 import { RevenueBillingModel } from '../models/RevenueBillingModel';
 import { RevenueChannel } from '../models/RevenueChannel';
 import { RevenueRecord } from '../models/RevenueRecord';
-import { RevenueRecordDetail } from '../models/RevenueRecordDetail';
 import { RevenueRecordInfo                                                   } from '../models/RevenueRecordInfo';
 import { RevenueRecordTaxReceipt } from '../models/RevenueRecordTaxReceipt';
-import { RevenueReport              } from '../models/RevenueReport';
-import { RevenueReportSeriesPoint } from '../models/RevenueReportSeriesPoint';
-import { RevenueReportType } from '../models/RevenueReportType';
 import { RoleGroupOption   } from '../models/RoleGroupOption';
 import { RoleGroupRecipient   } from '../models/RoleGroupRecipient';
 import { SSOConfigInfo } from '../models/SSOConfigInfo';
 import { SSOConnectionInfo } from '../models/SSOConnectionInfo';
-import { SearchResponse } from '../models/SearchResponse';
-import { SearchResultItem } from '../models/SearchResultItem';
-import { SearchTag     } from '../models/SearchTag';
-import { SearchTagType } from '../models/SearchTagType';
 import { SendEngagementInvitationRequest } from '../models/SendEngagementInvitationRequest';
 import { ServicecontrolReportError } from '../models/ServicecontrolReportError';
 import { ServicecontrolReportResponse } from '../models/ServicecontrolReportResponse';
 import { ServicecontrolStatus } from '../models/ServicecontrolStatus';
 import { SharedBatchCreateCosellReferralsRequest    } from '../models/SharedBatchCreateCosellReferralsRequest';
-import { SnowflakeDisbursementDetail } from '../models/SnowflakeDisbursementDetail';
-import { SnowflakeInvoiceDetail } from '../models/SnowflakeInvoiceDetail';
 import { SnowflakeListingAccess } from '../models/SnowflakeListingAccess';
 import { SnowflakeListingPricingPlan } from '../models/SnowflakeListingPricingPlan';
 import { SnowflakeMarketplaceBuyer } from '../models/SnowflakeMarketplaceBuyer';
@@ -2232,12 +2194,9 @@ let enumsMap: Set<string> = new Set<string>([
     "GcpMarketplaceUserAccountState",
     "GcpPeriodDurationUnit",
     "GcpPreviousCreditBalancePolicy",
-    "GetRevenueReportParamsPartnerEnum",
-    "GetRevenueReportParamsServiceEnum",
     "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitAllocationStatus",
     "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitApplicationStatus",
     "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesFulfillmentType",
-    "GroupByInterval",
     "Marketplacemeteringv1UsageEventStatusEnum",
     "MeteringUsageRecordGroupPartnerEnum",
     "MicrosoftPartnerReferralQualification",
@@ -2279,8 +2238,6 @@ let enumsMap: Set<string> = new Set<string>([
     "ProductType",
     "RevenueBillingModel",
     "RevenueChannel",
-    "RevenueReportType",
-    "SearchTagType",
     "SnowflakeMarketplaceOfferPaymentTermsPaymentTypeEnum",
     "StripePaymentIntentStatus",
     "StripePaymentMethodCardBrandEnum",
@@ -2342,7 +2299,6 @@ let enumsMap: Set<string> = new Set<string>([
 let typeMap: {[index: string]: any} = {
     "AIBillingConfig": AIBillingConfig,
     "AIConfig": AIConfig,
-    "AIUsageRecord": AIUsageRecord,
     "AccountFieldMapping": AccountFieldMapping,
     "AccountInfo": AccountInfo,
     "AceEventBridgeEvent": AceEventBridgeEvent,
@@ -2755,9 +2711,7 @@ let typeMap: {[index: string]: any} = {
     "GcpPriceValue": GcpPriceValue,
     "GcpPrivateOfferSkuDiscount": GcpPrivateOfferSkuDiscount,
     "GcpUserInfo": GcpUserInfo,
-    "GetAIUsageResponse": GetAIUsageResponse,
     "GetOrganizationLicensesAndServicesResponse": GetOrganizationLicensesAndServicesResponse,
-    "GetRevenueReportParams": GetRevenueReportParams,
     "GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest": GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest,
     "GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody": GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody,
     "GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest": GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest,
@@ -2796,9 +2750,6 @@ let typeMap: {[index: string]: any} = {
     "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation": GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation,
     "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers": GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers,
     "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue": GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue,
-    "HandlerGetEnrichmentProgressResponse": HandlerGetEnrichmentProgressResponse,
-    "HandlerValidateQueryRequest": HandlerValidateQueryRequest,
-    "HandlerValidateQueryResponse": HandlerValidateQueryResponse,
     "HubspotList": HubspotList,
     "IdentityBuyer": IdentityBuyer,
     "IdentityConctactInfo": IdentityConctactInfo,
@@ -2827,7 +2778,6 @@ let typeMap: {[index: string]: any} = {
     "ListOperationsResponse": ListOperationsResponse,
     "ListOperationsV2Request": ListOperationsV2Request,
     "ListOrganizationsByUserRow": ListOrganizationsByUserRow,
-    "ListRevenueRecordDetailsResponse": ListRevenueRecordDetailsResponse,
     "ListRevenueRecordsResponse": ListRevenueRecordsResponse,
     "ListSupportTicketsResponse": ListSupportTicketsResponse,
     "ListUsageMeteringDailyRecordsResponse": ListUsageMeteringDailyRecordsResponse,
@@ -2936,7 +2886,6 @@ let typeMap: {[index: string]: any} = {
     "OracleNamedLink": OracleNamedLink,
     "OracleOfferPricing": OracleOfferPricing,
     "OracleOfferResourceBundle": OracleOfferResourceBundle,
-    "OracleRevenueRecordDetail": OracleRevenueRecordDetail,
     "OracleSupportContact": OracleSupportContact,
     "OracleUsageRecordSubmission": OracleUsageRecordSubmission,
     "OrganizationConfigInfo": OrganizationConfigInfo,
@@ -2990,25 +2939,17 @@ let typeMap: {[index: string]: any} = {
     "RefundableInvoice": RefundableInvoice,
     "RegionalRate": RegionalRate,
     "RevenueRecord": RevenueRecord,
-    "RevenueRecordDetail": RevenueRecordDetail,
     "RevenueRecordInfo": RevenueRecordInfo,
     "RevenueRecordTaxReceipt": RevenueRecordTaxReceipt,
-    "RevenueReport": RevenueReport,
-    "RevenueReportSeriesPoint": RevenueReportSeriesPoint,
     "RoleGroupOption": RoleGroupOption,
     "RoleGroupRecipient": RoleGroupRecipient,
     "SSOConfigInfo": SSOConfigInfo,
     "SSOConnectionInfo": SSOConnectionInfo,
-    "SearchResponse": SearchResponse,
-    "SearchResultItem": SearchResultItem,
-    "SearchTag": SearchTag,
     "SendEngagementInvitationRequest": SendEngagementInvitationRequest,
     "ServicecontrolReportError": ServicecontrolReportError,
     "ServicecontrolReportResponse": ServicecontrolReportResponse,
     "ServicecontrolStatus": ServicecontrolStatus,
     "SharedBatchCreateCosellReferralsRequest": SharedBatchCreateCosellReferralsRequest,
-    "SnowflakeDisbursementDetail": SnowflakeDisbursementDetail,
-    "SnowflakeInvoiceDetail": SnowflakeInvoiceDetail,
     "SnowflakeListingAccess": SnowflakeListingAccess,
     "SnowflakeListingPricingPlan": SnowflakeListingPricingPlan,
     "SnowflakeMarketplaceBuyer": SnowflakeMarketplaceBuyer,

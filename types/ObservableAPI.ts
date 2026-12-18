@@ -6,7 +6,6 @@ import {mergeMap, map} from  '../rxjsStub';
 import { AIBillingConfig } from '../models/AIBillingConfig';
 import { AIBillingDisabledReason } from '../models/AIBillingDisabledReason';
 import { AIConfig } from '../models/AIConfig';
-import { AIUsageRecord } from '../models/AIUsageRecord';
 import { AccountFieldMapping } from '../models/AccountFieldMapping';
 import { AccountInfo } from '../models/AccountInfo';
 import { AceEventBridgeEvent } from '../models/AceEventBridgeEvent';
@@ -505,9 +504,7 @@ import { GcpPriceTier } from '../models/GcpPriceTier';
 import { GcpPriceValue } from '../models/GcpPriceValue';
 import { GcpPrivateOfferSkuDiscount } from '../models/GcpPrivateOfferSkuDiscount';
 import { GcpUserInfo } from '../models/GcpUserInfo';
-import { GetAIUsageResponse } from '../models/GetAIUsageResponse';
 import { GetOrganizationLicensesAndServicesResponse } from '../models/GetOrganizationLicensesAndServicesResponse';
-import { GetRevenueReportParams } from '../models/GetRevenueReportParams';
 import { GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest } from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest';
 import { GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody } from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody';
 import { GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest } from '../models/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest';
@@ -549,10 +546,6 @@ import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesReceiver } from
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue';
-import { GroupByInterval } from '../models/GroupByInterval';
-import { HandlerGetEnrichmentProgressResponse } from '../models/HandlerGetEnrichmentProgressResponse';
-import { HandlerValidateQueryRequest } from '../models/HandlerValidateQueryRequest';
-import { HandlerValidateQueryResponse } from '../models/HandlerValidateQueryResponse';
 import { HubspotList } from '../models/HubspotList';
 import { IdentityBuyer } from '../models/IdentityBuyer';
 import { IdentityConctactInfo } from '../models/IdentityConctactInfo';
@@ -581,7 +574,6 @@ import { ListNotificationMessagesResponse } from '../models/ListNotificationMess
 import { ListOperationsResponse } from '../models/ListOperationsResponse';
 import { ListOperationsV2Request } from '../models/ListOperationsV2Request';
 import { ListOrganizationsByUserRow } from '../models/ListOrganizationsByUserRow';
-import { ListRevenueRecordDetailsResponse } from '../models/ListRevenueRecordDetailsResponse';
 import { ListRevenueRecordsResponse } from '../models/ListRevenueRecordsResponse';
 import { ListSupportTicketsResponse } from '../models/ListSupportTicketsResponse';
 import { ListUsageMeteringDailyRecordsResponse } from '../models/ListUsageMeteringDailyRecordsResponse';
@@ -714,7 +706,6 @@ import { OracleMeteringResponse } from '../models/OracleMeteringResponse';
 import { OracleNamedLink } from '../models/OracleNamedLink';
 import { OracleOfferPricing } from '../models/OracleOfferPricing';
 import { OracleOfferResourceBundle } from '../models/OracleOfferResourceBundle';
-import { OracleRevenueRecordDetail } from '../models/OracleRevenueRecordDetail';
 import { OracleSupportContact } from '../models/OracleSupportContact';
 import { OracleUsageRecordSubmission } from '../models/OracleUsageRecordSubmission';
 import { OrganizationConfigInfo } from '../models/OrganizationConfigInfo';
@@ -783,27 +774,17 @@ import { RegionalRate } from '../models/RegionalRate';
 import { RevenueBillingModel } from '../models/RevenueBillingModel';
 import { RevenueChannel } from '../models/RevenueChannel';
 import { RevenueRecord } from '../models/RevenueRecord';
-import { RevenueRecordDetail } from '../models/RevenueRecordDetail';
 import { RevenueRecordInfo } from '../models/RevenueRecordInfo';
 import { RevenueRecordTaxReceipt } from '../models/RevenueRecordTaxReceipt';
-import { RevenueReport } from '../models/RevenueReport';
-import { RevenueReportSeriesPoint } from '../models/RevenueReportSeriesPoint';
-import { RevenueReportType } from '../models/RevenueReportType';
 import { RoleGroupOption } from '../models/RoleGroupOption';
 import { RoleGroupRecipient } from '../models/RoleGroupRecipient';
 import { SSOConfigInfo } from '../models/SSOConfigInfo';
 import { SSOConnectionInfo } from '../models/SSOConnectionInfo';
-import { SearchResponse } from '../models/SearchResponse';
-import { SearchResultItem } from '../models/SearchResultItem';
-import { SearchTag } from '../models/SearchTag';
-import { SearchTagType } from '../models/SearchTagType';
 import { SendEngagementInvitationRequest } from '../models/SendEngagementInvitationRequest';
 import { ServicecontrolReportError } from '../models/ServicecontrolReportError';
 import { ServicecontrolReportResponse } from '../models/ServicecontrolReportResponse';
 import { ServicecontrolStatus } from '../models/ServicecontrolStatus';
 import { SharedBatchCreateCosellReferralsRequest } from '../models/SharedBatchCreateCosellReferralsRequest';
-import { SnowflakeDisbursementDetail } from '../models/SnowflakeDisbursementDetail';
-import { SnowflakeInvoiceDetail } from '../models/SnowflakeInvoiceDetail';
 import { SnowflakeListingAccess } from '../models/SnowflakeListingAccess';
 import { SnowflakeListingPricingPlan } from '../models/SnowflakeListingPricingPlan';
 import { SnowflakeMarketplaceBuyer } from '../models/SnowflakeMarketplaceBuyer';
@@ -1034,66 +1015,6 @@ import { WorkloadEntitlementTerm } from '../models/WorkloadEntitlementTerm';
 import { WorkloadMetaInfo } from '../models/WorkloadMetaInfo';
 import { WorkloadOffer } from '../models/WorkloadOffer';
 import { WorkloadProduct } from '../models/WorkloadProduct';
-
-import { AIUsageApiRequestFactory, AIUsageApiResponseProcessor} from "../apis/AIUsageApi";
-export class ObservableAIUsageApi {
-    private requestFactory: AIUsageApiRequestFactory;
-    private responseProcessor: AIUsageApiResponseProcessor;
-    private configuration: Configuration;
-
-    public constructor(
-        configuration: Configuration,
-        requestFactory?: AIUsageApiRequestFactory,
-        responseProcessor?: AIUsageApiResponseProcessor
-    ) {
-        this.configuration = configuration;
-        this.requestFactory = requestFactory || new AIUsageApiRequestFactory(configuration);
-        this.responseProcessor = responseProcessor || new AIUsageApiResponseProcessor();
-    }
-
-    /**
-     * Returns AI token usage records for the specified time range (max 90 days). Records are hourly aggregates that can be further grouped by the client. Supports pagination via limit and offset parameters.
-     * get AI usage data
-     * @param orgId Organization ID
-     * @param startTime Start time (RFC3339 format)
-     * @param endTime End time (RFC3339 format)
-     * @param [limit] Maximum number of records to return (default: 1000, max: 10000)
-     * @param [offset] Number of records to skip for pagination (default: 0)
-     */
-    public getAIUsageWithHttpInfo(orgId: string, startTime: string, endTime: string, limit?: number, offset?: number, _options?: ConfigurationOptions): Observable<HttpInfo<GetAIUsageResponse>> {
-        const _config = mergeConfiguration(this.configuration, _options);
-
-        const requestContextPromise = this.requestFactory.getAIUsage(orgId, startTime, endTime, limit, offset, _config);
-        // build promise chain
-        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
-        for (const middleware of _config.middleware) {
-            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
-        }
-
-        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
-            pipe(mergeMap((response: ResponseContext) => {
-                let middlewarePostObservable = of(response);
-                for (const middleware of _config.middleware.reverse()) {
-                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
-                }
-                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.getAIUsageWithHttpInfo(rsp)));
-            }));
-    }
-
-    /**
-     * Returns AI token usage records for the specified time range (max 90 days). Records are hourly aggregates that can be further grouped by the client. Supports pagination via limit and offset parameters.
-     * get AI usage data
-     * @param orgId Organization ID
-     * @param startTime Start time (RFC3339 format)
-     * @param endTime End time (RFC3339 format)
-     * @param [limit] Maximum number of records to return (default: 1000, max: 10000)
-     * @param [offset] Number of records to skip for pagination (default: 0)
-     */
-    public getAIUsage(orgId: string, startTime: string, endTime: string, limit?: number, offset?: number, _options?: ConfigurationOptions): Observable<GetAIUsageResponse> {
-        return this.getAIUsageWithHttpInfo(orgId, startTime, endTime, limit, offset, _options).pipe(map((apiResponse: HttpInfo<GetAIUsageResponse>) => apiResponse.data));
-    }
-
-}
 
 import { APIApiRequestFactory, APIApiResponseProcessor} from "../apis/APIApi";
 export class ObservableAPIApi {
@@ -4763,104 +4684,6 @@ export class ObservableFundingApi {
 
 }
 
-import { IntegrationApiRequestFactory, IntegrationApiResponseProcessor} from "../apis/IntegrationApi";
-export class ObservableIntegrationApi {
-    private requestFactory: IntegrationApiRequestFactory;
-    private responseProcessor: IntegrationApiResponseProcessor;
-    private configuration: Configuration;
-
-    public constructor(
-        configuration: Configuration,
-        requestFactory?: IntegrationApiRequestFactory,
-        responseProcessor?: IntegrationApiResponseProcessor
-    ) {
-        this.configuration = configuration;
-        this.requestFactory = requestFactory || new IntegrationApiRequestFactory(configuration);
-        this.responseProcessor = responseProcessor || new IntegrationApiResponseProcessor();
-    }
-
-    /**
-     * Returns progress details (processed / total / failed counts) for a CRM enrichment run scoped to the given record type.
-     * Get CRM enrichment progress
-     * @param orgId Organization ID
-     * @param partner Partner (SALESFORCE or HUBSPOT)
-     * @param service Service (CRM)
-     * @param recordType CRM record type (e.g. Opportunity, Account)
-     */
-    public getEnrichmentProgressWithHttpInfo(orgId: string, partner: string, service: string, recordType: string, _options?: ConfigurationOptions): Observable<HttpInfo<HandlerGetEnrichmentProgressResponse>> {
-        const _config = mergeConfiguration(this.configuration, _options);
-
-        const requestContextPromise = this.requestFactory.getEnrichmentProgress(orgId, partner, service, recordType, _config);
-        // build promise chain
-        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
-        for (const middleware of _config.middleware) {
-            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
-        }
-
-        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
-            pipe(mergeMap((response: ResponseContext) => {
-                let middlewarePostObservable = of(response);
-                for (const middleware of _config.middleware.reverse()) {
-                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
-                }
-                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.getEnrichmentProgressWithHttpInfo(rsp)));
-            }));
-    }
-
-    /**
-     * Returns progress details (processed / total / failed counts) for a CRM enrichment run scoped to the given record type.
-     * Get CRM enrichment progress
-     * @param orgId Organization ID
-     * @param partner Partner (SALESFORCE or HUBSPOT)
-     * @param service Service (CRM)
-     * @param recordType CRM record type (e.g. Opportunity, Account)
-     */
-    public getEnrichmentProgress(orgId: string, partner: string, service: string, recordType: string, _options?: ConfigurationOptions): Observable<HandlerGetEnrichmentProgressResponse> {
-        return this.getEnrichmentProgressWithHttpInfo(orgId, partner, service, recordType, _options).pipe(map((apiResponse: HttpInfo<HandlerGetEnrichmentProgressResponse>) => apiResponse.data));
-    }
-
-    /**
-     * Validates a SOQL (Salesforce) or Search API (HubSpot) query by executing it and returning the matched record count.
-     * Validate CRM enrichment query
-     * @param orgId Organization ID
-     * @param partner Partner (SALESFORCE or HUBSPOT)
-     * @param service Service (CRM)
-     * @param request Query validation request
-     */
-    public validateEnrichmentQueryWithHttpInfo(orgId: string, partner: string, service: string, request: HandlerValidateQueryRequest, _options?: ConfigurationOptions): Observable<HttpInfo<HandlerValidateQueryResponse>> {
-        const _config = mergeConfiguration(this.configuration, _options);
-
-        const requestContextPromise = this.requestFactory.validateEnrichmentQuery(orgId, partner, service, request, _config);
-        // build promise chain
-        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
-        for (const middleware of _config.middleware) {
-            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
-        }
-
-        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
-            pipe(mergeMap((response: ResponseContext) => {
-                let middlewarePostObservable = of(response);
-                for (const middleware of _config.middleware.reverse()) {
-                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
-                }
-                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.validateEnrichmentQueryWithHttpInfo(rsp)));
-            }));
-    }
-
-    /**
-     * Validates a SOQL (Salesforce) or Search API (HubSpot) query by executing it and returning the matched record count.
-     * Validate CRM enrichment query
-     * @param orgId Organization ID
-     * @param partner Partner (SALESFORCE or HUBSPOT)
-     * @param service Service (CRM)
-     * @param request Query validation request
-     */
-    public validateEnrichmentQuery(orgId: string, partner: string, service: string, request: HandlerValidateQueryRequest, _options?: ConfigurationOptions): Observable<HandlerValidateQueryResponse> {
-        return this.validateEnrichmentQueryWithHttpInfo(orgId, partner, service, request, _options).pipe(map((apiResponse: HttpInfo<HandlerValidateQueryResponse>) => apiResponse.data));
-    }
-
-}
-
 import { MeteringApiRequestFactory, MeteringApiResponseProcessor} from "../apis/MeteringApi";
 export class ObservableMeteringApi {
     private requestFactory: MeteringApiRequestFactory;
@@ -7454,42 +7277,6 @@ export class ObservableReportApi {
     }
 
     /**
-     * Get the revenue report of the given organization, product, entitlement, or buyer.
-     * get revenue report
-     * @param orgId Organization ID
-     * @param data Get Revenue Report Params
-     */
-    public getRevenueReportWithHttpInfo(orgId: string, data: GetRevenueReportParams, _options?: ConfigurationOptions): Observable<HttpInfo<RevenueReport>> {
-        const _config = mergeConfiguration(this.configuration, _options);
-
-        const requestContextPromise = this.requestFactory.getRevenueReport(orgId, data, _config);
-        // build promise chain
-        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
-        for (const middleware of _config.middleware) {
-            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
-        }
-
-        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
-            pipe(mergeMap((response: ResponseContext) => {
-                let middlewarePostObservable = of(response);
-                for (const middleware of _config.middleware.reverse()) {
-                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
-                }
-                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.getRevenueReportWithHttpInfo(rsp)));
-            }));
-    }
-
-    /**
-     * Get the revenue report of the given organization, product, entitlement, or buyer.
-     * get revenue report
-     * @param orgId Organization ID
-     * @param data Get Revenue Report Params
-     */
-    public getRevenueReport(orgId: string, data: GetRevenueReportParams, _options?: ConfigurationOptions): Observable<RevenueReport> {
-        return this.getRevenueReportWithHttpInfo(orgId, data, _options).pipe(map((apiResponse: HttpInfo<RevenueReport>) => apiResponse.data));
-    }
-
-    /**
      * List daily revenue records for an organization within a UTC date range of at most 4030 days. Optionally filter by partner, product, entitlement, buyer, or currency.
      * list daily revenue records
      * @param orgId Organization ID
@@ -7535,56 +7322,6 @@ export class ObservableReportApi {
      */
     public listDailyRevenueRecords(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'SNOWFLAKE', productId?: string, buyerId?: string, entitlementId?: string, startDate?: string, endDate?: string, currency?: string, _options?: ConfigurationOptions): Observable<Array<RevenueRecord>> {
         return this.listDailyRevenueRecordsWithHttpInfo(orgId, partner, productId, buyerId, entitlementId, startDate, endDate, currency, _options).pipe(map((apiResponse: HttpInfo<Array<RevenueRecord>>) => apiResponse.data));
-    }
-
-    /**
-     * list the raw revenue record details for the given organization, partner, product, entitlement, or buyer.
-     * list revenue record details
-     * @param orgId Organization ID
-     * @param partner Cloud Partner
-     * @param [productId] Filter revenue record details by the given product ID
-     * @param [buyerId] Filter revenue record details by the given buyer ID
-     * @param [entitlementId] Filter revenue record details by the given entitlement ID
-     * @param [startDate] start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
-     * @param [endDate] end date (UTC) in YYYY-MM-DD format, default is today
-     * @param [limit] List pagination size, default 1000, max value is 1000
-     * @param [offset] List pagination offset, default 0
-     */
-    public listRevenueRecordDetailsWithHttpInfo(orgId: string, partner: 'AWS' | 'AZURE' | 'GCP' | 'SNOWFLAKE' | 'ORACLE', productId?: string, buyerId?: string, entitlementId?: string, startDate?: string, endDate?: string, limit?: number, offset?: number, _options?: ConfigurationOptions): Observable<HttpInfo<ListRevenueRecordDetailsResponse>> {
-        const _config = mergeConfiguration(this.configuration, _options);
-
-        const requestContextPromise = this.requestFactory.listRevenueRecordDetails(orgId, partner, productId, buyerId, entitlementId, startDate, endDate, limit, offset, _config);
-        // build promise chain
-        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
-        for (const middleware of _config.middleware) {
-            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
-        }
-
-        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
-            pipe(mergeMap((response: ResponseContext) => {
-                let middlewarePostObservable = of(response);
-                for (const middleware of _config.middleware.reverse()) {
-                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
-                }
-                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.listRevenueRecordDetailsWithHttpInfo(rsp)));
-            }));
-    }
-
-    /**
-     * list the raw revenue record details for the given organization, partner, product, entitlement, or buyer.
-     * list revenue record details
-     * @param orgId Organization ID
-     * @param partner Cloud Partner
-     * @param [productId] Filter revenue record details by the given product ID
-     * @param [buyerId] Filter revenue record details by the given buyer ID
-     * @param [entitlementId] Filter revenue record details by the given entitlement ID
-     * @param [startDate] start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
-     * @param [endDate] end date (UTC) in YYYY-MM-DD format, default is today
-     * @param [limit] List pagination size, default 1000, max value is 1000
-     * @param [offset] List pagination offset, default 0
-     */
-    public listRevenueRecordDetails(orgId: string, partner: 'AWS' | 'AZURE' | 'GCP' | 'SNOWFLAKE' | 'ORACLE', productId?: string, buyerId?: string, entitlementId?: string, startDate?: string, endDate?: string, limit?: number, offset?: number, _options?: ConfigurationOptions): Observable<ListRevenueRecordDetailsResponse> {
-        return this.listRevenueRecordDetailsWithHttpInfo(orgId, partner, productId, buyerId, entitlementId, startDate, endDate, limit, offset, _options).pipe(map((apiResponse: HttpInfo<ListRevenueRecordDetailsResponse>) => apiResponse.data));
     }
 
     /**
@@ -7683,66 +7420,6 @@ export class ObservableReportApi {
      */
     public listUsageMeteringDailyRecords(orgId: string, partner: 'AWS' | 'AZURE' | 'GCP' | 'SNOWFLAKE', buyerId?: string, entitlementId?: string, startDate?: string, endDate?: string, limit?: number, offset?: number, _options?: ConfigurationOptions): Observable<ListUsageMeteringDailyRecordsResponse> {
         return this.listUsageMeteringDailyRecordsWithHttpInfo(orgId, partner, buyerId, entitlementId, startDate, endDate, limit, offset, _options).pipe(map((apiResponse: HttpInfo<ListUsageMeteringDailyRecordsResponse>) => apiResponse.data));
-    }
-
-}
-
-import { SearchApiRequestFactory, SearchApiResponseProcessor} from "../apis/SearchApi";
-export class ObservableSearchApi {
-    private requestFactory: SearchApiRequestFactory;
-    private responseProcessor: SearchApiResponseProcessor;
-    private configuration: Configuration;
-
-    public constructor(
-        configuration: Configuration,
-        requestFactory?: SearchApiRequestFactory,
-        responseProcessor?: SearchApiResponseProcessor
-    ) {
-        this.configuration = configuration;
-        this.requestFactory = requestFactory || new SearchApiRequestFactory(configuration);
-        this.responseProcessor = responseProcessor || new SearchApiResponseProcessor();
-    }
-
-    /**
-     * Search across products, offers, etc. using fuzzy name + full-text match.
-     * Global search
-     * @param orgId Organization ID
-     * @param q Search query
-     * @param [types] Comma-separated object types (e.g. product,offer)
-     * @param [limit] Page size (default 20)
-     * @param [cursor] Cursor (offset:query base64 encoded)
-     */
-    public listSearchableObjectsWithHttpInfo(orgId: string, q: string, types?: string, limit?: number, cursor?: string, _options?: ConfigurationOptions): Observable<HttpInfo<SearchResponse>> {
-        const _config = mergeConfiguration(this.configuration, _options);
-
-        const requestContextPromise = this.requestFactory.listSearchableObjects(orgId, q, types, limit, cursor, _config);
-        // build promise chain
-        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
-        for (const middleware of _config.middleware) {
-            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
-        }
-
-        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
-            pipe(mergeMap((response: ResponseContext) => {
-                let middlewarePostObservable = of(response);
-                for (const middleware of _config.middleware.reverse()) {
-                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
-                }
-                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.listSearchableObjectsWithHttpInfo(rsp)));
-            }));
-    }
-
-    /**
-     * Search across products, offers, etc. using fuzzy name + full-text match.
-     * Global search
-     * @param orgId Organization ID
-     * @param q Search query
-     * @param [types] Comma-separated object types (e.g. product,offer)
-     * @param [limit] Page size (default 20)
-     * @param [cursor] Cursor (offset:query base64 encoded)
-     */
-    public listSearchableObjects(orgId: string, q: string, types?: string, limit?: number, cursor?: string, _options?: ConfigurationOptions): Observable<SearchResponse> {
-        return this.listSearchableObjectsWithHttpInfo(orgId, q, types, limit, cursor, _options).pipe(map((apiResponse: HttpInfo<SearchResponse>) => apiResponse.data));
     }
 
 }

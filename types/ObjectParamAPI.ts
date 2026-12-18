@@ -5,7 +5,6 @@ import type { Middleware } from '../middleware';
 import { AIBillingConfig } from '../models/AIBillingConfig';
 import { AIBillingDisabledReason } from '../models/AIBillingDisabledReason';
 import { AIConfig } from '../models/AIConfig';
-import { AIUsageRecord } from '../models/AIUsageRecord';
 import { AccountFieldMapping } from '../models/AccountFieldMapping';
 import { AccountInfo } from '../models/AccountInfo';
 import { AceEventBridgeEvent } from '../models/AceEventBridgeEvent';
@@ -504,9 +503,7 @@ import { GcpPriceTier } from '../models/GcpPriceTier';
 import { GcpPriceValue } from '../models/GcpPriceValue';
 import { GcpPrivateOfferSkuDiscount } from '../models/GcpPrivateOfferSkuDiscount';
 import { GcpUserInfo } from '../models/GcpUserInfo';
-import { GetAIUsageResponse } from '../models/GetAIUsageResponse';
 import { GetOrganizationLicensesAndServicesResponse } from '../models/GetOrganizationLicensesAndServicesResponse';
-import { GetRevenueReportParams } from '../models/GetRevenueReportParams';
 import { GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest } from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest';
 import { GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody } from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody';
 import { GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest } from '../models/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest';
@@ -548,10 +545,6 @@ import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesReceiver } from
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue';
-import { GroupByInterval } from '../models/GroupByInterval';
-import { HandlerGetEnrichmentProgressResponse } from '../models/HandlerGetEnrichmentProgressResponse';
-import { HandlerValidateQueryRequest } from '../models/HandlerValidateQueryRequest';
-import { HandlerValidateQueryResponse } from '../models/HandlerValidateQueryResponse';
 import { HubspotList } from '../models/HubspotList';
 import { IdentityBuyer } from '../models/IdentityBuyer';
 import { IdentityConctactInfo } from '../models/IdentityConctactInfo';
@@ -580,7 +573,6 @@ import { ListNotificationMessagesResponse } from '../models/ListNotificationMess
 import { ListOperationsResponse } from '../models/ListOperationsResponse';
 import { ListOperationsV2Request } from '../models/ListOperationsV2Request';
 import { ListOrganizationsByUserRow } from '../models/ListOrganizationsByUserRow';
-import { ListRevenueRecordDetailsResponse } from '../models/ListRevenueRecordDetailsResponse';
 import { ListRevenueRecordsResponse } from '../models/ListRevenueRecordsResponse';
 import { ListSupportTicketsResponse } from '../models/ListSupportTicketsResponse';
 import { ListUsageMeteringDailyRecordsResponse } from '../models/ListUsageMeteringDailyRecordsResponse';
@@ -713,7 +705,6 @@ import { OracleMeteringResponse } from '../models/OracleMeteringResponse';
 import { OracleNamedLink } from '../models/OracleNamedLink';
 import { OracleOfferPricing } from '../models/OracleOfferPricing';
 import { OracleOfferResourceBundle } from '../models/OracleOfferResourceBundle';
-import { OracleRevenueRecordDetail } from '../models/OracleRevenueRecordDetail';
 import { OracleSupportContact } from '../models/OracleSupportContact';
 import { OracleUsageRecordSubmission } from '../models/OracleUsageRecordSubmission';
 import { OrganizationConfigInfo } from '../models/OrganizationConfigInfo';
@@ -782,27 +773,17 @@ import { RegionalRate } from '../models/RegionalRate';
 import { RevenueBillingModel } from '../models/RevenueBillingModel';
 import { RevenueChannel } from '../models/RevenueChannel';
 import { RevenueRecord } from '../models/RevenueRecord';
-import { RevenueRecordDetail } from '../models/RevenueRecordDetail';
 import { RevenueRecordInfo } from '../models/RevenueRecordInfo';
 import { RevenueRecordTaxReceipt } from '../models/RevenueRecordTaxReceipt';
-import { RevenueReport } from '../models/RevenueReport';
-import { RevenueReportSeriesPoint } from '../models/RevenueReportSeriesPoint';
-import { RevenueReportType } from '../models/RevenueReportType';
 import { RoleGroupOption } from '../models/RoleGroupOption';
 import { RoleGroupRecipient } from '../models/RoleGroupRecipient';
 import { SSOConfigInfo } from '../models/SSOConfigInfo';
 import { SSOConnectionInfo } from '../models/SSOConnectionInfo';
-import { SearchResponse } from '../models/SearchResponse';
-import { SearchResultItem } from '../models/SearchResultItem';
-import { SearchTag } from '../models/SearchTag';
-import { SearchTagType } from '../models/SearchTagType';
 import { SendEngagementInvitationRequest } from '../models/SendEngagementInvitationRequest';
 import { ServicecontrolReportError } from '../models/ServicecontrolReportError';
 import { ServicecontrolReportResponse } from '../models/ServicecontrolReportResponse';
 import { ServicecontrolStatus } from '../models/ServicecontrolStatus';
 import { SharedBatchCreateCosellReferralsRequest } from '../models/SharedBatchCreateCosellReferralsRequest';
-import { SnowflakeDisbursementDetail } from '../models/SnowflakeDisbursementDetail';
-import { SnowflakeInvoiceDetail } from '../models/SnowflakeInvoiceDetail';
 import { SnowflakeListingAccess } from '../models/SnowflakeListingAccess';
 import { SnowflakeListingPricingPlan } from '../models/SnowflakeListingPricingPlan';
 import { SnowflakeMarketplaceBuyer } from '../models/SnowflakeMarketplaceBuyer';
@@ -1033,74 +1014,6 @@ import { WorkloadEntitlementTerm } from '../models/WorkloadEntitlementTerm';
 import { WorkloadMetaInfo } from '../models/WorkloadMetaInfo';
 import { WorkloadOffer } from '../models/WorkloadOffer';
 import { WorkloadProduct } from '../models/WorkloadProduct';
-
-import { ObservableAIUsageApi } from "./ObservableAPI";
-import { AIUsageApiRequestFactory, AIUsageApiResponseProcessor} from "../apis/AIUsageApi";
-
-export interface AIUsageApiGetAIUsageRequest {
-    /**
-     * Organization ID
-     * Defaults to: undefined
-     * @type string
-     * @memberof AIUsageApigetAIUsage
-     */
-    orgId: string
-    /**
-     * Start time (RFC3339 format)
-     * Defaults to: undefined
-     * @type string
-     * @memberof AIUsageApigetAIUsage
-     */
-    startTime: string
-    /**
-     * End time (RFC3339 format)
-     * Defaults to: undefined
-     * @type string
-     * @memberof AIUsageApigetAIUsage
-     */
-    endTime: string
-    /**
-     * Maximum number of records to return (default: 1000, max: 10000)
-     * Defaults to: undefined
-     * @type number
-     * @memberof AIUsageApigetAIUsage
-     */
-    limit?: number
-    /**
-     * Number of records to skip for pagination (default: 0)
-     * Defaults to: undefined
-     * @type number
-     * @memberof AIUsageApigetAIUsage
-     */
-    offset?: number
-}
-
-export class ObjectAIUsageApi {
-    private api: ObservableAIUsageApi
-
-    public constructor(configuration: Configuration, requestFactory?: AIUsageApiRequestFactory, responseProcessor?: AIUsageApiResponseProcessor) {
-        this.api = new ObservableAIUsageApi(configuration, requestFactory, responseProcessor);
-    }
-
-    /**
-     * Returns AI token usage records for the specified time range (max 90 days). Records are hourly aggregates that can be further grouped by the client. Supports pagination via limit and offset parameters.
-     * get AI usage data
-     * @param param the request object
-     */
-    public getAIUsageWithHttpInfo(param: AIUsageApiGetAIUsageRequest, options?: ConfigurationOptions): Promise<HttpInfo<GetAIUsageResponse>> {
-        return this.api.getAIUsageWithHttpInfo(param.orgId, param.startTime, param.endTime, param.limit, param.offset,  options).toPromise();
-    }
-
-    /**
-     * Returns AI token usage records for the specified time range (max 90 days). Records are hourly aggregates that can be further grouped by the client. Supports pagination via limit and offset parameters.
-     * get AI usage data
-     * @param param the request object
-     */
-    public getAIUsage(param: AIUsageApiGetAIUsageRequest, options?: ConfigurationOptions): Promise<GetAIUsageResponse> {
-        return this.api.getAIUsage(param.orgId, param.startTime, param.endTime, param.limit, param.offset,  options).toPromise();
-    }
-
-}
 
 import { ObservableAPIApi } from "./ObservableAPI";
 import { APIApiRequestFactory, APIApiResponseProcessor} from "../apis/APIApi";
@@ -5218,115 +5131,6 @@ export class ObjectFundingApi {
 
 }
 
-import { ObservableIntegrationApi } from "./ObservableAPI";
-import { IntegrationApiRequestFactory, IntegrationApiResponseProcessor} from "../apis/IntegrationApi";
-
-export interface IntegrationApiGetEnrichmentProgressRequest {
-    /**
-     * Organization ID
-     * Defaults to: undefined
-     * @type string
-     * @memberof IntegrationApigetEnrichmentProgress
-     */
-    orgId: string
-    /**
-     * Partner (SALESFORCE or HUBSPOT)
-     * Defaults to: undefined
-     * @type string
-     * @memberof IntegrationApigetEnrichmentProgress
-     */
-    partner: string
-    /**
-     * Service (CRM)
-     * Defaults to: undefined
-     * @type string
-     * @memberof IntegrationApigetEnrichmentProgress
-     */
-    service: string
-    /**
-     * CRM record type (e.g. Opportunity, Account)
-     * Defaults to: undefined
-     * @type string
-     * @memberof IntegrationApigetEnrichmentProgress
-     */
-    recordType: string
-}
-
-export interface IntegrationApiValidateEnrichmentQueryRequest {
-    /**
-     * Organization ID
-     * Defaults to: undefined
-     * @type string
-     * @memberof IntegrationApivalidateEnrichmentQuery
-     */
-    orgId: string
-    /**
-     * Partner (SALESFORCE or HUBSPOT)
-     * Defaults to: undefined
-     * @type string
-     * @memberof IntegrationApivalidateEnrichmentQuery
-     */
-    partner: string
-    /**
-     * Service (CRM)
-     * Defaults to: undefined
-     * @type string
-     * @memberof IntegrationApivalidateEnrichmentQuery
-     */
-    service: string
-    /**
-     * Query validation request
-     * @type HandlerValidateQueryRequest
-     * @memberof IntegrationApivalidateEnrichmentQuery
-     */
-    request: HandlerValidateQueryRequest
-}
-
-export class ObjectIntegrationApi {
-    private api: ObservableIntegrationApi
-
-    public constructor(configuration: Configuration, requestFactory?: IntegrationApiRequestFactory, responseProcessor?: IntegrationApiResponseProcessor) {
-        this.api = new ObservableIntegrationApi(configuration, requestFactory, responseProcessor);
-    }
-
-    /**
-     * Returns progress details (processed / total / failed counts) for a CRM enrichment run scoped to the given record type.
-     * Get CRM enrichment progress
-     * @param param the request object
-     */
-    public getEnrichmentProgressWithHttpInfo(param: IntegrationApiGetEnrichmentProgressRequest, options?: ConfigurationOptions): Promise<HttpInfo<HandlerGetEnrichmentProgressResponse>> {
-        return this.api.getEnrichmentProgressWithHttpInfo(param.orgId, param.partner, param.service, param.recordType,  options).toPromise();
-    }
-
-    /**
-     * Returns progress details (processed / total / failed counts) for a CRM enrichment run scoped to the given record type.
-     * Get CRM enrichment progress
-     * @param param the request object
-     */
-    public getEnrichmentProgress(param: IntegrationApiGetEnrichmentProgressRequest, options?: ConfigurationOptions): Promise<HandlerGetEnrichmentProgressResponse> {
-        return this.api.getEnrichmentProgress(param.orgId, param.partner, param.service, param.recordType,  options).toPromise();
-    }
-
-    /**
-     * Validates a SOQL (Salesforce) or Search API (HubSpot) query by executing it and returning the matched record count.
-     * Validate CRM enrichment query
-     * @param param the request object
-     */
-    public validateEnrichmentQueryWithHttpInfo(param: IntegrationApiValidateEnrichmentQueryRequest, options?: ConfigurationOptions): Promise<HttpInfo<HandlerValidateQueryResponse>> {
-        return this.api.validateEnrichmentQueryWithHttpInfo(param.orgId, param.partner, param.service, param.request,  options).toPromise();
-    }
-
-    /**
-     * Validates a SOQL (Salesforce) or Search API (HubSpot) query by executing it and returning the matched record count.
-     * Validate CRM enrichment query
-     * @param param the request object
-     */
-    public validateEnrichmentQuery(param: IntegrationApiValidateEnrichmentQueryRequest, options?: ConfigurationOptions): Promise<HandlerValidateQueryResponse> {
-        return this.api.validateEnrichmentQuery(param.orgId, param.partner, param.service, param.request,  options).toPromise();
-    }
-
-}
-
 import { ObservableMeteringApi } from "./ObservableAPI";
 import { MeteringApiRequestFactory, MeteringApiResponseProcessor} from "../apis/MeteringApi";
 
@@ -8232,22 +8036,6 @@ export class ObjectProductApi {
 import { ObservableReportApi } from "./ObservableAPI";
 import { ReportApiRequestFactory, ReportApiResponseProcessor} from "../apis/ReportApi";
 
-export interface ReportApiGetRevenueReportRequest {
-    /**
-     * Organization ID
-     * Defaults to: undefined
-     * @type string
-     * @memberof ReportApigetRevenueReport
-     */
-    orgId: string
-    /**
-     * Get Revenue Report Params
-     * @type GetRevenueReportParams
-     * @memberof ReportApigetRevenueReport
-     */
-    data: GetRevenueReportParams
-}
-
 export interface ReportApiListDailyRevenueRecordsRequest {
     /**
      * Organization ID
@@ -8305,72 +8093,6 @@ export interface ReportApiListDailyRevenueRecordsRequest {
      * @memberof ReportApilistDailyRevenueRecords
      */
     currency?: string
-}
-
-export interface ReportApiListRevenueRecordDetailsRequest {
-    /**
-     * Organization ID
-     * Defaults to: undefined
-     * @type string
-     * @memberof ReportApilistRevenueRecordDetails
-     */
-    orgId: string
-    /**
-     * Cloud Partner
-     * Defaults to: undefined
-     * @type &#39;AWS&#39; | &#39;AZURE&#39; | &#39;GCP&#39; | &#39;SNOWFLAKE&#39; | &#39;ORACLE&#39;
-     * @memberof ReportApilistRevenueRecordDetails
-     */
-    partner: 'AWS' | 'AZURE' | 'GCP' | 'SNOWFLAKE' | 'ORACLE'
-    /**
-     * Filter revenue record details by the given product ID
-     * Defaults to: undefined
-     * @type string
-     * @memberof ReportApilistRevenueRecordDetails
-     */
-    productId?: string
-    /**
-     * Filter revenue record details by the given buyer ID
-     * Defaults to: undefined
-     * @type string
-     * @memberof ReportApilistRevenueRecordDetails
-     */
-    buyerId?: string
-    /**
-     * Filter revenue record details by the given entitlement ID
-     * Defaults to: undefined
-     * @type string
-     * @memberof ReportApilistRevenueRecordDetails
-     */
-    entitlementId?: string
-    /**
-     * start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
-     * Defaults to: undefined
-     * @type string
-     * @memberof ReportApilistRevenueRecordDetails
-     */
-    startDate?: string
-    /**
-     * end date (UTC) in YYYY-MM-DD format, default is today
-     * Defaults to: undefined
-     * @type string
-     * @memberof ReportApilistRevenueRecordDetails
-     */
-    endDate?: string
-    /**
-     * List pagination size, default 1000, max value is 1000
-     * Defaults to: undefined
-     * @type number
-     * @memberof ReportApilistRevenueRecordDetails
-     */
-    limit?: number
-    /**
-     * List pagination offset, default 0
-     * Defaults to: undefined
-     * @type number
-     * @memberof ReportApilistRevenueRecordDetails
-     */
-    offset?: number
 }
 
 export interface ReportApiListRevenueRecordsRequest {
@@ -8506,24 +8228,6 @@ export class ObjectReportApi {
     }
 
     /**
-     * Get the revenue report of the given organization, product, entitlement, or buyer.
-     * get revenue report
-     * @param param the request object
-     */
-    public getRevenueReportWithHttpInfo(param: ReportApiGetRevenueReportRequest, options?: ConfigurationOptions): Promise<HttpInfo<RevenueReport>> {
-        return this.api.getRevenueReportWithHttpInfo(param.orgId, param.data,  options).toPromise();
-    }
-
-    /**
-     * Get the revenue report of the given organization, product, entitlement, or buyer.
-     * get revenue report
-     * @param param the request object
-     */
-    public getRevenueReport(param: ReportApiGetRevenueReportRequest, options?: ConfigurationOptions): Promise<RevenueReport> {
-        return this.api.getRevenueReport(param.orgId, param.data,  options).toPromise();
-    }
-
-    /**
      * List daily revenue records for an organization within a UTC date range of at most 4030 days. Optionally filter by partner, product, entitlement, buyer, or currency.
      * list daily revenue records
      * @param param the request object
@@ -8539,24 +8243,6 @@ export class ObjectReportApi {
      */
     public listDailyRevenueRecords(param: ReportApiListDailyRevenueRecordsRequest, options?: ConfigurationOptions): Promise<Array<RevenueRecord>> {
         return this.api.listDailyRevenueRecords(param.orgId, param.partner, param.productId, param.buyerId, param.entitlementId, param.startDate, param.endDate, param.currency,  options).toPromise();
-    }
-
-    /**
-     * list the raw revenue record details for the given organization, partner, product, entitlement, or buyer.
-     * list revenue record details
-     * @param param the request object
-     */
-    public listRevenueRecordDetailsWithHttpInfo(param: ReportApiListRevenueRecordDetailsRequest, options?: ConfigurationOptions): Promise<HttpInfo<ListRevenueRecordDetailsResponse>> {
-        return this.api.listRevenueRecordDetailsWithHttpInfo(param.orgId, param.partner, param.productId, param.buyerId, param.entitlementId, param.startDate, param.endDate, param.limit, param.offset,  options).toPromise();
-    }
-
-    /**
-     * list the raw revenue record details for the given organization, partner, product, entitlement, or buyer.
-     * list revenue record details
-     * @param param the request object
-     */
-    public listRevenueRecordDetails(param: ReportApiListRevenueRecordDetailsRequest, options?: ConfigurationOptions): Promise<ListRevenueRecordDetailsResponse> {
-        return this.api.listRevenueRecordDetails(param.orgId, param.partner, param.productId, param.buyerId, param.entitlementId, param.startDate, param.endDate, param.limit, param.offset,  options).toPromise();
     }
 
     /**
@@ -8593,74 +8279,6 @@ export class ObjectReportApi {
      */
     public listUsageMeteringDailyRecords(param: ReportApiListUsageMeteringDailyRecordsRequest, options?: ConfigurationOptions): Promise<ListUsageMeteringDailyRecordsResponse> {
         return this.api.listUsageMeteringDailyRecords(param.orgId, param.partner, param.buyerId, param.entitlementId, param.startDate, param.endDate, param.limit, param.offset,  options).toPromise();
-    }
-
-}
-
-import { ObservableSearchApi } from "./ObservableAPI";
-import { SearchApiRequestFactory, SearchApiResponseProcessor} from "../apis/SearchApi";
-
-export interface SearchApiListSearchableObjectsRequest {
-    /**
-     * Organization ID
-     * Defaults to: undefined
-     * @type string
-     * @memberof SearchApilistSearchableObjects
-     */
-    orgId: string
-    /**
-     * Search query
-     * Defaults to: undefined
-     * @type string
-     * @memberof SearchApilistSearchableObjects
-     */
-    q: string
-    /**
-     * Comma-separated object types (e.g. product,offer)
-     * Defaults to: undefined
-     * @type string
-     * @memberof SearchApilistSearchableObjects
-     */
-    types?: string
-    /**
-     * Page size (default 20)
-     * Defaults to: undefined
-     * @type number
-     * @memberof SearchApilistSearchableObjects
-     */
-    limit?: number
-    /**
-     * Cursor (offset:query base64 encoded)
-     * Defaults to: undefined
-     * @type string
-     * @memberof SearchApilistSearchableObjects
-     */
-    cursor?: string
-}
-
-export class ObjectSearchApi {
-    private api: ObservableSearchApi
-
-    public constructor(configuration: Configuration, requestFactory?: SearchApiRequestFactory, responseProcessor?: SearchApiResponseProcessor) {
-        this.api = new ObservableSearchApi(configuration, requestFactory, responseProcessor);
-    }
-
-    /**
-     * Search across products, offers, etc. using fuzzy name + full-text match.
-     * Global search
-     * @param param the request object
-     */
-    public listSearchableObjectsWithHttpInfo(param: SearchApiListSearchableObjectsRequest, options?: ConfigurationOptions): Promise<HttpInfo<SearchResponse>> {
-        return this.api.listSearchableObjectsWithHttpInfo(param.orgId, param.q, param.types, param.limit, param.cursor,  options).toPromise();
-    }
-
-    /**
-     * Search across products, offers, etc. using fuzzy name + full-text match.
-     * Global search
-     * @param param the request object
-     */
-    public listSearchableObjects(param: SearchApiListSearchableObjectsRequest, options?: ConfigurationOptions): Promise<SearchResponse> {
-        return this.api.listSearchableObjects(param.orgId, param.q, param.types, param.limit, param.cursor,  options).toPromise();
     }
 
 }

@@ -1,6 +1,5 @@
 .gitattributes
 README.md
-apis/AIUsageApi.ts
 apis/APIApi.ts
 apis/AuditingApi.ts
 apis/BillingApi.ts
@@ -9,7 +8,6 @@ apis/ContactApi.ts
 apis/CosellApi.ts
 apis/EntitlementApi.ts
 apis/FundingApi.ts
-apis/IntegrationApi.ts
 apis/MeteringApi.ts
 apis/NotificationApi.ts
 apis/OfferApi.ts
@@ -18,13 +16,11 @@ apis/OperationApi.ts
 apis/OrganizationApi.ts
 apis/ProductApi.ts
 apis/ReportApi.ts
-apis/SearchApi.ts
 apis/SupportApi.ts
 apis/baseapi.ts
 apis/exception.ts
 auth/auth.ts
 configuration.ts
-docs/AIUsageApi.md
 docs/APIApi.md
 docs/AuditingApi.md
 docs/BillingApi.md
@@ -33,7 +29,6 @@ docs/ContactApi.md
 docs/CosellApi.md
 docs/EntitlementApi.md
 docs/FundingApi.md
-docs/IntegrationApi.md
 docs/MeteringApi.md
 docs/NotificationApi.md
 docs/OfferApi.md
@@ -42,7 +37,6 @@ docs/OperationApi.md
 docs/OrganizationApi.md
 docs/ProductApi.md
 docs/ReportApi.md
-docs/SearchApi.md
 docs/SupportApi.md
 git_push.sh
 http/http.ts
@@ -52,7 +46,6 @@ middleware.ts
 models/AIBillingConfig.ts
 models/AIBillingDisabledReason.ts
 models/AIConfig.ts
-models/AIUsageRecord.ts
 models/AccountFieldMapping.ts
 models/AccountInfo.ts
 models/AceEventBridgeEvent.ts
@@ -551,9 +544,7 @@ models/GcpPriceTier.ts
 models/GcpPriceValue.ts
 models/GcpPrivateOfferSkuDiscount.ts
 models/GcpUserInfo.ts
-models/GetAIUsageResponse.ts
 models/GetOrganizationLicensesAndServicesResponse.ts
-models/GetRevenueReportParams.ts
 models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest.ts
 models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody.ts
 models/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest.ts
@@ -595,10 +586,6 @@ models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesReceiver.ts
 models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation.ts
 models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers.ts
 models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue.ts
-models/GroupByInterval.ts
-models/HandlerGetEnrichmentProgressResponse.ts
-models/HandlerValidateQueryRequest.ts
-models/HandlerValidateQueryResponse.ts
 models/HubspotList.ts
 models/IdentityBuyer.ts
 models/IdentityConctactInfo.ts
@@ -627,7 +614,6 @@ models/ListNotificationMessagesResponse.ts
 models/ListOperationsResponse.ts
 models/ListOperationsV2Request.ts
 models/ListOrganizationsByUserRow.ts
-models/ListRevenueRecordDetailsResponse.ts
 models/ListRevenueRecordsResponse.ts
 models/ListSupportTicketsResponse.ts
 models/ListUsageMeteringDailyRecordsResponse.ts
@@ -761,7 +747,6 @@ models/OracleMeteringResponse.ts
 models/OracleNamedLink.ts
 models/OracleOfferPricing.ts
 models/OracleOfferResourceBundle.ts
-models/OracleRevenueRecordDetail.ts
 models/OracleSupportContact.ts
 models/OracleUsageRecordSubmission.ts
 models/OrganizationConfigInfo.ts
@@ -830,27 +815,17 @@ models/RegionalRate.ts
 models/RevenueBillingModel.ts
 models/RevenueChannel.ts
 models/RevenueRecord.ts
-models/RevenueRecordDetail.ts
 models/RevenueRecordInfo.ts
 models/RevenueRecordTaxReceipt.ts
-models/RevenueReport.ts
-models/RevenueReportSeriesPoint.ts
-models/RevenueReportType.ts
 models/RoleGroupOption.ts
 models/RoleGroupRecipient.ts
 models/SSOConfigInfo.ts
 models/SSOConnectionInfo.ts
-models/SearchResponse.ts
-models/SearchResultItem.ts
-models/SearchTag.ts
-models/SearchTagType.ts
 models/SendEngagementInvitationRequest.ts
 models/ServicecontrolReportError.ts
 models/ServicecontrolReportResponse.ts
 models/ServicecontrolStatus.ts
 models/SharedBatchCreateCosellReferralsRequest.ts
-models/SnowflakeDisbursementDetail.ts
-models/SnowflakeInvoiceDetail.ts
 models/SnowflakeListingAccess.ts
 models/SnowflakeListingPricingPlan.ts
 models/SnowflakeMarketplaceBuyer.ts
