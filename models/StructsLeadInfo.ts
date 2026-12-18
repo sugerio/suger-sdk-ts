@@ -10,20 +10,30 @@
  * Do not edit the class manually.
  */
 
+import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadContext } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadContext';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationPayload } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationPayload';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResult } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResult';
+import { TypesProspectList } from '../models/TypesProspectList';
 import { HttpFile } from '../http/http';
 
 export class StructsLeadInfo {
+    /**
+    * AceCustomerProject is the CustomerProject context AWS attaches to the lead\'s engagement: the customer\'s project title, business problem and target date. Nil when AWS sent none.
+    */
+    'aceCustomerProject'?: GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext;
     'aceLeadContext'?: GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadContext;
     'aceLeadInvitation'?: GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationPayload;
+    /**
+    * AceProspectList is the AWS prospect list the lead came from, with that list\'s readiness level. A lead on several lists keeps the one with the highest readiness level. Nil when the lead is on no prospect list.
+    */
+    'aceProspectList'?: TypesProspectList;
     /**
     * AceProspectingResult is the AWS enrichment context (marketplace/solution scores, enriched customer profile) attached to the engagement alongside the Lead context. Populated post-accept once AWS prospecting has run.
     */
     'aceProspectingResult'?: GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResult;
     /**
-    * LastEnrichmentTime is when enrichment last reached A TERMINAL outcome — ENRICHED, NO_DATA or FAILED (PE-12565). Written by rds_db.UpdateCosellLeadEnrichmentState and read only by the 30-day re-enrichment gate on the manual Enrich endpoint. Nil means enrichment never finished for this lead, which is also what every row written before the field existed reads as.  Here rather than in a column because it has one writer, one reader, and is never a query predicate — the same reasoning that put AceProspectingResult here.  FAILED is included deliberately. If only the successful outcomes wrote it, a lead that keeps failing would never get a value, the gate could never engage, and every manual Enrich click would start another AWS prospecting task on an endpoint with no rate limit.
+    * LastEnrichmentTime is when enrichment last reached A TERMINAL outcome — ENRICHED, NO_DATA or FAILED. Written by rds_db.UpdateCosellLeadEnrichmentState and read only by the 30-day re-enrichment gate on the manual Enrich endpoint. Nil means enrichment never finished for this lead, which is also what every row written before the field existed reads as.  Here rather than in a column because it has one writer, one reader, and is never a query predicate — the same reasoning that put AceProspectingResult here.  FAILED is included deliberately. If only the successful outcomes wrote it, a lead that keeps failing would never get a value, the gate could never engage, and every manual Enrich click would start another AWS prospecting task on an endpoint with no rate limit.
     */
     'lastEnrichmentTime'?: string;
 
@@ -32,6 +42,12 @@ export class StructsLeadInfo {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "aceCustomerProject",
+            "baseName": "aceCustomerProject",
+            "type": "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext",
+            "format": ""
+        },
         {
             "name": "aceLeadContext",
             "baseName": "aceLeadContext",
@@ -42,6 +58,12 @@ export class StructsLeadInfo {
             "name": "aceLeadInvitation",
             "baseName": "aceLeadInvitation",
             "type": "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationPayload",
+            "format": ""
+        },
+        {
+            "name": "aceProspectList",
+            "baseName": "aceProspectList",
+            "type": "TypesProspectList",
             "format": ""
         },
         {

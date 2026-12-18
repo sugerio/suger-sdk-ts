@@ -73,7 +73,7 @@ export class ContactApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * add contact to offer by the given organization, offer id and contact id.
+     * Add the contact to the offer\'s contacts. Both the offer and the contact must exist in the organization. Adding a contact that is already on the offer changes nothing.
      * add contact to offer
      * @param orgId Organization ID
      * @param contactId Contact ID
@@ -127,7 +127,7 @@ export class ContactApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * Create multiple contacts under the given organization. If an email address already exists, return the existing contact.
+     * Create up to 100 contacts under the given organization. Every contact needs an emailAddress; more than 100 contacts, or a contact without an emailAddress, returns 400. If an email address already exists, return the existing contact. Contacts are created one at a time in order, so a contact without an emailAddress or an error partway through leaves the contacts before it created.
      * batch create contacts
      * @param orgId Organization ID
      * @param data RequestBody
@@ -183,7 +183,7 @@ export class ContactApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * Create a contact under the given organization. If the email address already exists, return the existing contact.
+     * Create a contact under the given organization. emailAddress is required (400 without it) and is stored in lower case. If the email address already exists, return the existing contact.
      * create contact
      * @param orgId Organization ID
      * @param data RequestBody
@@ -290,7 +290,7 @@ export class ContactApiRequestFactory extends BaseAPIRequestFactory {
      * @param orgId Organization ID
      * @param contactIds Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs
      * @param emailDomain Email domain to filter contacts
-     * @param keyword keyword to search contacts by name or email
+     * @param keyword Keyword to search contacts by name or email, at most 100 bytes
      * @param limit List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided)
      * @param offset List pagination offset, default 0 (ignored when contactIds is provided)
      */
@@ -361,14 +361,14 @@ export class ContactApiRequestFactory extends BaseAPIRequestFactory {
      * Query contacts with filtering, sorting, and pagination using the CRUD query language. Use it to rank or narrow contacts by a stored value, such as the top 10 AWS sales reps by open pipeline. Filtering and sorting are applied across the whole result set before pagination, so page 1 holds the global top N. Filters go in q, with qs=json selecting a tree of {\"operator\",\"field\",\"value\"} nodes combined by and/or; operators include =, !=, >, >=, <, <=, between, in, like, ilike, contains, exists and is_null. Sorts go in s, with ss=json selecting [{\"field\":\"...\",\"direction\":\"DESC\",\"type\":\"numeric\",\"nullsLast\":true}]. Set type=numeric when ordering by a number, so 1000000 orders above 72000, and nullsLast=true so contacts with no value for that field collect at the end in both directions. Set type=numeric only on a field that holds numbers: a numeric sort over text values is rejected with an invalid-input-syntax error, so order text fields with the default type=text. Cloud partner reps carry co-sell metrics under info.cosellPartnerMetrics: accountCount, inboundReferralCount, outboundReferralCount, closedWonCount, closedLostCount, successRate (win rate from 0 to 100), lastActiveTime, managedDomains, industries, plus pipeline and closedWonAmount. Those last two are objects keyed by currency, so address one currency per query, as in info.cosellPartnerMetrics.pipeline.USD; a contact whose pipeline is held in another currency will not match. A cloud partner rep is identified by the tags array, which carries \"partner\" together with one of \"aws\", \"azure\" or \"gcp\". The console\'s Cloud Contacts view narrows further to reps holding a cloud-provider email address, so include that clause to reproduce the same set of rows it shows. Worked example for the top 10 AWS reps by open pipeline: qs=json, q={\"operator\":\"and\",\"args\":[{\"operator\":\"contains\",\"field\":\"tags\",\"value\":\"partner\"},{\"operator\":\"contains\",\"field\":\"tags\",\"value\":\"aws\"},{\"operator\":\"ilike\",\"field\":\"email_address\",\"value\":\"@amazon.\"}]}, ss=json, s=[{\"field\":\"info.cosellPartnerMetrics.pipeline.USD\",\"direction\":\"DESC\",\"type\":\"numeric\",\"nullsLast\":true}], page_size=10. ListContacts looks contacts up by keyword, email domain, or explicit IDs and returns them without ordering; ordering and the metric fields described above are available on this operation.
      * query contacts
      * @param orgId Organization ID
-     * @param pageSize Number of items per page (default 20, max 1000)
+     * @param pageSize Number of items per page (default 10, max 1000)
      * @param pageNumber Page number (default 1)
-     * @param qs Query style: \&#39;json\&#39; or \&#39;lisp\&#39; (default \&#39;lisp\&#39;)
      * @param q Filter expression in the format specified by qs param. Numeric comparisons (&gt;, &gt;&#x3D;, &lt;, &lt;&#x3D;, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
-     * @param ss Sort style: \&#39;json\&#39; or \&#39;simple\&#39; (default \&#39;simple\&#39;). Use \&#39;json\&#39; to set type&#x3D;numeric and nullsLast, which the \&#39;simple\&#39; style cannot express.
      * @param s Sort expression in the format specified by ss param. With ss&#x3D;json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation\&#39;s description for a worked example.
+     * @param qs Query style: \&#39;json\&#39; or \&#39;lisp\&#39; (default \&#39;lisp\&#39;)
+     * @param ss Sort style: \&#39;json\&#39; or \&#39;simple\&#39; (default \&#39;simple\&#39;). Use \&#39;json\&#39; to set type&#x3D;numeric and nullsLast, which the \&#39;simple\&#39; style cannot express.
      */
-    public async queryContacts(orgId: string, pageSize?: number, pageNumber?: number, qs?: string, q?: string, ss?: string, s?: string, _options?: Configuration): Promise<RequestContext> {
+    public async queryContacts(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, qs?: string, ss?: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
@@ -402,23 +402,23 @@ export class ContactApiRequestFactory extends BaseAPIRequestFactory {
         }
 
         // Query Params
-        if (qs !== undefined) {
-            requestContext.setQueryParam("qs", ObjectSerializer.serialize(qs, "string", ""));
-        }
-
-        // Query Params
         if (q !== undefined) {
             requestContext.setQueryParam("q", ObjectSerializer.serialize(q, "string", ""));
         }
 
         // Query Params
-        if (ss !== undefined) {
-            requestContext.setQueryParam("ss", ObjectSerializer.serialize(ss, "string", ""));
+        if (s !== undefined) {
+            requestContext.setQueryParam("s", ObjectSerializer.serialize(s, "string", ""));
         }
 
         // Query Params
-        if (s !== undefined) {
-            requestContext.setQueryParam("s", ObjectSerializer.serialize(s, "string", ""));
+        if (qs !== undefined) {
+            requestContext.setQueryParam("qs", ObjectSerializer.serialize(qs, "string", ""));
+        }
+
+        // Query Params
+        if (ss !== undefined) {
+            requestContext.setQueryParam("ss", ObjectSerializer.serialize(ss, "string", ""));
         }
 
 
@@ -870,14 +870,14 @@ export class ContactApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "string", ""
             ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "Bad request error description", body, response.headers);
+            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
         }
         if (isCodeInRange("500", response.httpStatusCode)) {
             const body: string = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "string", ""
             ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "internal error description", body, response.headers);
+            throw new ApiException<string>(response.httpStatusCode, "Internal server error", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -913,14 +913,14 @@ export class ContactApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "string", ""
             ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "Bad request error description", body, response.headers);
+            throw new ApiException<string>(response.httpStatusCode, "Bad request error: more than 100 contactIds, a limit outside 1-1000, a negative offset, or a keyword longer than 100 bytes", body, response.headers);
         }
         if (isCodeInRange("500", response.httpStatusCode)) {
             const body: string = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "string", ""
             ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "internal error description", body, response.headers);
+            throw new ApiException<string>(response.httpStatusCode, "Internal server error", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml

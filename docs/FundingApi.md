@@ -309,7 +309,7 @@ const apiInstance = new FundingApi(configuration);
 const request: FundingApiListFundingApplicationsRequest = {
     // Organization ID
   orgId: "orgId_example",
-    // Page size (default 20, max 100) (optional)
+    // Page size (default 10, max 100) (optional)
   pageSize: 1,
     // Page number (default 1) (optional)
   pageNumber: 1,
@@ -333,7 +333,7 @@ console.log('API called successfully. Returned data:', data);
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | [**string**] | Organization ID | defaults to undefined
- **pageSize** | [**number**] | Page size (default 20, max 100) | (optional) defaults to undefined
+ **pageSize** | [**number**] | Page size (default 10, max 100) | (optional) defaults to undefined
  **pageNumber** | [**number**] | Page number (default 1) | (optional) defaults to undefined
  **qs** | [**string**] | Query style: \&#39;json\&#39; or \&#39;lisp\&#39; (default \&#39;lisp\&#39;) | (optional) defaults to undefined
  **q** | [**string**] | Filter expression in the format specified by qs param | (optional) defaults to undefined

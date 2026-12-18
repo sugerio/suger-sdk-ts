@@ -21,7 +21,7 @@ import { UpdateSupportTicketRequest } from '../models/UpdateSupportTicketRequest
 export class SupportApiRequestFactory extends BaseAPIRequestFactory {
 
     /**
-     * close support ticket
+     * Close a support ticket, setting its status to DONE. Closing a ticket that is already finished returns 400; an unknown ticket returns 404.
      * close support ticket
      * @param orgId Organization ID
      * @param ticketId Ticket ID
@@ -67,7 +67,7 @@ export class SupportApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * Stores a file against the organization, with no ticket, for an image pasted while a ticket is still being written. Requires inline=true — there is no ticket to post a timeline comment on — and returns the URL to reference the file by, which belongs in the description the caller is about to submit. GitHub backend only. Only images can be attached: PNG, JPEG, GIF or WebP, judged by the file\'s bytes, up to 10 MiB each.
+     * Stores a file against the organization, with no ticket, for an image pasted while a ticket is still being written. Requires inline=true — there is no ticket to post a timeline comment on — and returns the URL to reference the file by, which belongs in the description the caller is about to submit. Only images can be attached: PNG, JPEG, GIF or WebP, judged by the file\'s bytes, up to 10 MiB each.
      * create a support attachment before the ticket exists
      * @param orgId Organization ID
      * @param inline Must be &#x60;true&#x60;
@@ -151,7 +151,7 @@ export class SupportApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * create support ticket
+     * Create a support ticket for the organization. name is the title and description the body. priority must be LOW, NORMAL, HIGH or URGENT; taskType, if set, must be Task (the default), Bug or Feature Request; every watcher must be an existing user ID. Any of these failing returns 400.
      * create support ticket
      * @param orgId Organization ID
      * @param body Ticket create request
@@ -287,11 +287,11 @@ export class SupportApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * create support ticket comment
+     * Add a comment (comment_text) to a support ticket\'s timeline. Comments cannot be added to a finished ticket (400), only users can comment (API clients receive 405), and an unknown ticket returns 404.
      * create support ticket comment
      * @param orgId Organization ID
      * @param ticketId Ticket ID
-     * @param body Ticket create request
+     * @param body Comment to add
      */
     public async createSupportTicketComment(orgId: string, ticketId: string, body: SupportTicketComment, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
@@ -351,7 +351,7 @@ export class SupportApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * Authenticated download of a support-ticket attachment (GitHub-Issues backend). Verifies that the caller\'s org owns the ticket and that the ticket references this attachment, then redirects to a short-lived signed URL. Pass format=JSON to receive that URL in the response body, which is what a browser requires: it cannot follow this redirect, because the Authorization header makes the request preflighted and a preflighted request that is redirected to another origin fails.
+     * Authenticated download of a support-ticket attachment. Verifies that the caller\'s org owns the ticket and that the ticket references this attachment, then redirects to a short-lived signed URL. Pass format=JSON to receive that URL in the response body, which is what a browser requires: it cannot follow this redirect, because the Authorization header makes the request preflighted and a preflighted request that is redirected to another origin fails.
      * download support ticket attachment
      * @param orgId Organization ID
      * @param ticketId Ticket ID
@@ -466,7 +466,7 @@ export class SupportApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * get support ticket
+     * Get a support ticket with its description and comment timeline. Returns 404 when the organization has no such ticket.
      * get support ticket
      * @param orgId Organization ID
      * @param ticketId Ticket ID
@@ -512,7 +512,7 @@ export class SupportApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * list support tickets
+     * List the organization\'s support tickets, newest first. Deleted tickets are not listed. totalCount is returned only on the first page (offset 0). An invalid limit or offset returns 400.
      * list support tickets
      * @param orgId Organization ID
      * @param limit List pagination size, default 1000, max value is 1000
@@ -564,7 +564,7 @@ export class SupportApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * reopen support ticket
+     * Reopen a finished support ticket, setting its status to OPEN. Reopening a ticket that is not finished returns 400; an unknown ticket returns 404.
      * reopen support ticket
      * @param orgId Organization ID
      * @param ticketId Ticket ID
@@ -610,11 +610,11 @@ export class SupportApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * update support ticket
+     * Update a support ticket\'s priority and watchers. priority is required and must be LOW, NORMAL, HIGH or URGENT; watchers replaces the watcher list, and each must be an existing user ID. Use CloseSupportTicket and ReopenSupportTicket to change the status. Returns 404 when the organization has no such ticket, and 409 while the ticket is being migrated.
      * update support ticket
      * @param orgId Organization ID
      * @param ticketId Ticket ID
-     * @param body Ticket create request
+     * @param body Ticket update request
      */
     public async updateSupportTicket(orgId: string, ticketId: string, body: UpdateSupportTicketRequest, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;

@@ -564,15 +564,15 @@ export class OfferApiRequestFactory extends BaseAPIRequestFactory {
      * @param buyerId filter by buyerId
      * @param hubspotDealId filter by hubspot Deal ID
      * @param salesforceOpportunityId filter by salesforce Opportunity ID
-     * @param dynamics365OpportunityId filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
      * @param contactId filter by contactId
+     * @param limit List pagination size, default 1000, max value is 1000
+     * @param offset List pagination offset, default 0
+     * @param dynamics365OpportunityId filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
      * @param channelType filter by channelType (DIRECT, RESALE)
      * @param pricingType filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.)
      * @param productType filter by productType (AMI, SAAS, CONTAINER, etc.)
-     * @param limit List pagination size, default 1000, max value is 1000
-     * @param offset List pagination offset, default 0
      */
-    public async listOffers(orgId: string, status?: string, partner?: string, offerType?: string, productId?: string, buyerId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, dynamics365OpportunityId?: string, contactId?: string, channelType?: string, pricingType?: string, productType?: string, limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
+    public async listOffers(orgId: string, status?: string, partner?: string, offerType?: string, productId?: string, buyerId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, contactId?: string, limit?: number, offset?: number, dynamics365OpportunityId?: string, channelType?: string, pricingType?: string, productType?: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
@@ -639,13 +639,23 @@ export class OfferApiRequestFactory extends BaseAPIRequestFactory {
         }
 
         // Query Params
-        if (dynamics365OpportunityId !== undefined) {
-            requestContext.setQueryParam("dynamics365OpportunityId", ObjectSerializer.serialize(dynamics365OpportunityId, "string", ""));
+        if (contactId !== undefined) {
+            requestContext.setQueryParam("contactId", ObjectSerializer.serialize(contactId, "string", ""));
         }
 
         // Query Params
-        if (contactId !== undefined) {
-            requestContext.setQueryParam("contactId", ObjectSerializer.serialize(contactId, "string", ""));
+        if (limit !== undefined) {
+            requestContext.setQueryParam("limit", ObjectSerializer.serialize(limit, "number", ""));
+        }
+
+        // Query Params
+        if (offset !== undefined) {
+            requestContext.setQueryParam("offset", ObjectSerializer.serialize(offset, "number", ""));
+        }
+
+        // Query Params
+        if (dynamics365OpportunityId !== undefined) {
+            requestContext.setQueryParam("dynamics365OpportunityId", ObjectSerializer.serialize(dynamics365OpportunityId, "string", ""));
         }
 
         // Query Params
@@ -661,16 +671,6 @@ export class OfferApiRequestFactory extends BaseAPIRequestFactory {
         // Query Params
         if (productType !== undefined) {
             requestContext.setQueryParam("productType", ObjectSerializer.serialize(productType, "string", ""));
-        }
-
-        // Query Params
-        if (limit !== undefined) {
-            requestContext.setQueryParam("limit", ObjectSerializer.serialize(limit, "number", ""));
-        }
-
-        // Query Params
-        if (offset !== undefined) {
-            requestContext.setQueryParam("offset", ObjectSerializer.serialize(offset, "number", ""));
         }
 
 
@@ -693,14 +693,14 @@ export class OfferApiRequestFactory extends BaseAPIRequestFactory {
      * Query offers with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
      * query offers
      * @param orgId Organization ID
-     * @param pageSize Number of items per page (default 20, max 1000)
+     * @param pageSize Number of items per page (default 10, max 1000)
      * @param pageNumber Page number (default 1)
-     * @param fields Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported for JSONB paths (e.g., \&#39;info.awsResaleAuthorizationId\&#39;).
      * @param q LISP-style filter expression (e.g., \&#39;(&#x3D; status \\
      * @param s Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,name:asc\&#39; or \&#39;-creation_time,name\&#39;)
+     * @param fields Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported for JSONB paths (e.g., \&#39;info.awsResaleAuthorizationId\&#39;).
      * @param search Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort.
      */
-    public async queryOffers(orgId: string, pageSize?: number, pageNumber?: number, fields?: string, q?: string, s?: string, search?: string, _options?: Configuration): Promise<RequestContext> {
+    public async queryOffers(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, fields?: string, search?: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
@@ -734,11 +734,6 @@ export class OfferApiRequestFactory extends BaseAPIRequestFactory {
         }
 
         // Query Params
-        if (fields !== undefined) {
-            requestContext.setQueryParam("fields", ObjectSerializer.serialize(fields, "string", ""));
-        }
-
-        // Query Params
         if (q !== undefined) {
             requestContext.setQueryParam("q", ObjectSerializer.serialize(q, "string", ""));
         }
@@ -746,6 +741,11 @@ export class OfferApiRequestFactory extends BaseAPIRequestFactory {
         // Query Params
         if (s !== undefined) {
             requestContext.setQueryParam("s", ObjectSerializer.serialize(s, "string", ""));
+        }
+
+        // Query Params
+        if (fields !== undefined) {
+            requestContext.setQueryParam("fields", ObjectSerializer.serialize(fields, "string", ""));
         }
 
         // Query Params

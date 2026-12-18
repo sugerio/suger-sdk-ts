@@ -168,6 +168,7 @@ export enum WorkloadProductProductTypeEnum {
     Saas = 'SAAS',
     KubernetesApp = 'KUBERNETES_APP',
     Vm = 'VM',
-    NonTransactional = 'NON_TRANSACTIONAL'
+    NonTransactional = 'NON_TRANSACTIONAL',
+    ServiceIntegrated = 'SERVICE_INTEGRATED'
 }
 

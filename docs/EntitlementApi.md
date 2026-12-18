@@ -361,7 +361,7 @@ Name | Type | Description  | Notes
 # **createBillingRefundRequests**
 > Array<OrmBillingRefundRequest> createBillingRefundRequests(data)
 
-Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice\'s `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement\'s currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  The entitlement must be ACTIVE with no scheduled cancellation, so submit refunds before cancelling it. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so refund them in the AWS Marketplace console. An invoice that already has a refund in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
+Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice\'s `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement\'s currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  An AWS entitlement can be adjusted whatever its status, including a cancelled or expired agreement; AWS decides per invoice, and a request AWS refuses ends SUBMIT_FAILED or FAILED, with AWS\'s message when AWS gives one. A deleted entitlement returns 404. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so adjust them in the AWS Marketplace console. An invoice that already has an adjustment in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
 
 ### Example
 
@@ -859,7 +859,7 @@ Name | Type | Description  | Notes
 # **listBillingRefundInvoices**
 > Array<RefundableInvoice> listBillingRefundInvoices()
 
-List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement\'s terms; omit it for the current term. Refunds are AWS only and need an ACTIVE entitlement with no scheduled cancellation; any other entitlement returns 400.
+List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement\'s terms; omit it for the current term. Billing adjustments are AWS only; any other entitlement returns 400. The entitlement\'s status does not matter: AWS decides per invoice which invoices can still be adjusted, including on a cancelled or expired agreement. A deleted entitlement returns 404.
 
 ### Example
 
@@ -937,7 +937,7 @@ const request: EntitlementApiListBillingRefundRequestsRequest = {
   orgId: "orgId_example",
     // Entitlement ID
   entitlementId: "entitlementId_example",
-    // Number of items per page (default 20, max 200) (optional)
+    // Number of items per page (default 10, max 200) (optional)
   pageSize: 1,
     // Page number (default 1) (optional)
   pageNumber: 1,
@@ -958,7 +958,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | [**string**] | Organization ID | defaults to undefined
  **entitlementId** | [**string**] | Entitlement ID | defaults to undefined
- **pageSize** | [**number**] | Number of items per page (default 20, max 200) | (optional) defaults to undefined
+ **pageSize** | [**number**] | Number of items per page (default 10, max 200) | (optional) defaults to undefined
  **pageNumber** | [**number**] | Page number (default 1) | (optional) defaults to undefined
  **q** | [**string**] | LISP-style filter expression (e.g., \&#39;(&#x3D; status \\ | (optional) defaults to undefined
  **s** | [**string**] | Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,status:asc\&#39; or \&#39;-creation_time,status\&#39;) | (optional) defaults to undefined
@@ -1007,7 +1007,7 @@ const request: EntitlementApiListEntitlementCancellationRequestsRequest = {
   orgId: "orgId_example",
     // Entitlement ID
   entitlementId: "entitlementId_example",
-    // Number of items per page (default 20, max 1000) (optional)
+    // Number of items per page (default 10, max 200) (optional)
   pageSize: 1,
     // Page number (default 1) (optional)
   pageNumber: 1,
@@ -1028,7 +1028,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | [**string**] | Organization ID | defaults to undefined
  **entitlementId** | [**string**] | Entitlement ID | defaults to undefined
- **pageSize** | [**number**] | Number of items per page (default 20, max 1000) | (optional) defaults to undefined
+ **pageSize** | [**number**] | Number of items per page (default 10, max 200) | (optional) defaults to undefined
  **pageNumber** | [**number**] | Page number (default 1) | (optional) defaults to undefined
  **q** | [**string**] | LISP-style filter expression (e.g., \&#39;(&#x3D; status \\ | (optional) defaults to undefined
  **s** | [**string**] | Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;created_at:desc,status:asc\&#39;) | (optional) defaults to undefined
@@ -1149,12 +1149,12 @@ const request: EntitlementApiListEntitlementsRequest = {
   hubspotDealId: "hubspotDealId_example",
     // filter by salesforceOpportunityId (optional)
   salesforceOpportunityId: "salesforceOpportunityId_example",
-    // filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
-  dynamics365OpportunityId: "dynamics365OpportunityId_example",
     // List pagination size, default 1000, max value is 1000 (optional)
   limit: 1,
     // List pagination offset, default 0 (optional)
   offset: 1,
+    // filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
+  dynamics365OpportunityId: "dynamics365OpportunityId_example",
 };
 
 const data = await apiInstance.listEntitlements(request);
@@ -1175,9 +1175,9 @@ Name | Type | Description  | Notes
  **awsAccountId** | [**string**] | filter by awsAccountId of the entitlement buyer | (optional) defaults to undefined
  **hubspotDealId** | [**string**] | filter by hubspotDealId | (optional) defaults to undefined
  **salesforceOpportunityId** | [**string**] | filter by salesforceOpportunityId | (optional) defaults to undefined
- **dynamics365OpportunityId** | [**string**] | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | (optional) defaults to undefined
  **limit** | [**number**] | List pagination size, default 1000, max value is 1000 | (optional) defaults to undefined
  **offset** | [**number**] | List pagination offset, default 0 | (optional) defaults to undefined
+ **dynamics365OpportunityId** | [**string**] | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | (optional) defaults to undefined
 
 
 ### Return type
@@ -1277,7 +1277,7 @@ const apiInstance = new EntitlementApi(configuration);
 const request: EntitlementApiQueryEntitlementsRequest = {
     // Organization ID
   orgId: "orgId_example",
-    // Number of items per page (default 20, max 1000) (optional)
+    // Number of items per page (default 10, max 1000) (optional)
   pageSize: 1,
     // Page number (default 1) (optional)
   pageNumber: 1,
@@ -1297,7 +1297,7 @@ console.log('API called successfully. Returned data:', data);
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | [**string**] | Organization ID | defaults to undefined
- **pageSize** | [**number**] | Number of items per page (default 20, max 1000) | (optional) defaults to undefined
+ **pageSize** | [**number**] | Number of items per page (default 10, max 1000) | (optional) defaults to undefined
  **pageNumber** | [**number**] | Page number (default 1) | (optional) defaults to undefined
  **q** | [**string**] | LISP-style filter expression (e.g., \&#39;(&#x3D; status \\ | (optional) defaults to undefined
  **s** | [**string**] | Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,product_id:asc\&#39; or \&#39;-creation_time,product_id\&#39;) | (optional) defaults to undefined
@@ -1600,6 +1600,7 @@ const request: EntitlementApiUpdateEntitlementMetaInfoRequest = {
     replacedOfferPaymentRecurrence: "replacedOfferPaymentRecurrence_example",
     replacedOfferResourceName: "replacedOfferResourceName_example",
     replacedResellerPrivateOfferPlan: "replacedResellerPrivateOfferPlan_example",
+    replacedStandardOfferResourceName: "replacedStandardOfferResourceName_example",
     resellerIds: [
       "resellerIds_example",
     ],

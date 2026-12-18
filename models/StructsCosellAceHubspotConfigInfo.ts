@@ -32,7 +32,7 @@ export class StructsCosellAceHubspotConfigInfo {
     'contactSyncMode'?: string;
     'crmPartnerDefaultValues'?: { [key: string]: any; };
     /**
-    * Key: Deal pipeline ID. Value: Bi-directional map between AWS stage and deal stage. No need to store default stage for contacts and companies. We can use the CRMPartnerDefaultValue to store that.
+    * Key: Deal pipeline ID. Value: Bi-directional map between AWS stage and deal stage. Deals only: there is no stage mapping for contacts or companies.
     */
     'dealPipelineIdToStageMapping'?: { [key: string]: StructsBiStrMap; };
     /**

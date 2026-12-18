@@ -33,7 +33,7 @@ export class WorkloadMetaInfo {
     */
     'approvalInfo'?: ApprovalInfo;
     /**
-    * The acknowledgments the seller gave for an AWS CPPO_OUT, one per country whose program asks for them; each item is that country\'s variant. An AWS Brazil 2P Distributor authorization is created only with the BR entry and both of its acknowledgments true; a draft saves without them, e.g. [{\"country\": \"BR\", \"sellerTermsAccepted\": true, \"withholdingTaxAcknowledged\": true}].
+    * The acknowledgments the seller gave for an AWS CPPO_OUT, one per country whose program asks for them; each item is that country\'s variant. Fours requires the BR entry with both acknowledgments true to create an AWS Brazil 2P Distributor authorization. A draft can be saved without them. AWS has no fields for these acknowledgments. Fours keeps them in metaInfo and does not send them to AWS. For example, [{\"country\": \"BR\", \"sellerTermsAccepted\": true, \"withholdingTaxAcknowledged\": true}].
     */
     'awsCppoAcknowledgments'?: Array<any>;
     /**
@@ -101,7 +101,7 @@ export class WorkloadMetaInfo {
     */
     'cppoOutOfferId'?: string;
     /**
-    * CreateRetryAttempts counts the out-of-process create retries scheduled for this offer after the partner worker\'s own in-process retries were exhausted with a retryable failure. Server-owned and bounded; see partner/gcp/marketplace_offer_retry_temporal.go for the delay ladder and PE-11626 for the background. Currently written only by the GCP create path.
+    * CreateRetryAttempts counts the delayed create retries scheduled for this offer after its immediate retries were exhausted with a retryable failure. Set by the server, at most 5; when the last one also fails, the offer is marked CREATE_FAILED. Currently written only for GCP offers.
     */
     'createRetryAttempts'?: number;
     /**
@@ -129,7 +129,7 @@ export class WorkloadMetaInfo {
     */
     'enableTestUsageMetering'?: boolean;
     /**
-    * The cancellation schedule for the entitlement. It is nill if no cancellation schedule.
+    * The cancellation schedule for the entitlement, or nil if it has none.
     */
     'entitlementCancellationSchedule'?: CancellationSchedule;
     /**
@@ -173,7 +173,7 @@ export class WorkloadMetaInfo {
     */
     'lastModifiedBy'?: LastModifiedBy;
     /**
-    * NextCreateRetryAt is when the requeue Temporal workflow will resubmit the SQS create message. It is set only while the offer is PENDING_CREATE with a retry in flight, and is what distinguishes \"still retrying\" from a fresh submit; it is cleared once the offer is created, gives up, or the retry is abandoned. Best-effort: a terminated or timed-out requeue workflow can leave it stale, so treat Temporal as the source of truth.
+    * NextCreateRetryAt is when the next delayed create retry is due. It is set only while the offer is PENDING_CREATE with a retry scheduled, and is what distinguishes \"still retrying\" from a fresh submit; it is cleared once the offer is created, gives up, or the retry is abandoned. Best-effort: a retry that stops unexpectedly can leave it stale.
     */
     'nextCreateRetryAt'?: Date;
     /**
@@ -224,6 +224,10 @@ export class WorkloadMetaInfo {
     * The resource name of the GCP marketplace reseller private offer plan that this offer is replacing. In format of \"resellerPrivateOfferPlans/{resellerOfferPrivatePlanId}\"
     */
     'replacedResellerPrivateOfferPlan'?: string;
+    /**
+    * The resource name of the GCP Marketplace standard (list-price) offer that this private offer is replacing. In format of \"projects/{project}/[locations/global/]services/{productServiceName}/standardOffers/{standardOfferId}\" Kept separate from ReplacedOfferResourceName, which is private-offer-only.
+    */
+    'replacedStandardOfferResourceName'?: string;
     /**
     * The reseller IDs (in the identity.buyer table) associated with this offer. Only applicable for CPPO_OUT & CPPO offers.
     */
@@ -579,6 +583,12 @@ export class WorkloadMetaInfo {
         {
             "name": "replacedResellerPrivateOfferPlan",
             "baseName": "replacedResellerPrivateOfferPlan",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "replacedStandardOfferResourceName",
+            "baseName": "replacedStandardOfferResourceName",
             "type": "string",
             "format": ""
         },

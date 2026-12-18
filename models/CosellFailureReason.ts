@@ -15,7 +15,7 @@ import { HttpFile } from '../http/http';
 
 export class CosellFailureReason {
     /**
-    * AgentID is unused and always empty. It referenced the legacy AI agent registry, which was deleted in PR 7849; nothing writes or reads this field. Retained only to avoid a breaking shape change to the published SDK.
+    * AgentID is unused and always empty. It is kept so the response shape does not change.
     */
     'agentId'?: string;
     'count'?: number;

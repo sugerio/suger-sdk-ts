@@ -103,5 +103,6 @@ export enum NotificationEventAction {
     NotificationEventAction_DECLINE = 'DECLINE',
     NotificationEventAction_REGISTER_ON_BEHALF = 'REGISTER_ON_BEHALF',
     NotificationEventAction_ACCESS_REQUESTED = 'ACCESS_REQUESTED',
-    NotificationEventAction_ACCESS_UPDATED = 'ACCESS_UPDATED'
+    NotificationEventAction_ACCESS_UPDATED = 'ACCESS_UPDATED',
+    NotificationEventAction_PENDING_APPROVAL = 'PENDING_APPROVAL'
 }

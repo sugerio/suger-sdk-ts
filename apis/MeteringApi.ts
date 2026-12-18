@@ -554,14 +554,14 @@ export class MeteringApiRequestFactory extends BaseAPIRequestFactory {
      * @param entitlementId filter by entitlement ID, default no filter by entitlementId if not provided
      * @param status The status of the usage record group, default no filter by status if not provided
      * @param source The source of the usage record group, default no filter by source if not provided
-     * @param ids comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
      * @param metaInfo metaInfo filter
      * @param startDate start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
      * @param endDate end date (UTC) in YYYY-MM-DD format, default is today
      * @param limit List pagination size, default 1000, max value is 1000
      * @param offset List pagination offset, default 0
+     * @param ids comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
      */
-    public async listUsageRecordGroups(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'ORACLE', buyerId?: string, entitlementId?: string, status?: 'CREATED' | 'DELETED' | 'INVALID' | 'REPORTED' | 'REPORT_PENDING' | 'REPORT_FAILED', source?: '' | 'API' | 'CHARGEBEE' | 'INTERNAL' | 'LAGO' | 'METRONOME' | 'ORB' | 'STRIPE', ids?: string, metaInfo?: string, startDate?: string, endDate?: string, limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
+    public async listUsageRecordGroups(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'ORACLE', buyerId?: string, entitlementId?: string, status?: 'CREATED' | 'DELETED' | 'INVALID' | 'REPORTED' | 'REPORT_PENDING' | 'REPORT_FAILED' | 'SUBMITTED' | 'REJECTED', source?: '' | 'API' | 'CHARGEBEE' | 'INTERNAL' | 'LAGO' | 'METRONOME' | 'ORB' | 'STRIPE', metaInfo?: string, startDate?: string, endDate?: string, limit?: number, offset?: number, ids?: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
@@ -606,17 +606,12 @@ export class MeteringApiRequestFactory extends BaseAPIRequestFactory {
 
         // Query Params
         if (status !== undefined) {
-            requestContext.setQueryParam("status", ObjectSerializer.serialize(status, "'CREATED' | 'DELETED' | 'INVALID' | 'REPORTED' | 'REPORT_PENDING' | 'REPORT_FAILED'", ""));
+            requestContext.setQueryParam("status", ObjectSerializer.serialize(status, "'CREATED' | 'DELETED' | 'INVALID' | 'REPORTED' | 'REPORT_PENDING' | 'REPORT_FAILED' | 'SUBMITTED' | 'REJECTED'", ""));
         }
 
         // Query Params
         if (source !== undefined) {
             requestContext.setQueryParam("source", ObjectSerializer.serialize(source, "'' | 'API' | 'CHARGEBEE' | 'INTERNAL' | 'LAGO' | 'METRONOME' | 'ORB' | 'STRIPE'", ""));
-        }
-
-        // Query Params
-        if (ids !== undefined) {
-            requestContext.setQueryParam("ids", ObjectSerializer.serialize(ids, "string", ""));
         }
 
         // Query Params
@@ -642,6 +637,11 @@ export class MeteringApiRequestFactory extends BaseAPIRequestFactory {
         // Query Params
         if (offset !== undefined) {
             requestContext.setQueryParam("offset", ObjectSerializer.serialize(offset, "number", ""));
+        }
+
+        // Query Params
+        if (ids !== undefined) {
+            requestContext.setQueryParam("ids", ObjectSerializer.serialize(ids, "string", ""));
         }
 
 

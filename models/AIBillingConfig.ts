@@ -31,11 +31,7 @@ export class AIBillingConfig {
     */
     'enabled'?: boolean;
     /**
-    * Monthly credit in cents. Default is 10000 ($100). Set to 0 for no credit, or a custom value for VIP customers.
-    */
-    'monthlyCreditCents'?: number;
-    /**
-    * Monthly spending cap in cents. Default is 50000 ($500). Set to nil for unlimited spending.
+    * Monthly spending cap in cents. Default is 30000 ($300). Set to nil for unlimited spending.
     */
     'monthlySpendingCapCents'?: number;
 
@@ -66,12 +62,6 @@ export class AIBillingConfig {
             "name": "enabled",
             "baseName": "enabled",
             "type": "boolean",
-            "format": ""
-        },
-        {
-            "name": "monthlyCreditCents",
-            "baseName": "monthlyCreditCents",
-            "type": "number",
             "format": ""
         },
         {

@@ -31,6 +31,7 @@ import { OfferVisibility } from '../models/OfferVisibility';
 import { OracleMarketplaceOffer } from '../models/OracleMarketplaceOffer';
 import { PaymentInstallment } from '../models/PaymentInstallment';
 import { PaymentScheduleType } from '../models/PaymentScheduleType';
+import { SnowflakeListingAccess } from '../models/SnowflakeListingAccess';
 import { SnowflakeMarketplaceOffer } from '../models/SnowflakeMarketplaceOffer';
 import { TrialConfig } from '../models/TrialConfig';
 import { TypesEntitlement } from '../models/TypesEntitlement';
@@ -205,6 +206,10 @@ export class EntitlementInfo {
     'paymentSchedule'?: PaymentScheduleType;
     'refundCancellationPolicy'?: string;
     'sellerNotes'?: string;
+    /**
+    * Snowflake paid listing access (the consumer\'s purchase state of a public offer), set only on entitlements synced from the paid listing access change log.
+    */
+    'snowflakeListingAccess'?: SnowflakeListingAccess;
     /**
     * Snowfalke offer info
     */
@@ -495,6 +500,12 @@ export class EntitlementInfo {
             "name": "sellerNotes",
             "baseName": "sellerNotes",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "snowflakeListingAccess",
+            "baseName": "snowflakeListingAccess",
+            "type": "SnowflakeListingAccess",
             "format": ""
         },
         {

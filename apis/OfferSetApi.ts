@@ -17,7 +17,7 @@ import { CrudListBaseResponseOrmWorkloadOfferSet } from '../models/CrudListBaseR
 export class OfferSetApiRequestFactory extends BaseAPIRequestFactory {
 
     /**
-     * Create a new offer set under the given organization.
+     * Create an offer set: 2 to 15 private offers created together, at most one per product. All products must have the same partner, service and partner account, and on AWS every offer must list the same buyerAwsAccountIds. info.buyerNotes is required (at most 1000 bytes), metaInfo.internalNote is at most 1000 bytes, and each offer is validated as in CreateOffer and takes the offer set\'s expireTime. The offer set is saved as DRAFT with its offers; for AWS, creating and releasing it in AWS Marketplace then runs in the background. Returns the offer set with the created offers.
      * Create offer set
      * @param orgId Organization ID
      * @param data OfferSet to create
@@ -73,7 +73,7 @@ export class OfferSetApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * Get the offer set by the given offer set ID.
+     * Get the offer set by the given offer set ID, with its offers. An offer that cannot be read is left out of offers.
      * Get offer set
      * @param orgId Organization ID
      * @param offerSetId Offer Set ID
@@ -122,10 +122,10 @@ export class OfferSetApiRequestFactory extends BaseAPIRequestFactory {
      * List offer sets under the given organization with filtering, sorting, and pagination using CRUD query language.
      * List offer sets
      * @param orgId Organization ID
-     * @param pageSize Number of items per page (default 20, max 1000)
+     * @param pageSize Number of items per page (default 10, max 1000)
      * @param pageNumber Page number (default 1)
-     * @param q LISP-style filter expression (e.g., \&#39;(&#x3D; status \\
-     * @param s Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,name:asc\&#39; or \&#39;-creation_time,name\&#39;)
+     * @param q LISP-style filter expression (e.g., (&#x3D; status \&#39;ACTIVE\&#39;)); an unparsable filter returns 400, text after the first complete expression is ignored, and a filter on an unknown field returns 500
+     * @param s Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,name:asc\&#39; or \&#39;-creation_time,name\&#39;). Unless creation_time is one of them, creation_time descending is added as the last sort key.
      */
     public async listOfferSets(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
@@ -209,7 +209,7 @@ export class OfferSetApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "string", ""
             ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
+            throw new ApiException<string>(response.httpStatusCode, "Invalid body, offer count or notes; an unknown or mismatched product; or an offer that fails validation", body, response.headers);
         }
         if (isCodeInRange("405", response.httpStatusCode)) {
             const body: string = ObjectSerializer.deserialize(
@@ -266,7 +266,7 @@ export class OfferSetApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "string", ""
             ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "Not found", body, response.headers);
+            throw new ApiException<string>(response.httpStatusCode, "No offer set with this ID in the organization", body, response.headers);
         }
         if (isCodeInRange("405", response.httpStatusCode)) {
             const body: string = ObjectSerializer.deserialize(

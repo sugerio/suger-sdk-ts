@@ -14,6 +14,12 @@ import { AceOpportunity } from '../models/AceOpportunity';
 import { CreateReferralRequest } from '../models/CreateReferralRequest';
 import { GCPOpportunity } from '../models/GCPOpportunity';
 import { MicrosoftReferralSet } from '../models/MicrosoftReferralSet';
+import { OracleCceCommercialLinesWrite } from '../models/OracleCceCommercialLinesWrite';
+import { OracleCceCreate } from '../models/OracleCceCreate';
+import { OracleCceDecision } from '../models/OracleCceDecision';
+import { OracleCceEngagement } from '../models/OracleCceEngagement';
+import { OracleCceOutcome } from '../models/OracleCceOutcome';
+import { OracleCcePartnerContactsWrite } from '../models/OracleCcePartnerContactsWrite';
 import { SugerOpportunity } from '../models/SugerOpportunity';
 import { TypesAceOpportunityV2 } from '../models/TypesAceOpportunityV2';
 import { TypesEngagementInvitation } from '../models/TypesEngagementInvitation';
@@ -41,6 +47,30 @@ export class ReferralInfo {
     'gcpOpportunity'?: GCPOpportunity;
     'gcpOpportunityV2'?: TypesOpportunity;
     'microsoftReferralSet'?: MicrosoftReferralSet;
+    /**
+    * OracleCceCommercialLinesWrite is the latest commercial lines change Suger sent (or is sending) to Oracle for an outbound partner=ORACLE referral after its create, and its state. It is bookkeeping, not an input. The inbound sync never overwrites it.
+    */
+    'oracleCceCommercialLinesWrite'?: OracleCceCommercialLinesWrite;
+    /**
+    * OracleCceCreate is the create-engagement request of an outbound partner=ORACLE referral and the state of sending it. It is bookkeeping, not an input: clients describe the engagement in info.oracleCceEngagement. The inbound sync never overwrites it.
+    */
+    'oracleCceCreate'?: OracleCceCreate;
+    /**
+    * OracleCceDecision holds the partner\'s accept/decline request for partner=ORACLE referrals and the state of sending it to Oracle. The inbound sync never overwrites it.
+    */
+    'oracleCceDecision'?: OracleCceDecision;
+    /**
+    * OracleCceEngagement mirrors the Oracle CCE engagement for partner=ORACLE referrals. Only the inbound sync writes it; client updates never change it.
+    */
+    'oracleCceEngagement'?: OracleCceEngagement;
+    /**
+    * OracleCceOutcome holds the deal outcome (WON/LOST) reported to Oracle for partner=ORACLE referrals once the linked CRM opportunity closed. The inbound sync never overwrites it.
+    */
+    'oracleCceOutcome'?: OracleCceOutcome;
+    /**
+    * OracleCcePartnerContactsWrite is the latest partner sales reps write Suger sent (or is sending) to Oracle for partner=ORACLE referrals, and its state. It is bookkeeping, not an input: clients send the reps they want as info.oracleCceEngagement.contacts, and Suger appends the ones Oracle does not have. The inbound sync never overwrites it.
+    */
+    'oracleCcePartnerContactsWrite'?: OracleCcePartnerContactsWrite;
     /**
     * SugerOpportunity stores the PRM co-sell opportunity data for partner=SUGER referrals.
     */
@@ -97,6 +127,42 @@ export class ReferralInfo {
             "name": "microsoftReferralSet",
             "baseName": "microsoftReferralSet",
             "type": "MicrosoftReferralSet",
+            "format": ""
+        },
+        {
+            "name": "oracleCceCommercialLinesWrite",
+            "baseName": "oracleCceCommercialLinesWrite",
+            "type": "OracleCceCommercialLinesWrite",
+            "format": ""
+        },
+        {
+            "name": "oracleCceCreate",
+            "baseName": "oracleCceCreate",
+            "type": "OracleCceCreate",
+            "format": ""
+        },
+        {
+            "name": "oracleCceDecision",
+            "baseName": "oracleCceDecision",
+            "type": "OracleCceDecision",
+            "format": ""
+        },
+        {
+            "name": "oracleCceEngagement",
+            "baseName": "oracleCceEngagement",
+            "type": "OracleCceEngagement",
+            "format": ""
+        },
+        {
+            "name": "oracleCceOutcome",
+            "baseName": "oracleCceOutcome",
+            "type": "OracleCceOutcome",
+            "format": ""
+        },
+        {
+            "name": "oracleCcePartnerContactsWrite",
+            "baseName": "oracleCcePartnerContactsWrite",
+            "type": "OracleCcePartnerContactsWrite",
             "format": ""
         },
         {

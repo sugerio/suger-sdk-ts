@@ -89,7 +89,7 @@ export class ReferralMetaInfo {
     */
     'preCheckCrossCloudConflict'?: PreCheckCrossCloudConflictInfo;
     /**
-    * PredictedQualityScore is the predicted AWS opportunity quality score snapshot (PE-11127), computed by a daily cron workflow (PE-11716) once AWS has assigned its own score, so the two can be compared.
+    * PredictedQualityScore is the predicted AWS opportunity quality score snapshot, computed by a daily job once AWS has assigned its own score, so the two can be compared.
     */
     'predictedQualityScore'?: StructsPredictedQualityScoreSnapshot;
     'salesforceReferralId'?: string;

@@ -17,7 +17,7 @@ import { HttpFile } from '../http/http';
 */
 export class ReadinessNotifiedEntry {
     /**
-    * Set by the evaluator on first observation of MdfsEnrollmentPassed — the FIRST_SYNC_STALLED escalation clock.
+    * When the marketplace data feed enrollment was first observed as passed; starts the FIRST_SYNC_STALLED escalation clock.
     */
     'dataFeedConfiguredAt'?: Date;
     /**
@@ -26,7 +26,7 @@ export class ReadinessNotifiedEntry {
     'failureClaimedAt'?: Date;
     'failureSentAt'?: Date;
     /**
-    * Set by the evaluator on first observation of status VERIFIED — the 24h failure-grace clock (the integration table has no verified-at column: creation_time may long predate verification and last_update_time is rewritten hourly). Never used for readiness participation.
+    * When the integration was first observed with status VERIFIED; starts the 24h failure-grace clock. Never used for readiness participation.
     */
     'firstVerifiedAt'?: Date;
 

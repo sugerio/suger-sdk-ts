@@ -110,16 +110,20 @@ export class NotificationApiRequestFactory extends BaseAPIRequestFactory {
      * @param endDate end date (UTC) in YYYY-MM-DD format, default is today
      * @param limit List pagination size, default 1000, max value is 1000
      * @param offset List pagination offset, default 0
-     * @param priorities Filter by priorities, empty means HIGH and CRITICAL only. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Multiple values are supported, separated by comma.
+     * @param priorities Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly.
      * @param message Filter by event message containing the specified string, case-insensitive.
+     * @param entityType Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type.
+     * @param action Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action.
      */
-    public async listNotificationEvents(orgId: string, startDate?: string, endDate?: string, limit?: number, offset?: number, priorities?: string, message?: string, _options?: Configuration): Promise<RequestContext> {
+    public async listNotificationEvents(orgId: string, startDate?: string, endDate?: string, limit?: number, offset?: number, priorities?: string, message?: string, entityType?: string, action?: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
         if (orgId === null || orgId === undefined) {
             throw new RequiredError("NotificationApi", "listNotificationEvents", "orgId");
         }
+
+
 
 
 
@@ -164,6 +168,16 @@ export class NotificationApiRequestFactory extends BaseAPIRequestFactory {
         // Query Params
         if (message !== undefined) {
             requestContext.setQueryParam("message", ObjectSerializer.serialize(message, "string", ""));
+        }
+
+        // Query Params
+        if (entityType !== undefined) {
+            requestContext.setQueryParam("entityType", ObjectSerializer.serialize(entityType, "string", ""));
+        }
+
+        // Query Params
+        if (action !== undefined) {
+            requestContext.setQueryParam("action", ObjectSerializer.serialize(action, "string", ""));
         }
 
 
@@ -310,7 +324,7 @@ export class NotificationApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * Update the notification config info of the given organization.
+     * Replace the notification config info of the given organization with the request body: fields left out of the body are cleared, so send back the whole object from GetNotificationConfigInfo with your changes. Read-only fields (the option lists and allEmailNotificationScopes) and fields that Suger manages are ignored. A key in emailNotificationScopeEventConfigs that is not a known scope, or an invalid per-scope config, returns 400; retired scopes are dropped silently.
      * update notification config info
      * @param orgId Organization ID
      * @param body Notification config info

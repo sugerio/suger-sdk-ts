@@ -21,7 +21,7 @@ export class StructsValidateReferralResponse {
     'duplicateOpenReferrals'?: Array<DuplicateOpenReferral>;
     'errors'?: Array<StructsValidateReferralFieldError>;
     /**
-    * NormalizedOpportunity is the opportunity after the partner validator\'s own normalisation -- the payload the partner would actually receive.  The validators silently DROP values they cannot accept and raise no error for any of it: an AWS account ID failing the pattern is blanked, additional comments over 255 characters are truncated, an unparseable SoftwareRevenue amount or date is blanked, and the whole SoftwareRevenue block is dropped unless the org\'s ACE partner type is ISV Accelerator or SaaS Revenue Recognition (cosell/aws/create_referral_validator.go:635-643, :769-789, applySoftwareRevenueRules). So a caller that shows the pre-validation payload shows values that will never arrive, with nothing to indicate it.  The handler already computes this -- Validate mutates the opportunity in place -- and used to throw it away. Additive: existing consumers ignore it.
+    * NormalizedOpportunity is the opportunity after the partner validator\'s own normalisation -- the payload the partner would actually receive.  The validators silently DROP values they cannot accept and raise no error for any of it: an AWS account ID failing the pattern is blanked, additional comments over 255 characters are truncated, an unparseable SoftwareRevenue amount or date is blanked, and the whole SoftwareRevenue block is dropped unless the org\'s ACE partner type is ISV Accelerator or SaaS Revenue Recognition. So a caller that shows the pre-validation payload shows values that will never arrive, with nothing to indicate it.
     */
     'normalizedOpportunity'?: any;
     'valid'?: boolean;

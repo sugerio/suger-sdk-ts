@@ -19,7 +19,7 @@ export class CrmFieldRecipient {
     */
     'crm'?: CrmSource;
     /**
-    * Label is the human-readable label rendered on the FE pill. Optional; the FE falls back to the Path string when Label is empty.
+    * Label is the human-readable label shown on the recipient pill in the console. Optional; the console falls back to the Path string when Label is empty.
     */
     'label'?: string;
     /**

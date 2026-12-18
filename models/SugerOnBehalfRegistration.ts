@@ -21,7 +21,7 @@ export class SugerOnBehalfRegistration {
     */
     'confirmation'?: SugerOnBehalfConfirmation;
     /**
-    * PendingPartnerInput is the partner\'s side of the deal as the ISV entered it — attribution role, commission terms, deal-value visibility.  On an ordinary co-sell these live on the partner\'s OWN copy, and the Seller copy deliberately carries none (the data-separation invariant in create_referral.go). Here the partner copy does not exist until they confirm, so the values are parked here rather than written onto the Seller copy — which would break that invariant and leak partner terms into every Seller-side read path. Confirmation moves them onto the partner copy it creates, and the review page reads them from here to show the partner the terms they are agreeing to.
+    * PendingPartnerInput is the partner\'s side of the deal as the ISV entered it — attribution role, commission terms, deal-value visibility.  On an ordinary co-sell these live on the partner\'s own copy, and the Seller copy carries none. Here the partner copy does not exist until the partner confirms, so the values are held here. Confirmation moves them onto the partner copy it creates, and the review page reads them from here to show the partner the terms they are agreeing to.
     */
     'pendingPartnerInput'?: SugerCoSellPartnerInput;
     /**

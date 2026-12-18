@@ -23,7 +23,7 @@ export class NotificationConfigInfo {
     */
     'allEmailNotificationScopes'?: Array<NotificationScope>;
     /**
-    * CrmFieldOptionsByCrm is a read-only capability map keyed by CrmSource. Per-org integration-filtered: only CRM keys whose service=CRM integration exists for the org are emitted. Drives the FE\'s \"+ Add dynamic recipient ▾ → Salesforce / HubSpot ▸\" branches. Ignored on inbound (PATCH) requests.
+    * CrmFieldOptionsByCrm is a read-only capability map keyed by CrmSource. Per-org integration-filtered: only CRM keys whose service=CRM integration exists for the org are emitted. Drives the console\'s \"+ Add dynamic recipient ▾ → Salesforce / HubSpot ▸\" branches. Ignored on inbound (PATCH) requests.
     */
     'crmFieldOptionsByCrm'?: { [key: string]: Array<CrmFieldOption>; };
     /**
@@ -31,7 +31,7 @@ export class NotificationConfigInfo {
     */
     'daysToExpireSoonOfferWorkflowNotification'?: number;
     /**
-    * DefaultSenderEmail is the read-only \"from\" address used when a scope\'s senderEmailProvider is empty: Suger\'s legacy SES no-reply address, e.g. \"no-reply@suger.cloud\" (\"Fours legacy\" in the console). Set by the GetNotificationConfigInfo handler from the environment\'s SES domain so the FE can show the concrete address. Ignored on inbound (PATCH) requests.
+    * DefaultSenderEmail is the read-only \"from\" address used when a scope\'s senderEmailProvider is empty: Suger\'s legacy SES no-reply address, e.g. \"no-reply@suger.cloud\" (\"Fours legacy\" in the console). Set by the server on reads from the environment\'s SES domain, so the console can show the concrete address. Ignored on inbound (PATCH) requests.
     */
     'defaultSenderEmail'?: string;
     /**
@@ -55,15 +55,15 @@ export class NotificationConfigInfo {
     */
     'enableWebhookNotification'?: boolean;
     /**
-    * EntityFieldOptions is a read-only capability map keyed by EntityType. Set by the GetNotificationConfigInfo handler from the package constant EntityFieldOptionsByEntityType. Drives the FE\'s \"+ Add dynamic recipient ▾ → Offer ▸\" branch. Ignored on inbound (PATCH) requests.
+    * EntityFieldOptions is a read-only capability map keyed by EntityType. Set by the server on reads. Drives the console\'s \"+ Add dynamic recipient ▾ → Offer ▸\" branch. Ignored on inbound (PATCH) requests.
     */
     'entityFieldOptions'?: { [key: string]: Array<EntityFieldOption>; };
     /**
-    * FoursSenderEmail is the read-only \"from\" address used when a scope\'s senderEmailProvider is FOURS: Suger\'s SES no-reply address on the Fours notification domain, e.g. \"no-reply@notification.fours.com\" (\"Fours default\", the recommended sender, CS-96853). Set by the GetNotificationConfigInfo handler from the environment\'s notification SES domain; omitted when the environment has none, in which case the FOURS provider is rejected on save. Ignored on inbound (PATCH) requests.
+    * FoursSenderEmail is the read-only \"from\" address used when a scope\'s senderEmailProvider is FOURS: Suger\'s SES no-reply address on the Fours notification domain, e.g. \"no-reply@notification.fours.com\" (\"Fours default\", the recommended sender). Set by the server on reads from the environment\'s notification SES domain; omitted when the environment has none, in which case the FOURS provider is rejected on save. Ignored on inbound (PATCH) requests.
     */
     'foursSenderEmail'?: string;
     /**
-    * RoleGroupOptionsByEntityType is a read-only capability map keyed by EntityType. Set by the GetNotificationConfigInfo handler from the package constant RoleGroupOptionsByEntityType. Drives the FE\'s \"+ Add dynamic recipient ▾ → Role Group ▸\" branch. Ignored on inbound (PATCH) requests.
+    * RoleGroupOptionsByEntityType is a read-only capability map keyed by EntityType. Set by the server on reads. Drives the console\'s \"+ Add dynamic recipient ▾ → Role Group ▸\" branch. Ignored on inbound (PATCH) requests.
     */
     'roleGroupOptionsByEntityType'?: { [key: string]: Array<RoleGroupOption>; };
     /**

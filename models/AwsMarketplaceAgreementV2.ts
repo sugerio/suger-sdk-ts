@@ -35,7 +35,7 @@ export class AwsMarketplaceAgreementV2 {
     */
     'freeTrialEndTime'?: Date;
     /**
-    * Root of the agreement provenance chain (DescribeAgreement.InitialAgreementId). Present on every agreement incl. terminal ones; equals the agreement\'s own id for standalone agreements, or the chain root for renewals. The single stored renewal-chain grouping key — predecessor and cycle \"N of M\" are DERIVED at read time from this + StartTime ordering (data-model Entity 3).
+    * Root of the agreement provenance chain (DescribeAgreement.InitialAgreementId). Present on every agreement incl. terminal ones; equals the agreement\'s own id for standalone agreements, or the chain root for renewals. The single stored renewal-chain grouping key — predecessor and cycle \"N of M\" are DERIVED at read time from this + StartTime ordering.
     */
     'initialAgreementId'?: string;
     /**

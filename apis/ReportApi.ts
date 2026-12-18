@@ -8,6 +8,7 @@ import {canConsumeForm, isCodeInRange} from '../util';
 import {SecurityAuthentication} from '../auth/auth';
 
 
+import { ListRevenueRecordsResponse } from '../models/ListRevenueRecordsResponse';
 import { ListUsageMeteringDailyRecordsResponse } from '../models/ListUsageMeteringDailyRecordsResponse';
 import { RevenueRecord } from '../models/RevenueRecord';
 
@@ -24,11 +25,11 @@ export class ReportApiRequestFactory extends BaseAPIRequestFactory {
      * @param productId Filter daily revenue records by the given product ID
      * @param buyerId Filter daily revenue records by the given buyer ID
      * @param entitlementId Filter daily revenue records by the given entitlement ID
-     * @param currency Filter by ISO 4217 currency code; ALL includes every currency
      * @param startDate start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
      * @param endDate end date (UTC) in YYYY-MM-DD format, default is today
+     * @param currency Filter by ISO 4217 currency code; ALL includes every currency
      */
-    public async listDailyRevenueRecords(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'SNOWFLAKE', productId?: string, buyerId?: string, entitlementId?: string, currency?: string, startDate?: string, endDate?: string, _options?: Configuration): Promise<RequestContext> {
+    public async listDailyRevenueRecords(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'SNOWFLAKE', productId?: string, buyerId?: string, entitlementId?: string, startDate?: string, endDate?: string, currency?: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
@@ -73,8 +74,93 @@ export class ReportApiRequestFactory extends BaseAPIRequestFactory {
         }
 
         // Query Params
+        if (startDate !== undefined) {
+            requestContext.setQueryParam("startDate", ObjectSerializer.serialize(startDate, "string", ""));
+        }
+
+        // Query Params
+        if (endDate !== undefined) {
+            requestContext.setQueryParam("endDate", ObjectSerializer.serialize(endDate, "string", ""));
+        }
+
+        // Query Params
         if (currency !== undefined) {
             requestContext.setQueryParam("currency", ObjectSerializer.serialize(currency, "string", ""));
+        }
+
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["APIKeyAuth"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * list the revenue records for the given organization, product, entitlement, or buyer. The date range spans at most 731 days.
+     * list revenue records
+     * @param orgId Organization ID
+     * @param partner Cloud Partner
+     * @param productId Filter revenue records by the given product ID
+     * @param entitlementId Filter revenue records by the given entitlement ID
+     * @param buyerId Filter revenue records by the given buyer ID
+     * @param startDate start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
+     * @param endDate end date (UTC) in YYYY-MM-DD format, default is today
+     * @param limit List pagination size, default 1000, max value is 1000
+     * @param offset List pagination offset, default 0
+     */
+    public async listRevenueRecords(orgId: string, partner: 'AWS' | 'AZURE' | 'GCP' | 'SNOWFLAKE', productId?: string, entitlementId?: string, buyerId?: string, startDate?: string, endDate?: string, limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'orgId' is not null or undefined
+        if (orgId === null || orgId === undefined) {
+            throw new RequiredError("ReportApi", "listRevenueRecords", "orgId");
+        }
+
+
+        // verify required parameter 'partner' is not null or undefined
+        if (partner === null || partner === undefined) {
+            throw new RequiredError("ReportApi", "listRevenueRecords", "partner");
+        }
+
+
+
+
+
+
+
+
+
+        // Path Params
+        const localVarPath = '/org/{orgId}/partner/{partner}/revenueRecord'
+            .replace('{' + 'orgId' + '}', encodeURIComponent(String(orgId)))
+            .replace('{' + 'partner' + '}', encodeURIComponent(String(partner)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Query Params
+        if (productId !== undefined) {
+            requestContext.setQueryParam("productId", ObjectSerializer.serialize(productId, "string", ""));
+        }
+
+        // Query Params
+        if (entitlementId !== undefined) {
+            requestContext.setQueryParam("entitlementId", ObjectSerializer.serialize(entitlementId, "string", ""));
+        }
+
+        // Query Params
+        if (buyerId !== undefined) {
+            requestContext.setQueryParam("buyerId", ObjectSerializer.serialize(buyerId, "string", ""));
         }
 
         // Query Params
@@ -85,6 +171,16 @@ export class ReportApiRequestFactory extends BaseAPIRequestFactory {
         // Query Params
         if (endDate !== undefined) {
             requestContext.setQueryParam("endDate", ObjectSerializer.serialize(endDate, "string", ""));
+        }
+
+        // Query Params
+        if (limit !== undefined) {
+            requestContext.setQueryParam("limit", ObjectSerializer.serialize(limit, "number", ""));
+        }
+
+        // Query Params
+        if (offset !== undefined) {
+            requestContext.setQueryParam("offset", ObjectSerializer.serialize(offset, "number", ""));
         }
 
 
@@ -232,6 +328,49 @@ export class ReportApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "Array<RevenueRecord>", ""
             ) as Array<RevenueRecord>;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to listRevenueRecords
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async listRevenueRecordsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<ListRevenueRecordsResponse >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: ListRevenueRecordsResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ListRevenueRecordsResponse", ""
+            ) as ListRevenueRecordsResponse;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
+        }
+        if (isCodeInRange("500", response.httpStatusCode)) {
+            const body: string = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "string", ""
+            ) as string;
+            throw new ApiException<string>(response.httpStatusCode, "Internal server error", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: ListRevenueRecordsResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ListRevenueRecordsResponse", ""
+            ) as ListRevenueRecordsResponse;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 

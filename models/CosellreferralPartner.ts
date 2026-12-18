@@ -16,5 +16,6 @@ export enum CosellreferralPartner {
     PartnerAWS = 'AWS',
     PartnerAZURE = 'AZURE',
     PartnerGCP = 'GCP',
-    PartnerSUGER = 'SUGER'
+    PartnerSUGER = 'SUGER',
+    PartnerORACLE = 'ORACLE'
 }

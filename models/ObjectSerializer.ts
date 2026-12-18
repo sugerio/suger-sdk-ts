@@ -44,6 +44,10 @@ export * from '../models/AwsBuyerContact';
 export * from '../models/AwsBuyerContactResult';
 export * from '../models/AwsChannelPartner';
 export * from '../models/AwsEndTimeBehavior';
+export * from '../models/AwsInvoice';
+export * from '../models/AwsInvoiceLineItemDetail';
+export * from '../models/AwsInvoiceLineItems';
+export * from '../models/AwsInvoiceLinkedAccountAllocation';
 export * from '../models/AwsMarketplaceAgreementStatus';
 export * from '../models/AwsMarketplaceAgreementV2';
 export * from '../models/AwsMarketplaceBuyerAccount';
@@ -88,6 +92,7 @@ export * from '../models/AwsMarketplaceProductVisibility';
 export * from '../models/AwsMarketplacePurchaseConstraints';
 export * from '../models/AwsMarketplaceResellerRole';
 export * from '../models/AwsMcpRecommendationAction';
+export * from '../models/AwsPaymentTransaction';
 export * from '../models/AwsPercentageRange';
 export * from '../models/AwsProduct';
 export * from '../models/AwsProductAdditionalResource';
@@ -230,6 +235,9 @@ export * from '../models/AzureVMPlanSku';
 export * from '../models/AzureValidationResult';
 export * from '../models/AzureVariantResource';
 export * from '../models/BillableDimension';
+export * from '../models/BillableDimensionFeeDetail';
+export * from '../models/BillableDimensionPriceModelDetail';
+export * from '../models/BillableDimensionUsageDailyRevenue';
 export * from '../models/BillableMetric';
 export * from '../models/BillableMetricAggregationType';
 export * from '../models/BillableMetricFilter';
@@ -242,7 +250,16 @@ export * from '../models/BillingAddonRecord';
 export * from '../models/BillingCycle';
 export * from '../models/BillingDiscount';
 export * from '../models/BillingDiscountType';
+export * from '../models/BillingInvoice';
+export * from '../models/BillingInvoiceInfo';
+export * from '../models/BillingInvoiceStatus';
+export * from '../models/BillingInvoiceType';
 export * from '../models/BillingMinimumCommitScope';
+export * from '../models/BillingPaymentInstallmentDetail';
+export * from '../models/BillingPaymentStatus';
+export * from '../models/BillingPaymentTransaction';
+export * from '../models/BillingPaymentTransactionInfo';
+export * from '../models/BillingPaymentTransactionType';
 export * from '../models/BillingRefundReasonCode';
 export * from '../models/BillingRefundRequestInfo';
 export * from '../models/BillingWallet';
@@ -271,6 +288,7 @@ export * from '../models/CommissionLifecycleEntry';
 export * from '../models/CommissionUpdateProposal';
 export * from '../models/CommitDimension';
 export * from '../models/CommitDimensionType';
+export * from '../models/CommitRevenueDetail';
 export * from '../models/Company';
 export * from '../models/CompanyContact';
 export * from '../models/CompanyContactInfo';
@@ -493,7 +511,9 @@ export * from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceType
 export * from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitApplicationStatus';
 export * from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesContact';
 export * from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomer';
+export * from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext';
 export * from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomer';
+export * from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomerProjectDetails';
 export * from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementMember';
 export * from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesExpectedCustomerSpend';
 export * from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesFileDetail';
@@ -527,6 +547,11 @@ export * from '../models/IdentityConctactInfo';
 export * from '../models/IdentityContact';
 export * from '../models/InvitationToPartner';
 export * from '../models/InvitePartnerCollaborationRequest';
+export * from '../models/InvoiceAddFixedFee';
+export * from '../models/InvoiceAdjustDiscountByDimension';
+export * from '../models/InvoiceAdjustMinimumSpendByDimension';
+export * from '../models/InvoiceAdjustOverallDiscount';
+export * from '../models/InvoiceAdjustOverallMinimumSpend';
 export * from '../models/LastModifiedBy';
 export * from '../models/LeadEnrichmentAutoShare';
 export * from '../models/LeadEnrichmentContactSelection';
@@ -544,6 +569,7 @@ export * from '../models/ListNotificationMessagesResponse';
 export * from '../models/ListOperationsResponse';
 export * from '../models/ListOperationsV2Request';
 export * from '../models/ListOrganizationsByUserRow';
+export * from '../models/ListRevenueRecordsResponse';
 export * from '../models/ListSupportTicketsResponse';
 export * from '../models/ListUsageMeteringDailyRecordsResponse';
 export * from '../models/ListUsageRecordGroupsResponse';
@@ -559,6 +585,7 @@ export * from '../models/Marketplacemeteringv1UsageEventStatusEnum';
 export * from '../models/MeteringDimension';
 export * from '../models/MeteringUsageRecord';
 export * from '../models/MeteringUsageRecordGroup';
+export * from '../models/MeteringUsageRecordGroupByKey';
 export * from '../models/MeteringUsageRecordGroupMetaInfo';
 export * from '../models/MeteringUsageRecordReport';
 export * from '../models/MeteringUsageRecordReportInfo';
@@ -638,14 +665,43 @@ export * from '../models/OperationType';
 export * from '../models/OppOwner';
 export * from '../models/OpportunityFieldMapping';
 export * from '../models/OpportunityInfo';
+export * from '../models/OracleCceAddress';
+export * from '../models/OracleCceAmount';
+export * from '../models/OracleCceAudit';
+export * from '../models/OracleCceCommercialLine';
+export * from '../models/OracleCceCommercialLineInput';
+export * from '../models/OracleCceCommercialLinesWrite';
+export * from '../models/OracleCceContact';
+export * from '../models/OracleCceContactInput';
+export * from '../models/OracleCceCreate';
+export * from '../models/OracleCceCreateEngagementRequest';
+export * from '../models/OracleCceCustomer';
+export * from '../models/OracleCceDecision';
+export * from '../models/OracleCceEngagement';
+export * from '../models/OracleCceOutcome';
+export * from '../models/OracleCcePartnerContactsWrite';
+export * from '../models/OracleCceProductAttribute';
+export * from '../models/OracleCceProductAttributeSelection';
+export * from '../models/OracleCceProductAttributeValue';
+export * from '../models/OracleCceReference';
+export * from '../models/OracleCceSalesRep';
+export * from '../models/OracleCceSelectedValue';
+export * from '../models/OracleCceSharing';
+export * from '../models/OracleCceStatus';
 export * from '../models/OracleContact';
+export * from '../models/OracleListingPricingPlan';
+export * from '../models/OracleListingPricingRate';
+export * from '../models/OracleListingUsageDimension';
+export * from '../models/OracleListingVersion';
 export * from '../models/OracleMarketplaceBuyer';
 export * from '../models/OracleMarketplaceOffer';
 export * from '../models/OracleMarketplaceProduct';
 export * from '../models/OracleMeteringRequest';
 export * from '../models/OracleMeteringResponse';
+export * from '../models/OracleNamedLink';
 export * from '../models/OracleOfferPricing';
 export * from '../models/OracleOfferResourceBundle';
+export * from '../models/OracleSupportContact';
 export * from '../models/OracleUsageRecordSubmission';
 export * from '../models/OrganizationConfigInfo';
 export * from '../models/OrganizationEnvironment';
@@ -676,6 +732,7 @@ export * from '../models/Partnerapiv1ContractTerm';
 export * from '../models/PaymentConfig';
 export * from '../models/PaymentInstallment';
 export * from '../models/PaymentScheduleType';
+export * from '../models/PaymentTransactionListPaymentTransactionsResponse';
 export * from '../models/PendingSubmission';
 export * from '../models/PreCheckCrossCloudConflictAction';
 export * from '../models/PreCheckCrossCloudConflictInfo';
@@ -723,6 +780,8 @@ export * from '../models/ServicecontrolReportError';
 export * from '../models/ServicecontrolReportResponse';
 export * from '../models/ServicecontrolStatus';
 export * from '../models/SharedBatchCreateCosellReferralsRequest';
+export * from '../models/SnowflakeListingAccess';
+export * from '../models/SnowflakeListingPricingPlan';
 export * from '../models/SnowflakeMarketplaceBuyer';
 export * from '../models/SnowflakeMarketplaceOffer';
 export * from '../models/SnowflakeMarketplaceOfferAttachment';
@@ -742,8 +801,14 @@ export * from '../models/SnowflakeMarketplaceProductType';
 export * from '../models/SnowflakeMarketplaceTrialDetails';
 export * from '../models/SnowflakeMeteringCharge';
 export * from '../models/SnowflakeProviderUsageCharge';
+export * from '../models/StripeBalanceTransaction';
+export * from '../models/StripeBalanceTransactionFeeDetail';
 export * from '../models/StripeCustomer';
 export * from '../models/StripeCustomerAddress';
+export * from '../models/StripeDispute';
+export * from '../models/StripeError';
+export * from '../models/StripePaymentIntent';
+export * from '../models/StripePaymentIntentStatus';
 export * from '../models/StripePaymentMethod';
 export * from '../models/StripePaymentMethodBACSDebit';
 export * from '../models/StripePaymentMethodCard';
@@ -752,6 +817,11 @@ export * from '../models/StripePaymentMethodUSBankAccount';
 export * from '../models/StripeProduct';
 export * from '../models/StripeProductMarketingFeature';
 export * from '../models/StripeProductPackageDimensions';
+export * from '../models/StripeRefund';
+export * from '../models/StripeRefundDestinationDetails';
+export * from '../models/StripeRefundDestinationDetailsCard';
+export * from '../models/StripeRefundDestinationDetailsUSBankTransfer';
+export * from '../models/StripeRefundStatus';
 export * from '../models/StructsAwsDenialReason';
 export * from '../models/StructsAwsMcpActionType';
 export * from '../models/StructsBatchPreviewCosellReferralsRequest';
@@ -774,6 +844,7 @@ export * from '../models/StructsCosellAutoUpdateAccountConfig';
 export * from '../models/StructsCosellAutoUpdateContactConfig';
 export * from '../models/StructsCosellAutoUpdateOppCondition';
 export * from '../models/StructsCosellAutoUpdateOppConfig';
+export * from '../models/StructsCosellAwsAccountMappingConfig';
 export * from '../models/StructsCosellConfigInfo';
 export * from '../models/StructsCosellFieldMapping';
 export * from '../models/StructsCosellFillerConfigInfo';
@@ -798,6 +869,9 @@ export * from '../models/StructsHubspotListFilterBranch';
 export * from '../models/StructsHubspotListFilterOption';
 export * from '../models/StructsLeadInfo';
 export * from '../models/StructsNavigationItemID';
+export * from '../models/StructsOracleCceDecisionState';
+export * from '../models/StructsOracleCceDecisionType';
+export * from '../models/StructsOracleCceOutcomeType';
 export * from '../models/StructsPartnerConnectionSearchResult';
 export * from '../models/StructsPredictQualityScoreRequest';
 export * from '../models/StructsPredictQualityScoreResponse';
@@ -823,6 +897,8 @@ export * from '../models/SugerCollaborationContext';
 export * from '../models/SugerCommissionPreview';
 export * from '../models/SugerContact';
 export * from '../models/SugerContacts';
+export * from '../models/SugerCosellAgentFact';
+export * from '../models/SugerCosellAgentOwner';
 export * from '../models/SugerCosellConversation';
 export * from '../models/SugerCosellConversationSource';
 export * from '../models/SugerCustomerContact';
@@ -837,6 +913,7 @@ export * from '../models/SugerOnBehalfConfirmation';
 export * from '../models/SugerOnBehalfConfirmationState';
 export * from '../models/SugerOnBehalfRegistration';
 export * from '../models/SugerOpportunity';
+export * from '../models/SugerOpportunityRegistrationTemplate';
 export * from '../models/SugerPartnerActionToken';
 export * from '../models/SugerPartnerRecipientMode';
 export * from '../models/SugerPublicRegistration';
@@ -886,6 +963,7 @@ export * from '../models/TypesOpportunityLine';
 export * from '../models/TypesOpportunityTeamMember';
 export * from '../models/TypesPartnerInfo';
 export * from '../models/TypesPhoneNumber';
+export * from '../models/TypesProspectList';
 export * from '../models/TypesQualificationInfo';
 export * from '../models/TypesRebateExtension';
 export * from '../models/TypesReceiverAccount';
@@ -907,6 +985,7 @@ export * from '../models/UpdateBuyerParams';
 export * from '../models/UpdateContactTagsRequest';
 export * from '../models/UpdateCreditWalletParam';
 export * from '../models/UpdateEntitlementPriceModelParams';
+export * from '../models/UpdateInvoiceInfoRequest';
 export * from '../models/UpdateOnboardingInfoParams';
 export * from '../models/UpdateProductParams';
 export * from '../models/UpdateProductPriceRequest';
@@ -932,7 +1011,7 @@ export * from '../models/WorkloadMetaInfo';
 export * from '../models/WorkloadOffer';
 export * from '../models/WorkloadProduct';
 
-import { AIBillingConfig       } from '../models/AIBillingConfig';
+import { AIBillingConfig      } from '../models/AIBillingConfig';
 import { AIBillingDisabledReason } from '../models/AIBillingDisabledReason';
 import { AIConfig } from '../models/AIConfig';
 import { AccountFieldMapping } from '../models/AccountFieldMapping';
@@ -978,6 +1057,10 @@ import { AwsBuyerContact } from '../models/AwsBuyerContact';
 import { AwsBuyerContactResult } from '../models/AwsBuyerContactResult';
 import { AwsChannelPartner } from '../models/AwsChannelPartner';
 import { AwsEndTimeBehavior } from '../models/AwsEndTimeBehavior';
+import { AwsInvoice } from '../models/AwsInvoice';
+import { AwsInvoiceLineItemDetail } from '../models/AwsInvoiceLineItemDetail';
+import { AwsInvoiceLineItems } from '../models/AwsInvoiceLineItems';
+import { AwsInvoiceLinkedAccountAllocation } from '../models/AwsInvoiceLinkedAccountAllocation';
 import { AwsMarketplaceAgreementStatus } from '../models/AwsMarketplaceAgreementStatus';
 import { AwsMarketplaceAgreementV2                 } from '../models/AwsMarketplaceAgreementV2';
 import { AwsMarketplaceBuyerAccount } from '../models/AwsMarketplaceBuyerAccount';
@@ -991,7 +1074,7 @@ import { AwsMarketplaceCatalogPricingTermRateCardSelector } from '../models/AwsM
 import { AwsMarketplaceCatalogRegionalPrice } from '../models/AwsMarketplaceCatalogRegionalPrice';
 import { AwsMarketplaceCppoDiscountType } from '../models/AwsMarketplaceCppoDiscountType';
 import { AwsMarketplaceCppoDurationType } from '../models/AwsMarketplaceCppoDurationType';
-import { AwsMarketplaceCppoOpportunity           , AwsMarketplaceCppoOpportunityStatusEnum        , AwsMarketplaceCppoOpportunityResellerRoleEnum   } from '../models/AwsMarketplaceCppoOpportunity';
+import { AwsMarketplaceCppoOpportunity           , AwsMarketplaceCppoOpportunityStatusEnum         , AwsMarketplaceCppoOpportunityResellerRoleEnum   } from '../models/AwsMarketplaceCppoOpportunity';
 import { AwsMarketplaceCppoOpportunityNegativeTargeting } from '../models/AwsMarketplaceCppoOpportunityNegativeTargeting';
 import { AwsMarketplaceCppoOpportunityOfferDetails } from '../models/AwsMarketplaceCppoOpportunityOfferDetails';
 import { AwsMarketplaceCppoOpportunityPaymentSchedule } from '../models/AwsMarketplaceCppoOpportunityPaymentSchedule';
@@ -1022,6 +1105,7 @@ import { AwsMarketplaceProductVisibility } from '../models/AwsMarketplaceProduct
 import { AwsMarketplacePurchaseConstraints   } from '../models/AwsMarketplacePurchaseConstraints';
 import { AwsMarketplaceResellerRole } from '../models/AwsMarketplaceResellerRole';
 import { AwsMcpRecommendationAction      } from '../models/AwsMcpRecommendationAction';
+import { AwsPaymentTransaction } from '../models/AwsPaymentTransaction';
 import { AwsPercentageRange } from '../models/AwsPercentageRange';
 import { AwsProduct } from '../models/AwsProduct';
 import { AwsProductAdditionalResource } from '../models/AwsProductAdditionalResource';
@@ -1164,6 +1248,9 @@ import { AzureVMPlanSku } from '../models/AzureVMPlanSku';
 import { AzureValidationResult } from '../models/AzureValidationResult';
 import { AzureVariantResource } from '../models/AzureVariantResource';
 import { BillableDimension                  } from '../models/BillableDimension';
+import { BillableDimensionFeeDetail } from '../models/BillableDimensionFeeDetail';
+import { BillableDimensionPriceModelDetail            } from '../models/BillableDimensionPriceModelDetail';
+import { BillableDimensionUsageDailyRevenue } from '../models/BillableDimensionUsageDailyRevenue';
 import { BillableMetric          } from '../models/BillableMetric';
 import { BillableMetricAggregationType } from '../models/BillableMetricAggregationType';
 import { BillableMetricFilter     } from '../models/BillableMetricFilter';
@@ -1176,7 +1263,16 @@ import { BillingAddonRecord } from '../models/BillingAddonRecord';
 import { BillingCycle } from '../models/BillingCycle';
 import { BillingDiscount   } from '../models/BillingDiscount';
 import { BillingDiscountType } from '../models/BillingDiscountType';
+import { BillingInvoice                } from '../models/BillingInvoice';
+import { BillingInvoiceInfo } from '../models/BillingInvoiceInfo';
+import { BillingInvoiceStatus } from '../models/BillingInvoiceStatus';
+import { BillingInvoiceType } from '../models/BillingInvoiceType';
 import { BillingMinimumCommitScope } from '../models/BillingMinimumCommitScope';
+import { BillingPaymentInstallmentDetail } from '../models/BillingPaymentInstallmentDetail';
+import { BillingPaymentStatus } from '../models/BillingPaymentStatus';
+import { BillingPaymentTransaction                    } from '../models/BillingPaymentTransaction';
+import { BillingPaymentTransactionInfo } from '../models/BillingPaymentTransactionInfo';
+import { BillingPaymentTransactionType } from '../models/BillingPaymentTransactionType';
 import { BillingRefundReasonCode } from '../models/BillingRefundReasonCode';
 import { BillingRefundRequestInfo } from '../models/BillingRefundRequestInfo';
 import { BillingWallet                 } from '../models/BillingWallet';
@@ -1205,22 +1301,23 @@ import { CommissionLifecycleEntry        } from '../models/CommissionLifecycleEn
 import { CommissionUpdateProposal          } from '../models/CommissionUpdateProposal';
 import { CommitDimension                 } from '../models/CommitDimension';
 import { CommitDimensionType } from '../models/CommitDimensionType';
+import { CommitRevenueDetail } from '../models/CommitRevenueDetail';
 import { Company                        } from '../models/Company';
 import { CompanyContact                    } from '../models/CompanyContact';
 import { CompanyContactInfo } from '../models/CompanyContactInfo';
 import { CompanyInfo } from '../models/CompanyInfo';
 import { CompanyMetaInfo } from '../models/CompanyMetaInfo';
 import { Contact } from '../models/Contact';
-import { CosellAccountMappingConfig     } from '../models/CosellAccountMappingConfig';
+import { CosellAccountMappingConfig        } from '../models/CosellAccountMappingConfig';
 import { CosellActionReferral } from '../models/CosellActionReferral';
 import { CosellActionsData } from '../models/CosellActionsData';
 import { CosellAgentFundRequest } from '../models/CosellAgentFundRequest';
 import { CosellAgentLifecycle } from '../models/CosellAgentLifecycle';
-import { CosellAgentProposal          } from '../models/CosellAgentProposal';
+import { CosellAgentProposal               } from '../models/CosellAgentProposal';
 import { CosellAgentProposalKind } from '../models/CosellAgentProposalKind';
-import { CosellAgentReferralState                  } from '../models/CosellAgentReferralState';
+import { CosellAgentReferralState                      } from '../models/CosellAgentReferralState';
 import { CosellAgentRejection } from '../models/CosellAgentRejection';
-import { CosellAgentRun                } from '../models/CosellAgentRun';
+import { CosellAgentRun                 } from '../models/CosellAgentRun';
 import { CosellAgentRunSnapshot } from '../models/CosellAgentRunSnapshot';
 import { CosellAgentRunStatus } from '../models/CosellAgentRunStatus';
 import { CosellAgentStatusCode } from '../models/CosellAgentStatusCode';
@@ -1286,7 +1383,7 @@ import { EnrichmentInputSource } from '../models/EnrichmentInputSource';
 import { EntitlementCancellationRequestInfo } from '../models/EntitlementCancellationRequestInfo';
 import { EntitlementCancellationRequestInput } from '../models/EntitlementCancellationRequestInput';
 import { EntitlementCancellationRequestWithdraw } from '../models/EntitlementCancellationRequestWithdraw';
-import { EntitlementInfo                                                  } from '../models/EntitlementInfo';
+import { EntitlementInfo                                                   } from '../models/EntitlementInfo';
 import { EntitlementStatus } from '../models/EntitlementStatus';
 import { EntitlementTermInfo      } from '../models/EntitlementTermInfo';
 import { EntitlementTermType } from '../models/EntitlementTermType';
@@ -1427,7 +1524,9 @@ import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitAllocati
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitApplicationStatus } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitApplicationStatus';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesContact } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesContact';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomer } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomer';
+import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomer } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomer';
+import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomerProjectDetails } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomerProjectDetails';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementMember } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementMember';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesExpectedCustomerSpend } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesExpectedCustomerSpend';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesFileDetail } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesFileDetail';
@@ -1457,10 +1556,15 @@ import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityId
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue';
 import { HubspotList } from '../models/HubspotList';
 import { IdentityBuyer              } from '../models/IdentityBuyer';
-import { IdentityConctactInfo            } from '../models/IdentityConctactInfo';
+import { IdentityConctactInfo             } from '../models/IdentityConctactInfo';
 import { IdentityContact } from '../models/IdentityContact';
 import { InvitationToPartner } from '../models/InvitationToPartner';
 import { InvitePartnerCollaborationRequest } from '../models/InvitePartnerCollaborationRequest';
+import { InvoiceAddFixedFee } from '../models/InvoiceAddFixedFee';
+import { InvoiceAdjustDiscountByDimension } from '../models/InvoiceAdjustDiscountByDimension';
+import { InvoiceAdjustMinimumSpendByDimension } from '../models/InvoiceAdjustMinimumSpendByDimension';
+import { InvoiceAdjustOverallDiscount } from '../models/InvoiceAdjustOverallDiscount';
+import { InvoiceAdjustOverallMinimumSpend } from '../models/InvoiceAdjustOverallMinimumSpend';
 import { LastModifiedBy     } from '../models/LastModifiedBy';
 import { LeadEnrichmentAutoShare } from '../models/LeadEnrichmentAutoShare';
 import { LeadEnrichmentContactSelection } from '../models/LeadEnrichmentContactSelection';
@@ -1478,6 +1582,7 @@ import { ListNotificationMessagesResponse } from '../models/ListNotificationMess
 import { ListOperationsResponse } from '../models/ListOperationsResponse';
 import { ListOperationsV2Request } from '../models/ListOperationsV2Request';
 import { ListOrganizationsByUserRow                     } from '../models/ListOrganizationsByUserRow';
+import { ListRevenueRecordsResponse } from '../models/ListRevenueRecordsResponse';
 import { ListSupportTicketsResponse } from '../models/ListSupportTicketsResponse';
 import { ListUsageMeteringDailyRecordsResponse } from '../models/ListUsageMeteringDailyRecordsResponse';
 import { ListUsageRecordGroupsResponse } from '../models/ListUsageRecordGroupsResponse';
@@ -1493,7 +1598,8 @@ import { Marketplacemeteringv1UsageEventStatusEnum } from '../models/Marketplace
 import { MeteringDimension               } from '../models/MeteringDimension';
 import { MeteringUsageRecord } from '../models/MeteringUsageRecord';
 import { MeteringUsageRecordGroup       , MeteringUsageRecordGroupPartnerEnum        } from '../models/MeteringUsageRecordGroup';
-import { MeteringUsageRecordGroupMetaInfo                                    } from '../models/MeteringUsageRecordGroupMetaInfo';
+import { MeteringUsageRecordGroupByKey } from '../models/MeteringUsageRecordGroupByKey';
+import { MeteringUsageRecordGroupMetaInfo                                      } from '../models/MeteringUsageRecordGroupMetaInfo';
 import { MeteringUsageRecordReport } from '../models/MeteringUsageRecordReport';
 import { MeteringUsageRecordReportInfo                                        } from '../models/MeteringUsageRecordReportInfo';
 import { MicrosoftPartnerReferral                                            } from '../models/MicrosoftPartnerReferral';
@@ -1572,14 +1678,43 @@ import { OperationType } from '../models/OperationType';
 import { OppOwner } from '../models/OppOwner';
 import { OpportunityFieldMapping } from '../models/OpportunityFieldMapping';
 import { OpportunityInfo } from '../models/OpportunityInfo';
+import { OracleCceAddress } from '../models/OracleCceAddress';
+import { OracleCceAmount } from '../models/OracleCceAmount';
+import { OracleCceAudit } from '../models/OracleCceAudit';
+import { OracleCceCommercialLine } from '../models/OracleCceCommercialLine';
+import { OracleCceCommercialLineInput } from '../models/OracleCceCommercialLineInput';
+import { OracleCceCommercialLinesWrite         } from '../models/OracleCceCommercialLinesWrite';
+import { OracleCceContact } from '../models/OracleCceContact';
+import { OracleCceContactInput } from '../models/OracleCceContactInput';
+import { OracleCceCreate            } from '../models/OracleCceCreate';
+import { OracleCceCreateEngagementRequest } from '../models/OracleCceCreateEngagementRequest';
+import { OracleCceCustomer } from '../models/OracleCceCustomer';
+import { OracleCceDecision             } from '../models/OracleCceDecision';
+import { OracleCceEngagement } from '../models/OracleCceEngagement';
+import { OracleCceOutcome             } from '../models/OracleCceOutcome';
+import { OracleCcePartnerContactsWrite          } from '../models/OracleCcePartnerContactsWrite';
+import { OracleCceProductAttribute } from '../models/OracleCceProductAttribute';
+import { OracleCceProductAttributeSelection } from '../models/OracleCceProductAttributeSelection';
+import { OracleCceProductAttributeValue } from '../models/OracleCceProductAttributeValue';
+import { OracleCceReference } from '../models/OracleCceReference';
+import { OracleCceSalesRep } from '../models/OracleCceSalesRep';
+import { OracleCceSelectedValue } from '../models/OracleCceSelectedValue';
+import { OracleCceSharing } from '../models/OracleCceSharing';
+import { OracleCceStatus } from '../models/OracleCceStatus';
 import { OracleContact } from '../models/OracleContact';
+import { OracleListingPricingPlan } from '../models/OracleListingPricingPlan';
+import { OracleListingPricingRate } from '../models/OracleListingPricingRate';
+import { OracleListingUsageDimension } from '../models/OracleListingUsageDimension';
+import { OracleListingVersion } from '../models/OracleListingVersion';
 import { OracleMarketplaceBuyer } from '../models/OracleMarketplaceBuyer';
 import { OracleMarketplaceOffer } from '../models/OracleMarketplaceOffer';
 import { OracleMarketplaceProduct } from '../models/OracleMarketplaceProduct';
 import { OracleMeteringRequest } from '../models/OracleMeteringRequest';
 import { OracleMeteringResponse } from '../models/OracleMeteringResponse';
+import { OracleNamedLink } from '../models/OracleNamedLink';
 import { OracleOfferPricing } from '../models/OracleOfferPricing';
 import { OracleOfferResourceBundle } from '../models/OracleOfferResourceBundle';
+import { OracleSupportContact } from '../models/OracleSupportContact';
 import { OracleUsageRecordSubmission } from '../models/OracleUsageRecordSubmission';
 import { OrganizationConfigInfo         } from '../models/OrganizationConfigInfo';
 import { OrganizationEnvironment } from '../models/OrganizationEnvironment';
@@ -1610,6 +1745,7 @@ import { Partnerapiv1ContractTerm } from '../models/Partnerapiv1ContractTerm';
 import { PaymentConfig } from '../models/PaymentConfig';
 import { PaymentInstallment           } from '../models/PaymentInstallment';
 import { PaymentScheduleType } from '../models/PaymentScheduleType';
+import { PaymentTransactionListPaymentTransactionsResponse } from '../models/PaymentTransactionListPaymentTransactionsResponse';
 import { PendingSubmission } from '../models/PendingSubmission';
 import { PreCheckCrossCloudConflictAction } from '../models/PreCheckCrossCloudConflictAction';
 import { PreCheckCrossCloudConflictInfo         } from '../models/PreCheckCrossCloudConflictInfo';
@@ -1631,7 +1767,7 @@ import { PricingType } from '../models/PricingType';
 import { PrivateOfferConfigInfo } from '../models/PrivateOfferConfigInfo';
 import { PrivateOfferDiscountType } from '../models/PrivateOfferDiscountType';
 import { ProductDefaultOfferValues       } from '../models/ProductDefaultOfferValues';
-import { ProductInfo                         } from '../models/ProductInfo';
+import { ProductInfo                          } from '../models/ProductInfo';
 import { ProductProductType } from '../models/ProductProductType';
 import { ProductTagConfig   } from '../models/ProductTagConfig';
 import { ProductType } from '../models/ProductType';
@@ -1646,7 +1782,7 @@ import { RegionalRate } from '../models/RegionalRate';
 import { RevenueBillingModel } from '../models/RevenueBillingModel';
 import { RevenueChannel } from '../models/RevenueChannel';
 import { RevenueRecord } from '../models/RevenueRecord';
-import { RevenueRecordInfo                                                  } from '../models/RevenueRecordInfo';
+import { RevenueRecordInfo                                                   } from '../models/RevenueRecordInfo';
 import { RevenueRecordTaxReceipt } from '../models/RevenueRecordTaxReceipt';
 import { RoleGroupOption   } from '../models/RoleGroupOption';
 import { RoleGroupRecipient   } from '../models/RoleGroupRecipient';
@@ -1657,6 +1793,8 @@ import { ServicecontrolReportError } from '../models/ServicecontrolReportError';
 import { ServicecontrolReportResponse } from '../models/ServicecontrolReportResponse';
 import { ServicecontrolStatus } from '../models/ServicecontrolStatus';
 import { SharedBatchCreateCosellReferralsRequest    } from '../models/SharedBatchCreateCosellReferralsRequest';
+import { SnowflakeListingAccess } from '../models/SnowflakeListingAccess';
+import { SnowflakeListingPricingPlan } from '../models/SnowflakeListingPricingPlan';
 import { SnowflakeMarketplaceBuyer } from '../models/SnowflakeMarketplaceBuyer';
 import { SnowflakeMarketplaceOffer } from '../models/SnowflakeMarketplaceOffer';
 import { SnowflakeMarketplaceOfferAttachment } from '../models/SnowflakeMarketplaceOfferAttachment';
@@ -1676,8 +1814,14 @@ import { SnowflakeMarketplaceProductType } from '../models/SnowflakeMarketplaceP
 import { SnowflakeMarketplaceTrialDetails } from '../models/SnowflakeMarketplaceTrialDetails';
 import { SnowflakeMeteringCharge } from '../models/SnowflakeMeteringCharge';
 import { SnowflakeProviderUsageCharge } from '../models/SnowflakeProviderUsageCharge';
+import { StripeBalanceTransaction } from '../models/StripeBalanceTransaction';
+import { StripeBalanceTransactionFeeDetail } from '../models/StripeBalanceTransactionFeeDetail';
 import { StripeCustomer } from '../models/StripeCustomer';
 import { StripeCustomerAddress } from '../models/StripeCustomerAddress';
+import { StripeDispute } from '../models/StripeDispute';
+import { StripeError } from '../models/StripeError';
+import { StripePaymentIntent     } from '../models/StripePaymentIntent';
+import { StripePaymentIntentStatus } from '../models/StripePaymentIntentStatus';
 import { StripePaymentMethod } from '../models/StripePaymentMethod';
 import { StripePaymentMethodBACSDebit } from '../models/StripePaymentMethodBACSDebit';
 import { StripePaymentMethodCard, StripePaymentMethodCardBrandEnum       , StripePaymentMethodCardFundingEnum    } from '../models/StripePaymentMethodCard';
@@ -1686,6 +1830,11 @@ import { StripePaymentMethodUSBankAccount, StripePaymentMethodUSBankAccountAccou
 import { StripeProduct } from '../models/StripeProduct';
 import { StripeProductMarketingFeature } from '../models/StripeProductMarketingFeature';
 import { StripeProductPackageDimensions } from '../models/StripeProductPackageDimensions';
+import { StripeRefund        } from '../models/StripeRefund';
+import { StripeRefundDestinationDetails } from '../models/StripeRefundDestinationDetails';
+import { StripeRefundDestinationDetailsCard , StripeRefundDestinationDetailsCardReferenceStatusEnum   , StripeRefundDestinationDetailsCardTypeEnum   } from '../models/StripeRefundDestinationDetailsCard';
+import { StripeRefundDestinationDetailsUSBankTransfer , StripeRefundDestinationDetailsUSBankTransferReferenceStatusEnum   } from '../models/StripeRefundDestinationDetailsUSBankTransfer';
+import { StripeRefundStatus } from '../models/StripeRefundStatus';
 import { StructsAwsDenialReason } from '../models/StructsAwsDenialReason';
 import { StructsAwsMcpActionType } from '../models/StructsAwsMcpActionType';
 import { StructsBatchPreviewCosellReferralsRequest    } from '../models/StructsBatchPreviewCosellReferralsRequest';
@@ -1708,6 +1857,7 @@ import { StructsCosellAutoUpdateAccountConfig    } from '../models/StructsCosell
 import { StructsCosellAutoUpdateContactConfig } from '../models/StructsCosellAutoUpdateContactConfig';
 import { StructsCosellAutoUpdateOppCondition } from '../models/StructsCosellAutoUpdateOppCondition';
 import { StructsCosellAutoUpdateOppConfig    } from '../models/StructsCosellAutoUpdateOppConfig';
+import { StructsCosellAwsAccountMappingConfig } from '../models/StructsCosellAwsAccountMappingConfig';
 import { StructsCosellConfigInfo    } from '../models/StructsCosellConfigInfo';
 import { StructsCosellFieldMapping } from '../models/StructsCosellFieldMapping';
 import { StructsCosellFillerConfigInfo      } from '../models/StructsCosellFillerConfigInfo';
@@ -1732,6 +1882,9 @@ import { StructsHubspotListFilterBranch } from '../models/StructsHubspotListFilt
 import { StructsHubspotListFilterOption } from '../models/StructsHubspotListFilterOption';
 import { StructsLeadInfo } from '../models/StructsLeadInfo';
 import { StructsNavigationItemID } from '../models/StructsNavigationItemID';
+import { StructsOracleCceDecisionState } from '../models/StructsOracleCceDecisionState';
+import { StructsOracleCceDecisionType } from '../models/StructsOracleCceDecisionType';
+import { StructsOracleCceOutcomeType } from '../models/StructsOracleCceOutcomeType';
 import { StructsPartnerConnectionSearchResult } from '../models/StructsPartnerConnectionSearchResult';
 import { StructsPredictQualityScoreRequest } from '../models/StructsPredictQualityScoreRequest';
 import { StructsPredictQualityScoreResponse } from '../models/StructsPredictQualityScoreResponse';
@@ -1757,6 +1910,8 @@ import { SugerCollaborationContext     } from '../models/SugerCollaborationConte
 import { SugerCommissionPreview    } from '../models/SugerCommissionPreview';
 import { SugerContact } from '../models/SugerContact';
 import { SugerContacts } from '../models/SugerContacts';
+import { SugerCosellAgentFact } from '../models/SugerCosellAgentFact';
+import { SugerCosellAgentOwner } from '../models/SugerCosellAgentOwner';
 import { SugerCosellConversation              } from '../models/SugerCosellConversation';
 import { SugerCosellConversationSource } from '../models/SugerCosellConversationSource';
 import { SugerCustomerContact } from '../models/SugerCustomerContact';
@@ -1770,12 +1925,13 @@ import { SugerInvitedByInfo } from '../models/SugerInvitedByInfo';
 import { SugerOnBehalfConfirmation      } from '../models/SugerOnBehalfConfirmation';
 import { SugerOnBehalfConfirmationState } from '../models/SugerOnBehalfConfirmationState';
 import { SugerOnBehalfRegistration      } from '../models/SugerOnBehalfRegistration';
-import { SugerOpportunity                                            } from '../models/SugerOpportunity';
+import { SugerOpportunity                                             } from '../models/SugerOpportunity';
+import { SugerOpportunityRegistrationTemplate } from '../models/SugerOpportunityRegistrationTemplate';
 import { SugerPartnerActionToken } from '../models/SugerPartnerActionToken';
 import { SugerPartnerRecipientMode } from '../models/SugerPartnerRecipientMode';
 import { SugerPublicRegistration } from '../models/SugerPublicRegistration';
 import { SugerRegistrationSource } from '../models/SugerRegistrationSource';
-import { SugerRevenueShareTerms              } from '../models/SugerRevenueShareTerms';
+import { SugerRevenueShareTerms                } from '../models/SugerRevenueShareTerms';
 import { SugerTeamMember } from '../models/SugerTeamMember';
 import { SupportTicket       , SupportTicketContentStateEnum                       } from '../models/SupportTicket';
 import { SupportTicketAttachment } from '../models/SupportTicketAttachment';
@@ -1820,6 +1976,7 @@ import { TypesOpportunityLine } from '../models/TypesOpportunityLine';
 import { TypesOpportunityTeamMember } from '../models/TypesOpportunityTeamMember';
 import { TypesPartnerInfo } from '../models/TypesPartnerInfo';
 import { TypesPhoneNumber } from '../models/TypesPhoneNumber';
+import { TypesProspectList } from '../models/TypesProspectList';
 import { TypesQualificationInfo } from '../models/TypesQualificationInfo';
 import { TypesRebateExtension } from '../models/TypesRebateExtension';
 import { TypesReceiverAccount } from '../models/TypesReceiverAccount';
@@ -1841,6 +1998,7 @@ import { UpdateBuyerParams } from '../models/UpdateBuyerParams';
 import { UpdateContactTagsRequest } from '../models/UpdateContactTagsRequest';
 import { UpdateCreditWalletParam } from '../models/UpdateCreditWalletParam';
 import { UpdateEntitlementPriceModelParams } from '../models/UpdateEntitlementPriceModelParams';
+import { UpdateInvoiceInfoRequest     } from '../models/UpdateInvoiceInfoRequest';
 import { UpdateOnboardingInfoParams } from '../models/UpdateOnboardingInfoParams';
 import { UpdateProductParams } from '../models/UpdateProductParams';
 import { UpdateProductPriceRequest } from '../models/UpdateProductPriceRequest';
@@ -1862,7 +2020,7 @@ import { ValueType } from '../models/ValueType';
 import { WorkExperience } from '../models/WorkExperience';
 import { WorkloadEntitlement                       } from '../models/WorkloadEntitlement';
 import { WorkloadEntitlementTerm                     } from '../models/WorkloadEntitlementTerm';
-import { WorkloadMetaInfo                                                                } from '../models/WorkloadMetaInfo';
+import { WorkloadMetaInfo                                                                 } from '../models/WorkloadMetaInfo';
 import { WorkloadOffer                          } from '../models/WorkloadOffer';
 import { WorkloadProduct             , WorkloadProductProductTypeEnum      } from '../models/WorkloadProduct';
 
@@ -1977,7 +2135,11 @@ let enumsMap: Set<string> = new Set<string>([
     "BillableMetricStatus",
     "BillingCycle",
     "BillingDiscountType",
+    "BillingInvoiceStatus",
+    "BillingInvoiceType",
     "BillingMinimumCommitScope",
+    "BillingPaymentStatus",
+    "BillingPaymentTransactionType",
     "BillingRefundReasonCode",
     "BillingWalletStatus",
     "BillingWalletType",
@@ -2077,10 +2239,15 @@ let enumsMap: Set<string> = new Set<string>([
     "RevenueBillingModel",
     "RevenueChannel",
     "SnowflakeMarketplaceOfferPaymentTermsPaymentTypeEnum",
+    "StripePaymentIntentStatus",
     "StripePaymentMethodCardBrandEnum",
     "StripePaymentMethodCardFundingEnum",
     "StripePaymentMethodUSBankAccountAccountHolderTypeEnum",
     "StripePaymentMethodUSBankAccountAccountTypeEnum",
+    "StripeRefundDestinationDetailsCardReferenceStatusEnum",
+    "StripeRefundDestinationDetailsCardTypeEnum",
+    "StripeRefundDestinationDetailsUSBankTransferReferenceStatusEnum",
+    "StripeRefundStatus",
     "StructsAwsDenialReason",
     "StructsAwsMcpActionType",
     "StructsCommissionLifecycleAction",
@@ -2093,6 +2260,9 @@ let enumsMap: Set<string> = new Set<string>([
     "StructsGcpMarketplacePaymentRecurrence",
     "StructsGcpOfferDataSource",
     "StructsNavigationItemID",
+    "StructsOracleCceDecisionState",
+    "StructsOracleCceDecisionType",
+    "StructsOracleCceOutcomeType",
     "StructsQuotaUnit",
     "StructsServiceID",
     "StructsSugerAttributionRole",
@@ -2168,6 +2338,10 @@ let typeMap: {[index: string]: any} = {
     "AwsBuyerContactResult": AwsBuyerContactResult,
     "AwsChannelPartner": AwsChannelPartner,
     "AwsEndTimeBehavior": AwsEndTimeBehavior,
+    "AwsInvoice": AwsInvoice,
+    "AwsInvoiceLineItemDetail": AwsInvoiceLineItemDetail,
+    "AwsInvoiceLineItems": AwsInvoiceLineItems,
+    "AwsInvoiceLinkedAccountAllocation": AwsInvoiceLinkedAccountAllocation,
     "AwsMarketplaceAgreementV2": AwsMarketplaceAgreementV2,
     "AwsMarketplaceBuyerAccount": AwsMarketplaceBuyerAccount,
     "AwsMarketplaceCatalogLegalTermDocument": AwsMarketplaceCatalogLegalTermDocument,
@@ -2201,6 +2375,7 @@ let typeMap: {[index: string]: any} = {
     "AwsMarketplacePreExistingAgreement": AwsMarketplacePreExistingAgreement,
     "AwsMarketplacePurchaseConstraints": AwsMarketplacePurchaseConstraints,
     "AwsMcpRecommendationAction": AwsMcpRecommendationAction,
+    "AwsPaymentTransaction": AwsPaymentTransaction,
     "AwsPercentageRange": AwsPercentageRange,
     "AwsProduct": AwsProduct,
     "AwsProductAdditionalResource": AwsProductAdditionalResource,
@@ -2330,12 +2505,20 @@ let typeMap: {[index: string]: any} = {
     "AzureValidationResult": AzureValidationResult,
     "AzureVariantResource": AzureVariantResource,
     "BillableDimension": BillableDimension,
+    "BillableDimensionFeeDetail": BillableDimensionFeeDetail,
+    "BillableDimensionPriceModelDetail": BillableDimensionPriceModelDetail,
+    "BillableDimensionUsageDailyRevenue": BillableDimensionUsageDailyRevenue,
     "BillableMetric": BillableMetric,
     "BillableMetricFilter": BillableMetricFilter,
     "BillableMetricFilterGroup": BillableMetricFilterGroup,
     "BillableMetricInfo": BillableMetricInfo,
     "BillingAddonRecord": BillingAddonRecord,
     "BillingDiscount": BillingDiscount,
+    "BillingInvoice": BillingInvoice,
+    "BillingInvoiceInfo": BillingInvoiceInfo,
+    "BillingPaymentInstallmentDetail": BillingPaymentInstallmentDetail,
+    "BillingPaymentTransaction": BillingPaymentTransaction,
+    "BillingPaymentTransactionInfo": BillingPaymentTransactionInfo,
     "BillingRefundRequestInfo": BillingRefundRequestInfo,
     "BillingWallet": BillingWallet,
     "BillingWalletInfo": BillingWalletInfo,
@@ -2358,6 +2541,7 @@ let typeMap: {[index: string]: any} = {
     "CommissionLifecycleEntry": CommissionLifecycleEntry,
     "CommissionUpdateProposal": CommissionUpdateProposal,
     "CommitDimension": CommitDimension,
+    "CommitRevenueDetail": CommitRevenueDetail,
     "Company": Company,
     "CompanyContact": CompanyContact,
     "CompanyContactInfo": CompanyContactInfo,
@@ -2537,7 +2721,9 @@ let typeMap: {[index: string]: any} = {
     "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesAddress": GithubComSugerioMarketplaceServicePkgIntegrationAceTypesAddress,
     "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesContact": GithubComSugerioMarketplaceServicePkgIntegrationAceTypesContact,
     "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomer": GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomer,
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext": GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext,
     "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomer": GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomer,
+    "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomerProjectDetails": GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomerProjectDetails,
     "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementMember": GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementMember,
     "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesExpectedCustomerSpend": GithubComSugerioMarketplaceServicePkgIntegrationAceTypesExpectedCustomerSpend,
     "GithubComSugerioMarketplaceServicePkgIntegrationAceTypesFileDetail": GithubComSugerioMarketplaceServicePkgIntegrationAceTypesFileDetail,
@@ -2570,6 +2756,11 @@ let typeMap: {[index: string]: any} = {
     "IdentityContact": IdentityContact,
     "InvitationToPartner": InvitationToPartner,
     "InvitePartnerCollaborationRequest": InvitePartnerCollaborationRequest,
+    "InvoiceAddFixedFee": InvoiceAddFixedFee,
+    "InvoiceAdjustDiscountByDimension": InvoiceAdjustDiscountByDimension,
+    "InvoiceAdjustMinimumSpendByDimension": InvoiceAdjustMinimumSpendByDimension,
+    "InvoiceAdjustOverallDiscount": InvoiceAdjustOverallDiscount,
+    "InvoiceAdjustOverallMinimumSpend": InvoiceAdjustOverallMinimumSpend,
     "LastModifiedBy": LastModifiedBy,
     "LeadEnrichmentAutoShare": LeadEnrichmentAutoShare,
     "LeadEnrichmentContactSelection": LeadEnrichmentContactSelection,
@@ -2587,6 +2778,7 @@ let typeMap: {[index: string]: any} = {
     "ListOperationsResponse": ListOperationsResponse,
     "ListOperationsV2Request": ListOperationsV2Request,
     "ListOrganizationsByUserRow": ListOrganizationsByUserRow,
+    "ListRevenueRecordsResponse": ListRevenueRecordsResponse,
     "ListSupportTicketsResponse": ListSupportTicketsResponse,
     "ListUsageMeteringDailyRecordsResponse": ListUsageMeteringDailyRecordsResponse,
     "ListUsageRecordGroupsResponse": ListUsageRecordGroupsResponse,
@@ -2601,6 +2793,7 @@ let typeMap: {[index: string]: any} = {
     "MeteringDimension": MeteringDimension,
     "MeteringUsageRecord": MeteringUsageRecord,
     "MeteringUsageRecordGroup": MeteringUsageRecordGroup,
+    "MeteringUsageRecordGroupByKey": MeteringUsageRecordGroupByKey,
     "MeteringUsageRecordGroupMetaInfo": MeteringUsageRecordGroupMetaInfo,
     "MeteringUsageRecordReport": MeteringUsageRecordReport,
     "MeteringUsageRecordReportInfo": MeteringUsageRecordReportInfo,
@@ -2657,14 +2850,43 @@ let typeMap: {[index: string]: any} = {
     "OppOwner": OppOwner,
     "OpportunityFieldMapping": OpportunityFieldMapping,
     "OpportunityInfo": OpportunityInfo,
+    "OracleCceAddress": OracleCceAddress,
+    "OracleCceAmount": OracleCceAmount,
+    "OracleCceAudit": OracleCceAudit,
+    "OracleCceCommercialLine": OracleCceCommercialLine,
+    "OracleCceCommercialLineInput": OracleCceCommercialLineInput,
+    "OracleCceCommercialLinesWrite": OracleCceCommercialLinesWrite,
+    "OracleCceContact": OracleCceContact,
+    "OracleCceContactInput": OracleCceContactInput,
+    "OracleCceCreate": OracleCceCreate,
+    "OracleCceCreateEngagementRequest": OracleCceCreateEngagementRequest,
+    "OracleCceCustomer": OracleCceCustomer,
+    "OracleCceDecision": OracleCceDecision,
+    "OracleCceEngagement": OracleCceEngagement,
+    "OracleCceOutcome": OracleCceOutcome,
+    "OracleCcePartnerContactsWrite": OracleCcePartnerContactsWrite,
+    "OracleCceProductAttribute": OracleCceProductAttribute,
+    "OracleCceProductAttributeSelection": OracleCceProductAttributeSelection,
+    "OracleCceProductAttributeValue": OracleCceProductAttributeValue,
+    "OracleCceReference": OracleCceReference,
+    "OracleCceSalesRep": OracleCceSalesRep,
+    "OracleCceSelectedValue": OracleCceSelectedValue,
+    "OracleCceSharing": OracleCceSharing,
+    "OracleCceStatus": OracleCceStatus,
     "OracleContact": OracleContact,
+    "OracleListingPricingPlan": OracleListingPricingPlan,
+    "OracleListingPricingRate": OracleListingPricingRate,
+    "OracleListingUsageDimension": OracleListingUsageDimension,
+    "OracleListingVersion": OracleListingVersion,
     "OracleMarketplaceBuyer": OracleMarketplaceBuyer,
     "OracleMarketplaceOffer": OracleMarketplaceOffer,
     "OracleMarketplaceProduct": OracleMarketplaceProduct,
     "OracleMeteringRequest": OracleMeteringRequest,
     "OracleMeteringResponse": OracleMeteringResponse,
+    "OracleNamedLink": OracleNamedLink,
     "OracleOfferPricing": OracleOfferPricing,
     "OracleOfferResourceBundle": OracleOfferResourceBundle,
+    "OracleSupportContact": OracleSupportContact,
     "OracleUsageRecordSubmission": OracleUsageRecordSubmission,
     "OrganizationConfigInfo": OrganizationConfigInfo,
     "OrganizationInfo": OrganizationInfo,
@@ -2689,6 +2911,7 @@ let typeMap: {[index: string]: any} = {
     "PartnerUsageMeteringConfig": PartnerUsageMeteringConfig,
     "PaymentConfig": PaymentConfig,
     "PaymentInstallment": PaymentInstallment,
+    "PaymentTransactionListPaymentTransactionsResponse": PaymentTransactionListPaymentTransactionsResponse,
     "PendingSubmission": PendingSubmission,
     "PreCheckCrossCloudConflictInfo": PreCheckCrossCloudConflictInfo,
     "PriceModelBasic": PriceModelBasic,
@@ -2727,6 +2950,8 @@ let typeMap: {[index: string]: any} = {
     "ServicecontrolReportResponse": ServicecontrolReportResponse,
     "ServicecontrolStatus": ServicecontrolStatus,
     "SharedBatchCreateCosellReferralsRequest": SharedBatchCreateCosellReferralsRequest,
+    "SnowflakeListingAccess": SnowflakeListingAccess,
+    "SnowflakeListingPricingPlan": SnowflakeListingPricingPlan,
     "SnowflakeMarketplaceBuyer": SnowflakeMarketplaceBuyer,
     "SnowflakeMarketplaceOffer": SnowflakeMarketplaceOffer,
     "SnowflakeMarketplaceOfferAttachment": SnowflakeMarketplaceOfferAttachment,
@@ -2746,8 +2971,13 @@ let typeMap: {[index: string]: any} = {
     "SnowflakeMarketplaceTrialDetails": SnowflakeMarketplaceTrialDetails,
     "SnowflakeMeteringCharge": SnowflakeMeteringCharge,
     "SnowflakeProviderUsageCharge": SnowflakeProviderUsageCharge,
+    "StripeBalanceTransaction": StripeBalanceTransaction,
+    "StripeBalanceTransactionFeeDetail": StripeBalanceTransactionFeeDetail,
     "StripeCustomer": StripeCustomer,
     "StripeCustomerAddress": StripeCustomerAddress,
+    "StripeDispute": StripeDispute,
+    "StripeError": StripeError,
+    "StripePaymentIntent": StripePaymentIntent,
     "StripePaymentMethod": StripePaymentMethod,
     "StripePaymentMethodBACSDebit": StripePaymentMethodBACSDebit,
     "StripePaymentMethodCard": StripePaymentMethodCard,
@@ -2756,6 +2986,10 @@ let typeMap: {[index: string]: any} = {
     "StripeProduct": StripeProduct,
     "StripeProductMarketingFeature": StripeProductMarketingFeature,
     "StripeProductPackageDimensions": StripeProductPackageDimensions,
+    "StripeRefund": StripeRefund,
+    "StripeRefundDestinationDetails": StripeRefundDestinationDetails,
+    "StripeRefundDestinationDetailsCard": StripeRefundDestinationDetailsCard,
+    "StripeRefundDestinationDetailsUSBankTransfer": StripeRefundDestinationDetailsUSBankTransfer,
     "StructsBatchPreviewCosellReferralsRequest": StructsBatchPreviewCosellReferralsRequest,
     "StructsBiStrMap": StructsBiStrMap,
     "StructsCosellAOMirroringConfig": StructsCosellAOMirroringConfig,
@@ -2770,6 +3004,7 @@ let typeMap: {[index: string]: any} = {
     "StructsCosellAutoUpdateAccountConfig": StructsCosellAutoUpdateAccountConfig,
     "StructsCosellAutoUpdateContactConfig": StructsCosellAutoUpdateContactConfig,
     "StructsCosellAutoUpdateOppConfig": StructsCosellAutoUpdateOppConfig,
+    "StructsCosellAwsAccountMappingConfig": StructsCosellAwsAccountMappingConfig,
     "StructsCosellConfigInfo": StructsCosellConfigInfo,
     "StructsCosellFieldMapping": StructsCosellFieldMapping,
     "StructsCosellFillerConfigInfo": StructsCosellFillerConfigInfo,
@@ -2809,6 +3044,8 @@ let typeMap: {[index: string]: any} = {
     "SugerCommissionPreview": SugerCommissionPreview,
     "SugerContact": SugerContact,
     "SugerContacts": SugerContacts,
+    "SugerCosellAgentFact": SugerCosellAgentFact,
+    "SugerCosellAgentOwner": SugerCosellAgentOwner,
     "SugerCosellConversation": SugerCosellConversation,
     "SugerCustomerContact": SugerCustomerContact,
     "SugerCustomerInfo": SugerCustomerInfo,
@@ -2821,6 +3058,7 @@ let typeMap: {[index: string]: any} = {
     "SugerOnBehalfConfirmation": SugerOnBehalfConfirmation,
     "SugerOnBehalfRegistration": SugerOnBehalfRegistration,
     "SugerOpportunity": SugerOpportunity,
+    "SugerOpportunityRegistrationTemplate": SugerOpportunityRegistrationTemplate,
     "SugerPartnerActionToken": SugerPartnerActionToken,
     "SugerPublicRegistration": SugerPublicRegistration,
     "SugerRevenueShareTerms": SugerRevenueShareTerms,
@@ -2860,6 +3098,7 @@ let typeMap: {[index: string]: any} = {
     "TypesOpportunityTeamMember": TypesOpportunityTeamMember,
     "TypesPartnerInfo": TypesPartnerInfo,
     "TypesPhoneNumber": TypesPhoneNumber,
+    "TypesProspectList": TypesProspectList,
     "TypesQualificationInfo": TypesQualificationInfo,
     "TypesRebateExtension": TypesRebateExtension,
     "TypesReceiverAccount": TypesReceiverAccount,
@@ -2880,6 +3119,7 @@ let typeMap: {[index: string]: any} = {
     "UpdateContactTagsRequest": UpdateContactTagsRequest,
     "UpdateCreditWalletParam": UpdateCreditWalletParam,
     "UpdateEntitlementPriceModelParams": UpdateEntitlementPriceModelParams,
+    "UpdateInvoiceInfoRequest": UpdateInvoiceInfoRequest,
     "UpdateOnboardingInfoParams": UpdateOnboardingInfoParams,
     "UpdateProductParams": UpdateProductParams,
     "UpdateProductPriceRequest": UpdateProductPriceRequest,

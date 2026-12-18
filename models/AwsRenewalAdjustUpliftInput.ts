@@ -14,15 +14,15 @@ import { HttpFile } from '../http/http';
 
 export class AwsRenewalAdjustUpliftInput {
     /**
-    * CommitUplifts sets a DIFFERENT uplift per COMMIT dimension (contract rate card) — per-dimension mode, FR-024: the commit key -> its uplift percentage, each within [Min,Max]. Kept separate from DimensionUplifts because a commit and a usage dimension can share the same key, so one flat map would be ambiguous.
+    * CommitUplifts maps contract rate card dimension keys to uplift percentages within the agreement\'s range. Commit and usage dimensions can share a key. Supply their uplifts separately.
     */
     'commitUplifts'?: { [key: string]: string; };
     /**
-    * DimensionUplifts sets a DIFFERENT uplift per USAGE/metering dimension — per-dimension mode, FR-024: the usage dimension key -> its uplift percentage, each within [Min,Max]. A renewable offer may carry both commit and usage dimensions with real rates (eligibility gates only on commits > 0; usage dimensions coexist), and both are individually adjustable. A non-empty CommitUplifts or DimensionUplifts selects per-dimension mode and overrides UpliftPercentage; both empty is flat mode (UpliftPercentage applied uniformly across all lines). Per-dimension mode is offered only when the offer has no renewal payment schedule (the schedule needs one blended factor).
+    * DimensionUplifts maps metered usage dimension keys to uplift percentages within the agreement\'s range. Supplying either map selects per-dimension pricing and overrides UpliftPercentage. When both maps are empty, UpliftPercentage applies to every line. A renewal payment schedule requires a single uplift.
     */
     'dimensionUplifts'?: { [key: string]: string; };
     /**
-    * Publish distinguishes the two adjust intents (FR-021): false saves an editable draft (the repriced renewal offer stays in Draft, the buyer is not notified); true publishes it (released to the buyer — irreversible) and records the finalized timestamp.
+    * Publish releases the repriced renewal offer to the buyer and records the finalized timestamp. Publication is irreversible. The default, false, saves an editable draft without notifying the buyer.
     */
     'publish'?: boolean;
     /**

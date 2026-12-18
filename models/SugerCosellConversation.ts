@@ -41,7 +41,7 @@ export class SugerCosellConversation {
     */
     'id'?: string;
     /**
-    * PE-10525 threading + Slack sync (all optional, zero migration):
+    * \"\" = root; else points at the root\'s ID
     */
     'parentId'?: string;
     /**
@@ -53,7 +53,7 @@ export class SugerCosellConversation {
     */
     'slackMessageTs'?: string;
     /**
-    * Slack sync coordinates, stamped by SyncOutbound after a successful mirror. A mirrored message lives in exactly one Slack channel (the engagement\'s shared partner channel), so a single set of scalars is sufficient.
+    * root only: Slack thread anchor
     */
     'slackThreadTs'?: string;
     /**

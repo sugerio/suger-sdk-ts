@@ -328,7 +328,7 @@ export class EntitlementApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice\'s `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement\'s currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  The entitlement must be ACTIVE with no scheduled cancellation, so submit refunds before cancelling it. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so refund them in the AWS Marketplace console. An invoice that already has a refund in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
+     * Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice\'s `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement\'s currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  An AWS entitlement can be adjusted whatever its status, including a cancelled or expired agreement; AWS decides per invoice, and a request AWS refuses ends SUBMIT_FAILED or FAILED, with AWS\'s message when AWS gives one. A deleted entitlement returns 404. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so adjust them in the AWS Marketplace console. An invoice that already has an adjustment in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
      * create billing refund requests
      * @param orgId Organization ID
      * @param entitlementId Entitlement ID
@@ -752,7 +752,7 @@ export class EntitlementApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement\'s terms; omit it for the current term. Refunds are AWS only and need an ACTIVE entitlement with no scheduled cancellation; any other entitlement returns 400.
+     * List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement\'s terms; omit it for the current term. Billing adjustments are AWS only; any other entitlement returns 400. The entitlement\'s status does not matter: AWS decides per invoice which invoices can still be adjusted, including on a cancelled or expired agreement. A deleted entitlement returns 404.
      * list refundable invoices
      * @param orgId Organization ID
      * @param entitlementId Entitlement ID
@@ -809,7 +809,7 @@ export class EntitlementApiRequestFactory extends BaseAPIRequestFactory {
      * list billing refund requests
      * @param orgId Organization ID
      * @param entitlementId Entitlement ID
-     * @param pageSize Number of items per page (default 20, max 200)
+     * @param pageSize Number of items per page (default 10, max 200)
      * @param pageNumber Page number (default 1)
      * @param q LISP-style filter expression (e.g., \&#39;(&#x3D; status \\
      * @param s Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,status:asc\&#39; or \&#39;-creation_time,status\&#39;)
@@ -883,7 +883,7 @@ export class EntitlementApiRequestFactory extends BaseAPIRequestFactory {
      * list entitlement cancellation requests
      * @param orgId Organization ID
      * @param entitlementId Entitlement ID
-     * @param pageSize Number of items per page (default 20, max 1000)
+     * @param pageSize Number of items per page (default 10, max 200)
      * @param pageNumber Page number (default 1)
      * @param q LISP-style filter expression (e.g., \&#39;(&#x3D; status \\
      * @param s Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;created_at:desc,status:asc\&#39;)
@@ -1010,11 +1010,11 @@ export class EntitlementApiRequestFactory extends BaseAPIRequestFactory {
      * @param awsAccountId filter by awsAccountId of the entitlement buyer
      * @param hubspotDealId filter by hubspotDealId
      * @param salesforceOpportunityId filter by salesforceOpportunityId
-     * @param dynamics365OpportunityId filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
      * @param limit List pagination size, default 1000, max value is 1000
      * @param offset List pagination offset, default 0
+     * @param dynamics365OpportunityId filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
      */
-    public async listEntitlements(orgId: string, partner?: string, productId?: string, offerId?: string, buyerId?: string, externalId?: string, awsAccountId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, dynamics365OpportunityId?: string, limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
+    public async listEntitlements(orgId: string, partner?: string, productId?: string, offerId?: string, buyerId?: string, externalId?: string, awsAccountId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, limit?: number, offset?: number, dynamics365OpportunityId?: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
@@ -1083,11 +1083,6 @@ export class EntitlementApiRequestFactory extends BaseAPIRequestFactory {
         }
 
         // Query Params
-        if (dynamics365OpportunityId !== undefined) {
-            requestContext.setQueryParam("dynamics365OpportunityId", ObjectSerializer.serialize(dynamics365OpportunityId, "string", ""));
-        }
-
-        // Query Params
         if (limit !== undefined) {
             requestContext.setQueryParam("limit", ObjectSerializer.serialize(limit, "number", ""));
         }
@@ -1095,6 +1090,11 @@ export class EntitlementApiRequestFactory extends BaseAPIRequestFactory {
         // Query Params
         if (offset !== undefined) {
             requestContext.setQueryParam("offset", ObjectSerializer.serialize(offset, "number", ""));
+        }
+
+        // Query Params
+        if (dynamics365OpportunityId !== undefined) {
+            requestContext.setQueryParam("dynamics365OpportunityId", ObjectSerializer.serialize(dynamics365OpportunityId, "string", ""));
         }
 
 
@@ -1157,7 +1157,7 @@ export class EntitlementApiRequestFactory extends BaseAPIRequestFactory {
      * Query entitlements with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
      * query entitlements
      * @param orgId Organization ID
-     * @param pageSize Number of items per page (default 20, max 1000)
+     * @param pageSize Number of items per page (default 10, max 1000)
      * @param pageNumber Page number (default 1)
      * @param q LISP-style filter expression (e.g., \&#39;(&#x3D; status \\
      * @param s Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,product_id:asc\&#39; or \&#39;-creation_time,product_id\&#39;)

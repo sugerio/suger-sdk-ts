@@ -676,8 +676,6 @@ const request: MeteringApiListUsageRecordGroupsRequest = {
   status: "CREATED",
     // The source of the usage record group, default no filter by source if not provided (optional)
   source: "",
-    // comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID (optional)
-  ids: "ids_example",
     // metaInfo filter (optional)
   metaInfo: "metaInfo_example",
     // start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate (optional)
@@ -688,6 +686,8 @@ const request: MeteringApiListUsageRecordGroupsRequest = {
   limit: 1,
     // List pagination offset, default 0 (optional)
   offset: 1,
+    // comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID (optional)
+  ids: "ids_example",
 };
 
 const data = await apiInstance.listUsageRecordGroups(request);
@@ -703,14 +703,14 @@ Name | Type | Description  | Notes
  **partner** | [**&#39;AWS&#39; | &#39;AZURE&#39; | &#39;GCP&#39; | &#39;ORACLE&#39;**]**Array<&#39;AWS&#39; &#124; &#39;AZURE&#39; &#124; &#39;GCP&#39; &#124; &#39;ORACLE&#39;>** | Cloud Partner | (optional) defaults to undefined
  **buyerId** | [**string**] | filter by buyer ID, default no filter by buyerId if not provided | (optional) defaults to undefined
  **entitlementId** | [**string**] | filter by entitlement ID, default no filter by entitlementId if not provided | (optional) defaults to undefined
- **status** | [**&#39;CREATED&#39; | &#39;DELETED&#39; | &#39;INVALID&#39; | &#39;REPORTED&#39; | &#39;REPORT_PENDING&#39; | &#39;REPORT_FAILED&#39;**]**Array<&#39;CREATED&#39; &#124; &#39;DELETED&#39; &#124; &#39;INVALID&#39; &#124; &#39;REPORTED&#39; &#124; &#39;REPORT_PENDING&#39; &#124; &#39;REPORT_FAILED&#39;>** | The status of the usage record group, default no filter by status if not provided | (optional) defaults to undefined
+ **status** | [**&#39;CREATED&#39; | &#39;DELETED&#39; | &#39;INVALID&#39; | &#39;REPORTED&#39; | &#39;REPORT_PENDING&#39; | &#39;REPORT_FAILED&#39; | &#39;SUBMITTED&#39; | &#39;REJECTED&#39;**]**Array<&#39;CREATED&#39; &#124; &#39;DELETED&#39; &#124; &#39;INVALID&#39; &#124; &#39;REPORTED&#39; &#124; &#39;REPORT_PENDING&#39; &#124; &#39;REPORT_FAILED&#39; &#124; &#39;SUBMITTED&#39; &#124; &#39;REJECTED&#39;>** | The status of the usage record group, default no filter by status if not provided | (optional) defaults to undefined
  **source** | [**&#39;&#39; | &#39;API&#39; | &#39;CHARGEBEE&#39; | &#39;INTERNAL&#39; | &#39;LAGO&#39; | &#39;METRONOME&#39; | &#39;ORB&#39; | &#39;STRIPE&#39;**]**Array<&#39;&#39; &#124; &#39;API&#39; &#124; &#39;CHARGEBEE&#39; &#124; &#39;INTERNAL&#39; &#124; &#39;LAGO&#39; &#124; &#39;METRONOME&#39; &#124; &#39;ORB&#39; &#124; &#39;STRIPE&#39;>** | The source of the usage record group, default no filter by source if not provided | (optional) defaults to undefined
- **ids** | [**string**] | comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID | (optional) defaults to undefined
  **metaInfo** | [**string**] | metaInfo filter | (optional) defaults to undefined
  **startDate** | [**string**] | start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate | (optional) defaults to undefined
  **endDate** | [**string**] | end date (UTC) in YYYY-MM-DD format, default is today | (optional) defaults to undefined
  **limit** | [**number**] | List pagination size, default 1000, max value is 1000 | (optional) defaults to undefined
  **offset** | [**number**] | List pagination offset, default 0 | (optional) defaults to undefined
+ **ids** | [**string**] | comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID | (optional) defaults to undefined
 
 
 ### Return type

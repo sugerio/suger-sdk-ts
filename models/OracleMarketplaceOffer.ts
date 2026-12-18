@@ -17,6 +17,10 @@ import { HttpFile } from '../http/http';
 
 export class OracleMarketplaceOffer {
     /**
+    * BuyerAdditionalContacts are the buyer\'s other contacts (buyerInformation.additionalContacts).
+    */
+    'buyerAdditionalContacts'?: Array<OracleContact>;
+    /**
     * BuyerCompanyName is the buyer\'s company name (buyerInformation.companyName).
     */
     'buyerCompanyName'?: string;
@@ -69,6 +73,10 @@ export class OracleMarketplaceOffer {
     */
     'resourceBundles'?: Array<OracleOfferResourceBundle>;
     /**
+    * SellerAdditionalContacts are the seller\'s other contacts (sellerInformation.additionalContacts).
+    */
+    'sellerAdditionalContacts'?: Array<OracleContact>;
+    /**
     * SellerPrimaryContact is the seller\'s primary contact (sellerInformation.primaryContact).
     */
     'sellerPrimaryContact'?: OracleContact;
@@ -106,6 +114,12 @@ export class OracleMarketplaceOffer {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "buyerAdditionalContacts",
+            "baseName": "buyerAdditionalContacts",
+            "type": "Array<OracleContact>",
+            "format": ""
+        },
         {
             "name": "buyerCompanyName",
             "baseName": "buyerCompanyName",
@@ -182,6 +196,12 @@ export class OracleMarketplaceOffer {
             "name": "resourceBundles",
             "baseName": "resourceBundles",
             "type": "Array<OracleOfferResourceBundle>",
+            "format": ""
+        },
+        {
+            "name": "sellerAdditionalContacts",
+            "baseName": "sellerAdditionalContacts",
+            "type": "Array<OracleContact>",
             "format": ""
         },
         {

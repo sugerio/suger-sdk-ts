@@ -24,7 +24,7 @@ export class RevenueRecord {
     'awsTaxAmount'?: number;
     'buyerID'?: string;
     /**
-    * ChannelFeeAmount is the marketplace commission/fee for this record per F16 / data-model.md. Nullable pointer so partner handlers can leave it unset (post-sync normalization respects nil and skips the URR write, preserving any previous value). Azure derives = RevenueUsd − EarningUsd; AWS derives = -SUM(AWS_REV_SHARE rows) per invoice relationship; listing-fee tax is stored separately in Info.AwsListingFeeTaxAmount and buyer tax in TaxAmount. GCP derives = charges − prepay credits − due vendor.
+    * ChannelFeeAmount is the marketplace commission/fee for this record. May be absent. Azure derives = RevenueUsd − EarningUsd; AWS derives = -SUM(AWS_REV_SHARE rows) per invoice relationship; listing-fee tax is stored separately in info.awsListingFeeTaxAmount and buyer tax in taxAmount. GCP derives = charges − prepay credits − due vendor.
     */
     'channelFeeAmount'?: number;
     /**

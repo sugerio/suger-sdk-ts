@@ -23,7 +23,7 @@ export class CosellLeadEnrichmentConfig {
     */
     'contactSelection'?: LeadEnrichmentContactSelection;
     /**
-    * CrmPartner is SALESFORCE or HUBSPOT (CS-UNK-257). Reuses the wide Partner enum but is named to communicate that only the CRM subset is valid; Validate rejects anything else rather than silently accepting it.
+    * CrmPartner is SALESFORCE or HUBSPOT. Reuses the wide Partner enum but is named to communicate that only the CRM subset is valid; Validate rejects anything else rather than silently accepting it.
     */
     'crmPartner'?: Partner;
     'fieldMapping'?: LeadEnrichmentFieldMapping;

@@ -16,5 +16,6 @@ export enum SugerRegistrationSource {
     SugerRegistrationSourceManualUI = 'MANUAL_UI',
     SugerRegistrationSourceAPI = 'API',
     SugerRegistrationSourceEmail = 'EMAIL',
-    SugerRegistrationSourceSlack = 'SLACK'
+    SugerRegistrationSourceSlack = 'SLACK',
+    SugerRegistrationSourceAutoShare = 'AUTO_SHARE'
 }

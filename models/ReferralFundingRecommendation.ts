@@ -44,7 +44,7 @@ export class ReferralFundingRecommendation {
     */
     'referralId'?: string;
     /**
-    * Title is the card\'s own heading, as the Console shows it.
+    * Title is the heading of the deal\'s funding overview, as the Console shows it, whichever triggerId was run. Empty when the deal has no funding overview.
     */
     'title'?: string;
     /**

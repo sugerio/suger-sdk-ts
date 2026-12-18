@@ -37,6 +37,11 @@ export class AwsProduct {
     */
     'dataFeedProductId'?: string;
     /**
+    * Set by the sync, only under ProductInfo.AwsServiceIntegratedProduct (Product@1.0): the first non-empty Versions[].DeliveryOptions[].Type (e.g. \"ecr-public-premium\") and that option\'s usage instructions. Stored flat so clients read them without re-implementing the document\'s nesting rules.
+    */
+    'deliveryOptionType'?: string;
+    'deliveryOptionUsageInstructions'?: string;
+    /**
     * The listing ID in AWS Marketplace.
     */
     'listingId'?: string;
@@ -101,6 +106,18 @@ export class AwsProduct {
         {
             "name": "dataFeedProductId",
             "baseName": "dataFeedProductId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "deliveryOptionType",
+            "baseName": "deliveryOptionType",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "deliveryOptionUsageInstructions",
+            "baseName": "deliveryOptionUsageInstructions",
             "type": "string",
             "format": ""
         },

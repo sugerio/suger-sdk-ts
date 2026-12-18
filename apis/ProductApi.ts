@@ -502,7 +502,7 @@ export class ProductApiRequestFactory extends BaseAPIRequestFactory {
      * Query products with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
      * query products
      * @param orgId Organization ID
-     * @param pageSize Number of items per page (default 100, max 200)
+     * @param pageSize Number of items per page (default 10, max 200)
      * @param pageNumber Page number (default 1)
      * @param fields Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported. Ignored when forCreateOffer&#x3D;true.
      * @param q LISP-style filter expression (e.g., \&#39;(&#x3D; partner \\

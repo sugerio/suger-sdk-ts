@@ -16,7 +16,7 @@ export class SugerTeamMember {
     'email'?: string;
     'name'?: string;
     /**
-    * Role is a system-set role, not user-editable: \"Partner Manager\" (always the first member), or one of the CRM roles a co-sell field mapping stamps on the people it maps from the org\'s CRM (PE-13050: \"Opportunity Owner\", \"Account Owner\", \"CSM\", \"Account Manager\"). One email is one member: a person the CRM names who is already on the team takes the role on their own row, and a person named for several roles holds the first. The CRM sync replaces the holder of a role when the CRM names someone else, and never touches the first member or a member without a CRM role.
+    * Role is a system-set role, not user-editable: \"Partner Manager\" (always the first member), or one of the CRM roles a co-sell field mapping stamps on the people it maps from the org\'s CRM (\"Opportunity Owner\", \"Account Owner\", \"CSM\", \"Account Manager\"). One email is one member: a person the CRM names who is already on the team takes the role on their own row, and a person named for several roles holds the first. The CRM sync replaces the holder of a role when the CRM names someone else, and never touches the first member or a member without a CRM role.
     */
     'role'?: string;
     'title'?: string;
