@@ -45,6 +45,7 @@ export class GcpMarketplaceProductDerivedDiscoveryState {
 
 export enum GcpMarketplaceProductDerivedDiscoveryStateSearchStateEnum {
     AdminOverrideUnsearchable = 'ADMIN_OVERRIDE_UNSEARCHABLE',
+    ProductNotPublished = 'PRODUCT_NOT_PUBLISHED',
     Searchable = 'SEARCHABLE'
 }
 

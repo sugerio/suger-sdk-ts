@@ -15,11 +15,11 @@ import { HttpFile } from '../http/http';
 export class GcpMarketplaceProductTermsSpec {
     'eulaUri'?: string;
     /**
-    * TODO: need to define the type
+    * The inline EULA, untyped, as GCP returns it.
     */
     'inlineEula'?: any;
     /**
-    * TODO: need to define the type
+    * The standard EULA, untyped, as GCP returns it.
     */
     'standardEula'?: any;
 

@@ -852,6 +852,7 @@ const request: OfferApiCreateOfferRequest = {
       replacedOfferPaymentRecurrence: "replacedOfferPaymentRecurrence_example",
       replacedOfferResourceName: "replacedOfferResourceName_example",
       replacedResellerPrivateOfferPlan: "replacedResellerPrivateOfferPlan_example",
+      replacedStandardOfferResourceName: "replacedStandardOfferResourceName_example",
       resellerIds: [
         "resellerIds_example",
       ],
@@ -1700,6 +1701,7 @@ const request: OfferApiCreateOrUpdateDraftOfferRequest = {
       replacedOfferPaymentRecurrence: "replacedOfferPaymentRecurrence_example",
       replacedOfferResourceName: "replacedOfferResourceName_example",
       replacedResellerPrivateOfferPlan: "replacedResellerPrivateOfferPlan_example",
+      replacedStandardOfferResourceName: "replacedStandardOfferResourceName_example",
       resellerIds: [
         "resellerIds_example",
       ],
@@ -2323,7 +2325,7 @@ const apiInstance = new OfferApi(configuration);
 const request: OfferApiQueryOffersRequest = {
     // Organization ID
   orgId: "orgId_example",
-    // Number of items per page (default 20, max 1000) (optional)
+    // Number of items per page (default 10, max 1000) (optional)
   pageSize: 1,
     // Page number (default 1) (optional)
   pageNumber: 1,
@@ -2347,7 +2349,7 @@ console.log('API called successfully. Returned data:', data);
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | [**string**] | Organization ID | defaults to undefined
- **pageSize** | [**number**] | Number of items per page (default 20, max 1000) | (optional) defaults to undefined
+ **pageSize** | [**number**] | Number of items per page (default 10, max 1000) | (optional) defaults to undefined
  **pageNumber** | [**number**] | Page number (default 1) | (optional) defaults to undefined
  **fields** | [**string**] | Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported for JSONB paths (e.g., \&#39;info.awsResaleAuthorizationId\&#39;). | (optional) defaults to undefined
  **q** | [**string**] | LISP-style filter expression (e.g., \&#39;(&#x3D; status \\ | (optional) defaults to undefined
@@ -2651,6 +2653,7 @@ const request: OfferApiUpdateOfferMetaInfoRequest = {
     replacedOfferPaymentRecurrence: "replacedOfferPaymentRecurrence_example",
     replacedOfferResourceName: "replacedOfferResourceName_example",
     replacedResellerPrivateOfferPlan: "replacedResellerPrivateOfferPlan_example",
+    replacedStandardOfferResourceName: "replacedStandardOfferResourceName_example",
     resellerIds: [
       "resellerIds_example",
     ],

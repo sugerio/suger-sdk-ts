@@ -14,7 +14,7 @@ import { HttpFile } from '../http/http';
 
 export class StructsCosellFieldMapping {
     /**
-    * TODO remove this.
+    * Not read by the server.
     */
     'cloudPartnerDefaultValue'?: any;
     'cloudPartnerField'?: string;

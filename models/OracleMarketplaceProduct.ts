@@ -10,9 +10,25 @@
  * Do not edit the class manually.
  */
 
+import { OracleListingPricingPlan } from '../models/OracleListingPricingPlan';
+import { OracleListingVersion } from '../models/OracleListingVersion';
+import { OracleNamedLink } from '../models/OracleNamedLink';
+import { OracleSupportContact } from '../models/OracleSupportContact';
 import { HttpFile } from '../http/http';
 
 export class OracleMarketplaceProduct {
+    /**
+    * Headline is the revision\'s one-line headline.
+    */
+    'headline'?: string;
+    /**
+    * IconURL is the content URL of the revision\'s icon.
+    */
+    'iconURL'?: string;
+    /**
+    * Keywords are the revision\'s search keywords, as Oracle stores them (a comma-separated string).
+    */
+    'keywords'?: string;
     /**
     * LifecycleState is the raw OCI listing lifecycle state, e.g. PUBLISHED.
     */
@@ -22,9 +38,21 @@ export class OracleMarketplaceProduct {
     */
     'listingID'?: string;
     /**
+    * ListingRevisionID is the OCID of the mirrored listing revision.
+    */
+    'listingRevisionID'?: string;
+    /**
+    * ListingRevisionStatus is the raw revision status, e.g. PUBLISHED, PUBLISHED_AS_PRIVATE, NEW.
+    */
+    'listingRevisionStatus'?: string;
+    /**
     * ListingType is the listing type, e.g. COMMUNITY, PARTNER, PRIVATE.
     */
     'listingType'?: string;
+    /**
+    * LongDescription is the revision\'s long description.
+    */
+    'longDescription'?: string;
     /**
     * Name is the listing display name.
     */
@@ -33,12 +61,62 @@ export class OracleMarketplaceProduct {
     * PackageType is the listing package type, e.g. CONTAINER_IMAGE, HELM_CHART.
     */
     'packageType'?: string;
+    /**
+    * PricingPlans are the revision\'s pricing plans (OCI application listings only).
+    */
+    'pricingPlans'?: Array<OracleListingPricingPlan>;
+    /**
+    * PricingType is the raw pricing type of the revision: FREE, BYOL or PAYGO (OCI application listings only). FREE and BYOL listings have no pricing plans.
+    */
+    'pricingType'?: string;
+    /**
+    * ShortDescription is the revision\'s short description.
+    */
+    'shortDescription'?: string;
+    /**
+    * SupportContacts are the revision\'s support contacts.
+    */
+    'supportContacts'?: Array<OracleSupportContact>;
+    /**
+    * SupportLinks are the revision\'s support links.
+    */
+    'supportLinks'?: Array<OracleNamedLink>;
+    /**
+    * Tagline is the revision\'s tagline.
+    */
+    'tagline'?: string;
+    /**
+    * UsageInformation is the revision\'s usage instructions.
+    */
+    'usageInformation'?: string;
+    /**
+    * Version is the revision\'s version details.
+    */
+    'version'?: OracleListingVersion;
 
     static readonly discriminator: string | undefined = undefined;
 
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "headline",
+            "baseName": "headline",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "iconURL",
+            "baseName": "iconURL",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "keywords",
+            "baseName": "keywords",
+            "type": "string",
+            "format": ""
+        },
         {
             "name": "lifecycleState",
             "baseName": "lifecycleState",
@@ -52,8 +130,26 @@ export class OracleMarketplaceProduct {
             "format": ""
         },
         {
+            "name": "listingRevisionID",
+            "baseName": "listingRevisionID",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "listingRevisionStatus",
+            "baseName": "listingRevisionStatus",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "listingType",
             "baseName": "listingType",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "longDescription",
+            "baseName": "longDescription",
             "type": "string",
             "format": ""
         },
@@ -67,6 +163,54 @@ export class OracleMarketplaceProduct {
             "name": "packageType",
             "baseName": "packageType",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "pricingPlans",
+            "baseName": "pricingPlans",
+            "type": "Array<OracleListingPricingPlan>",
+            "format": ""
+        },
+        {
+            "name": "pricingType",
+            "baseName": "pricingType",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "shortDescription",
+            "baseName": "shortDescription",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "supportContacts",
+            "baseName": "supportContacts",
+            "type": "Array<OracleSupportContact>",
+            "format": ""
+        },
+        {
+            "name": "supportLinks",
+            "baseName": "supportLinks",
+            "type": "Array<OracleNamedLink>",
+            "format": ""
+        },
+        {
+            "name": "tagline",
+            "baseName": "tagline",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "usageInformation",
+            "baseName": "usageInformation",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "version",
+            "baseName": "version",
+            "type": "OracleListingVersion",
             "format": ""
         }    ];
 

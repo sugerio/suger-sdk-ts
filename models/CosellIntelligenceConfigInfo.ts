@@ -14,7 +14,7 @@ import { HttpFile } from '../http/http';
 
 export class CosellIntelligenceConfigInfo {
     /**
-    * Per-cloud signal toggles are optional. We use *bool so we can distinguish three states: - nil: not set — fall back to the legacy/global CosellIntelligenceSignalsEnabled value - true: explicitly enabled for this cloud - false: explicitly disabled for this cloud  This preserves backward compatibility for orgs that only have the legacy field set while allowing clients to make explicit per-cloud overrides. AwsSignalsEnabled controls whether AWS co-sell intelligence signals are enabled
+    * Per-cloud signal toggles are optional, with three states: - absent: not set — falls back to CosellIntelligenceSignalsEnabled - true: explicitly enabled for this cloud - false: explicitly disabled for this cloud  An org that sets only CosellIntelligenceSignalsEnabled keeps that value for every cloud; a per-cloud toggle overrides it for its cloud. AwsSignalsEnabled controls whether AWS co-sell intelligence signals are enabled
     */
     'awsSignalsEnabled'?: boolean;
     /**

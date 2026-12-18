@@ -15,5 +15,6 @@ import { HttpFile } from '../http/http';
 export enum GcpMarketplaceOfferStartPolicy {
     GcpMarketplaceOfferStartPolicy_UNKNOWN = '',
     GcpMarketplaceOfferStartPolicy_IMMEDIATE = 'OFFER_START_POLICY_IMMEDIATE',
-    GcpMarketplaceOfferStartPolicy_SCHEDULED = 'OFFER_START_POLICY_SCHEDULED'
+    GcpMarketplaceOfferStartPolicy_SCHEDULED = 'OFFER_START_POLICY_SCHEDULED',
+    GcpMarketplaceOfferStartPolicy_UNSPECIFIED = 'OFFER_START_POLICY_UNSPECIFIED'
 }

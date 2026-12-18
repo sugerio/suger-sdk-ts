@@ -73,6 +73,14 @@ export class MeteringUsageRecordGroupMetaInfo {
     */
     'lagoUsageStartTime'?: Date;
     /**
+    * The Metronome contracts whose usage this quantity record holds; several can go to one entitlement in one hour.
+    */
+    'metronomeContractIDs'?: Array<string>;
+    /**
+    * The Metronome customer plan whose usage this quantity record holds.
+    */
+    'metronomeCustomerPlanID'?: string;
+    /**
     * The metronome daily cost amount (in dollars) of the customer.
     */
     'metronomeDailyCostAmount'?: number;
@@ -113,11 +121,11 @@ export class MeteringUsageRecordGroupMetaInfo {
     */
     'orbSubscriptionIDs'?: Array<string>;
     /**
-    * The original records reported by the customer before convertion. If no dimension mapping is applied, this field is the same as the records field.
+    * The original records reported by the customer before conversion. If no dimension mapping is applied, this field is the same as the records field.
     */
     'originRecords'?: { [key: string]: number; };
     /**
-    * The marketplace error from the hourly report that last failed for this group. Set when the group becomes REPORT_FAILED and cleared on the next status change.
+    * The marketplace error from the hourly report that last failed for this group, or the reason Snowflake rejected its charge. Set when the group becomes REPORT_FAILED or REJECTED and cleared on the next status change.
     */
     'reportErrorMessage'?: string;
     /**
@@ -137,7 +145,7 @@ export class MeteringUsageRecordGroupMetaInfo {
     'stripeUsageRecordSummaryID'?: string;
     'stripeUsageRecordSummaryTotalUsage'?: number;
     /**
-    * The timestamp (UTC)) of when the usage records were generated. Optional, if not provided, the current report timestamp will be used.
+    * The timestamp (UTC) of when the usage records were generated. Optional, if not provided, the current report timestamp will be used.
     */
     'timestamp'?: Date;
     /**
@@ -233,6 +241,18 @@ export class MeteringUsageRecordGroupMetaInfo {
             "baseName": "lagoUsageStartTime",
             "type": "Date",
             "format": "date-time"
+        },
+        {
+            "name": "metronomeContractIDs",
+            "baseName": "metronomeContractIDs",
+            "type": "Array<string>",
+            "format": ""
+        },
+        {
+            "name": "metronomeCustomerPlanID",
+            "baseName": "metronomeCustomerPlanID",
+            "type": "string",
+            "format": ""
         },
         {
             "name": "metronomeDailyCostAmount",

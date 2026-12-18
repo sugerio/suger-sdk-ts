@@ -24,7 +24,7 @@ export class Operation {
     */
     'childOffsetToken'?: string;
     /**
-    * Aggregate child counts from the visibility index. Populated alongside ChildWorkflowOperations when the parent is a batch workflow. Use these for total/success/failure stats rather than len(ChildWorkflowOperations). `omitempty` is intentionally omitted: callers distinguish \"BE populated these\" from \"fall back\" by field presence, so zero must round-trip.
+    * Aggregate child counts, filled only when the request sets hasChildren: from Temporal\'s visibility index, or from the loaded page of ChildWorkflowOperations when that lookup fails. Use these for total/success/failure stats rather than len(ChildWorkflowOperations). The fields are always present, so a response without hasChildren carries 0 here too.
     */
     'childTotal'?: number;
     /**

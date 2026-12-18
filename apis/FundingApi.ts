@@ -251,7 +251,7 @@ export class FundingApiRequestFactory extends BaseAPIRequestFactory {
      * List the organization\'s AWS funding applications: requests for funding programs such as MDF, POC, MAP, MPOPP:Grow and MPOPP:Activate, whether filed from the Suger console, Salesforce or HubSpot, or saved as drafts with CreateFundingApplicationDraft. Deleted applications are excluded; results are paginated. Each application carries `status` (DRAFT, PENDING_CREATE, CREATE_FAILED, PENDING_ACCEPTANCE, ACTION_REQUIRED, ACTIVE, REJECTED or CANCELLED), `approvalInfo`, `externalId` (the AWS benefit application id, empty until it reaches AWS Partner Central), `salesforceOpportunityId`, `hubspotDealId`, and `info.awsBenefitApplication` with the program\'s `BenefitId`, AWS\'s own `Status` and `Stage`, the program details and `AssociatedResources` (the ACE opportunity it is filed for). To check whether a request already exists for an opportunity before drafting one, filter on that opportunity, e.g. `q=(ilike info.awsBenefitApplication.AssociatedResources \"O1234567\")`; `q=(= status \"DRAFT\")` lists the drafts.
      * list funding applications
      * @param orgId Organization ID
-     * @param pageSize Page size (default 20, max 100)
+     * @param pageSize Page size (default 10, max 100)
      * @param pageNumber Page number (default 1)
      * @param qs Query style: \&#39;json\&#39; or \&#39;lisp\&#39; (default \&#39;lisp\&#39;)
      * @param q Filter expression in the format specified by qs param

@@ -16,7 +16,7 @@ import { HttpFile } from '../http/http';
 export class ListSupportTicketsResponse {
     'items'?: Array<SupportTicket>;
     /**
-    * Total number of tickets matching the request\'s filters (ignoring limit/offset). Returned on every page so pagination is accurate on exact page-size boundaries; may be nil when a response does not compute it.
+    * Total number of tickets matching the request\'s filters (ignoring limit/offset). Returned on every page of the staff list; absent when a response does not compute it.
     */
     'totalCount'?: number;
 

@@ -23,11 +23,11 @@ export class OnboardingInfo {
     */
     'dismissed'?: boolean;
     /**
-    * Backend-owned. Org-level success lease: success is an org event (aggregate readiness), sent at most once per org.
+    * Read-only. Delivery state of the organization\'s onboarding-ready notification, which is sent at most once per organization.
     */
     'orgReady'?: NotificationLease;
     /**
-    * Backend-owned. Keyed by identity.integration.id.
+    * Read-only. Per-integration notification markers, keyed by integration ID.
     */
     'readinessNotified'?: { [key: string]: ReadinessNotifiedEntry; };
     /**

@@ -123,7 +123,7 @@ export class OfferInfo {
     */
     'azureProductVariant'?: AzureProductVariant;
     /**
-    * The resale-enabled offer authorization for Azure Marketplace: set when this Partner_AZURE + OfferType_CPPO_OUT offer is a publisher\'s standing grant to a resale partner rather than a private offer. Mutually exclusive with AzurePrivateOffer — the Azure offer routes, validation, workflows and sync all branch on this being non-nil. See partner/azure/marketplace_resale_authorization.go for the design note.
+    * The resale-enabled offer authorization for Azure Marketplace: set when this Partner_AZURE + OfferType_CPPO_OUT offer is a publisher\'s standing grant to a resale partner rather than a private offer. Mutually exclusive with AzurePrivateOffer — the Azure offer routes, validation, workflows and sync all branch on this being non-nil.
     */
     'azureResaleEnabledOfferAuthorization'?: AzureMarketplaceResaleEnabledOfferAuthorization;
     /**
@@ -221,7 +221,7 @@ export class OfferInfo {
     */
     'gcpMetrics'?: Array<GcpMarketplaceProductMeteringMetric>;
     /**
-    * GcpOfferDataSource records which channel CREATED this offer — the Commerce Producer SDK (API) or gcp-chrome (CHROME) — and is what cancel/extend route on. Only the SDK create path sets it; sync never claims ownership of an offer it merely discovered, and an offer predating the SDK path carries no value (treated as CHROME).
+    * GcpOfferDataSource records which channel CREATED this offer — the Commerce Producer SDK (API) or the Producer Portal browser sync (CHROME). Only an offer Suger created through the SDK sets it; sync never claims ownership of an offer it merely discovered, and an offer predating the SDK path carries no value (treated as CHROME).
     */
     'gcpOfferDataSource'?: StructsGcpOfferDataSource;
     /**

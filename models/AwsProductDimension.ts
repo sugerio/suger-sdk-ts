@@ -22,7 +22,7 @@ export class AwsProductDimension {
     'length'?: number;
     'name'?: string;
     /**
-    * Below three fields are only used for pass data when create or update product\'s public offer pricing. Rate is only used for update public offer, becasue rate will be set as 0.01 when create new product.
+    * Below three fields are only used for pass data when create or update product\'s public offer pricing. Rate is only used for update public offer, because rate will be set as 0.01 when create new product.
     */
     'rate'?: number;
     'timeUnit'?: TimeUnit;

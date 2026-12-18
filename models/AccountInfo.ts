@@ -32,7 +32,7 @@ export class AccountInfo {
     */
     'industry'?: string;
     /**
-    * LastReferralTime is the timestamp of the most recent referral this contact participated in for this account. Value is COALESCE(referral.external_creation_time, referral.creation_time) — \"when the referral was shared with the partner platform\". Populated daily by the partner_contact_metrics Temporal workflow and drives the SFDC Account Mapping freshness badge (PE-9161). For Predicted accounts this value is inherited from the source org\'s contact (via domain matching + CRM privacy filter).
+    * LastReferralTime is the timestamp of the most recent referral this contact participated in for this account. Value is COALESCE(referral.external_creation_time, referral.creation_time) — \"when the referral was shared with the partner platform\". Populated daily by the partner_contact_metrics Temporal workflow and drives the SFDC Account Mapping freshness badge. For Predicted accounts this value is inherited from the source org\'s contact (via domain matching + CRM privacy filter).
     */
     'lastReferralTime'?: string;
     /**

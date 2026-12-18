@@ -30,7 +30,7 @@ export class PrivateOfferConfigInfo {
     */
     'enableContactRouting'?: boolean;
     /**
-    * Enable Dimension Tagging & Discount Groups for this org. Default false: when off, offer creation behaves exactly as today (flat per-dimension pricing) and the tagging UI is hidden.
+    * Enable Dimension Tagging & Discount Groups for this org. Default false: when off, offer creation uses flat per-dimension pricing and the tagging UI is hidden.
     */
     'enableDimensionTagging'?: boolean;
     /**

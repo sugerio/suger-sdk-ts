@@ -68,6 +68,12 @@ export class GcpMarketplaceProductListingSpec {
 }
 
 export enum GcpMarketplaceProductListingSpecListingTypeEnum {
-    BillingIntegratedManagedService = 'BillingIntegratedManagedService'
+    BillingIntegratedManagedService = 'BillingIntegratedManagedService',
+    VirtualMachineProduct = 'VirtualMachineProduct',
+    StandaloneProduct = 'StandaloneProduct',
+    ProfessionalServicesProduct = 'ProfessionalServicesProduct',
+    KubernetesApp = 'KubernetesApp',
+    ContainerImage = 'ContainerImage',
+    VertexAi = 'VertexAI'
 }
 

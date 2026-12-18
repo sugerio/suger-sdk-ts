@@ -12,6 +12,8 @@
 
 import { CosellAgentFundRequest } from '../models/CosellAgentFundRequest';
 import { CosellAgentProposalKind } from '../models/CosellAgentProposalKind';
+import { SugerCosellAgentFact } from '../models/SugerCosellAgentFact';
+import { SugerCosellAgentOwner } from '../models/SugerCosellAgentOwner';
 import { HttpFile } from '../http/http';
 
 export class CosellAgentProposal {
@@ -24,16 +26,36 @@ export class CosellAgentProposal {
     */
     'changes'?: { [key: string]: any; };
     /**
+    * Facts are what a Partner Agent proposal rests on, each with its source.
+    */
+    'facts'?: Array<SugerCosellAgentFact>;
+    /**
     * FieldSources maps a changed field\'s path (e.g. \"LifeCycle.TargetCloseDate\") to where its value came from (e.g. \"Salesforce opportunity, Close Date\"). Every changed date has one.
     */
     'fieldSources'?: { [key: string]: string; };
     'fundRequest'?: CosellAgentFundRequest;
     'kind'?: CosellAgentProposalKind;
     /**
+    * Line is the skill\'s routing line or rule a Partner Agent proposal quotes, word for word.
+    */
+    'line'?: string;
+    /**
+    * Owner is the internal owner a Partner Agent owner-change proposal (Rep assignment) names.
+    */
+    'owner'?: SugerCosellAgentOwner;
+    /**
     * PredictedScore is the predicted AWS quality score after the change, when checked.
     */
     'predictedScore'?: number;
     'proposedAt': Date;
+    /**
+    * RunID is the Partner Agent run that made the proposal.
+    */
+    'runId'?: string;
+    /**
+    * SalesforceOpportunityID is the opportunity a Partner Agent registration proposal (AutoShare) registers.
+    */
+    'salesforceOpportunityId'?: string;
     /**
     * SkillID is the skill that made this proposal. partnerOps.skillId names the skill of the latest outcome, which a later NEEDS_ outcome from another skill replaces while this proposal waits.
     */
@@ -61,6 +83,12 @@ export class CosellAgentProposal {
             "format": ""
         },
         {
+            "name": "facts",
+            "baseName": "facts",
+            "type": "Array<SugerCosellAgentFact>",
+            "format": ""
+        },
+        {
             "name": "fieldSources",
             "baseName": "fieldSources",
             "type": "{ [key: string]: string; }",
@@ -79,6 +107,18 @@ export class CosellAgentProposal {
             "format": ""
         },
         {
+            "name": "line",
+            "baseName": "line",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "owner",
+            "baseName": "owner",
+            "type": "SugerCosellAgentOwner",
+            "format": ""
+        },
+        {
             "name": "predictedScore",
             "baseName": "predictedScore",
             "type": "number",
@@ -89,6 +129,18 @@ export class CosellAgentProposal {
             "baseName": "proposedAt",
             "type": "Date",
             "format": "date-time"
+        },
+        {
+            "name": "runId",
+            "baseName": "runId",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "salesforceOpportunityId",
+            "baseName": "salesforceOpportunityId",
+            "type": "string",
+            "format": ""
         },
         {
             "name": "skillId",

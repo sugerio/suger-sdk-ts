@@ -32,6 +32,14 @@ export class SugerRevenueShareTerms {
     */
     'fromStandardDefaults'?: boolean;
     /**
+    * LastEditedAt and LastEditedBy are the latest change, on this deal, of what the partner is paid or when, made after the terms were first set: once set, the terms are no longer what the record above (the plan and version, or FromStandardDefaults) gave. Both are empty while they still are. The server writes them; values a client sends are ignored, and once set they stay. LastEditedAt is when the change was saved.
+    */
+    'lastEditedAt'?: Date;
+    /**
+    * LastEditedBy names the person who made it: their name, or their email when they have no name. Empty when no person made it (a sync, an automation).
+    */
+    'lastEditedBy'?: string;
+    /**
     * MaxCap is the per-deal commission ceiling, snapshotted from the matching CommissionSetting at terms-agreed time. Pointer so nil (\"no cap\") distinguishes from an explicit cap of 0. ComputeCommissionValue clamps the computed commission to this value when set.
     */
     'maxCap'?: number;
@@ -54,7 +62,7 @@ export class SugerRevenueShareTerms {
     */
     'shareCurrency'?: string;
     /**
-    * SharePercentage and ShareAmount drop `omitempty` deliberately: 0 is a legitimate persisted value (parties may agree on \"no commission for this deal\", see the >= 0 branches in create_referral_validator.go and update_referral_validator.go). With `omitempty` Go\'s JSON encoder strips zero values and the frontend can\'t tell apart \"saved as 0\" from \"never set\" — the Partner Cut renders as \"--\" instead of $0.00.
+    * SharePercentage and ShareAmount are always present, zero included: 0 is a legitimate value (parties may agree on \"no commission for this deal\"), so a client can tell \"saved as 0\" from \"never set\".
     */
     'sharePercentage'?: number;
 
@@ -91,6 +99,18 @@ export class SugerRevenueShareTerms {
             "name": "fromStandardDefaults",
             "baseName": "fromStandardDefaults",
             "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "lastEditedAt",
+            "baseName": "lastEditedAt",
+            "type": "Date",
+            "format": "date-time"
+        },
+        {
+            "name": "lastEditedBy",
+            "baseName": "lastEditedBy",
+            "type": "string",
             "format": ""
         },
         {

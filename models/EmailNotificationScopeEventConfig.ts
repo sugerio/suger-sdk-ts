@@ -53,7 +53,7 @@ export class EmailNotificationScopeEventConfig {
     */
     'roleGroupRecipients'?: Array<RoleGroupRecipient>;
     /**
-    * Sender identity for this scope\'s emails. Empty means Suger\'s legacy SES no-reply sender (NotificationConfigInfo.DefaultSenderEmail; backwards- compatible default). FOURS is Suger\'s SES sender on the Fours notification domain (NotificationConfigInfo.FoursSenderEmail, CS-96853). Any other value sends \"from\" the org\'s connected integration. Notification senders are org-level only -- org Gmail (GOOGLE) or the org\'s verified custom domain (DNS).
+    * Sender identity for this scope\'s emails. Empty means Suger\'s legacy SES no-reply sender (NotificationConfigInfo.DefaultSenderEmail; backwards- compatible default). FOURS is Suger\'s SES sender on the Fours notification domain (NotificationConfigInfo.FoursSenderEmail). Any other value sends \"from\" the org\'s connected integration. Notification senders are org-level only -- org Gmail (GOOGLE) or the org\'s verified custom domain (DNS).
     */
     'senderEmailProvider'?: NotificationSenderProvider;
     /**

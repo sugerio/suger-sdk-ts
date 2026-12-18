@@ -29,5 +29,6 @@ export enum ProductProductType {
     ProductTypeSAAS = 'SAAS',
     ProductTypeKUBERNETES_APP = 'KUBERNETES_APP',
     ProductTypeVM = 'VM',
-    ProductTypeNON_TRANSACTIONAL = 'NON_TRANSACTIONAL'
+    ProductTypeNON_TRANSACTIONAL = 'NON_TRANSACTIONAL',
+    ProductTypeSERVICE_INTEGRATED = 'SERVICE_INTEGRATED'
 }

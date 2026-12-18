@@ -33,12 +33,12 @@ export class CommissionLifecycle {
     */
     'note'?: string;
     /**
-    * ProposedUpdate is the Seller\'s pending post-Won terms change awaiting Payee approval (PE-11057). Non-nil iff State == PENDING_UPDATE_APPROVAL. Set by propose_update, cleared by approve/reject/auto-approve. Server-authoritative.
+    * ProposedUpdate is the Seller\'s pending post-Won terms change awaiting Payee approval. Non-nil iff State == PENDING_UPDATE_APPROVAL. Set by propose_update, cleared by approve/reject/auto-approve. Server-authoritative.
     */
     'proposedUpdate'?: CommissionUpdateProposal;
     'requestActorOrgId'?: string;
     /**
-    * RequestActorUserID / RequestActorUserName / RequestActorOrgID are REQUEST-ONLY companions to Note. The HTTP route handler resolves the caller\'s identity from the auth context and stamps these BEFORE calling UpdateReferral. The validator copies them onto each new history entry it builds (excluding system-only revert entries), then the handler clears them before persisting. Persisted read responses NEVER carry non-empty values for these fields.  This mirrors the request-only Note pattern rather than introducing a context-based user helper (which the codebase doesn\'t have today).
+    * RequestActorUserID / RequestActorUserName / RequestActorOrgID are request-only, like Note. The server sets them from the caller\'s authentication when it applies a commission action (values a client sends are ignored), records them on each new history entry (system-only revert entries excluded), and clears them before saving, so read responses never carry values for them.
     */
     'requestActorUserId'?: string;
     'requestActorUserName'?: string;

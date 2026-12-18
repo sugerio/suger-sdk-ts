@@ -26,7 +26,7 @@ export class SupportTicketComment {
     'creator'?: SupportTicketUser;
     'date'?: string;
     /**
-    * Edited is set when the comment was changed after it was posted (GitHub\'s updated_at is after its created_at). Response-only; comments are never stored on our side.
+    * Edited is set when the comment was changed after it was posted. Response-only.
     */
     'edited'?: boolean;
     'id'?: string;

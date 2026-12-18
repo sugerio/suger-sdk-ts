@@ -50,7 +50,7 @@ export class RevenueRecordInfo {
     */
     'billingModel'?: RevenueBillingModel;
     /**
-    * CancellationEffectiveDate is the date a subscription was actually terminated (ISO 8601 date or date-time string). Used by the analytics waterfall churn rule (F30) to distinguish records that were active at a measurement date but later canceled — those still count toward starting ARR and contribute to churn. Empty string means no explicit cancellation date; downstream code falls back to recognition_trigger_date when payment_status=CANCELED.
+    * CancellationEffectiveDate is the date a subscription was actually terminated (ISO 8601 date or date-time string). Suger does not set or read it yet.
     */
     'cancellationEffectiveDate'?: string;
     /**
@@ -94,7 +94,7 @@ export class RevenueRecordInfo {
     */
     'crmOpportunityId'?: string;
     /**
-    * CRM source that produced a booking-stage revenue record. V1 CRM inbound stores booking facts here because billing.revenue_record remains the canonical lifecycle record and no separate CRM booking table exists.
+    * CRM source that produced a booking-stage revenue record.
     */
     'crmPartner'?: string;
     /**
@@ -102,7 +102,7 @@ export class RevenueRecordInfo {
     */
     'crmStage'?: string;
     /**
-    * DealNotInvoicedAlertedAt is the RFC3339 timestamp of the last fired DEAL_NOT_INVOICED alert for this record (D07 durable dedup). Prevents the alert from re-firing daily for the same long-unbilled deal — the alert fires once, then suppressed until manually cleared.
+    * DealNotInvoicedAlertedAt is meant for the RFC3339 time of the last DEAL_NOT_INVOICED alert for this record. Suger does not set it yet.
     */
     'dealNotInvoicedAlertedAt'?: string;
     /**
@@ -118,15 +118,15 @@ export class RevenueRecordInfo {
     */
     'disbursementReferenceNumber'?: string;
     /**
-    * DismissReason is the free-text reason recorded on manual dismiss (D03).
+    * DismissReason is meant for the free-text reason of that dismissal. Suger does not set it yet.
     */
     'dismissReason'?: string;
     /**
-    * DismissedBy is the user ID that performed the manual dismiss (D03 audit).
+    * DismissedBy is meant for the user ID that dismissed the record from the unbilled queue. Suger does not set it yet.
     */
     'dismissedBy'?: string;
     /**
-    * DismissedFromQueueAt is the RFC3339 timestamp at which a CRM booking record was manually removed from the unbilled queue (D03). Only valid for direct/Stripe deals with no linked marketplace offer in ACCEPTED state; the dismiss handler rejects marketplace-accepted deals because those can only exit via auto-removal on entitlement provisioning (F27).
+    * DismissedFromQueueAt is meant for the RFC3339 time a CRM booking record was manually removed from the unbilled queue. Suger does not set it yet.
     */
     'dismissedFromQueueAt'?: string;
     /**
@@ -163,7 +163,7 @@ export class RevenueRecordInfo {
     */
     'prepayCreditAmount'?: number;
     /**
-    * QueueAutoRemovedAt is the RFC3339 timestamp at which the unbilled queue reconciliation removed a marketplace CRM booking because its linked offer was provisioned into an active entitlement (F27 auto-removal). Distinct from DismissedFromQueueAt so the audit trail differentiates manual finance action from automatic system reconciliation.
+    * QueueAutoRemovedAt is meant for the RFC3339 time a CRM booking left the unbilled queue automatically, because its linked offer became an active entitlement. Suger does not set it yet.
     */
     'queueAutoRemovedAt'?: string;
     /**
@@ -188,7 +188,11 @@ export class RevenueRecordInfo {
     */
     'stripeAmountRemaining'?: number;
     /**
-    * Tax is the receipt the tax audit stamps onto info->\'tax\' after a successful provider write-back (PE-11062 T134). It is a RECEIPT only — tax matching stays list-transactions-driven and never reads it.  The AI service owns writing it, out of band; no provider mapper here ever populates this field. TWO revenue-record upsert paths in pkg/rds_db/billing_revenue_record.go can otherwise overwrite it, and each preserves it a DIFFERENT, deliberate way — do not \"simplify\" one to match the other:   - CreateOrUpdateBillingRevenueRecord needs no Go-side carry: it routes     through the UpdateRevenueRecordInfo query, whose own UPDATE preserves     the whole info->\'tax\' subtree atomically (PE-11062 T140/D28) — a     Go-side read-modify-write here WOULD reintroduce a race (a read that     goes stale before this transaction\'s later write).   - CreateOrUpdateBillingRevenueRecordWithProjection writes a raw     `info = EXCLUDED.info` upsert with no such SQL-side preservation, so it     DOES carry `persistedInfo.Tax` forward in Go — safely, because it reads     the existing row under `SELECT ... FOR UPDATE` in the same transaction,     which closes the race the other path avoids by not reading at all     (PE-11062 review-pr Round 3 — this path was missed when T140/D28 landed     and silently wiped the receipt on the next ordinary revenue sync).  The JSON tags below are snake_case, unlike the rest of this struct. That is deliberate and load-bearing: the AI service writes those exact keys (services/ai/src/tax/store.ts), so renaming them silently orphans every receipt already in the column.
+    * Whether Stripe reports the invoice as marked paid outside Stripe, so cash beyond stripeAmountPaid was received elsewhere; nil identifies historical snapshots without this evidence.
+    */
+    'stripePaidOutOfBand'?: boolean;
+    /**
+    * Tax is the sales-tax filing receipt, recorded after the revenue record is filed with the tax provider. Absent until then.
     */
     'tax'?: RevenueRecordTaxReceipt;
     /**
@@ -479,6 +483,12 @@ export class RevenueRecordInfo {
             "name": "stripeAmountRemaining",
             "baseName": "stripeAmountRemaining",
             "type": "number",
+            "format": ""
+        },
+        {
+            "name": "stripePaidOutOfBand",
+            "baseName": "stripePaidOutOfBand",
+            "type": "boolean",
             "format": ""
         },
         {

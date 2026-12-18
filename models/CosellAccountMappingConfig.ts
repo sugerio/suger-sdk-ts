@@ -13,13 +13,29 @@
 import { AccountFieldMapping } from '../models/AccountFieldMapping';
 import { OpportunityFieldMapping } from '../models/OpportunityFieldMapping';
 import { Partner } from '../models/Partner';
+import { StructsCosellAwsAccountMappingConfig } from '../models/StructsCosellAwsAccountMappingConfig';
 import { HttpFile } from '../http/http';
 
 export class CosellAccountMappingConfig {
+    /**
+    * Account and Opportunity are the old six-slot mappings. Read only while Fields is not saved.
+    */
     'account'?: AccountFieldMapping;
+    /**
+    * AwsAccountMappingAutoShare shares the Salesforce Accounts that match a condition to AWS Account Mapping. Salesforce only.
+    */
+    'awsAccountMappingAutoShare'?: StructsCosellAwsAccountMappingConfig;
     'crmPartner'?: Partner;
+    /**
+    * Fields is the unified Salesforce mapping read by Contacts, Lead Enrichment and AWS Account Mapping: one field-mapping row per target. Absent (null) means not saved yet: every feature then reads its old mapping (the Account and Opportunity slots above, and Lead Enrichment\'s own field mapping). An empty list ([]) is a saved mapping with no rows, which stays apart from never saved. Salesforce only. See cosell_account_mapping_fields.go for the targets and the row forms.
+    */
+    'fields'?: Array<{ [key: string]: any; }>;
     'lastValidatedAt'?: Date;
     'opportunity'?: OpportunityFieldMapping;
+    /**
+    * SavedAt is when a Salesforce entry was last saved (server time, set on save). Until the unified rows are first saved, a target the Contacts slots and Lead Enrichment\'s mapping set differently goes to the one saved last (see LegacyAccountMappingFields). Zero for an entry saved before this existed.
+    */
+    'savedAt'?: Date;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -33,9 +49,21 @@ export class CosellAccountMappingConfig {
             "format": ""
         },
         {
+            "name": "awsAccountMappingAutoShare",
+            "baseName": "awsAccountMappingAutoShare",
+            "type": "StructsCosellAwsAccountMappingConfig",
+            "format": ""
+        },
+        {
             "name": "crmPartner",
             "baseName": "crmPartner",
             "type": "Partner",
+            "format": ""
+        },
+        {
+            "name": "fields",
+            "baseName": "fields",
+            "type": "Array<{ [key: string]: any; }>",
             "format": ""
         },
         {
@@ -49,6 +77,12 @@ export class CosellAccountMappingConfig {
             "baseName": "opportunity",
             "type": "OpportunityFieldMapping",
             "format": ""
+        },
+        {
+            "name": "savedAt",
+            "baseName": "savedAt",
+            "type": "Date",
+            "format": "date-time"
         }    ];
 
     static getAttributeTypeMap() {

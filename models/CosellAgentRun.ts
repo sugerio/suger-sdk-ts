@@ -32,7 +32,11 @@ export class CosellAgentRun {
     */
     'before'?: CosellAgentRunSnapshot;
     /**
-    * Mode is the org\'s approval mode when the record was made: AUTO for the agent\'s own save, and the org\'s mode for a proposal or outcome (#7295; before Nov 2026 every proposal said REVIEW).
+    * ClearedBy is the person who cleared the agent\'s blocker (CLEARED).
+    */
+    'clearedBy'?: string;
+    /**
+    * Mode is the org\'s approval mode when the record was made: AUTO for the agent\'s own save, and the org\'s mode for a proposal or outcome (before Nov 2026 every proposal said REVIEW).
     */
     'mode'?: StructsCosellAgentMode;
     /**
@@ -90,6 +94,12 @@ export class CosellAgentRun {
             "name": "before",
             "baseName": "before",
             "type": "CosellAgentRunSnapshot",
+            "format": ""
+        },
+        {
+            "name": "clearedBy",
+            "baseName": "clearedBy",
+            "type": "string",
             "format": ""
         },
         {

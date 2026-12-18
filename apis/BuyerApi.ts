@@ -76,7 +76,7 @@ export class BuyerApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * create a new buyer for Stripe or Adyen under the given organization.
+     * Create a new buyer for Stripe or Adyen under the given organization. name, a partner of STRIPE or ADYEN, and paymentConfig.currency are required. For STRIPE, the buyer is linked to the Stripe customer given in stripeCustomerId (whose payment methods are saved as wallets), or a new Stripe customer is created; a stripeCustomerId or adyenCustomerId that another buyer already uses is rejected.
      * create buyer
      * @param orgId Organization ID
      * @param data CreateBuyerParams
@@ -418,7 +418,7 @@ export class BuyerApiRequestFactory extends BaseAPIRequestFactory {
      * Query buyers with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
      * query buyers
      * @param orgId Organization ID
-     * @param pageSize Number of items per page (default 20, max 1000)
+     * @param pageSize Number of items per page (default 10, max 1000)
      * @param pageNumber Page number (default 1)
      * @param q LISP-style filter expression (e.g., \&#39;(&#x3D; partner \\
      * @param s Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,name:asc\&#39; or \&#39;-creation_time,name\&#39;)
@@ -738,14 +738,14 @@ export class BuyerApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "string", ""
             ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "Bad request error", body, response.headers);
+            throw new ApiException<string>(response.httpStatusCode, "Bad request error: the body is not valid JSON", body, response.headers);
         }
         if (isCodeInRange("500", response.httpStatusCode)) {
             const body: string = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "string", ""
             ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "internal error", body, response.headers);
+            throw new ApiException<string>(response.httpStatusCode, "Internal server error, including failed validation of the buyer parameters", body, response.headers);
         }
 
         // Work around for missing responses in specification, e.g. for petstore.yaml

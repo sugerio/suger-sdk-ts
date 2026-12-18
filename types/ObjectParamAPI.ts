@@ -5,6 +5,7 @@ import type { Middleware } from '../middleware';
 import { AIBillingConfig } from '../models/AIBillingConfig';
 import { AIBillingDisabledReason } from '../models/AIBillingDisabledReason';
 import { AIConfig } from '../models/AIConfig';
+import { AIUsageRecord } from '../models/AIUsageRecord';
 import { AccountFieldMapping } from '../models/AccountFieldMapping';
 import { AccountInfo } from '../models/AccountInfo';
 import { AceEventBridgeEvent } from '../models/AceEventBridgeEvent';
@@ -48,6 +49,10 @@ import { AwsBuyerContact } from '../models/AwsBuyerContact';
 import { AwsBuyerContactResult } from '../models/AwsBuyerContactResult';
 import { AwsChannelPartner } from '../models/AwsChannelPartner';
 import { AwsEndTimeBehavior } from '../models/AwsEndTimeBehavior';
+import { AwsInvoice } from '../models/AwsInvoice';
+import { AwsInvoiceLineItemDetail } from '../models/AwsInvoiceLineItemDetail';
+import { AwsInvoiceLineItems } from '../models/AwsInvoiceLineItems';
+import { AwsInvoiceLinkedAccountAllocation } from '../models/AwsInvoiceLinkedAccountAllocation';
 import { AwsMarketplaceAgreementStatus } from '../models/AwsMarketplaceAgreementStatus';
 import { AwsMarketplaceAgreementV2 } from '../models/AwsMarketplaceAgreementV2';
 import { AwsMarketplaceBuyerAccount } from '../models/AwsMarketplaceBuyerAccount';
@@ -92,6 +97,7 @@ import { AwsMarketplaceProductVisibility } from '../models/AwsMarketplaceProduct
 import { AwsMarketplacePurchaseConstraints } from '../models/AwsMarketplacePurchaseConstraints';
 import { AwsMarketplaceResellerRole } from '../models/AwsMarketplaceResellerRole';
 import { AwsMcpRecommendationAction } from '../models/AwsMcpRecommendationAction';
+import { AwsPaymentTransaction } from '../models/AwsPaymentTransaction';
 import { AwsPercentageRange } from '../models/AwsPercentageRange';
 import { AwsProduct } from '../models/AwsProduct';
 import { AwsProductAdditionalResource } from '../models/AwsProductAdditionalResource';
@@ -234,6 +240,9 @@ import { AzureVMPlanSku } from '../models/AzureVMPlanSku';
 import { AzureValidationResult } from '../models/AzureValidationResult';
 import { AzureVariantResource } from '../models/AzureVariantResource';
 import { BillableDimension } from '../models/BillableDimension';
+import { BillableDimensionFeeDetail } from '../models/BillableDimensionFeeDetail';
+import { BillableDimensionPriceModelDetail } from '../models/BillableDimensionPriceModelDetail';
+import { BillableDimensionUsageDailyRevenue } from '../models/BillableDimensionUsageDailyRevenue';
 import { BillableMetric } from '../models/BillableMetric';
 import { BillableMetricAggregationType } from '../models/BillableMetricAggregationType';
 import { BillableMetricFilter } from '../models/BillableMetricFilter';
@@ -246,7 +255,16 @@ import { BillingAddonRecord } from '../models/BillingAddonRecord';
 import { BillingCycle } from '../models/BillingCycle';
 import { BillingDiscount } from '../models/BillingDiscount';
 import { BillingDiscountType } from '../models/BillingDiscountType';
+import { BillingInvoice } from '../models/BillingInvoice';
+import { BillingInvoiceInfo } from '../models/BillingInvoiceInfo';
+import { BillingInvoiceStatus } from '../models/BillingInvoiceStatus';
+import { BillingInvoiceType } from '../models/BillingInvoiceType';
 import { BillingMinimumCommitScope } from '../models/BillingMinimumCommitScope';
+import { BillingPaymentInstallmentDetail } from '../models/BillingPaymentInstallmentDetail';
+import { BillingPaymentStatus } from '../models/BillingPaymentStatus';
+import { BillingPaymentTransaction } from '../models/BillingPaymentTransaction';
+import { BillingPaymentTransactionInfo } from '../models/BillingPaymentTransactionInfo';
+import { BillingPaymentTransactionType } from '../models/BillingPaymentTransactionType';
 import { BillingRefundReasonCode } from '../models/BillingRefundReasonCode';
 import { BillingRefundRequestInfo } from '../models/BillingRefundRequestInfo';
 import { BillingWallet } from '../models/BillingWallet';
@@ -275,6 +293,7 @@ import { CommissionLifecycleEntry } from '../models/CommissionLifecycleEntry';
 import { CommissionUpdateProposal } from '../models/CommissionUpdateProposal';
 import { CommitDimension } from '../models/CommitDimension';
 import { CommitDimensionType } from '../models/CommitDimensionType';
+import { CommitRevenueDetail } from '../models/CommitRevenueDetail';
 import { Company } from '../models/Company';
 import { CompanyContact } from '../models/CompanyContact';
 import { CompanyContactInfo } from '../models/CompanyContactInfo';
@@ -485,7 +504,9 @@ import { GcpPriceTier } from '../models/GcpPriceTier';
 import { GcpPriceValue } from '../models/GcpPriceValue';
 import { GcpPrivateOfferSkuDiscount } from '../models/GcpPrivateOfferSkuDiscount';
 import { GcpUserInfo } from '../models/GcpUserInfo';
+import { GetAIUsageResponse } from '../models/GetAIUsageResponse';
 import { GetOrganizationLicensesAndServicesResponse } from '../models/GetOrganizationLicensesAndServicesResponse';
+import { GetRevenueReportParams } from '../models/GetRevenueReportParams';
 import { GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest } from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest';
 import { GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody } from '../models/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody';
 import { GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest } from '../models/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest';
@@ -497,7 +518,9 @@ import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitAllocati
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitApplicationStatus } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitApplicationStatus';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesContact } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesContact';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomer } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomer';
+import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomer } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomer';
+import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomerProjectDetails } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomerProjectDetails';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementMember } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementMember';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesExpectedCustomerSpend } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesExpectedCustomerSpend';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesFileDetail } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesFileDetail';
@@ -525,12 +548,21 @@ import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesReceiver } from
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers';
 import { GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue } from '../models/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue';
+import { GroupByInterval } from '../models/GroupByInterval';
+import { HandlerGetEnrichmentProgressResponse } from '../models/HandlerGetEnrichmentProgressResponse';
+import { HandlerValidateQueryRequest } from '../models/HandlerValidateQueryRequest';
+import { HandlerValidateQueryResponse } from '../models/HandlerValidateQueryResponse';
 import { HubspotList } from '../models/HubspotList';
 import { IdentityBuyer } from '../models/IdentityBuyer';
 import { IdentityConctactInfo } from '../models/IdentityConctactInfo';
 import { IdentityContact } from '../models/IdentityContact';
 import { InvitationToPartner } from '../models/InvitationToPartner';
 import { InvitePartnerCollaborationRequest } from '../models/InvitePartnerCollaborationRequest';
+import { InvoiceAddFixedFee } from '../models/InvoiceAddFixedFee';
+import { InvoiceAdjustDiscountByDimension } from '../models/InvoiceAdjustDiscountByDimension';
+import { InvoiceAdjustMinimumSpendByDimension } from '../models/InvoiceAdjustMinimumSpendByDimension';
+import { InvoiceAdjustOverallDiscount } from '../models/InvoiceAdjustOverallDiscount';
+import { InvoiceAdjustOverallMinimumSpend } from '../models/InvoiceAdjustOverallMinimumSpend';
 import { LastModifiedBy } from '../models/LastModifiedBy';
 import { LeadEnrichmentAutoShare } from '../models/LeadEnrichmentAutoShare';
 import { LeadEnrichmentContactSelection } from '../models/LeadEnrichmentContactSelection';
@@ -548,6 +580,8 @@ import { ListNotificationMessagesResponse } from '../models/ListNotificationMess
 import { ListOperationsResponse } from '../models/ListOperationsResponse';
 import { ListOperationsV2Request } from '../models/ListOperationsV2Request';
 import { ListOrganizationsByUserRow } from '../models/ListOrganizationsByUserRow';
+import { ListRevenueRecordDetailsResponse } from '../models/ListRevenueRecordDetailsResponse';
+import { ListRevenueRecordsResponse } from '../models/ListRevenueRecordsResponse';
 import { ListSupportTicketsResponse } from '../models/ListSupportTicketsResponse';
 import { ListUsageMeteringDailyRecordsResponse } from '../models/ListUsageMeteringDailyRecordsResponse';
 import { ListUsageRecordGroupsResponse } from '../models/ListUsageRecordGroupsResponse';
@@ -563,6 +597,7 @@ import { Marketplacemeteringv1UsageEventStatusEnum } from '../models/Marketplace
 import { MeteringDimension } from '../models/MeteringDimension';
 import { MeteringUsageRecord } from '../models/MeteringUsageRecord';
 import { MeteringUsageRecordGroup } from '../models/MeteringUsageRecordGroup';
+import { MeteringUsageRecordGroupByKey } from '../models/MeteringUsageRecordGroupByKey';
 import { MeteringUsageRecordGroupMetaInfo } from '../models/MeteringUsageRecordGroupMetaInfo';
 import { MeteringUsageRecordReport } from '../models/MeteringUsageRecordReport';
 import { MeteringUsageRecordReportInfo } from '../models/MeteringUsageRecordReportInfo';
@@ -642,14 +677,44 @@ import { OperationType } from '../models/OperationType';
 import { OppOwner } from '../models/OppOwner';
 import { OpportunityFieldMapping } from '../models/OpportunityFieldMapping';
 import { OpportunityInfo } from '../models/OpportunityInfo';
+import { OracleCceAddress } from '../models/OracleCceAddress';
+import { OracleCceAmount } from '../models/OracleCceAmount';
+import { OracleCceAudit } from '../models/OracleCceAudit';
+import { OracleCceCommercialLine } from '../models/OracleCceCommercialLine';
+import { OracleCceCommercialLineInput } from '../models/OracleCceCommercialLineInput';
+import { OracleCceCommercialLinesWrite } from '../models/OracleCceCommercialLinesWrite';
+import { OracleCceContact } from '../models/OracleCceContact';
+import { OracleCceContactInput } from '../models/OracleCceContactInput';
+import { OracleCceCreate } from '../models/OracleCceCreate';
+import { OracleCceCreateEngagementRequest } from '../models/OracleCceCreateEngagementRequest';
+import { OracleCceCustomer } from '../models/OracleCceCustomer';
+import { OracleCceDecision } from '../models/OracleCceDecision';
+import { OracleCceEngagement } from '../models/OracleCceEngagement';
+import { OracleCceOutcome } from '../models/OracleCceOutcome';
+import { OracleCcePartnerContactsWrite } from '../models/OracleCcePartnerContactsWrite';
+import { OracleCceProductAttribute } from '../models/OracleCceProductAttribute';
+import { OracleCceProductAttributeSelection } from '../models/OracleCceProductAttributeSelection';
+import { OracleCceProductAttributeValue } from '../models/OracleCceProductAttributeValue';
+import { OracleCceReference } from '../models/OracleCceReference';
+import { OracleCceSalesRep } from '../models/OracleCceSalesRep';
+import { OracleCceSelectedValue } from '../models/OracleCceSelectedValue';
+import { OracleCceSharing } from '../models/OracleCceSharing';
+import { OracleCceStatus } from '../models/OracleCceStatus';
 import { OracleContact } from '../models/OracleContact';
+import { OracleListingPricingPlan } from '../models/OracleListingPricingPlan';
+import { OracleListingPricingRate } from '../models/OracleListingPricingRate';
+import { OracleListingUsageDimension } from '../models/OracleListingUsageDimension';
+import { OracleListingVersion } from '../models/OracleListingVersion';
 import { OracleMarketplaceBuyer } from '../models/OracleMarketplaceBuyer';
 import { OracleMarketplaceOffer } from '../models/OracleMarketplaceOffer';
 import { OracleMarketplaceProduct } from '../models/OracleMarketplaceProduct';
 import { OracleMeteringRequest } from '../models/OracleMeteringRequest';
 import { OracleMeteringResponse } from '../models/OracleMeteringResponse';
+import { OracleNamedLink } from '../models/OracleNamedLink';
 import { OracleOfferPricing } from '../models/OracleOfferPricing';
 import { OracleOfferResourceBundle } from '../models/OracleOfferResourceBundle';
+import { OracleRevenueRecordDetail } from '../models/OracleRevenueRecordDetail';
+import { OracleSupportContact } from '../models/OracleSupportContact';
 import { OracleUsageRecordSubmission } from '../models/OracleUsageRecordSubmission';
 import { OrganizationConfigInfo } from '../models/OrganizationConfigInfo';
 import { OrganizationEnvironment } from '../models/OrganizationEnvironment';
@@ -680,6 +745,7 @@ import { Partnerapiv1ContractTerm } from '../models/Partnerapiv1ContractTerm';
 import { PaymentConfig } from '../models/PaymentConfig';
 import { PaymentInstallment } from '../models/PaymentInstallment';
 import { PaymentScheduleType } from '../models/PaymentScheduleType';
+import { PaymentTransactionListPaymentTransactionsResponse } from '../models/PaymentTransactionListPaymentTransactionsResponse';
 import { PendingSubmission } from '../models/PendingSubmission';
 import { PreCheckCrossCloudConflictAction } from '../models/PreCheckCrossCloudConflictAction';
 import { PreCheckCrossCloudConflictInfo } from '../models/PreCheckCrossCloudConflictInfo';
@@ -716,17 +782,29 @@ import { RegionalRate } from '../models/RegionalRate';
 import { RevenueBillingModel } from '../models/RevenueBillingModel';
 import { RevenueChannel } from '../models/RevenueChannel';
 import { RevenueRecord } from '../models/RevenueRecord';
+import { RevenueRecordDetail } from '../models/RevenueRecordDetail';
 import { RevenueRecordInfo } from '../models/RevenueRecordInfo';
 import { RevenueRecordTaxReceipt } from '../models/RevenueRecordTaxReceipt';
+import { RevenueReport } from '../models/RevenueReport';
+import { RevenueReportSeriesPoint } from '../models/RevenueReportSeriesPoint';
+import { RevenueReportType } from '../models/RevenueReportType';
 import { RoleGroupOption } from '../models/RoleGroupOption';
 import { RoleGroupRecipient } from '../models/RoleGroupRecipient';
 import { SSOConfigInfo } from '../models/SSOConfigInfo';
 import { SSOConnectionInfo } from '../models/SSOConnectionInfo';
+import { SearchResponse } from '../models/SearchResponse';
+import { SearchResultItem } from '../models/SearchResultItem';
+import { SearchTag } from '../models/SearchTag';
+import { SearchTagType } from '../models/SearchTagType';
 import { SendEngagementInvitationRequest } from '../models/SendEngagementInvitationRequest';
 import { ServicecontrolReportError } from '../models/ServicecontrolReportError';
 import { ServicecontrolReportResponse } from '../models/ServicecontrolReportResponse';
 import { ServicecontrolStatus } from '../models/ServicecontrolStatus';
 import { SharedBatchCreateCosellReferralsRequest } from '../models/SharedBatchCreateCosellReferralsRequest';
+import { SnowflakeDisbursementDetail } from '../models/SnowflakeDisbursementDetail';
+import { SnowflakeInvoiceDetail } from '../models/SnowflakeInvoiceDetail';
+import { SnowflakeListingAccess } from '../models/SnowflakeListingAccess';
+import { SnowflakeListingPricingPlan } from '../models/SnowflakeListingPricingPlan';
 import { SnowflakeMarketplaceBuyer } from '../models/SnowflakeMarketplaceBuyer';
 import { SnowflakeMarketplaceOffer } from '../models/SnowflakeMarketplaceOffer';
 import { SnowflakeMarketplaceOfferAttachment } from '../models/SnowflakeMarketplaceOfferAttachment';
@@ -746,8 +824,14 @@ import { SnowflakeMarketplaceProductType } from '../models/SnowflakeMarketplaceP
 import { SnowflakeMarketplaceTrialDetails } from '../models/SnowflakeMarketplaceTrialDetails';
 import { SnowflakeMeteringCharge } from '../models/SnowflakeMeteringCharge';
 import { SnowflakeProviderUsageCharge } from '../models/SnowflakeProviderUsageCharge';
+import { StripeBalanceTransaction } from '../models/StripeBalanceTransaction';
+import { StripeBalanceTransactionFeeDetail } from '../models/StripeBalanceTransactionFeeDetail';
 import { StripeCustomer } from '../models/StripeCustomer';
 import { StripeCustomerAddress } from '../models/StripeCustomerAddress';
+import { StripeDispute } from '../models/StripeDispute';
+import { StripeError } from '../models/StripeError';
+import { StripePaymentIntent } from '../models/StripePaymentIntent';
+import { StripePaymentIntentStatus } from '../models/StripePaymentIntentStatus';
 import { StripePaymentMethod } from '../models/StripePaymentMethod';
 import { StripePaymentMethodBACSDebit } from '../models/StripePaymentMethodBACSDebit';
 import { StripePaymentMethodCard } from '../models/StripePaymentMethodCard';
@@ -756,6 +840,11 @@ import { StripePaymentMethodUSBankAccount } from '../models/StripePaymentMethodU
 import { StripeProduct } from '../models/StripeProduct';
 import { StripeProductMarketingFeature } from '../models/StripeProductMarketingFeature';
 import { StripeProductPackageDimensions } from '../models/StripeProductPackageDimensions';
+import { StripeRefund } from '../models/StripeRefund';
+import { StripeRefundDestinationDetails } from '../models/StripeRefundDestinationDetails';
+import { StripeRefundDestinationDetailsCard } from '../models/StripeRefundDestinationDetailsCard';
+import { StripeRefundDestinationDetailsUSBankTransfer } from '../models/StripeRefundDestinationDetailsUSBankTransfer';
+import { StripeRefundStatus } from '../models/StripeRefundStatus';
 import { StructsAwsDenialReason } from '../models/StructsAwsDenialReason';
 import { StructsAwsMcpActionType } from '../models/StructsAwsMcpActionType';
 import { StructsBatchPreviewCosellReferralsRequest } from '../models/StructsBatchPreviewCosellReferralsRequest';
@@ -778,6 +867,7 @@ import { StructsCosellAutoUpdateAccountConfig } from '../models/StructsCosellAut
 import { StructsCosellAutoUpdateContactConfig } from '../models/StructsCosellAutoUpdateContactConfig';
 import { StructsCosellAutoUpdateOppCondition } from '../models/StructsCosellAutoUpdateOppCondition';
 import { StructsCosellAutoUpdateOppConfig } from '../models/StructsCosellAutoUpdateOppConfig';
+import { StructsCosellAwsAccountMappingConfig } from '../models/StructsCosellAwsAccountMappingConfig';
 import { StructsCosellConfigInfo } from '../models/StructsCosellConfigInfo';
 import { StructsCosellFieldMapping } from '../models/StructsCosellFieldMapping';
 import { StructsCosellFillerConfigInfo } from '../models/StructsCosellFillerConfigInfo';
@@ -802,6 +892,9 @@ import { StructsHubspotListFilterBranch } from '../models/StructsHubspotListFilt
 import { StructsHubspotListFilterOption } from '../models/StructsHubspotListFilterOption';
 import { StructsLeadInfo } from '../models/StructsLeadInfo';
 import { StructsNavigationItemID } from '../models/StructsNavigationItemID';
+import { StructsOracleCceDecisionState } from '../models/StructsOracleCceDecisionState';
+import { StructsOracleCceDecisionType } from '../models/StructsOracleCceDecisionType';
+import { StructsOracleCceOutcomeType } from '../models/StructsOracleCceOutcomeType';
 import { StructsPartnerConnectionSearchResult } from '../models/StructsPartnerConnectionSearchResult';
 import { StructsPredictQualityScoreRequest } from '../models/StructsPredictQualityScoreRequest';
 import { StructsPredictQualityScoreResponse } from '../models/StructsPredictQualityScoreResponse';
@@ -827,6 +920,8 @@ import { SugerCollaborationContext } from '../models/SugerCollaborationContext';
 import { SugerCommissionPreview } from '../models/SugerCommissionPreview';
 import { SugerContact } from '../models/SugerContact';
 import { SugerContacts } from '../models/SugerContacts';
+import { SugerCosellAgentFact } from '../models/SugerCosellAgentFact';
+import { SugerCosellAgentOwner } from '../models/SugerCosellAgentOwner';
 import { SugerCosellConversation } from '../models/SugerCosellConversation';
 import { SugerCosellConversationSource } from '../models/SugerCosellConversationSource';
 import { SugerCustomerContact } from '../models/SugerCustomerContact';
@@ -841,6 +936,7 @@ import { SugerOnBehalfConfirmation } from '../models/SugerOnBehalfConfirmation';
 import { SugerOnBehalfConfirmationState } from '../models/SugerOnBehalfConfirmationState';
 import { SugerOnBehalfRegistration } from '../models/SugerOnBehalfRegistration';
 import { SugerOpportunity } from '../models/SugerOpportunity';
+import { SugerOpportunityRegistrationTemplate } from '../models/SugerOpportunityRegistrationTemplate';
 import { SugerPartnerActionToken } from '../models/SugerPartnerActionToken';
 import { SugerPartnerRecipientMode } from '../models/SugerPartnerRecipientMode';
 import { SugerPublicRegistration } from '../models/SugerPublicRegistration';
@@ -890,6 +986,7 @@ import { TypesOpportunityLine } from '../models/TypesOpportunityLine';
 import { TypesOpportunityTeamMember } from '../models/TypesOpportunityTeamMember';
 import { TypesPartnerInfo } from '../models/TypesPartnerInfo';
 import { TypesPhoneNumber } from '../models/TypesPhoneNumber';
+import { TypesProspectList } from '../models/TypesProspectList';
 import { TypesQualificationInfo } from '../models/TypesQualificationInfo';
 import { TypesRebateExtension } from '../models/TypesRebateExtension';
 import { TypesReceiverAccount } from '../models/TypesReceiverAccount';
@@ -911,6 +1008,7 @@ import { UpdateBuyerParams } from '../models/UpdateBuyerParams';
 import { UpdateContactTagsRequest } from '../models/UpdateContactTagsRequest';
 import { UpdateCreditWalletParam } from '../models/UpdateCreditWalletParam';
 import { UpdateEntitlementPriceModelParams } from '../models/UpdateEntitlementPriceModelParams';
+import { UpdateInvoiceInfoRequest } from '../models/UpdateInvoiceInfoRequest';
 import { UpdateOnboardingInfoParams } from '../models/UpdateOnboardingInfoParams';
 import { UpdateProductParams } from '../models/UpdateProductParams';
 import { UpdateProductPriceRequest } from '../models/UpdateProductPriceRequest';
@@ -935,6 +1033,74 @@ import { WorkloadEntitlementTerm } from '../models/WorkloadEntitlementTerm';
 import { WorkloadMetaInfo } from '../models/WorkloadMetaInfo';
 import { WorkloadOffer } from '../models/WorkloadOffer';
 import { WorkloadProduct } from '../models/WorkloadProduct';
+
+import { ObservableAIUsageApi } from "./ObservableAPI";
+import { AIUsageApiRequestFactory, AIUsageApiResponseProcessor} from "../apis/AIUsageApi";
+
+export interface AIUsageApiGetAIUsageRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof AIUsageApigetAIUsage
+     */
+    orgId: string
+    /**
+     * Start time (RFC3339 format)
+     * Defaults to: undefined
+     * @type string
+     * @memberof AIUsageApigetAIUsage
+     */
+    startTime: string
+    /**
+     * End time (RFC3339 format)
+     * Defaults to: undefined
+     * @type string
+     * @memberof AIUsageApigetAIUsage
+     */
+    endTime: string
+    /**
+     * Maximum number of records to return (default: 1000, max: 10000)
+     * Defaults to: undefined
+     * @type number
+     * @memberof AIUsageApigetAIUsage
+     */
+    limit?: number
+    /**
+     * Number of records to skip for pagination (default: 0)
+     * Defaults to: undefined
+     * @type number
+     * @memberof AIUsageApigetAIUsage
+     */
+    offset?: number
+}
+
+export class ObjectAIUsageApi {
+    private api: ObservableAIUsageApi
+
+    public constructor(configuration: Configuration, requestFactory?: AIUsageApiRequestFactory, responseProcessor?: AIUsageApiResponseProcessor) {
+        this.api = new ObservableAIUsageApi(configuration, requestFactory, responseProcessor);
+    }
+
+    /**
+     * Returns AI token usage records for the specified time range (max 90 days). Records are hourly aggregates that can be further grouped by the client. Supports pagination via limit and offset parameters.
+     * get AI usage data
+     * @param param the request object
+     */
+    public getAIUsageWithHttpInfo(param: AIUsageApiGetAIUsageRequest, options?: ConfigurationOptions): Promise<HttpInfo<GetAIUsageResponse>> {
+        return this.api.getAIUsageWithHttpInfo(param.orgId, param.startTime, param.endTime, param.limit, param.offset,  options).toPromise();
+    }
+
+    /**
+     * Returns AI token usage records for the specified time range (max 90 days). Records are hourly aggregates that can be further grouped by the client. Supports pagination via limit and offset parameters.
+     * get AI usage data
+     * @param param the request object
+     */
+    public getAIUsage(param: AIUsageApiGetAIUsageRequest, options?: ConfigurationOptions): Promise<GetAIUsageResponse> {
+        return this.api.getAIUsage(param.orgId, param.startTime, param.endTime, param.limit, param.offset,  options).toPromise();
+    }
+
+}
 
 import { ObservableAPIApi } from "./ObservableAPI";
 import { APIApiRequestFactory, APIApiResponseProcessor} from "../apis/APIApi";
@@ -1023,7 +1189,7 @@ export interface AuditingApiQueryAuditingEventsRequest {
      */
     orgId: string
     /**
-     * Number of items per page (default: 20, max: 1000)
+     * Number of items per page (default: 10, max: 1000)
      * Defaults to: undefined
      * @type number
      * @memberof AuditingApiqueryAuditingEvents
@@ -1075,6 +1241,471 @@ export class ObjectAuditingApi {
      */
     public queryAuditingEvents(param: AuditingApiQueryAuditingEventsRequest, options?: ConfigurationOptions): Promise<CrudListBaseResponseAuditingEvent> {
         return this.api.queryAuditingEvents(param.orgId, param.pageSize, param.pageNumber, param.q, param.s,  options).toPromise();
+    }
+
+}
+
+import { ObservableBillingApi } from "./ObservableAPI";
+import { BillingApiRequestFactory, BillingApiResponseProcessor} from "../apis/BillingApi";
+
+export interface BillingApiCreateRefundRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApicreateRefund
+     */
+    orgId: string
+    /**
+     * Buyer ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApicreateRefund
+     */
+    buyerId: string
+    /**
+     * Payment transaction ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApicreateRefund
+     */
+    paymentTransactionId: string
+    /**
+     * Refund amount
+     * Defaults to: undefined
+     * @type number
+     * @memberof BillingApicreateRefund
+     */
+    amount: number
+}
+
+export interface BillingApiGetInvoiceRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApigetInvoice
+     */
+    orgId: string
+    /**
+     * Invoice ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApigetInvoice
+     */
+    invoiceId: string
+}
+
+export interface BillingApiIssueInvoiceRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApiissueInvoice
+     */
+    orgId: string
+    /**
+     * Invoice ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApiissueInvoice
+     */
+    invoiceId: string
+    /**
+     * List of Contact IDs
+     * @type Array&lt;string&gt;
+     * @memberof BillingApiissueInvoice
+     */
+    contactIds?: Array<string>
+}
+
+export interface BillingApiListInvoicesRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApilistInvoices
+     */
+    orgId: string
+    /**
+     * Optional, filter by the entitlement ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApilistInvoices
+     */
+    entitlementId?: string
+    /**
+     * Optional, filter by the given buyer ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApilistInvoices
+     */
+    buyerId?: string
+    /**
+     * Optional, filter by invoice status (case-insensitive); if not provided, invoices of every status are returned
+     * Defaults to: undefined
+     * @type &#39;DRAFT&#39; | &#39;FINALIZED&#39; | &#39;PAID&#39; | &#39;WRITTEN_OFF&#39; | &#39;CANCELED&#39; | &#39;DELETED&#39; | &#39;&#39;
+     * @memberof BillingApilistInvoices
+     */
+    status?: 'DRAFT' | 'FINALIZED' | 'PAID' | 'WRITTEN_OFF' | 'CANCELED' | 'DELETED' | ''
+    /**
+     * Not applied; every matching invoice is returned
+     * Defaults to: undefined
+     * @type number
+     * @memberof BillingApilistInvoices
+     */
+    limit?: number
+    /**
+     * Not applied; every matching invoice is returned
+     * Defaults to: undefined
+     * @type number
+     * @memberof BillingApilistInvoices
+     */
+    offset?: number
+}
+
+export interface BillingApiListPaymentTransactionsRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApilistPaymentTransactions
+     */
+    orgId: string
+    /**
+     * Optional, filter by the given buyer ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApilistPaymentTransactions
+     */
+    buyerId?: string
+    /**
+     * Optional, filter by the given entitlement ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApilistPaymentTransactions
+     */
+    entitlementId?: string
+    /**
+     * Optional, filter by the given invoice ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApilistPaymentTransactions
+     */
+    invoiceId?: string
+    /**
+     * Optional, filter by status
+     * Defaults to: undefined
+     * @type &#39;PENDING&#39; | &#39;PROCESSING&#39; | &#39;SUCCESS&#39; | &#39;FAILED&#39;
+     * @memberof BillingApilistPaymentTransactions
+     */
+    status?: 'PENDING' | 'PROCESSING' | 'SUCCESS' | 'FAILED'
+    /**
+     * Optional, filter by transaction type
+     * Defaults to: undefined
+     * @type &#39;CHARGE&#39; | &#39;REFUND&#39; | &#39;CREDIT_MEMO&#39;
+     * @memberof BillingApilistPaymentTransactions
+     */
+    type?: 'CHARGE' | 'REFUND' | 'CREDIT_MEMO'
+    /**
+     * List pagination size, default 1000, max value is 1000
+     * Defaults to: undefined
+     * @type number
+     * @memberof BillingApilistPaymentTransactions
+     */
+    limit?: number
+    /**
+     * List pagination offset, default 0
+     * Defaults to: undefined
+     * @type number
+     * @memberof BillingApilistPaymentTransactions
+     */
+    offset?: number
+}
+
+export interface BillingApiListRefundOfPaymentTransactionRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApilistRefundOfPaymentTransaction
+     */
+    orgId: string
+    /**
+     * Buyer ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApilistRefundOfPaymentTransaction
+     */
+    buyerId: string
+    /**
+     * Payment transaction ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApilistRefundOfPaymentTransaction
+     */
+    paymentTransactionId: string
+}
+
+export interface BillingApiPayInvoiceRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApipayInvoice
+     */
+    orgId: string
+    /**
+     * Invoice ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApipayInvoice
+     */
+    invoiceId: string
+}
+
+export interface BillingApiPreviewInvoiceEmailRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApipreviewInvoiceEmail
+     */
+    orgId: string
+    /**
+     * Invoice ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApipreviewInvoiceEmail
+     */
+    invoiceId: string
+}
+
+export interface BillingApiUpdateInvoiceInfoRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApiupdateInvoiceInfo
+     */
+    orgId: string
+    /**
+     * Invoice ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApiupdateInvoiceInfo
+     */
+    invoiceId: string
+    /**
+     * Update Invoice Info Request Params
+     * @type UpdateInvoiceInfoRequest
+     * @memberof BillingApiupdateInvoiceInfo
+     */
+    data: UpdateInvoiceInfoRequest
+}
+
+export interface BillingApiVoidInvoiceRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApivoidInvoice
+     */
+    orgId: string
+    /**
+     * Invoice ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof BillingApivoidInvoice
+     */
+    invoiceId: string
+}
+
+export class ObjectBillingApi {
+    private api: ObservableBillingApi
+
+    public constructor(configuration: Configuration, requestFactory?: BillingApiRequestFactory, responseProcessor?: BillingApiResponseProcessor) {
+        this.api = new ObservableBillingApi(configuration, requestFactory, responseProcessor);
+    }
+
+    /**
+     * create refund on the payment transaction, support partial refunds multiple times.
+     * create refund
+     * @param param the request object
+     */
+    public createRefundWithHttpInfo(param: BillingApiCreateRefundRequest, options?: ConfigurationOptions): Promise<HttpInfo<BillingPaymentTransaction>> {
+        return this.api.createRefundWithHttpInfo(param.orgId, param.buyerId, param.paymentTransactionId, param.amount,  options).toPromise();
+    }
+
+    /**
+     * create refund on the payment transaction, support partial refunds multiple times.
+     * create refund
+     * @param param the request object
+     */
+    public createRefund(param: BillingApiCreateRefundRequest, options?: ConfigurationOptions): Promise<BillingPaymentTransaction> {
+        return this.api.createRefund(param.orgId, param.buyerId, param.paymentTransactionId, param.amount,  options).toPromise();
+    }
+
+    /**
+     * Get the invoice by ID
+     * get invoice
+     * @param param the request object
+     */
+    public getInvoiceWithHttpInfo(param: BillingApiGetInvoiceRequest, options?: ConfigurationOptions): Promise<HttpInfo<BillingInvoice>> {
+        return this.api.getInvoiceWithHttpInfo(param.orgId, param.invoiceId,  options).toPromise();
+    }
+
+    /**
+     * Get the invoice by ID
+     * get invoice
+     * @param param the request object
+     */
+    public getInvoice(param: BillingApiGetInvoiceRequest, options?: ConfigurationOptions): Promise<BillingInvoice> {
+        return this.api.getInvoice(param.orgId, param.invoiceId,  options).toPromise();
+    }
+
+    /**
+     * Issue the invoice immediately. It can be used for manual issue or reissue invoice.
+     * issue invoice
+     * @param param the request object
+     */
+    public issueInvoiceWithHttpInfo(param: BillingApiIssueInvoiceRequest, options?: ConfigurationOptions): Promise<HttpInfo<BillingInvoice>> {
+        return this.api.issueInvoiceWithHttpInfo(param.orgId, param.invoiceId, param.contactIds,  options).toPromise();
+    }
+
+    /**
+     * Issue the invoice immediately. It can be used for manual issue or reissue invoice.
+     * issue invoice
+     * @param param the request object
+     */
+    public issueInvoice(param: BillingApiIssueInvoiceRequest, options?: ConfigurationOptions): Promise<BillingInvoice> {
+        return this.api.issueInvoice(param.orgId, param.invoiceId, param.contactIds,  options).toPromise();
+    }
+
+    /**
+     * List the organization\'s invoices, optionally filtered by entitlement, buyer and status. limit and offset are not applied: every matching invoice is returned.
+     * list invoices
+     * @param param the request object
+     */
+    public listInvoicesWithHttpInfo(param: BillingApiListInvoicesRequest, options?: ConfigurationOptions): Promise<HttpInfo<Array<BillingInvoice>>> {
+        return this.api.listInvoicesWithHttpInfo(param.orgId, param.entitlementId, param.buyerId, param.status, param.limit, param.offset,  options).toPromise();
+    }
+
+    /**
+     * List the organization\'s invoices, optionally filtered by entitlement, buyer and status. limit and offset are not applied: every matching invoice is returned.
+     * list invoices
+     * @param param the request object
+     */
+    public listInvoices(param: BillingApiListInvoicesRequest, options?: ConfigurationOptions): Promise<Array<BillingInvoice>> {
+        return this.api.listInvoices(param.orgId, param.entitlementId, param.buyerId, param.status, param.limit, param.offset,  options).toPromise();
+    }
+
+    /**
+     * List payment transactions with pagination and filters
+     * list payment transactions
+     * @param param the request object
+     */
+    public listPaymentTransactionsWithHttpInfo(param: BillingApiListPaymentTransactionsRequest, options?: ConfigurationOptions): Promise<HttpInfo<PaymentTransactionListPaymentTransactionsResponse>> {
+        return this.api.listPaymentTransactionsWithHttpInfo(param.orgId, param.buyerId, param.entitlementId, param.invoiceId, param.status, param.type, param.limit, param.offset,  options).toPromise();
+    }
+
+    /**
+     * List payment transactions with pagination and filters
+     * list payment transactions
+     * @param param the request object
+     */
+    public listPaymentTransactions(param: BillingApiListPaymentTransactionsRequest, options?: ConfigurationOptions): Promise<PaymentTransactionListPaymentTransactionsResponse> {
+        return this.api.listPaymentTransactions(param.orgId, param.buyerId, param.entitlementId, param.invoiceId, param.status, param.type, param.limit, param.offset,  options).toPromise();
+    }
+
+    /**
+     * list refunds of the payment transactions.
+     * list refunds
+     * @param param the request object
+     */
+    public listRefundOfPaymentTransactionWithHttpInfo(param: BillingApiListRefundOfPaymentTransactionRequest, options?: ConfigurationOptions): Promise<HttpInfo<Array<BillingPaymentTransaction>>> {
+        return this.api.listRefundOfPaymentTransactionWithHttpInfo(param.orgId, param.buyerId, param.paymentTransactionId,  options).toPromise();
+    }
+
+    /**
+     * list refunds of the payment transactions.
+     * list refunds
+     * @param param the request object
+     */
+    public listRefundOfPaymentTransaction(param: BillingApiListRefundOfPaymentTransactionRequest, options?: ConfigurationOptions): Promise<Array<BillingPaymentTransaction>> {
+        return this.api.listRefundOfPaymentTransaction(param.orgId, param.buyerId, param.paymentTransactionId,  options).toPromise();
+    }
+
+    /**
+     * Initiate the payment for the invoice immediately. It can be used for manual payment or retry payment.
+     * pay invoice
+     * @param param the request object
+     */
+    public payInvoiceWithHttpInfo(param: BillingApiPayInvoiceRequest, options?: ConfigurationOptions): Promise<HttpInfo<BillingInvoice>> {
+        return this.api.payInvoiceWithHttpInfo(param.orgId, param.invoiceId,  options).toPromise();
+    }
+
+    /**
+     * Initiate the payment for the invoice immediately. It can be used for manual payment or retry payment.
+     * pay invoice
+     * @param param the request object
+     */
+    public payInvoice(param: BillingApiPayInvoiceRequest, options?: ConfigurationOptions): Promise<BillingInvoice> {
+        return this.api.payInvoice(param.orgId, param.invoiceId,  options).toPromise();
+    }
+
+    /**
+     * Returns the preview HTML content of the invoice issued email.
+     * preview invoice email
+     * @param param the request object
+     */
+    public previewInvoiceEmailWithHttpInfo(param: BillingApiPreviewInvoiceEmailRequest, options?: ConfigurationOptions): Promise<HttpInfo<string>> {
+        return this.api.previewInvoiceEmailWithHttpInfo(param.orgId, param.invoiceId,  options).toPromise();
+    }
+
+    /**
+     * Returns the preview HTML content of the invoice issued email.
+     * preview invoice email
+     * @param param the request object
+     */
+    public previewInvoiceEmail(param: BillingApiPreviewInvoiceEmailRequest, options?: ConfigurationOptions): Promise<string> {
+        return this.api.previewInvoiceEmail(param.orgId, param.invoiceId,  options).toPromise();
+    }
+
+    /**
+     * Update a draft invoice. Only dueDate, the overall discount (discountType and discountAmount) and memo can be updated.
+     * update invoice info
+     * @param param the request object
+     */
+    public updateInvoiceInfoWithHttpInfo(param: BillingApiUpdateInvoiceInfoRequest, options?: ConfigurationOptions): Promise<HttpInfo<BillingInvoiceInfo>> {
+        return this.api.updateInvoiceInfoWithHttpInfo(param.orgId, param.invoiceId, param.data,  options).toPromise();
+    }
+
+    /**
+     * Update a draft invoice. Only dueDate, the overall discount (discountType and discountAmount) and memo can be updated.
+     * update invoice info
+     * @param param the request object
+     */
+    public updateInvoiceInfo(param: BillingApiUpdateInvoiceInfoRequest, options?: ConfigurationOptions): Promise<BillingInvoiceInfo> {
+        return this.api.updateInvoiceInfo(param.orgId, param.invoiceId, param.data,  options).toPromise();
+    }
+
+    /**
+     * Void the invoice. It can be used for manual void or cancel the invoice.
+     * void invoice
+     * @param param the request object
+     */
+    public voidInvoiceWithHttpInfo(param: BillingApiVoidInvoiceRequest, options?: ConfigurationOptions): Promise<HttpInfo<BillingInvoice>> {
+        return this.api.voidInvoiceWithHttpInfo(param.orgId, param.invoiceId,  options).toPromise();
+    }
+
+    /**
+     * Void the invoice. It can be used for manual void or cancel the invoice.
+     * void invoice
+     * @param param the request object
+     */
+    public voidInvoice(param: BillingApiVoidInvoiceRequest, options?: ConfigurationOptions): Promise<BillingInvoice> {
+        return this.api.voidInvoice(param.orgId, param.invoiceId,  options).toPromise();
     }
 
 }
@@ -1257,7 +1888,7 @@ export interface BuyerApiQueryBuyersRequest {
      */
     orgId: string
     /**
-     * Number of items per page (default 20, max 1000)
+     * Number of items per page (default 10, max 1000)
      * Defaults to: undefined
      * @type number
      * @memberof BuyerApiqueryBuyers
@@ -1389,7 +2020,7 @@ export class ObjectBuyerApi {
     }
 
     /**
-     * create a new buyer for Stripe or Adyen under the given organization.
+     * Create a new buyer for Stripe or Adyen under the given organization. name, a partner of STRIPE or ADYEN, and paymentConfig.currency are required. For STRIPE, the buyer is linked to the Stripe customer given in stripeCustomerId (whose payment methods are saved as wallets), or a new Stripe customer is created; a stripeCustomerId or adyenCustomerId that another buyer already uses is rejected.
      * create buyer
      * @param param the request object
      */
@@ -1398,7 +2029,7 @@ export class ObjectBuyerApi {
     }
 
     /**
-     * create a new buyer for Stripe or Adyen under the given organization.
+     * Create a new buyer for Stripe or Adyen under the given organization. name, a partner of STRIPE or ADYEN, and paymentConfig.currency are required. For STRIPE, the buyer is linked to the Stripe customer given in stripeCustomerId (whose payment methods are saved as wallets), or a new Stripe customer is created; a stripeCustomerId or adyenCustomerId that another buyer already uses is rejected.
      * create buyer
      * @param param the request object
      */
@@ -1693,7 +2324,7 @@ export interface ContactApiListContactsRequest {
      */
     emailDomain?: string
     /**
-     * keyword to search contacts by name or email
+     * Keyword to search contacts by name or email, at most 100 bytes
      * Defaults to: undefined
      * @type string
      * @memberof ContactApilistContacts
@@ -1724,7 +2355,7 @@ export interface ContactApiQueryContactsRequest {
      */
     orgId: string
     /**
-     * Number of items per page (default 20, max 1000)
+     * Number of items per page (default 10, max 1000)
      * Defaults to: undefined
      * @type number
      * @memberof ContactApiqueryContacts
@@ -1887,7 +2518,7 @@ export class ObjectContactApi {
     }
 
     /**
-     * add contact to offer by the given organization, offer id and contact id.
+     * Add the contact to the offer\'s contacts. Both the offer and the contact must exist in the organization. Adding a contact that is already on the offer changes nothing.
      * add contact to offer
      * @param param the request object
      */
@@ -1896,7 +2527,7 @@ export class ObjectContactApi {
     }
 
     /**
-     * add contact to offer by the given organization, offer id and contact id.
+     * Add the contact to the offer\'s contacts. Both the offer and the contact must exist in the organization. Adding a contact that is already on the offer changes nothing.
      * add contact to offer
      * @param param the request object
      */
@@ -1905,7 +2536,7 @@ export class ObjectContactApi {
     }
 
     /**
-     * Create multiple contacts under the given organization. If an email address already exists, return the existing contact.
+     * Create up to 100 contacts under the given organization. Every contact needs an emailAddress; more than 100 contacts, or a contact without an emailAddress, returns 400. If an email address already exists, return the existing contact. Contacts are created one at a time in order, so a contact without an emailAddress or an error partway through leaves the contacts before it created.
      * batch create contacts
      * @param param the request object
      */
@@ -1914,7 +2545,7 @@ export class ObjectContactApi {
     }
 
     /**
-     * Create multiple contacts under the given organization. If an email address already exists, return the existing contact.
+     * Create up to 100 contacts under the given organization. Every contact needs an emailAddress; more than 100 contacts, or a contact without an emailAddress, returns 400. If an email address already exists, return the existing contact. Contacts are created one at a time in order, so a contact without an emailAddress or an error partway through leaves the contacts before it created.
      * batch create contacts
      * @param param the request object
      */
@@ -1923,7 +2554,7 @@ export class ObjectContactApi {
     }
 
     /**
-     * Create a contact under the given organization. If the email address already exists, return the existing contact.
+     * Create a contact under the given organization. emailAddress is required (400 without it) and is stored in lower case. If the email address already exists, return the existing contact.
      * create contact
      * @param param the request object
      */
@@ -1932,7 +2563,7 @@ export class ObjectContactApi {
     }
 
     /**
-     * Create a contact under the given organization. If the email address already exists, return the existing contact.
+     * Create a contact under the given organization. emailAddress is required (400 without it) and is stored in lower case. If the email address already exists, return the existing contact.
      * create contact
      * @param param the request object
      */
@@ -2364,7 +2995,7 @@ export interface CosellApiListCosellReferralsRequest {
      */
     orgId: string
     /**
-     * Number of items per page (default 20, max 100)
+     * Number of items per page (default 10, max 100)
      * Defaults to: undefined
      * @type number
      * @memberof CosellApilistCosellReferrals
@@ -2737,7 +3368,7 @@ export class ObjectCosellApi {
     }
 
     /**
-     * Create multiple co-sell referrals in one call. Supports AWS / AZURE / GCP (CRM-driven bulk share). Each item in the batch is an `orm.CosellReferral` value following the same partner-specific nested required-field rules as CreateCosellReferral — see that operation\'s description for the exact `info.aceOpportunityV2` / `info.microsoftReferralSet` / `info.gcpOpportunityV2` paths. A SUGER bulk deal-registration upload is the AI service operation BatchCreateSugerCosellReferrals; this operation answers 400 naming it.  IMPORTANT: keep batch size small (at most 20). Larger batches risk hitting partner API rate limits (AWS ACE in particular). For very large imports, split into multiple calls.  Use this when: user wants to share a small set of opportunities with a partner at once. For one-off creates, use CreateCosellReferral.  For an AI agent (an org OAuth app calling through the Suger MCP): every item follows the agent rules in CreateCosellReferral\'s description — new referrals only. A batch for AWS, AZURE or GCP is refused outright while the organization requires a person to approve referrals, because the batch path cannot hold them as DRAFT; create those one at a time with CreateCosellReferral so each is held properly. An AWS item whose submitted text, after validation, carries something an agent may not send is recorded as CREATE_FAILED for a person; it is not refused with a 400.
+     * Create 2 to 30 co-sell referrals in one call, submitted to the partner one after another; send one batch at a time. Supports AWS / AZURE / GCP / ORACLE (CRM-driven bulk share). Each item in the batch is an `orm.CosellReferral` value following the same partner-specific nested required-field rules as CreateCosellReferral — see that operation\'s description for the exact `info.aceOpportunityV2` / `info.microsoftReferralSet` / `info.gcpOpportunityV2` / `info.oracleCceEngagement` paths. An ORACLE item Oracle would refuse is stored CREATE_FAILED with the reason and the others go on; while the organization requires a person to approve referrals, each ORACLE item is held as DRAFT. An ORACLE batch needs crmPartner SALESFORCE, HUBSPOT or DYNAMICS365, with each key that CRM\'s record ID; otherwise it answers 400. An ORACLE item whose CRM record already has an Oracle referral is skipped, since Oracle cannot remove an engagement; if that referral\'s create failed, that same referral is submitted again. A SUGER bulk deal-registration upload is the AI service operation BatchCreateSugerCosellReferrals; this operation answers 400 naming it.  IMPORTANT: a batch takes at most 30 referrals. Split a larger set into batches and send them one after another, each once the one before it has finished.  Only one bulk share per organization per cloud runs at a time, whichever CRM it comes from. While one is running, another for the same cloud answers 409 and nothing is created; send it again once the running one has finished.  Use this when: user wants to share 2 or more opportunities with a partner. For a single referral, use CreateCosellReferral.  For an AI agent (an org OAuth app calling through the Suger MCP): an ORACLE batch is refused, as a single Oracle create is; a person submits those. Every other item follows the agent rules in CreateCosellReferral\'s description — new referrals only. A batch for AWS, AZURE or GCP is refused outright while the organization requires a person to approve referrals, because the batch path cannot hold them as DRAFT; create those one at a time with CreateCosellReferral, one call after another and never in parallel, so each is held properly. An AWS item whose submitted text, after validation, carries something an agent may not send is recorded as CREATE_FAILED for a person; it is not refused with a 400.
      * Batch create co-sell referrals
      * @param param the request object
      */
@@ -2746,7 +3377,7 @@ export class ObjectCosellApi {
     }
 
     /**
-     * Create multiple co-sell referrals in one call. Supports AWS / AZURE / GCP (CRM-driven bulk share). Each item in the batch is an `orm.CosellReferral` value following the same partner-specific nested required-field rules as CreateCosellReferral — see that operation\'s description for the exact `info.aceOpportunityV2` / `info.microsoftReferralSet` / `info.gcpOpportunityV2` paths. A SUGER bulk deal-registration upload is the AI service operation BatchCreateSugerCosellReferrals; this operation answers 400 naming it.  IMPORTANT: keep batch size small (at most 20). Larger batches risk hitting partner API rate limits (AWS ACE in particular). For very large imports, split into multiple calls.  Use this when: user wants to share a small set of opportunities with a partner at once. For one-off creates, use CreateCosellReferral.  For an AI agent (an org OAuth app calling through the Suger MCP): every item follows the agent rules in CreateCosellReferral\'s description — new referrals only. A batch for AWS, AZURE or GCP is refused outright while the organization requires a person to approve referrals, because the batch path cannot hold them as DRAFT; create those one at a time with CreateCosellReferral so each is held properly. An AWS item whose submitted text, after validation, carries something an agent may not send is recorded as CREATE_FAILED for a person; it is not refused with a 400.
+     * Create 2 to 30 co-sell referrals in one call, submitted to the partner one after another; send one batch at a time. Supports AWS / AZURE / GCP / ORACLE (CRM-driven bulk share). Each item in the batch is an `orm.CosellReferral` value following the same partner-specific nested required-field rules as CreateCosellReferral — see that operation\'s description for the exact `info.aceOpportunityV2` / `info.microsoftReferralSet` / `info.gcpOpportunityV2` / `info.oracleCceEngagement` paths. An ORACLE item Oracle would refuse is stored CREATE_FAILED with the reason and the others go on; while the organization requires a person to approve referrals, each ORACLE item is held as DRAFT. An ORACLE batch needs crmPartner SALESFORCE, HUBSPOT or DYNAMICS365, with each key that CRM\'s record ID; otherwise it answers 400. An ORACLE item whose CRM record already has an Oracle referral is skipped, since Oracle cannot remove an engagement; if that referral\'s create failed, that same referral is submitted again. A SUGER bulk deal-registration upload is the AI service operation BatchCreateSugerCosellReferrals; this operation answers 400 naming it.  IMPORTANT: a batch takes at most 30 referrals. Split a larger set into batches and send them one after another, each once the one before it has finished.  Only one bulk share per organization per cloud runs at a time, whichever CRM it comes from. While one is running, another for the same cloud answers 409 and nothing is created; send it again once the running one has finished.  Use this when: user wants to share 2 or more opportunities with a partner. For a single referral, use CreateCosellReferral.  For an AI agent (an org OAuth app calling through the Suger MCP): an ORACLE batch is refused, as a single Oracle create is; a person submits those. Every other item follows the agent rules in CreateCosellReferral\'s description — new referrals only. A batch for AWS, AZURE or GCP is refused outright while the organization requires a person to approve referrals, because the batch path cannot hold them as DRAFT; create those one at a time with CreateCosellReferral, one call after another and never in parallel, so each is held properly. An AWS item whose submitted text, after validation, carries something an agent may not send is recorded as CREATE_FAILED for a person; it is not refused with a 400.
      * Batch create co-sell referrals
      * @param param the request object
      */
@@ -2755,7 +3386,7 @@ export class ObjectCosellApi {
     }
 
     /**
-     * Read one or more CRM records (for example Salesforce Opportunities) and return what each would look like as a co-sell referral for a chosen cloud partner, with the seller\'s CRM field values already mapped onto that partner\'s opportunity fields. Nothing is created or modified — not in Suger and not in the CRM.  Use this when a seller wants to share an opportunity with a cloud partner and it already exists in their CRM: read it here first, show the seller the mapped result, and then pass that content to CreateCosellReferral. Offer this path before asking a seller to type opportunity details by hand.  `crmPartner` is where the records come from (SALESFORCE, HUBSPOT, DYNAMICS365). `crmRecordIds` are that system\'s record IDs — Salesforce Opportunity IDs are 15 or 18 characters and begin with `006`. `partner` is the cloud partner the referral is destined for (AWS, AZURE, GCP); the same CRM record maps differently per partner, so pass the one the seller intends to share with.  Keep the batch small (at most 20 records) to stay within CRM API limits.  To find out which required partner fields the mapped result is still missing, pass that result to ValidateReferral.  A SUGER preview (a co-sell shared with a partner company through Suger) is the AI service operation BatchPreviewSugerCosellReferrals; this operation answers 400 naming it.
+     * Read one or more CRM records (for example Salesforce Opportunities) and return what each would look like as a co-sell referral for a chosen cloud partner, with the seller\'s CRM field values already mapped onto that partner\'s opportunity fields. Nothing is created or modified — not in Suger and not in the CRM.  Use this when a seller wants to share an opportunity with a cloud partner and it already exists in their CRM: read it here first, show the seller the mapped result, and then pass that content to CreateCosellReferral. Offer this path before asking a seller to type opportunity details by hand.  `crmPartner` is where the records come from (SALESFORCE, HUBSPOT, DYNAMICS365). `crmRecordIds` are that system\'s record IDs — Salesforce Opportunity IDs are 15 or 18 characters and begin with `006`. `partner` is the cloud partner the referral is destined for (AWS, AZURE, GCP, ORACLE); the same CRM record maps differently per partner, so pass the one the seller intends to share with. An ORACLE result is the engagement to create in `info.oracleCceEngagement`; its commercial line has no product until one is chosen from ListOracleSalesCatalogItems.  Keep the batch small (at most 20 records) to stay within CRM API limits.  To find out which required partner fields the mapped result is still missing, pass that result to ValidateReferral.  A SUGER preview (a co-sell shared with a partner company through Suger) is the AI service operation BatchPreviewSugerCosellReferrals; this operation answers 400 naming it.
      * Preview co-sell referrals mapped from CRM records
      * @param param the request object
      */
@@ -2764,7 +3395,7 @@ export class ObjectCosellApi {
     }
 
     /**
-     * Read one or more CRM records (for example Salesforce Opportunities) and return what each would look like as a co-sell referral for a chosen cloud partner, with the seller\'s CRM field values already mapped onto that partner\'s opportunity fields. Nothing is created or modified — not in Suger and not in the CRM.  Use this when a seller wants to share an opportunity with a cloud partner and it already exists in their CRM: read it here first, show the seller the mapped result, and then pass that content to CreateCosellReferral. Offer this path before asking a seller to type opportunity details by hand.  `crmPartner` is where the records come from (SALESFORCE, HUBSPOT, DYNAMICS365). `crmRecordIds` are that system\'s record IDs — Salesforce Opportunity IDs are 15 or 18 characters and begin with `006`. `partner` is the cloud partner the referral is destined for (AWS, AZURE, GCP); the same CRM record maps differently per partner, so pass the one the seller intends to share with.  Keep the batch small (at most 20 records) to stay within CRM API limits.  To find out which required partner fields the mapped result is still missing, pass that result to ValidateReferral.  A SUGER preview (a co-sell shared with a partner company through Suger) is the AI service operation BatchPreviewSugerCosellReferrals; this operation answers 400 naming it.
+     * Read one or more CRM records (for example Salesforce Opportunities) and return what each would look like as a co-sell referral for a chosen cloud partner, with the seller\'s CRM field values already mapped onto that partner\'s opportunity fields. Nothing is created or modified — not in Suger and not in the CRM.  Use this when a seller wants to share an opportunity with a cloud partner and it already exists in their CRM: read it here first, show the seller the mapped result, and then pass that content to CreateCosellReferral. Offer this path before asking a seller to type opportunity details by hand.  `crmPartner` is where the records come from (SALESFORCE, HUBSPOT, DYNAMICS365). `crmRecordIds` are that system\'s record IDs — Salesforce Opportunity IDs are 15 or 18 characters and begin with `006`. `partner` is the cloud partner the referral is destined for (AWS, AZURE, GCP, ORACLE); the same CRM record maps differently per partner, so pass the one the seller intends to share with. An ORACLE result is the engagement to create in `info.oracleCceEngagement`; its commercial line has no product until one is chosen from ListOracleSalesCatalogItems.  Keep the batch small (at most 20 records) to stay within CRM API limits.  To find out which required partner fields the mapped result is still missing, pass that result to ValidateReferral.  A SUGER preview (a co-sell shared with a partner company through Suger) is the AI service operation BatchPreviewSugerCosellReferrals; this operation answers 400 naming it.
      * Preview co-sell referrals mapped from CRM records
      * @param param the request object
      */
@@ -2773,8 +3404,8 @@ export class ObjectCosellApi {
     }
 
     /**
-     * Create a new outbound co-sell referral to share a sales opportunity with a cloud partner (AWS / AZURE / GCP). Can also resubmit a previously failed referral.  Request body is `orm.CosellReferral` with `partner` set and the partner-specific opportunity nested under `info` (NOT flat top-level fields). Required nested paths by partner: - AWS (`info.aceOpportunityV2`, field names as GetCosellReferral returns them, e.g. `Customer.Account.CompanyName`): `Customer.Account.CompanyName`, `.Industry` (ACE industry list), `.WebsiteUrl` (unless `NationalSecurity` is Yes), `.Address.CountryCode`, `.Address.PostalCode` in that country\'s format, `.Address.StateOrRegion` for the US; `PrimaryNeedsFromAws` (at least one); `Project.CustomerBusinessProblem` (at least 20 characters); `RelatedEntityIdentifiers.Solutions` (at least one ACE solution id); `LifeCycle.TargetCloseDate` (YYYY-MM-DD, no more than 30 days in the past). Send `Project.Title` too: it names the opportunity in ACE and is what the duplicate check in ValidateReferral matches on. - AZURE (`info.createMicrosoftReferralRequest` -- not the `info.microsoftReferralSet` that GetCosellReferral returns): `name` (Deal Name); at least one `team[]` entry with `email`/`firstName`/`lastName`; `details.closingDateTime` (today or later); `details.dealValue` above 0; `details.requirements.solutions` (at least one, see below); and `details.requirements.additionalRequirements.attributes` holding a `SolutionArea` with its matching `Conversation`, plus `CustomerMarketplaceIntent` (set to HaveNotDecided when omitted). Country, currency and phone default to US / USD when omitted. - AZURE co-sell vs partner-led: `invitations[]` decides it. An entry with `organizationId` `msft` and an `assistanceRequestCode` other than NoHelpRequired (WorkloadSpecificValueProposition, CustomerTechnicalArchitecture, ProofOfConceptOrDemo, QuotesOrLicensing, PostSalesCustomerSuccess, GeneralOrOther) makes it a co-sell: the referral is type Shared with deal type IPCosell (or ServicesCosell when sent, which also needs a `PartnerRole` attribute), and `customerProfile.team` must hold a customer contact whose email domain differs from your team\'s. With no such invitation it is partner-led: type Independent, deal type Private. Microsoft\'s copy of a co-sell is created after yours, on the same engagement. - GCP:   `info.gcpOpportunityV2.customerInfo.customerDetails.organizationName`, `.domain`, `.address.regionCode`, `.industry`, `.employeeCount`, and `info.gcpOpportunityV2.customerInfo.contact.{givenName,familyName,email}`.  Call ValidateReferral first to surface missing fields.  AZURE requires at least one entry under `details.requirements.solutions`, and its `id` is a Microsoft Partner Center catalog identifier — resolve it with AzureMicrosoftSolutionLookup (Microsoft\'s own products) or AzureThirdPartySolutionLookup (published by anyone else) and pass the id you get back. It cannot be guessed from the product name.  `id` is optional and is chosen by you: any string of at most 36 characters, unique in your organization; a UUID is generated when it is omitted. Always send one, so a retry can be matched to the first attempt.  Retrying: the partner submission runs after this call returns, so a 500 never means the partner already has the opportunity -- but calling create again with the same `id` overwrites the stored referral and submits it to the partner again; AWS may reject the repeat as a \"Duplicate Record\", leaving the referral CREATE_FAILED. Before retrying, call GetCosellReferral with your `id`: if it is not found, retry with the same body; if it is PENDING_CREATE, wait and poll, since the submission is in progress -- unless the 500 said the create workflow failed to start, in which case retry with the same body; if it is CREATE_FAILED, resubmit as described below; any other status means the create succeeded, so do not call create again.  Submission is automatic: the create workflow fires immediately and submits to the partner — DO NOT call SyncSingleReferral afterwards for the initial submit. Resulting status is PENDING_CREATE on success, or CREATE_FAILED if the partner API rejects. To resubmit a CREATE_FAILED referral, fetch it with GetCosellReferral and re-call this endpoint with that same body (same `id`, with any fields fixed; for AZURE send the corrected `info.createMicrosoftReferralRequest`, and only when `info.microsoftReferralSet.self.id` is still empty -- a non-empty one means Partner Center already holds the referral) — do NOT use UpdateCosellReferral for this: resubmitting runs different validation than an edit, and for AWS the update is rejected outright.  Exception: if the org has the referral approval process enabled AND the referral\'s `approvalInfo.status` is not \"Approved\" (and this is a brand-new referral, not a resubmit), the referral is saved as DRAFT and the workflow does NOT fire. The user must approve via the Suger Console before the workflow runs.  Note that PATCH UpdateCosellReferral accepts business-field edits but the unified `status` is recomputed server-side from partner-specific fields (e.g. AWS uses `info.aceOpportunityV2.lifeCycle`), so passing a top-level `status` is not how you change state.  `partner` selects the cloud provider the opportunity is shared with: AWS, AZURE or GCP. Sharing with another company you partner with through Suger (partner SUGER) is the AI service operation CreateSugerCosellReferral; this operation answers 400 naming it.  Use this when: user wants to share a sales opportunity with a cloud provider (AWS, AZURE, GCP).  For an AI agent (an org OAuth app calling through the Suger MCP) this operation creates only, and the paragraphs above on retrying and on resubmitting a CREATE_FAILED referral do not apply to you. Sending the `id` of a referral that already exists is refused, and so is sending a partner\'s own opportunity id (`info.aceOpportunityV2.id`, `info.gcpOpportunityV2.name`) that the organization already holds — both of those change an existing referral, and the refusal names how: with UpdateCosellReferral where you may change that referral, otherwise by a person in the Suger Console (who also resubmits a CREATE_FAILED referral). `approvalInfo`, `externalId`, `status`, `forceCreate` and the partner\'s opportunity id are ignored on your creates, so a create always creates, and so are `metaInfo.awsInvitePartnerRequests` and every `info.createMicrosoftReferralRequest.invitations` entry other than Microsoft\'s (`msft`): inviting a partner company onto the opportunity is left to a person. For AWS, text an agent may not send is refused both as you send it and as it is submitted, after Suger\'s validation, which may shorten fields or write a missing or too-short `project.customerBusinessProblem`: send that field complete. It is held as DRAFT whenever the organization requires a person to approve referrals.
-     * Create a co-sell referral (outbound)
+     * Share ONE opportunity with AWS / AZURE / GCP; for several, use BatchCreateCosellReferrals, never parallel calls. Creates a new outbound co-sell referral to share a sales opportunity with a cloud partner, and can also resubmit a previously failed referral.  Request body is `orm.CosellReferral` with `partner` set and the partner-specific opportunity nested under `info` (NOT flat top-level fields). Required nested paths by partner: - AWS (`info.aceOpportunityV2`, field names as GetCosellReferral returns them, e.g. `Customer.Account.CompanyName`): `Customer.Account.CompanyName`, `.Industry` (ACE industry list), `.WebsiteUrl` (unless `NationalSecurity` is Yes), `.Address.CountryCode`, `.Address.PostalCode` in that country\'s format, `.Address.StateOrRegion` for the US; `PrimaryNeedsFromAws` (at least one); `Project.CustomerBusinessProblem` (at least 20 characters); `RelatedEntityIdentifiers.Solutions` (at least one ACE solution id); `LifeCycle.TargetCloseDate` (YYYY-MM-DD, no more than 30 days in the past). Send `Project.Title` too: it names the opportunity in ACE and is what the duplicate check in ValidateReferral matches on. - AZURE (`info.createMicrosoftReferralRequest` -- not the `info.microsoftReferralSet` that GetCosellReferral returns): `name` (Deal Name); at least one `team[]` entry with `email`/`firstName`/`lastName`; `details.closingDateTime` (today or later); `details.dealValue` above 0; `details.requirements.solutions` (at least one, see below); and `details.requirements.additionalRequirements.attributes` holding a `SolutionArea` with its matching `Conversation`, plus `CustomerMarketplaceIntent` (set to HaveNotDecided when omitted). Country, currency and phone default to US / USD when omitted. - AZURE co-sell vs partner-led: `invitations[]` decides it. An entry with `organizationId` `msft` and an `assistanceRequestCode` other than NoHelpRequired (WorkloadSpecificValueProposition, CustomerTechnicalArchitecture, ProofOfConceptOrDemo, QuotesOrLicensing, PostSalesCustomerSuccess, GeneralOrOther) makes it a co-sell: the referral is type Shared with deal type IPCosell (or ServicesCosell when sent, which also needs a `PartnerRole` attribute), and `customerProfile.team` must hold a customer contact whose email domain differs from your team\'s. With no such invitation it is partner-led: type Independent, deal type Private. Microsoft\'s copy of a co-sell is created after yours, on the same engagement. - GCP:   `info.gcpOpportunityV2.customerInfo.customerDetails.organizationName`, `.domain`, `.address.regionCode`, `.industry`, `.employeeCount`, and `info.gcpOpportunityV2.customerInfo.contact.{givenName,familyName,email}`.  Call ValidateReferral first to surface missing fields.  AZURE requires at least one entry under `details.requirements.solutions`, and its `id` is a Microsoft Partner Center catalog identifier — resolve it with AzureMicrosoftSolutionLookup (Microsoft\'s own products) or AzureThirdPartySolutionLookup (published by anyone else) and pass the id you get back. It cannot be guessed from the product name.  `id` is optional and is chosen by you: any string of at most 36 characters, unique in your organization; a UUID is generated when it is omitted. Always send one, so a retry can be matched to the first attempt. For AWS, AZURE and GCP, an `id` that names a referral of another partner (another cloud, an Oracle CCE or a SUGER referral) is refused with 409 and that referral is left unchanged; leave the `id` out, or choose a new one, to create the referral.  Retrying: the partner submission runs after this call returns, so a 500 never means the partner already has the opportunity -- but calling create again with the same `id` overwrites the stored referral and submits it to the partner again; AWS may reject the repeat as a \"Duplicate Record\", leaving the referral CREATE_FAILED. Before retrying, call GetCosellReferral with your `id`: if it is not found, retry with the same body; if it is PENDING_CREATE, wait and poll, since the submission is in progress -- unless the 500 said the create workflow failed to start, in which case retry with the same body; if it is CREATE_FAILED, resubmit as described below; any other status means the create succeeded, so do not call create again.  Submission is automatic: the create workflow fires immediately and submits to the partner — DO NOT call SyncSingleReferral afterwards for the initial submit. Resulting status is PENDING_CREATE on success, or CREATE_FAILED if the partner API rejects. To resubmit a CREATE_FAILED referral, fetch it with GetCosellReferral and re-call this endpoint with that same body (same `id`, with any fields fixed; for AZURE send the corrected `info.createMicrosoftReferralRequest`, and only when `info.microsoftReferralSet.self.id` is still empty -- a non-empty one means Partner Center already holds the referral) — do NOT use UpdateCosellReferral for this: resubmitting runs different validation than an edit, and for AWS the update is rejected outright.  Exception: if the org has the referral approval process enabled AND the referral\'s `approvalInfo.status` is not \"Approved\" (and this is a brand-new referral, not a resubmit), the referral is saved as DRAFT and the workflow does NOT fire. The user must approve via the Suger Console before the workflow runs.  Note that PATCH UpdateCosellReferral accepts business-field edits but the unified `status` is recomputed server-side from partner-specific fields (e.g. AWS uses `info.aceOpportunityV2.lifeCycle`), so passing a top-level `status` is not how you change state.  `partner` selects the cloud provider the opportunity is shared with: AWS, AZURE, GCP or ORACLE. Sharing with another company you partner with through Suger (partner SUGER) is the AI service operation CreateSugerCosellReferral; this operation answers 400 naming it.  Partner ORACLE creates an engagement in Oracle CCE from `info.oracleCceEngagement`: `engagementName`, `estimatedCloseDate` (YYYY-MM-DD), `customer` (`name`, `address.addressLine1`, `address.city`, `address.countryCode`), `commercialLines` (`productId` and attribute codes from ListOracleSalesCatalogItems, `estimatedAmount.value` as a decimal string, `estimatedAmount.currencyCode`) and `contacts` (partner sales reps, exactly one of them primary, and at least one customer contact). A missing or malformed field is answered 400 naming it. The response\'s `referralId` is the referral, PENDING_CREATE until Oracle confirms it (IN_REVIEW, with `externalId`) or refuses it (CREATE_FAILED, with Oracle\'s message in `errorMessages`). Send a CREATE_FAILED referral again with its `id` once fixed. A referral that already has an Oracle engagement, or whose create is still in progress, is answered 409. AI agents cannot create ORACLE referrals.  Use this when: user wants to share a sales opportunity with a cloud provider (AWS, AZURE, GCP, ORACLE).  Several referrals: AWS accepts about one write per second per partner account, and creates sent in parallel compete for it, so some time out and are left in PENDING_CREATE with no AWS opportunity. Send several referrals with BatchCreateCosellReferrals (up to 30 per call), which submits them one after another, and send one batch at a time: wait until a batch\'s referrals have left PENDING_CREATE before sending the next. Through the Suger MCP, an AWS create is answered 429, and nothing is saved, while 5 of the organization\'s AWS creates are still in progress. A create is in progress until it leaves PENDING_CREATE or is 10 minutes old, so creates are accepted again once fewer than 5 are, and the ones counted stop counting within 10 minutes. ListCosellReferrals with `q=(and (= partner \"AWS\") (= status \"PENDING_CREATE\"))` lists the AWS referrals in PENDING_CREATE.  For an AI agent (an org OAuth app calling through the Suger MCP) this operation creates only, and the paragraphs above on retrying and on resubmitting a CREATE_FAILED referral do not apply to you. Sending the `id` of a referral that already exists is refused, and so is sending a partner\'s own opportunity id (`info.aceOpportunityV2.id`, `info.gcpOpportunityV2.name`) that the organization already holds — both of those change an existing referral, and the refusal names how: with UpdateCosellReferral where you may change that referral, otherwise by a person in the Suger Console (who also resubmits a CREATE_FAILED referral). `approvalInfo`, `externalId`, `status`, `forceCreate` and the partner\'s opportunity id are ignored on your creates, so a create always creates, and so are `metaInfo.awsInvitePartnerRequests` and every `info.createMicrosoftReferralRequest.invitations` entry other than Microsoft\'s (`msft`): inviting a partner company onto the opportunity is left to a person. For AWS, text an agent may not send is refused both as you send it and as it is submitted, after Suger\'s validation, which may shorten fields or write a missing or too-short `project.customerBusinessProblem`: send that field complete. It is held as DRAFT whenever the organization requires a person to approve referrals.
+     * Create one co-sell referral (outbound)
      * @param param the request object
      */
     public createCosellReferralWithHttpInfo(param: CosellApiCreateCosellReferralRequest, options?: ConfigurationOptions): Promise<HttpInfo<OperationExecutionDetails>> {
@@ -2782,8 +3413,8 @@ export class ObjectCosellApi {
     }
 
     /**
-     * Create a new outbound co-sell referral to share a sales opportunity with a cloud partner (AWS / AZURE / GCP). Can also resubmit a previously failed referral.  Request body is `orm.CosellReferral` with `partner` set and the partner-specific opportunity nested under `info` (NOT flat top-level fields). Required nested paths by partner: - AWS (`info.aceOpportunityV2`, field names as GetCosellReferral returns them, e.g. `Customer.Account.CompanyName`): `Customer.Account.CompanyName`, `.Industry` (ACE industry list), `.WebsiteUrl` (unless `NationalSecurity` is Yes), `.Address.CountryCode`, `.Address.PostalCode` in that country\'s format, `.Address.StateOrRegion` for the US; `PrimaryNeedsFromAws` (at least one); `Project.CustomerBusinessProblem` (at least 20 characters); `RelatedEntityIdentifiers.Solutions` (at least one ACE solution id); `LifeCycle.TargetCloseDate` (YYYY-MM-DD, no more than 30 days in the past). Send `Project.Title` too: it names the opportunity in ACE and is what the duplicate check in ValidateReferral matches on. - AZURE (`info.createMicrosoftReferralRequest` -- not the `info.microsoftReferralSet` that GetCosellReferral returns): `name` (Deal Name); at least one `team[]` entry with `email`/`firstName`/`lastName`; `details.closingDateTime` (today or later); `details.dealValue` above 0; `details.requirements.solutions` (at least one, see below); and `details.requirements.additionalRequirements.attributes` holding a `SolutionArea` with its matching `Conversation`, plus `CustomerMarketplaceIntent` (set to HaveNotDecided when omitted). Country, currency and phone default to US / USD when omitted. - AZURE co-sell vs partner-led: `invitations[]` decides it. An entry with `organizationId` `msft` and an `assistanceRequestCode` other than NoHelpRequired (WorkloadSpecificValueProposition, CustomerTechnicalArchitecture, ProofOfConceptOrDemo, QuotesOrLicensing, PostSalesCustomerSuccess, GeneralOrOther) makes it a co-sell: the referral is type Shared with deal type IPCosell (or ServicesCosell when sent, which also needs a `PartnerRole` attribute), and `customerProfile.team` must hold a customer contact whose email domain differs from your team\'s. With no such invitation it is partner-led: type Independent, deal type Private. Microsoft\'s copy of a co-sell is created after yours, on the same engagement. - GCP:   `info.gcpOpportunityV2.customerInfo.customerDetails.organizationName`, `.domain`, `.address.regionCode`, `.industry`, `.employeeCount`, and `info.gcpOpportunityV2.customerInfo.contact.{givenName,familyName,email}`.  Call ValidateReferral first to surface missing fields.  AZURE requires at least one entry under `details.requirements.solutions`, and its `id` is a Microsoft Partner Center catalog identifier — resolve it with AzureMicrosoftSolutionLookup (Microsoft\'s own products) or AzureThirdPartySolutionLookup (published by anyone else) and pass the id you get back. It cannot be guessed from the product name.  `id` is optional and is chosen by you: any string of at most 36 characters, unique in your organization; a UUID is generated when it is omitted. Always send one, so a retry can be matched to the first attempt.  Retrying: the partner submission runs after this call returns, so a 500 never means the partner already has the opportunity -- but calling create again with the same `id` overwrites the stored referral and submits it to the partner again; AWS may reject the repeat as a \"Duplicate Record\", leaving the referral CREATE_FAILED. Before retrying, call GetCosellReferral with your `id`: if it is not found, retry with the same body; if it is PENDING_CREATE, wait and poll, since the submission is in progress -- unless the 500 said the create workflow failed to start, in which case retry with the same body; if it is CREATE_FAILED, resubmit as described below; any other status means the create succeeded, so do not call create again.  Submission is automatic: the create workflow fires immediately and submits to the partner — DO NOT call SyncSingleReferral afterwards for the initial submit. Resulting status is PENDING_CREATE on success, or CREATE_FAILED if the partner API rejects. To resubmit a CREATE_FAILED referral, fetch it with GetCosellReferral and re-call this endpoint with that same body (same `id`, with any fields fixed; for AZURE send the corrected `info.createMicrosoftReferralRequest`, and only when `info.microsoftReferralSet.self.id` is still empty -- a non-empty one means Partner Center already holds the referral) — do NOT use UpdateCosellReferral for this: resubmitting runs different validation than an edit, and for AWS the update is rejected outright.  Exception: if the org has the referral approval process enabled AND the referral\'s `approvalInfo.status` is not \"Approved\" (and this is a brand-new referral, not a resubmit), the referral is saved as DRAFT and the workflow does NOT fire. The user must approve via the Suger Console before the workflow runs.  Note that PATCH UpdateCosellReferral accepts business-field edits but the unified `status` is recomputed server-side from partner-specific fields (e.g. AWS uses `info.aceOpportunityV2.lifeCycle`), so passing a top-level `status` is not how you change state.  `partner` selects the cloud provider the opportunity is shared with: AWS, AZURE or GCP. Sharing with another company you partner with through Suger (partner SUGER) is the AI service operation CreateSugerCosellReferral; this operation answers 400 naming it.  Use this when: user wants to share a sales opportunity with a cloud provider (AWS, AZURE, GCP).  For an AI agent (an org OAuth app calling through the Suger MCP) this operation creates only, and the paragraphs above on retrying and on resubmitting a CREATE_FAILED referral do not apply to you. Sending the `id` of a referral that already exists is refused, and so is sending a partner\'s own opportunity id (`info.aceOpportunityV2.id`, `info.gcpOpportunityV2.name`) that the organization already holds — both of those change an existing referral, and the refusal names how: with UpdateCosellReferral where you may change that referral, otherwise by a person in the Suger Console (who also resubmits a CREATE_FAILED referral). `approvalInfo`, `externalId`, `status`, `forceCreate` and the partner\'s opportunity id are ignored on your creates, so a create always creates, and so are `metaInfo.awsInvitePartnerRequests` and every `info.createMicrosoftReferralRequest.invitations` entry other than Microsoft\'s (`msft`): inviting a partner company onto the opportunity is left to a person. For AWS, text an agent may not send is refused both as you send it and as it is submitted, after Suger\'s validation, which may shorten fields or write a missing or too-short `project.customerBusinessProblem`: send that field complete. It is held as DRAFT whenever the organization requires a person to approve referrals.
-     * Create a co-sell referral (outbound)
+     * Share ONE opportunity with AWS / AZURE / GCP; for several, use BatchCreateCosellReferrals, never parallel calls. Creates a new outbound co-sell referral to share a sales opportunity with a cloud partner, and can also resubmit a previously failed referral.  Request body is `orm.CosellReferral` with `partner` set and the partner-specific opportunity nested under `info` (NOT flat top-level fields). Required nested paths by partner: - AWS (`info.aceOpportunityV2`, field names as GetCosellReferral returns them, e.g. `Customer.Account.CompanyName`): `Customer.Account.CompanyName`, `.Industry` (ACE industry list), `.WebsiteUrl` (unless `NationalSecurity` is Yes), `.Address.CountryCode`, `.Address.PostalCode` in that country\'s format, `.Address.StateOrRegion` for the US; `PrimaryNeedsFromAws` (at least one); `Project.CustomerBusinessProblem` (at least 20 characters); `RelatedEntityIdentifiers.Solutions` (at least one ACE solution id); `LifeCycle.TargetCloseDate` (YYYY-MM-DD, no more than 30 days in the past). Send `Project.Title` too: it names the opportunity in ACE and is what the duplicate check in ValidateReferral matches on. - AZURE (`info.createMicrosoftReferralRequest` -- not the `info.microsoftReferralSet` that GetCosellReferral returns): `name` (Deal Name); at least one `team[]` entry with `email`/`firstName`/`lastName`; `details.closingDateTime` (today or later); `details.dealValue` above 0; `details.requirements.solutions` (at least one, see below); and `details.requirements.additionalRequirements.attributes` holding a `SolutionArea` with its matching `Conversation`, plus `CustomerMarketplaceIntent` (set to HaveNotDecided when omitted). Country, currency and phone default to US / USD when omitted. - AZURE co-sell vs partner-led: `invitations[]` decides it. An entry with `organizationId` `msft` and an `assistanceRequestCode` other than NoHelpRequired (WorkloadSpecificValueProposition, CustomerTechnicalArchitecture, ProofOfConceptOrDemo, QuotesOrLicensing, PostSalesCustomerSuccess, GeneralOrOther) makes it a co-sell: the referral is type Shared with deal type IPCosell (or ServicesCosell when sent, which also needs a `PartnerRole` attribute), and `customerProfile.team` must hold a customer contact whose email domain differs from your team\'s. With no such invitation it is partner-led: type Independent, deal type Private. Microsoft\'s copy of a co-sell is created after yours, on the same engagement. - GCP:   `info.gcpOpportunityV2.customerInfo.customerDetails.organizationName`, `.domain`, `.address.regionCode`, `.industry`, `.employeeCount`, and `info.gcpOpportunityV2.customerInfo.contact.{givenName,familyName,email}`.  Call ValidateReferral first to surface missing fields.  AZURE requires at least one entry under `details.requirements.solutions`, and its `id` is a Microsoft Partner Center catalog identifier — resolve it with AzureMicrosoftSolutionLookup (Microsoft\'s own products) or AzureThirdPartySolutionLookup (published by anyone else) and pass the id you get back. It cannot be guessed from the product name.  `id` is optional and is chosen by you: any string of at most 36 characters, unique in your organization; a UUID is generated when it is omitted. Always send one, so a retry can be matched to the first attempt. For AWS, AZURE and GCP, an `id` that names a referral of another partner (another cloud, an Oracle CCE or a SUGER referral) is refused with 409 and that referral is left unchanged; leave the `id` out, or choose a new one, to create the referral.  Retrying: the partner submission runs after this call returns, so a 500 never means the partner already has the opportunity -- but calling create again with the same `id` overwrites the stored referral and submits it to the partner again; AWS may reject the repeat as a \"Duplicate Record\", leaving the referral CREATE_FAILED. Before retrying, call GetCosellReferral with your `id`: if it is not found, retry with the same body; if it is PENDING_CREATE, wait and poll, since the submission is in progress -- unless the 500 said the create workflow failed to start, in which case retry with the same body; if it is CREATE_FAILED, resubmit as described below; any other status means the create succeeded, so do not call create again.  Submission is automatic: the create workflow fires immediately and submits to the partner — DO NOT call SyncSingleReferral afterwards for the initial submit. Resulting status is PENDING_CREATE on success, or CREATE_FAILED if the partner API rejects. To resubmit a CREATE_FAILED referral, fetch it with GetCosellReferral and re-call this endpoint with that same body (same `id`, with any fields fixed; for AZURE send the corrected `info.createMicrosoftReferralRequest`, and only when `info.microsoftReferralSet.self.id` is still empty -- a non-empty one means Partner Center already holds the referral) — do NOT use UpdateCosellReferral for this: resubmitting runs different validation than an edit, and for AWS the update is rejected outright.  Exception: if the org has the referral approval process enabled AND the referral\'s `approvalInfo.status` is not \"Approved\" (and this is a brand-new referral, not a resubmit), the referral is saved as DRAFT and the workflow does NOT fire. The user must approve via the Suger Console before the workflow runs.  Note that PATCH UpdateCosellReferral accepts business-field edits but the unified `status` is recomputed server-side from partner-specific fields (e.g. AWS uses `info.aceOpportunityV2.lifeCycle`), so passing a top-level `status` is not how you change state.  `partner` selects the cloud provider the opportunity is shared with: AWS, AZURE, GCP or ORACLE. Sharing with another company you partner with through Suger (partner SUGER) is the AI service operation CreateSugerCosellReferral; this operation answers 400 naming it.  Partner ORACLE creates an engagement in Oracle CCE from `info.oracleCceEngagement`: `engagementName`, `estimatedCloseDate` (YYYY-MM-DD), `customer` (`name`, `address.addressLine1`, `address.city`, `address.countryCode`), `commercialLines` (`productId` and attribute codes from ListOracleSalesCatalogItems, `estimatedAmount.value` as a decimal string, `estimatedAmount.currencyCode`) and `contacts` (partner sales reps, exactly one of them primary, and at least one customer contact). A missing or malformed field is answered 400 naming it. The response\'s `referralId` is the referral, PENDING_CREATE until Oracle confirms it (IN_REVIEW, with `externalId`) or refuses it (CREATE_FAILED, with Oracle\'s message in `errorMessages`). Send a CREATE_FAILED referral again with its `id` once fixed. A referral that already has an Oracle engagement, or whose create is still in progress, is answered 409. AI agents cannot create ORACLE referrals.  Use this when: user wants to share a sales opportunity with a cloud provider (AWS, AZURE, GCP, ORACLE).  Several referrals: AWS accepts about one write per second per partner account, and creates sent in parallel compete for it, so some time out and are left in PENDING_CREATE with no AWS opportunity. Send several referrals with BatchCreateCosellReferrals (up to 30 per call), which submits them one after another, and send one batch at a time: wait until a batch\'s referrals have left PENDING_CREATE before sending the next. Through the Suger MCP, an AWS create is answered 429, and nothing is saved, while 5 of the organization\'s AWS creates are still in progress. A create is in progress until it leaves PENDING_CREATE or is 10 minutes old, so creates are accepted again once fewer than 5 are, and the ones counted stop counting within 10 minutes. ListCosellReferrals with `q=(and (= partner \"AWS\") (= status \"PENDING_CREATE\"))` lists the AWS referrals in PENDING_CREATE.  For an AI agent (an org OAuth app calling through the Suger MCP) this operation creates only, and the paragraphs above on retrying and on resubmitting a CREATE_FAILED referral do not apply to you. Sending the `id` of a referral that already exists is refused, and so is sending a partner\'s own opportunity id (`info.aceOpportunityV2.id`, `info.gcpOpportunityV2.name`) that the organization already holds — both of those change an existing referral, and the refusal names how: with UpdateCosellReferral where you may change that referral, otherwise by a person in the Suger Console (who also resubmits a CREATE_FAILED referral). `approvalInfo`, `externalId`, `status`, `forceCreate` and the partner\'s opportunity id are ignored on your creates, so a create always creates, and so are `metaInfo.awsInvitePartnerRequests` and every `info.createMicrosoftReferralRequest.invitations` entry other than Microsoft\'s (`msft`): inviting a partner company onto the opportunity is left to a person. For AWS, text an agent may not send is refused both as you send it and as it is submitted, after Suger\'s validation, which may shorten fields or write a missing or too-short `project.customerBusinessProblem`: send that field complete. It is held as DRAFT whenever the organization requires a person to approve referrals.
+     * Create one co-sell referral (outbound)
      * @param param the request object
      */
     public createCosellReferral(param: CosellApiCreateCosellReferralRequest, options?: ConfigurationOptions): Promise<OperationExecutionDetails> {
@@ -2845,7 +3476,7 @@ export class ObjectCosellApi {
     }
 
     /**
-     * Look up partner-side contacts (AWS / AZURE / GCP partner reps) associated with a buyer company, identified by its primary email domain (e.g. \"acme.com\"). Each contact comes back with a per-partner count of historical referrals, so the caller can identify counterparts by referral volume.  Use this when: user is drafting a co-sell referral and needs to pick which partner contact to assign, or wants to see \"who at AWS / Azure / GCP have we worked with for this company before\".  Here \"partner\" means the cloud provider, and the domain you pass is the CUSTOMER\'s. For the people at a company in your own partner program, use GetPrmPartnerContacts, which takes a partnership id. Standing Partner Development Managers are left out of these results, since they are not tied to a particular deal.
+     * Look up partner-side contacts (AWS / AZURE / GCP partner reps) associated with a buyer company, identified by its primary email domain (e.g. \"example.com\"). Each contact comes back with a per-partner count of historical referrals, so the caller can identify counterparts by referral volume.  Use this when: user is drafting a co-sell referral and needs to pick which partner contact to assign, or wants to see \"who at AWS / Azure / GCP have we worked with for this company before\".  Here \"partner\" means the cloud provider, and the domain you pass is the CUSTOMER\'s. For the people at a company in your own partner program, use GetPrmPartnerContacts, which takes a partnership id. Standing Partner Development Managers are left out of these results, since they are not tied to a particular deal.
      * List known partner contacts for a buyer company
      * @param param the request object
      */
@@ -2854,7 +3485,7 @@ export class ObjectCosellApi {
     }
 
     /**
-     * Look up partner-side contacts (AWS / AZURE / GCP partner reps) associated with a buyer company, identified by its primary email domain (e.g. \"acme.com\"). Each contact comes back with a per-partner count of historical referrals, so the caller can identify counterparts by referral volume.  Use this when: user is drafting a co-sell referral and needs to pick which partner contact to assign, or wants to see \"who at AWS / Azure / GCP have we worked with for this company before\".  Here \"partner\" means the cloud provider, and the domain you pass is the CUSTOMER\'s. For the people at a company in your own partner program, use GetPrmPartnerContacts, which takes a partnership id. Standing Partner Development Managers are left out of these results, since they are not tied to a particular deal.
+     * Look up partner-side contacts (AWS / AZURE / GCP partner reps) associated with a buyer company, identified by its primary email domain (e.g. \"example.com\"). Each contact comes back with a per-partner count of historical referrals, so the caller can identify counterparts by referral volume.  Use this when: user is drafting a co-sell referral and needs to pick which partner contact to assign, or wants to see \"who at AWS / Azure / GCP have we worked with for this company before\".  Here \"partner\" means the cloud provider, and the domain you pass is the CUSTOMER\'s. For the people at a company in your own partner program, use GetPrmPartnerContacts, which takes a partnership id. Standing Partner Development Managers are left out of these results, since they are not tied to a particular deal.
      * List known partner contacts for a buyer company
      * @param param the request object
      */
@@ -2935,7 +3566,7 @@ export class ObjectCosellApi {
     }
 
     /**
-     * Stage a proposed change to an AWS co-sell referral, or record an outcome that needs a person, without changing the referral. The proposal is stored on the referral\'s metaInfo.partnerOps and shown to the seller on the referral page, where a person approves or rejects it. Use this in Review mode, or when an AWS rep is working the deal: send statusCode UPDATE_PROPOSED with the changed ACE opportunity fields in changes, shaped like the info.aceOpportunityV2 part of a merge=true UpdateCosellReferral body. When a fact needed for the change is missing, send NEEDS_NEXT_STEP, NEEDS_CONTACT, NEEDS_ADDRESS or NEEDS_OTHER with a reason and no changes; DUPLICATE_FOUND, BLOCKED_SENSITIVE and BLOCKED_PAYLOAD record those outcomes the same way. A new proposal replaces one already waiting.  A proposed change must meet the rules an AI agent update meets: the referral is ACTIVE, IN_REVIEW, ACTION_REQUIRED or UPDATE_FAILED and stays open, no field that has a value is blanked, and the new text carries no other cloud\'s name, email address, phone number, pricing or discount term. A refused proposal returns 400 and stores nothing.  A proposed change sent by one of the Co-sell Agent\'s own runs (one carrying runId) is one of its tries on the referral, and is also refused with 400 (a skip, not a failure) while an update applied to the referral waits on AWS\'s re-score -- until AWS changes the score or co-sell motion, or 48 hours after it was applied -- and after 3 tries with the same skill, until a person resets them. A proposal with no runId -- one a person asks for through chat or another MCP client -- is recorded but spends none of the agent\'s tries and is held to neither rule. A proposed change keeps only the fields whose value differs from the referral\'s (text compared ignoring case and spacing, lists in any order); when none is left nothing is stored and the call returns 200 with the unchanged state and a note starting \"no change\". A proposal whose predictedScore is lower than AWS\'s current score is not stored: the call returns 200 with the unchanged state and a note saying why. Every proposal and outcome is also recorded in the referral\'s metaInfo.partnerOpsRuns, which keeps the last 10.  To propose filing an AWS MPOPP funding application for the referral\'s deal, send kind fund-request with statusCode UPDATE_PROPOSED and the application in fundRequest.awsBenefitApplication, naming this referral\'s ACE opportunity in its AssociatedResources as an ARN (info.aceOpportunityV2.Arn; a bare id is refused), with the wallet\'s allocation ARN from ListFundingBenefits, and the alliance contact in PartnerContacts. Suger fills the deal\'s facts itself from the private offer the opportunity links, the opportunity and the wallet, replacing what the caller sent: the buyer AWS account, OfferId, ProductId, TotalContractValue, the credit (2% of the total contract value for new business, 1% for a renewal, as one code), Programs, FulfillmentTypes, Template, Program, ProjectType, CustomerConsidering, the customer\'s country and state, Name, ActivityName, BusinessDescription and fundRequest.summary; it is refused with 400 when the offer is not in Suger or names no buyer account. On a deal over $1M the credit is prefilled at 1%, creditConfirmationRequired is set, and the request never files itself: the approver confirms the amount. It waits in metaInfo.partnerOps.fundRequest, beside any referral change waiting in proposal, and replaces only an earlier fund request. Approving it files the application as the approver. It is refused with 400 when the opportunity already has a funding application in any status (drafts included), when the program is not MPOPP:Activate or MPOPP:Grow, or when the payload fails validation; the closed-deal, blank-field, never-share, 24-hour CRM-edit and re-score rules above apply only to referral changes, while the 3-tries-per-skill limit applies to both.
+     * Stage a proposed change to an AWS co-sell referral, or record an outcome that needs a person, without changing the referral. The proposal is stored on the referral\'s metaInfo.partnerOps and shown to the seller on the referral page, where a person approves or rejects it. Use this in Review mode, or when an AWS rep is working the deal: send statusCode UPDATE_PROPOSED with the changed ACE opportunity fields in changes, shaped like the info.aceOpportunityV2 part of a merge=true UpdateCosellReferral body. When a fact needed for the change is missing, send NEEDS_NEXT_STEP, NEEDS_CONTACT, NEEDS_ADDRESS or NEEDS_OTHER with a reason and no changes; DUPLICATE_FOUND, BLOCKED_SENSITIVE and BLOCKED_PAYLOAD record those outcomes the same way. A new proposal replaces one already waiting.  A proposed change must meet the rules an AI agent update meets: the referral is ACTIVE, IN_REVIEW, ACTION_REQUIRED or UPDATE_FAILED and stays open, no field that has a value is blanked, and the new text carries no other cloud\'s name, email address, phone number, pricing or discount term. A refused proposal returns 400 and stores nothing.  A proposed change sent by one of the Co-sell Agent\'s own runs (one carrying runId) is one of its tries on the referral, and is also refused with 400 (a skip, not a failure) while an update applied to the referral waits on AWS\'s re-score -- until AWS changes the score or co-sell motion, or 48 hours after it was applied -- and after 3 tries with the same skill, until a person resets them. A proposal with no runId -- one a person asks for through chat or another MCP client -- is recorded but spends none of the agent\'s tries and is held to neither rule. A proposed change keeps only the fields whose value differs from the referral\'s (text compared ignoring case and spacing, lists in any order); when none is left nothing is stored and the call returns 200 with the unchanged state and a note starting \"no change\". A proposal whose predictedScore is lower than AWS\'s current score is not stored: the call returns 200 with the unchanged state and a note saying why. Every proposal and outcome is also recorded in the referral\'s metaInfo.partnerOpsRuns, which keeps the last 10.  To propose filing an AWS MPOPP funding application for the referral\'s deal, send kind fund-request with statusCode UPDATE_PROPOSED and the application in fundRequest.awsBenefitApplication, naming this referral\'s ACE opportunity in its AssociatedResources as an ARN (info.aceOpportunityV2.Arn; a bare id is refused), with the wallet\'s allocation ARN from ListFundingBenefits, and the alliance contact in PartnerContacts. Suger fills the deal\'s facts itself from the private offer the opportunity links, the opportunity and the wallet, replacing what the caller sent: the buyer AWS account, OfferId, ProductId, TotalContractValue, the credit (2% of the total contract value for new business, 1% for a renewal, as one code), Programs, FulfillmentTypes, Template, Program, ProjectType, CustomerConsidering, the customer\'s country and state, Name, ActivityName, BusinessDescription and fundRequest.summary; it is refused with 400 when the offer is not in Suger or names no buyer account. On a deal over $1M the credit is prefilled at 1%, creditConfirmationRequired is set, and the request never files itself: the approver confirms the amount. It waits in metaInfo.partnerOps.fundRequest, beside any referral change waiting in proposal, and replaces only an earlier fund request. Approving it files the application as the approver. It is refused with 400 when the opportunity already has a funding application in any status (drafts included), when the program is not MPOPP:Activate or MPOPP:Grow, or when the payload fails validation. It is also refused with 400 on fundRequest.awsBenefitApplication.BenefitApplicationDetails.OfferId, storing and filing nothing, unless the offer\'s AWS agreement, as Suger synced it, is active today: one that ended, was cancelled or is in another status says so and names the buyer\'s active renewal offer for the same product, or says there is no AWS renewal; one that has not started names its start date; for one of the Co-sell Agent\'s own runs, either refusal also sets metaInfo.partnerOps.retryAfterBySkill.mpopp-funding (to the start date, or a week on for an agreement that is over) and records a SKIPPED_NO_CHANGE run, spending no try. An offer Suger holds no agreement for is refused as well; the closed-deal, blank-field, never-share, 24-hour CRM-edit and re-score rules above apply only to referral changes, while the 3-tries-per-skill limit applies to both.
      * propose an AWS referral update for a person to approve
      * @param param the request object
      */
@@ -2944,7 +3575,7 @@ export class ObjectCosellApi {
     }
 
     /**
-     * Stage a proposed change to an AWS co-sell referral, or record an outcome that needs a person, without changing the referral. The proposal is stored on the referral\'s metaInfo.partnerOps and shown to the seller on the referral page, where a person approves or rejects it. Use this in Review mode, or when an AWS rep is working the deal: send statusCode UPDATE_PROPOSED with the changed ACE opportunity fields in changes, shaped like the info.aceOpportunityV2 part of a merge=true UpdateCosellReferral body. When a fact needed for the change is missing, send NEEDS_NEXT_STEP, NEEDS_CONTACT, NEEDS_ADDRESS or NEEDS_OTHER with a reason and no changes; DUPLICATE_FOUND, BLOCKED_SENSITIVE and BLOCKED_PAYLOAD record those outcomes the same way. A new proposal replaces one already waiting.  A proposed change must meet the rules an AI agent update meets: the referral is ACTIVE, IN_REVIEW, ACTION_REQUIRED or UPDATE_FAILED and stays open, no field that has a value is blanked, and the new text carries no other cloud\'s name, email address, phone number, pricing or discount term. A refused proposal returns 400 and stores nothing.  A proposed change sent by one of the Co-sell Agent\'s own runs (one carrying runId) is one of its tries on the referral, and is also refused with 400 (a skip, not a failure) while an update applied to the referral waits on AWS\'s re-score -- until AWS changes the score or co-sell motion, or 48 hours after it was applied -- and after 3 tries with the same skill, until a person resets them. A proposal with no runId -- one a person asks for through chat or another MCP client -- is recorded but spends none of the agent\'s tries and is held to neither rule. A proposed change keeps only the fields whose value differs from the referral\'s (text compared ignoring case and spacing, lists in any order); when none is left nothing is stored and the call returns 200 with the unchanged state and a note starting \"no change\". A proposal whose predictedScore is lower than AWS\'s current score is not stored: the call returns 200 with the unchanged state and a note saying why. Every proposal and outcome is also recorded in the referral\'s metaInfo.partnerOpsRuns, which keeps the last 10.  To propose filing an AWS MPOPP funding application for the referral\'s deal, send kind fund-request with statusCode UPDATE_PROPOSED and the application in fundRequest.awsBenefitApplication, naming this referral\'s ACE opportunity in its AssociatedResources as an ARN (info.aceOpportunityV2.Arn; a bare id is refused), with the wallet\'s allocation ARN from ListFundingBenefits, and the alliance contact in PartnerContacts. Suger fills the deal\'s facts itself from the private offer the opportunity links, the opportunity and the wallet, replacing what the caller sent: the buyer AWS account, OfferId, ProductId, TotalContractValue, the credit (2% of the total contract value for new business, 1% for a renewal, as one code), Programs, FulfillmentTypes, Template, Program, ProjectType, CustomerConsidering, the customer\'s country and state, Name, ActivityName, BusinessDescription and fundRequest.summary; it is refused with 400 when the offer is not in Suger or names no buyer account. On a deal over $1M the credit is prefilled at 1%, creditConfirmationRequired is set, and the request never files itself: the approver confirms the amount. It waits in metaInfo.partnerOps.fundRequest, beside any referral change waiting in proposal, and replaces only an earlier fund request. Approving it files the application as the approver. It is refused with 400 when the opportunity already has a funding application in any status (drafts included), when the program is not MPOPP:Activate or MPOPP:Grow, or when the payload fails validation; the closed-deal, blank-field, never-share, 24-hour CRM-edit and re-score rules above apply only to referral changes, while the 3-tries-per-skill limit applies to both.
+     * Stage a proposed change to an AWS co-sell referral, or record an outcome that needs a person, without changing the referral. The proposal is stored on the referral\'s metaInfo.partnerOps and shown to the seller on the referral page, where a person approves or rejects it. Use this in Review mode, or when an AWS rep is working the deal: send statusCode UPDATE_PROPOSED with the changed ACE opportunity fields in changes, shaped like the info.aceOpportunityV2 part of a merge=true UpdateCosellReferral body. When a fact needed for the change is missing, send NEEDS_NEXT_STEP, NEEDS_CONTACT, NEEDS_ADDRESS or NEEDS_OTHER with a reason and no changes; DUPLICATE_FOUND, BLOCKED_SENSITIVE and BLOCKED_PAYLOAD record those outcomes the same way. A new proposal replaces one already waiting.  A proposed change must meet the rules an AI agent update meets: the referral is ACTIVE, IN_REVIEW, ACTION_REQUIRED or UPDATE_FAILED and stays open, no field that has a value is blanked, and the new text carries no other cloud\'s name, email address, phone number, pricing or discount term. A refused proposal returns 400 and stores nothing.  A proposed change sent by one of the Co-sell Agent\'s own runs (one carrying runId) is one of its tries on the referral, and is also refused with 400 (a skip, not a failure) while an update applied to the referral waits on AWS\'s re-score -- until AWS changes the score or co-sell motion, or 48 hours after it was applied -- and after 3 tries with the same skill, until a person resets them. A proposal with no runId -- one a person asks for through chat or another MCP client -- is recorded but spends none of the agent\'s tries and is held to neither rule. A proposed change keeps only the fields whose value differs from the referral\'s (text compared ignoring case and spacing, lists in any order); when none is left nothing is stored and the call returns 200 with the unchanged state and a note starting \"no change\". A proposal whose predictedScore is lower than AWS\'s current score is not stored: the call returns 200 with the unchanged state and a note saying why. Every proposal and outcome is also recorded in the referral\'s metaInfo.partnerOpsRuns, which keeps the last 10.  To propose filing an AWS MPOPP funding application for the referral\'s deal, send kind fund-request with statusCode UPDATE_PROPOSED and the application in fundRequest.awsBenefitApplication, naming this referral\'s ACE opportunity in its AssociatedResources as an ARN (info.aceOpportunityV2.Arn; a bare id is refused), with the wallet\'s allocation ARN from ListFundingBenefits, and the alliance contact in PartnerContacts. Suger fills the deal\'s facts itself from the private offer the opportunity links, the opportunity and the wallet, replacing what the caller sent: the buyer AWS account, OfferId, ProductId, TotalContractValue, the credit (2% of the total contract value for new business, 1% for a renewal, as one code), Programs, FulfillmentTypes, Template, Program, ProjectType, CustomerConsidering, the customer\'s country and state, Name, ActivityName, BusinessDescription and fundRequest.summary; it is refused with 400 when the offer is not in Suger or names no buyer account. On a deal over $1M the credit is prefilled at 1%, creditConfirmationRequired is set, and the request never files itself: the approver confirms the amount. It waits in metaInfo.partnerOps.fundRequest, beside any referral change waiting in proposal, and replaces only an earlier fund request. Approving it files the application as the approver. It is refused with 400 when the opportunity already has a funding application in any status (drafts included), when the program is not MPOPP:Activate or MPOPP:Grow, or when the payload fails validation. It is also refused with 400 on fundRequest.awsBenefitApplication.BenefitApplicationDetails.OfferId, storing and filing nothing, unless the offer\'s AWS agreement, as Suger synced it, is active today: one that ended, was cancelled or is in another status says so and names the buyer\'s active renewal offer for the same product, or says there is no AWS renewal; one that has not started names its start date; for one of the Co-sell Agent\'s own runs, either refusal also sets metaInfo.partnerOps.retryAfterBySkill.mpopp-funding (to the start date, or a week on for an agreement that is over) and records a SKIPPED_NO_CHANGE run, spending no try. An offer Suger holds no agreement for is refused as well; the closed-deal, blank-field, never-share, 24-hour CRM-edit and re-score rules above apply only to referral changes, while the 3-tries-per-skill limit applies to both.
      * propose an AWS referral update for a person to approve
      * @param param the request object
      */
@@ -2971,7 +3602,7 @@ export class ObjectCosellApi {
     }
 
     /**
-     * Trigger a one-way sync for a specific referral. Controlled by `direction`: - OUTBOUND: CRM -> Suger -> Partner (push local changes to the cloud partner) - INBOUND (default): Partner -> Suger -> CRM (pull partner-side updates into Suger and CRM)  This is the primary way to push a Suger-side edit to the partner after calling UpdateCosellReferral, and to refresh Suger with the partner\'s latest stage/status for an inbound referral.  Side effect: for AWS / Azure / GCP, calls the partner API (AWS ACE / Azure Partner Center / GCP) and writes back to Suger DB + linked CRM record (Salesforce / HubSpot / Dynamics 365).  Cloud referrals (AWS / AZURE / GCP) only: a SUGER referral answers 400 naming the AI service operation SyncSugerCosellReferral, which synchronizes its linked CRM record.  Use this when: user wants to \"submit\", \"push\", \"refresh\", or \"sync\" one referral.
+     * Trigger a one-way sync for a specific referral. Controlled by `direction`: - OUTBOUND: CRM -> Suger -> Partner (push local changes to the cloud partner) - INBOUND (default): Partner -> Suger -> CRM (pull partner-side updates into Suger and CRM)  This is the primary way to push a Suger-side edit to the partner after calling UpdateCosellReferral, and to refresh Suger with the partner\'s latest stage/status for an inbound referral.  Side effect: for AWS / Azure / GCP, calls the partner API (AWS ACE / Azure Partner Center / GCP) and writes back to Suger DB + linked CRM record (Salesforce / HubSpot / Dynamics 365).  ORACLE (Oracle CCE): INBOUND re-reads the engagement from Oracle. OUTBOUND maps the linked Salesforce opportunity through the org\'s SALESFORCE -> ORACLE field mapping and, when it yields `outcome` WON or LOST on an engagement the partner accepted, reports that deal outcome to Oracle once; read `info.oracleCceOutcome.state` (PENDING, then CONFIRMED, CONFLICT or FAILED). When the mapping yields `contacts` (partner sales reps, e.g. from the Opportunity Owner), the reps Oracle does not have are appended; read `info.oracleCcePartnerContactsWrite.state`. Without a saved SALESFORCE -> ORACLE mapping, or a linked opportunity, OUTBOUND answers 400.  Cloud referrals (AWS / AZURE / GCP / ORACLE) only: a SUGER referral answers 400 naming the AI service operation SyncSugerCosellReferral, which synchronizes its linked CRM record.  Use this when: user wants to \"submit\", \"push\", \"refresh\", or \"sync\" one referral.
      * Sync a single co-sell referral with the partner / CRM
      * @param param the request object
      */
@@ -2980,7 +3611,7 @@ export class ObjectCosellApi {
     }
 
     /**
-     * Trigger a one-way sync for a specific referral. Controlled by `direction`: - OUTBOUND: CRM -> Suger -> Partner (push local changes to the cloud partner) - INBOUND (default): Partner -> Suger -> CRM (pull partner-side updates into Suger and CRM)  This is the primary way to push a Suger-side edit to the partner after calling UpdateCosellReferral, and to refresh Suger with the partner\'s latest stage/status for an inbound referral.  Side effect: for AWS / Azure / GCP, calls the partner API (AWS ACE / Azure Partner Center / GCP) and writes back to Suger DB + linked CRM record (Salesforce / HubSpot / Dynamics 365).  Cloud referrals (AWS / AZURE / GCP) only: a SUGER referral answers 400 naming the AI service operation SyncSugerCosellReferral, which synchronizes its linked CRM record.  Use this when: user wants to \"submit\", \"push\", \"refresh\", or \"sync\" one referral.
+     * Trigger a one-way sync for a specific referral. Controlled by `direction`: - OUTBOUND: CRM -> Suger -> Partner (push local changes to the cloud partner) - INBOUND (default): Partner -> Suger -> CRM (pull partner-side updates into Suger and CRM)  This is the primary way to push a Suger-side edit to the partner after calling UpdateCosellReferral, and to refresh Suger with the partner\'s latest stage/status for an inbound referral.  Side effect: for AWS / Azure / GCP, calls the partner API (AWS ACE / Azure Partner Center / GCP) and writes back to Suger DB + linked CRM record (Salesforce / HubSpot / Dynamics 365).  ORACLE (Oracle CCE): INBOUND re-reads the engagement from Oracle. OUTBOUND maps the linked Salesforce opportunity through the org\'s SALESFORCE -> ORACLE field mapping and, when it yields `outcome` WON or LOST on an engagement the partner accepted, reports that deal outcome to Oracle once; read `info.oracleCceOutcome.state` (PENDING, then CONFIRMED, CONFLICT or FAILED). When the mapping yields `contacts` (partner sales reps, e.g. from the Opportunity Owner), the reps Oracle does not have are appended; read `info.oracleCcePartnerContactsWrite.state`. Without a saved SALESFORCE -> ORACLE mapping, or a linked opportunity, OUTBOUND answers 400.  Cloud referrals (AWS / AZURE / GCP / ORACLE) only: a SUGER referral answers 400 naming the AI service operation SyncSugerCosellReferral, which synchronizes its linked CRM record.  Use this when: user wants to \"submit\", \"push\", \"refresh\", or \"sync\" one referral.
      * Sync a single co-sell referral with the partner / CRM
      * @param param the request object
      */
@@ -2989,7 +3620,7 @@ export class ObjectCosellApi {
     }
 
     /**
-     * Update fields of an existing co-sell referral. Used primarily for business field edits (amount, close date, contacts, etc.). Supports AWS / AZURE / GCP. A SUGER referral (shared with a partner company through Suger) is updated by the AI service operation UpdateSugerCosellReferral; this operation answers 400 naming it.  Send only the fields being changed (for AWS and AZURE this requires `merge=true`, see Partial updates below).  Legal Suger unified status values (DB enum, UPPER_SNAKE_CASE): DRAFT, PENDING_CREATE, CREATE_FAILED, UPDATE_FAILED, IN_REVIEW, PENDING_ACCEPTANCE, ACTION_REQUIRED, ACTIVE, EXPIRED, CLOSED_WON, CLOSED_LOST, CLOSED_ERROR, REJECTED.  IMPORTANT: do not use this to fix a CREATE_FAILED referral (AWS/AZURE/GCP) -- it was never accepted by the partner, so there is nothing to update, and resubmitting has different validation rules than editing an existing one. Fetch the referral with GetCosellReferral and resubmit it by calling CreateCosellReferral again with the same `id`. For AWS this call is rejected with a 400 naming that fix.  IMPORTANT: For AWS the unified `status` is recomputed server-side from `info.aceOpportunityV2.lifeCycle`; passing a top-level `status` is not the way to drive state transitions. Instead, edit the partner-specific lifecycle fields and let the server derive `status`.  For AWS inbound referrals, sending a body with `info.aceEngagementInvitation` (and no `info.aceOpportunityV2`) triggers the accept/reject engagement-invitation flow.  For AWS / AZURE / GCP, a successful update pushes the change to the cloud partner by itself (the outbound sync starts automatically); do not call SyncSingleReferral afterwards. The one exception: when the org\'s referral approval process is on and the referral is not yet approved or submitted, the update is saved as a draft and nothing is sent until it is approved. Content updates to a CLOSED_WON / Launched or CLOSED_LOST AWS referral are accepted but not sent. A 200 means the change is saved, not that the partner accepted it: the response\'s `workflowID` is that push, so poll GetOperationV2 with it (URL-encoded) until its status leaves Running. Completed means the partner took the change; Failed means it refused, and the partner\'s reason is added to the referral\'s `errorMessages`.  Partial updates (AWS and AZURE): pass `merge=true` and send only the fields you are changing, plus `\"partner\"` (`AWS` or `AZURE`), which is always required. The body is merged onto the stored referral: a field you omit keeps its stored value, a field you send replaces it, and an explicit `null` clears it. Objects merge key by key; lists (contacts, solutions) are replaced whole, so send the complete list when you change one. `info.aceOpportunityV2.lifeCycle.reviewStatus` and `.stage` are the exception to the null rule: they cannot be cleared, and sending them as `null` keeps the stored value and does not empty them — an empty review status has no valid meaning and is what used to save the referral as `DELETED`. Sending the same field under two spellings (e.g. `lifeCycle` and `LifeCycle`) is rejected with 400. Merging covers the referral\'s top-level fields and the partner\'s own `info` sub-document (`info.aceOpportunityV2` for AWS, `info.microsoftReferralSet.self` for AZURE); other `info` sub-documents such as `aceEngagementInvitation` are not preserved by an update. `merge=true` is rejected with 400 when combined with `isLinkageUpdate=true`, and for engagement invitation accept/reject — send the full referral body for those. Without `merge=true` the body replaces the referral\'s stored content, so every field must be sent. AI agents and MCP clients should always use `merge=true`. An AI agent -- an org OAuth app token through the Suger MCP server -- cannot update AZURE referrals at all (see AZURE updates below). For AWS, an AI agent\'s update keeps only the opportunity fields whose value differs from the stored one (text compared ignoring case and spacing, lists in any order); when none is left nothing is saved and the call returns 200 with no body.  An AWS referral that AWS is still reviewing (status IN_REVIEW, `lifeCycle.reviewStatus` `Submitted` or `In review`) cannot be edited at all. The update is refused before anything is sent to ACE and before anything is written: the call returns 500 and its message ends with `cannot update opportunity, status: <reviewStatus>`, and the stored referral is left exactly as it was -- its status stays IN_REVIEW and nothing is added to `errorMessages`. Wait for the review to reach Approved or Action Required, then retry.  AZURE updates are refused for AI agents (an org OAuth client calling through the Suger MCP): the call returns 400 `AI agents cannot update AZURE referrals` with or without `merge=true`, because the AI-agent write rules exist for AWS only. A person using the Suger MCP with their own login is not affected.  AZURE updates: with `merge=true`, send only what changes under `info.microsoftReferralSet.self` (e.g. `{\"partner\":\"AZURE\",\"info\":{\"microsoftReferralSet\":{\"self\":{\"details\":{\"notes\":\"...\"}}}}}`); everything else keeps its stored value, including `status`, `substatus`, `salesStage`, `direction`, `customerProfile`, `consent` and the CRM links. The update does not change the unified `status` itself: it follows once the outbound sync has pushed the change to Partner Center. Without `merge=true` the body replaces: fetch the referral with GetCosellReferral, edit `info.microsoftReferralSet.self`, and send the whole referral back with `partner` AZURE. Either way, read-only fields (including `id`, `engagementId`, `type`, `eTag`, `organizationId`, `mpnId`, `expirationDateTime` and timestamps) keep their stored values whatever you send. `name`, `details`, `details.requirements`, `team` and `target` cannot be removed (400, including an explicit `null` with `merge=true`). In a full-replace body, `status`, `substatus` and `salesStage` must be echoed or the update is rejected -- a stored `salesStage` with none sent back fails as `Invalid sales stage \'\'`. `registrations` are preserved. `details.requirements` itself cannot be removed, but the `additionalRequirements.attributes` under it can: omit them and the solution area, conversation and marketplace intent are cleared without an error. Everything else a full-replace body omits is dropped: `customerProfile`, `consent` and `details.notes` are emptied, and the top-level CRM links (`salesforceOpportunityId`, `salesforceAccountId`, `salesforceReferralId`, `hubspotDealId`, `dynamics365OpportunityId`) are cleared. `direction`, `externalReferenceId` (your CRM cross-reference in Partner Center), `inviteContext` (the Microsoft assistance request on a co-sell), `qualification`, `campaignId` and `statusReason` are dropped too. Echo `direction` back exactly as the read returned it, Outgoing or Incoming -- the unified status is derived from it. That list is illustrative, not exhaustive: send back the body GetCosellReferral returned with your edit applied; do not assemble a minimal one. Note that the note field is `details.notes`; there is no `self.notes`, and a value sent there is silently discarded. Microsoft\'s copy of a co-sell (`info.microsoftReferralSet.connected`) is never changed by an update.  Use this when: user wants to edit a cloud referral\'s fields, or progress an AWS inbound referral via invitation accept/reject.
+     * Update fields of an existing co-sell referral. Used primarily for business field edits (amount, close date, contacts, etc.). Supports AWS / AZURE / GCP. A SUGER referral (shared with a partner company through Suger) is updated by the AI service operation UpdateSugerCosellReferral; this operation answers 400 naming it.  Send only the fields being changed (for AWS and AZURE this requires `merge=true`, see Partial updates below).  Legal Suger unified status values (DB enum, UPPER_SNAKE_CASE): DRAFT, PENDING_CREATE, CREATE_FAILED, UPDATE_FAILED, IN_REVIEW, PENDING_ACCEPTANCE, ACTION_REQUIRED, ACTIVE, EXPIRED, CLOSED_WON, CLOSED_LOST, CLOSED_ERROR, REJECTED.  IMPORTANT: do not use this to fix a CREATE_FAILED referral (AWS/AZURE/GCP) -- it was never accepted by the partner, so there is nothing to update, and resubmitting has different validation rules than editing an existing one. Fetch the referral with GetCosellReferral and resubmit it by calling CreateCosellReferral again with the same `id`. For AWS this call is rejected with a 400 naming that fix.  IMPORTANT: For AWS the unified `status` is recomputed server-side from `info.aceOpportunityV2.lifeCycle`; passing a top-level `status` is not the way to drive state transitions. Instead, edit the partner-specific lifecycle fields and let the server derive `status`.  For AWS inbound referrals, sending a body with `info.aceEngagementInvitation` (and no `info.aceOpportunityV2`) triggers the accept/reject engagement-invitation flow.  For AWS / AZURE / GCP, a successful update pushes the change to the cloud partner by itself (the outbound sync starts automatically); do not call SyncSingleReferral afterwards. The one exception: when the org\'s referral approval process is on and the referral is not yet approved or submitted, the update is saved as a draft and nothing is sent until it is approved. Content updates to a CLOSED_WON / Launched or CLOSED_LOST AWS referral are accepted but not sent. A 200 means the change is saved, not that the partner accepted it: the response\'s `workflowID` is that push, so poll GetOperationV2 with it (URL-encoded) until its status leaves Running. Completed means the partner took the change; Failed means it refused, and the partner\'s reason is added to the referral\'s `errorMessages`.  Partial updates (AWS and AZURE): pass `merge=true` and send only the fields you are changing, plus `\"partner\"` (`AWS` or `AZURE`), which is always required. The body is merged onto the stored referral: a field you omit keeps its stored value, a field you send replaces it, and an explicit `null` clears it. Objects merge key by key; lists (contacts, solutions) are replaced whole, so send the complete list when you change one. `info.aceOpportunityV2.lifeCycle.reviewStatus` and `.stage` are the exception to the null rule: they cannot be cleared, and sending them as `null` keeps the stored value and does not empty them — the referral\'s status is derived from the review status, and an empty review status maps to `DELETED`. Sending the same field under two spellings (e.g. `lifeCycle` and `LifeCycle`) is rejected with 400. Merging covers the referral\'s top-level fields and the partner\'s own `info` sub-document (`info.aceOpportunityV2` for AWS, `info.microsoftReferralSet.self` for AZURE); other `info` sub-documents such as `aceEngagementInvitation` are not preserved by an update. `merge=true` is rejected with 400 when combined with `isLinkageUpdate=true`, and for engagement invitation accept/reject — send the full referral body for those. Without `merge=true` the body replaces the referral\'s stored content, so every field must be sent. AI agents and MCP clients should always use `merge=true`. An AI agent -- an org OAuth app token through the Suger MCP server -- cannot update AZURE referrals at all (see AZURE updates below). For AWS, an AI agent\'s update keeps only the opportunity fields whose value differs from the stored one (text compared ignoring case and spacing, lists in any order); when none is left nothing is saved and the call returns 200 with no body.  An AWS referral that AWS is still reviewing (status IN_REVIEW, `lifeCycle.reviewStatus` `Submitted` or `In review`) cannot be edited at all. The update is refused before anything is sent to ACE and before anything is written: the call returns 500 and its message ends with `cannot update opportunity, status: <reviewStatus>`, and the stored referral is left exactly as it was -- its status stays IN_REVIEW and nothing is added to `errorMessages`. Wait for the review to reach Approved or Action Required, then retry.  AZURE updates are refused for AI agents (an org OAuth client calling through the Suger MCP): the call returns 400 `AI agents cannot update AZURE referrals` with or without `merge=true`, because the AI-agent write rules exist for AWS only. A person using the Suger MCP with their own login is not affected.  AZURE updates: with `merge=true`, send only what changes under `info.microsoftReferralSet.self` (e.g. `{\"partner\":\"AZURE\",\"info\":{\"microsoftReferralSet\":{\"self\":{\"details\":{\"notes\":\"...\"}}}}}`); everything else keeps its stored value, including `status`, `substatus`, `salesStage`, `direction`, `customerProfile`, `consent` and the CRM links. The update does not change the unified `status` itself: it follows once the outbound sync has pushed the change to Partner Center. Without `merge=true` the body replaces: fetch the referral with GetCosellReferral, edit `info.microsoftReferralSet.self`, and send the whole referral back with `partner` AZURE. Either way, read-only fields (including `id`, `engagementId`, `type`, `eTag`, `organizationId`, `mpnId`, `expirationDateTime` and timestamps) keep their stored values whatever you send. `name`, `details`, `details.requirements`, `team` and `target` cannot be removed (400, including an explicit `null` with `merge=true`). In a full-replace body, `status`, `substatus` and `salesStage` must be echoed or the update is rejected -- a stored `salesStage` with none sent back fails as `Invalid sales stage \'\'`. `registrations` are preserved. `details.requirements` itself cannot be removed, but the `additionalRequirements.attributes` under it can: omit them and the solution area, conversation and marketplace intent are cleared without an error. Everything else a full-replace body omits is dropped: `customerProfile`, `consent` and `details.notes` are emptied, and the top-level CRM links (`salesforceOpportunityId`, `salesforceAccountId`, `salesforceReferralId`, `hubspotDealId`, `dynamics365OpportunityId`) are cleared. `direction`, `externalReferenceId` (your CRM cross-reference in Partner Center), `inviteContext` (the Microsoft assistance request on a co-sell), `qualification`, `campaignId` and `statusReason` are dropped too. Echo `direction` back exactly as the read returned it, Outgoing or Incoming -- the unified status is derived from it. That list is illustrative, not exhaustive: send back the body GetCosellReferral returned with your edit applied; do not assemble a minimal one. Note that the note field is `details.notes`; there is no `self.notes`, and a value sent there is silently discarded. Microsoft\'s copy of a co-sell (`info.microsoftReferralSet.connected`) is never changed by an update.  ORACLE referrals (Oracle CCE) mirror Oracle\'s engagement and cannot be edited. The only accepted update is the partner\'s irreversible accept or decline, sent as `info.oracleCceDecision` on a referral in `PENDING_ACCEPTANCE`: `{\"partner\":\"ORACLE\",\"info\":{\"oracleCceDecision\":{\"decision\":\"ACCEPT\",\"salesReps\":[{\"name\":\"...\",\"email\":\"...\",\"phone\":\"+1 415 555 0100\",\"primary\":true}]}}}` (at least one rep, exactly one primary, phone 7-15 digits after removing spaces, dashes, dots, brackets and a leading +) or `{\"partner\":\"ORACLE\",\"info\":{\"oracleCceDecision\":{\"decision\":\"DECLINE\",\"reason\":\"...\"}}}`. Every other field in the body is ignored. 200 means Suger accepted the request, not that Oracle has; read `info.oracleCceDecision.state` (PENDING, then CONFIRMED, CONFLICT or FAILED) with GetCosellReferral. A decision already pending or confirmed, or a referral that is not pending acceptance, returns 409; a FAILED decision may be submitted again. Once Oracle shows the engagement accepted, the partner can report the deal outcome by hand with `{\"partner\":\"ORACLE\",\"info\":{\"oracleCceOutcome\":{\"outcome\":\"WON\",\"notes\":\"...\"}}}` (WON or LOST, notes optional, at most 4000 characters); read `info.oracleCceOutcome.state` (PENDING, then CONFIRMED, CONFLICT or FAILED). An outcome is reported once: one already pending or settled, or an engagement Oracle does not show accepted, returns 409; a FAILED outcome may be submitted again. To add partner sales reps to an accepted engagement, send the reps wanted as `{\"partner\":\"ORACLE\",\"info\":{\"oracleCceEngagement\":{\"contacts\":[{\"contactType\":\"PARTNER_SALES_REP\",\"name\":\"...\",\"email\":\"...\",\"phone\":\"+1 415 555 0100\",\"primaryFlag\":true}]}}}`: Oracle can only append, so Suger sends just the reps (matched by email) Oracle does not have, and a rep marked primary that Oracle has but not as primary is appended again as primary; reps Oracle has that the list lacks, and other contact types, are left alone. At most one primary; each rep sent needs a name, a valid email and a phone of 7-15 digits; nothing new returns 400. Read `info.oracleCcePartnerContactsWrite.state` (PENDING, then CONFIRMED or FAILED); a write still pending, or an engagement Oracle does not show accepted, returns 409. Send only one of `oracleCceDecision`, `oracleCceOutcome` and `oracleCceEngagement.contacts`. When the referral approval process holds an outbound ORACLE referral as a DRAFT, an approver declines it or asks for changes with `{\"partner\":\"ORACLE\",\"approvalInfo\":{\"approvalStatus\":\"Declined\",\"message\":\"...\"}}` (or `\"Action Required\"`); the draft stays a DRAFT and nothing is sent to Oracle. Any other referral returns 400. `merge=true` returns 400, and AI agents cannot accept, decline, report an outcome or add sales reps (400).  Use this when: user wants to edit a cloud referral\'s fields, progress an AWS inbound referral via invitation accept/reject, or accept/decline an Oracle CCE referral.
      * Update a co-sell referral (incl. status / stage transitions)
      * @param param the request object
      */
@@ -2998,7 +3629,7 @@ export class ObjectCosellApi {
     }
 
     /**
-     * Update fields of an existing co-sell referral. Used primarily for business field edits (amount, close date, contacts, etc.). Supports AWS / AZURE / GCP. A SUGER referral (shared with a partner company through Suger) is updated by the AI service operation UpdateSugerCosellReferral; this operation answers 400 naming it.  Send only the fields being changed (for AWS and AZURE this requires `merge=true`, see Partial updates below).  Legal Suger unified status values (DB enum, UPPER_SNAKE_CASE): DRAFT, PENDING_CREATE, CREATE_FAILED, UPDATE_FAILED, IN_REVIEW, PENDING_ACCEPTANCE, ACTION_REQUIRED, ACTIVE, EXPIRED, CLOSED_WON, CLOSED_LOST, CLOSED_ERROR, REJECTED.  IMPORTANT: do not use this to fix a CREATE_FAILED referral (AWS/AZURE/GCP) -- it was never accepted by the partner, so there is nothing to update, and resubmitting has different validation rules than editing an existing one. Fetch the referral with GetCosellReferral and resubmit it by calling CreateCosellReferral again with the same `id`. For AWS this call is rejected with a 400 naming that fix.  IMPORTANT: For AWS the unified `status` is recomputed server-side from `info.aceOpportunityV2.lifeCycle`; passing a top-level `status` is not the way to drive state transitions. Instead, edit the partner-specific lifecycle fields and let the server derive `status`.  For AWS inbound referrals, sending a body with `info.aceEngagementInvitation` (and no `info.aceOpportunityV2`) triggers the accept/reject engagement-invitation flow.  For AWS / AZURE / GCP, a successful update pushes the change to the cloud partner by itself (the outbound sync starts automatically); do not call SyncSingleReferral afterwards. The one exception: when the org\'s referral approval process is on and the referral is not yet approved or submitted, the update is saved as a draft and nothing is sent until it is approved. Content updates to a CLOSED_WON / Launched or CLOSED_LOST AWS referral are accepted but not sent. A 200 means the change is saved, not that the partner accepted it: the response\'s `workflowID` is that push, so poll GetOperationV2 with it (URL-encoded) until its status leaves Running. Completed means the partner took the change; Failed means it refused, and the partner\'s reason is added to the referral\'s `errorMessages`.  Partial updates (AWS and AZURE): pass `merge=true` and send only the fields you are changing, plus `\"partner\"` (`AWS` or `AZURE`), which is always required. The body is merged onto the stored referral: a field you omit keeps its stored value, a field you send replaces it, and an explicit `null` clears it. Objects merge key by key; lists (contacts, solutions) are replaced whole, so send the complete list when you change one. `info.aceOpportunityV2.lifeCycle.reviewStatus` and `.stage` are the exception to the null rule: they cannot be cleared, and sending them as `null` keeps the stored value and does not empty them — an empty review status has no valid meaning and is what used to save the referral as `DELETED`. Sending the same field under two spellings (e.g. `lifeCycle` and `LifeCycle`) is rejected with 400. Merging covers the referral\'s top-level fields and the partner\'s own `info` sub-document (`info.aceOpportunityV2` for AWS, `info.microsoftReferralSet.self` for AZURE); other `info` sub-documents such as `aceEngagementInvitation` are not preserved by an update. `merge=true` is rejected with 400 when combined with `isLinkageUpdate=true`, and for engagement invitation accept/reject — send the full referral body for those. Without `merge=true` the body replaces the referral\'s stored content, so every field must be sent. AI agents and MCP clients should always use `merge=true`. An AI agent -- an org OAuth app token through the Suger MCP server -- cannot update AZURE referrals at all (see AZURE updates below). For AWS, an AI agent\'s update keeps only the opportunity fields whose value differs from the stored one (text compared ignoring case and spacing, lists in any order); when none is left nothing is saved and the call returns 200 with no body.  An AWS referral that AWS is still reviewing (status IN_REVIEW, `lifeCycle.reviewStatus` `Submitted` or `In review`) cannot be edited at all. The update is refused before anything is sent to ACE and before anything is written: the call returns 500 and its message ends with `cannot update opportunity, status: <reviewStatus>`, and the stored referral is left exactly as it was -- its status stays IN_REVIEW and nothing is added to `errorMessages`. Wait for the review to reach Approved or Action Required, then retry.  AZURE updates are refused for AI agents (an org OAuth client calling through the Suger MCP): the call returns 400 `AI agents cannot update AZURE referrals` with or without `merge=true`, because the AI-agent write rules exist for AWS only. A person using the Suger MCP with their own login is not affected.  AZURE updates: with `merge=true`, send only what changes under `info.microsoftReferralSet.self` (e.g. `{\"partner\":\"AZURE\",\"info\":{\"microsoftReferralSet\":{\"self\":{\"details\":{\"notes\":\"...\"}}}}}`); everything else keeps its stored value, including `status`, `substatus`, `salesStage`, `direction`, `customerProfile`, `consent` and the CRM links. The update does not change the unified `status` itself: it follows once the outbound sync has pushed the change to Partner Center. Without `merge=true` the body replaces: fetch the referral with GetCosellReferral, edit `info.microsoftReferralSet.self`, and send the whole referral back with `partner` AZURE. Either way, read-only fields (including `id`, `engagementId`, `type`, `eTag`, `organizationId`, `mpnId`, `expirationDateTime` and timestamps) keep their stored values whatever you send. `name`, `details`, `details.requirements`, `team` and `target` cannot be removed (400, including an explicit `null` with `merge=true`). In a full-replace body, `status`, `substatus` and `salesStage` must be echoed or the update is rejected -- a stored `salesStage` with none sent back fails as `Invalid sales stage \'\'`. `registrations` are preserved. `details.requirements` itself cannot be removed, but the `additionalRequirements.attributes` under it can: omit them and the solution area, conversation and marketplace intent are cleared without an error. Everything else a full-replace body omits is dropped: `customerProfile`, `consent` and `details.notes` are emptied, and the top-level CRM links (`salesforceOpportunityId`, `salesforceAccountId`, `salesforceReferralId`, `hubspotDealId`, `dynamics365OpportunityId`) are cleared. `direction`, `externalReferenceId` (your CRM cross-reference in Partner Center), `inviteContext` (the Microsoft assistance request on a co-sell), `qualification`, `campaignId` and `statusReason` are dropped too. Echo `direction` back exactly as the read returned it, Outgoing or Incoming -- the unified status is derived from it. That list is illustrative, not exhaustive: send back the body GetCosellReferral returned with your edit applied; do not assemble a minimal one. Note that the note field is `details.notes`; there is no `self.notes`, and a value sent there is silently discarded. Microsoft\'s copy of a co-sell (`info.microsoftReferralSet.connected`) is never changed by an update.  Use this when: user wants to edit a cloud referral\'s fields, or progress an AWS inbound referral via invitation accept/reject.
+     * Update fields of an existing co-sell referral. Used primarily for business field edits (amount, close date, contacts, etc.). Supports AWS / AZURE / GCP. A SUGER referral (shared with a partner company through Suger) is updated by the AI service operation UpdateSugerCosellReferral; this operation answers 400 naming it.  Send only the fields being changed (for AWS and AZURE this requires `merge=true`, see Partial updates below).  Legal Suger unified status values (DB enum, UPPER_SNAKE_CASE): DRAFT, PENDING_CREATE, CREATE_FAILED, UPDATE_FAILED, IN_REVIEW, PENDING_ACCEPTANCE, ACTION_REQUIRED, ACTIVE, EXPIRED, CLOSED_WON, CLOSED_LOST, CLOSED_ERROR, REJECTED.  IMPORTANT: do not use this to fix a CREATE_FAILED referral (AWS/AZURE/GCP) -- it was never accepted by the partner, so there is nothing to update, and resubmitting has different validation rules than editing an existing one. Fetch the referral with GetCosellReferral and resubmit it by calling CreateCosellReferral again with the same `id`. For AWS this call is rejected with a 400 naming that fix.  IMPORTANT: For AWS the unified `status` is recomputed server-side from `info.aceOpportunityV2.lifeCycle`; passing a top-level `status` is not the way to drive state transitions. Instead, edit the partner-specific lifecycle fields and let the server derive `status`.  For AWS inbound referrals, sending a body with `info.aceEngagementInvitation` (and no `info.aceOpportunityV2`) triggers the accept/reject engagement-invitation flow.  For AWS / AZURE / GCP, a successful update pushes the change to the cloud partner by itself (the outbound sync starts automatically); do not call SyncSingleReferral afterwards. The one exception: when the org\'s referral approval process is on and the referral is not yet approved or submitted, the update is saved as a draft and nothing is sent until it is approved. Content updates to a CLOSED_WON / Launched or CLOSED_LOST AWS referral are accepted but not sent. A 200 means the change is saved, not that the partner accepted it: the response\'s `workflowID` is that push, so poll GetOperationV2 with it (URL-encoded) until its status leaves Running. Completed means the partner took the change; Failed means it refused, and the partner\'s reason is added to the referral\'s `errorMessages`.  Partial updates (AWS and AZURE): pass `merge=true` and send only the fields you are changing, plus `\"partner\"` (`AWS` or `AZURE`), which is always required. The body is merged onto the stored referral: a field you omit keeps its stored value, a field you send replaces it, and an explicit `null` clears it. Objects merge key by key; lists (contacts, solutions) are replaced whole, so send the complete list when you change one. `info.aceOpportunityV2.lifeCycle.reviewStatus` and `.stage` are the exception to the null rule: they cannot be cleared, and sending them as `null` keeps the stored value and does not empty them — the referral\'s status is derived from the review status, and an empty review status maps to `DELETED`. Sending the same field under two spellings (e.g. `lifeCycle` and `LifeCycle`) is rejected with 400. Merging covers the referral\'s top-level fields and the partner\'s own `info` sub-document (`info.aceOpportunityV2` for AWS, `info.microsoftReferralSet.self` for AZURE); other `info` sub-documents such as `aceEngagementInvitation` are not preserved by an update. `merge=true` is rejected with 400 when combined with `isLinkageUpdate=true`, and for engagement invitation accept/reject — send the full referral body for those. Without `merge=true` the body replaces the referral\'s stored content, so every field must be sent. AI agents and MCP clients should always use `merge=true`. An AI agent -- an org OAuth app token through the Suger MCP server -- cannot update AZURE referrals at all (see AZURE updates below). For AWS, an AI agent\'s update keeps only the opportunity fields whose value differs from the stored one (text compared ignoring case and spacing, lists in any order); when none is left nothing is saved and the call returns 200 with no body.  An AWS referral that AWS is still reviewing (status IN_REVIEW, `lifeCycle.reviewStatus` `Submitted` or `In review`) cannot be edited at all. The update is refused before anything is sent to ACE and before anything is written: the call returns 500 and its message ends with `cannot update opportunity, status: <reviewStatus>`, and the stored referral is left exactly as it was -- its status stays IN_REVIEW and nothing is added to `errorMessages`. Wait for the review to reach Approved or Action Required, then retry.  AZURE updates are refused for AI agents (an org OAuth client calling through the Suger MCP): the call returns 400 `AI agents cannot update AZURE referrals` with or without `merge=true`, because the AI-agent write rules exist for AWS only. A person using the Suger MCP with their own login is not affected.  AZURE updates: with `merge=true`, send only what changes under `info.microsoftReferralSet.self` (e.g. `{\"partner\":\"AZURE\",\"info\":{\"microsoftReferralSet\":{\"self\":{\"details\":{\"notes\":\"...\"}}}}}`); everything else keeps its stored value, including `status`, `substatus`, `salesStage`, `direction`, `customerProfile`, `consent` and the CRM links. The update does not change the unified `status` itself: it follows once the outbound sync has pushed the change to Partner Center. Without `merge=true` the body replaces: fetch the referral with GetCosellReferral, edit `info.microsoftReferralSet.self`, and send the whole referral back with `partner` AZURE. Either way, read-only fields (including `id`, `engagementId`, `type`, `eTag`, `organizationId`, `mpnId`, `expirationDateTime` and timestamps) keep their stored values whatever you send. `name`, `details`, `details.requirements`, `team` and `target` cannot be removed (400, including an explicit `null` with `merge=true`). In a full-replace body, `status`, `substatus` and `salesStage` must be echoed or the update is rejected -- a stored `salesStage` with none sent back fails as `Invalid sales stage \'\'`. `registrations` are preserved. `details.requirements` itself cannot be removed, but the `additionalRequirements.attributes` under it can: omit them and the solution area, conversation and marketplace intent are cleared without an error. Everything else a full-replace body omits is dropped: `customerProfile`, `consent` and `details.notes` are emptied, and the top-level CRM links (`salesforceOpportunityId`, `salesforceAccountId`, `salesforceReferralId`, `hubspotDealId`, `dynamics365OpportunityId`) are cleared. `direction`, `externalReferenceId` (your CRM cross-reference in Partner Center), `inviteContext` (the Microsoft assistance request on a co-sell), `qualification`, `campaignId` and `statusReason` are dropped too. Echo `direction` back exactly as the read returned it, Outgoing or Incoming -- the unified status is derived from it. That list is illustrative, not exhaustive: send back the body GetCosellReferral returned with your edit applied; do not assemble a minimal one. Note that the note field is `details.notes`; there is no `self.notes`, and a value sent there is silently discarded. Microsoft\'s copy of a co-sell (`info.microsoftReferralSet.connected`) is never changed by an update.  ORACLE referrals (Oracle CCE) mirror Oracle\'s engagement and cannot be edited. The only accepted update is the partner\'s irreversible accept or decline, sent as `info.oracleCceDecision` on a referral in `PENDING_ACCEPTANCE`: `{\"partner\":\"ORACLE\",\"info\":{\"oracleCceDecision\":{\"decision\":\"ACCEPT\",\"salesReps\":[{\"name\":\"...\",\"email\":\"...\",\"phone\":\"+1 415 555 0100\",\"primary\":true}]}}}` (at least one rep, exactly one primary, phone 7-15 digits after removing spaces, dashes, dots, brackets and a leading +) or `{\"partner\":\"ORACLE\",\"info\":{\"oracleCceDecision\":{\"decision\":\"DECLINE\",\"reason\":\"...\"}}}`. Every other field in the body is ignored. 200 means Suger accepted the request, not that Oracle has; read `info.oracleCceDecision.state` (PENDING, then CONFIRMED, CONFLICT or FAILED) with GetCosellReferral. A decision already pending or confirmed, or a referral that is not pending acceptance, returns 409; a FAILED decision may be submitted again. Once Oracle shows the engagement accepted, the partner can report the deal outcome by hand with `{\"partner\":\"ORACLE\",\"info\":{\"oracleCceOutcome\":{\"outcome\":\"WON\",\"notes\":\"...\"}}}` (WON or LOST, notes optional, at most 4000 characters); read `info.oracleCceOutcome.state` (PENDING, then CONFIRMED, CONFLICT or FAILED). An outcome is reported once: one already pending or settled, or an engagement Oracle does not show accepted, returns 409; a FAILED outcome may be submitted again. To add partner sales reps to an accepted engagement, send the reps wanted as `{\"partner\":\"ORACLE\",\"info\":{\"oracleCceEngagement\":{\"contacts\":[{\"contactType\":\"PARTNER_SALES_REP\",\"name\":\"...\",\"email\":\"...\",\"phone\":\"+1 415 555 0100\",\"primaryFlag\":true}]}}}`: Oracle can only append, so Suger sends just the reps (matched by email) Oracle does not have, and a rep marked primary that Oracle has but not as primary is appended again as primary; reps Oracle has that the list lacks, and other contact types, are left alone. At most one primary; each rep sent needs a name, a valid email and a phone of 7-15 digits; nothing new returns 400. Read `info.oracleCcePartnerContactsWrite.state` (PENDING, then CONFIRMED or FAILED); a write still pending, or an engagement Oracle does not show accepted, returns 409. Send only one of `oracleCceDecision`, `oracleCceOutcome` and `oracleCceEngagement.contacts`. When the referral approval process holds an outbound ORACLE referral as a DRAFT, an approver declines it or asks for changes with `{\"partner\":\"ORACLE\",\"approvalInfo\":{\"approvalStatus\":\"Declined\",\"message\":\"...\"}}` (or `\"Action Required\"`); the draft stays a DRAFT and nothing is sent to Oracle. Any other referral returns 400. `merge=true` returns 400, and AI agents cannot accept, decline, report an outcome or add sales reps (400).  Use this when: user wants to edit a cloud referral\'s fields, progress an AWS inbound referral via invitation accept/reject, or accept/decline an Oracle CCE referral.
      * Update a co-sell referral (incl. status / stage transitions)
      * @param param the request object
      */
@@ -3339,7 +3970,7 @@ export interface EntitlementApiListBillingRefundRequestsRequest {
      */
     entitlementId: string
     /**
-     * Number of items per page (default 20, max 200)
+     * Number of items per page (default 10, max 200)
      * Defaults to: undefined
      * @type number
      * @memberof EntitlementApilistBillingRefundRequests
@@ -3384,7 +4015,7 @@ export interface EntitlementApiListEntitlementCancellationRequestsRequest {
      */
     entitlementId: string
     /**
-     * Number of items per page (default 20, max 1000)
+     * Number of items per page (default 10, max 200)
      * Defaults to: undefined
      * @type number
      * @memberof EntitlementApilistEntitlementCancellationRequests
@@ -3543,7 +4174,7 @@ export interface EntitlementApiQueryEntitlementsRequest {
      */
     orgId: string
     /**
-     * Number of items per page (default 20, max 1000)
+     * Number of items per page (default 10, max 1000)
      * Defaults to: undefined
      * @type number
      * @memberof EntitlementApiqueryEntitlements
@@ -3826,7 +4457,7 @@ export class ObjectEntitlementApi {
     }
 
     /**
-     * Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice\'s `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement\'s currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  The entitlement must be ACTIVE with no scheduled cancellation, so submit refunds before cancelling it. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so refund them in the AWS Marketplace console. An invoice that already has a refund in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
+     * Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice\'s `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement\'s currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  An AWS entitlement can be adjusted whatever its status, including a cancelled or expired agreement; AWS decides per invoice, and a request AWS refuses ends SUBMIT_FAILED or FAILED, with AWS\'s message when AWS gives one. A deleted entitlement returns 404. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so adjust them in the AWS Marketplace console. An invoice that already has an adjustment in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
      * create billing refund requests
      * @param param the request object
      */
@@ -3835,7 +4466,7 @@ export class ObjectEntitlementApi {
     }
 
     /**
-     * Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice\'s `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement\'s currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  The entitlement must be ACTIVE with no scheduled cancellation, so submit refunds before cancelling it. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so refund them in the AWS Marketplace console. An invoice that already has a refund in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
+     * Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.  - `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice\'s `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement\'s currency. The same invoice id may appear under two different billing terms, but not twice under one. - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER. - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.  An AWS entitlement can be adjusted whatever its status, including a cancelled or expired agreement; AWS decides per invoice, and a request AWS refuses ends SUBMIT_FAILED or FAILED, with AWS\'s message when AWS gives one. A deleted entitlement returns 404. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so adjust them in the AWS Marketplace console. An invoice that already has an adjustment in progress is rejected too.  The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
      * create billing refund requests
      * @param param the request object
      */
@@ -3970,7 +4601,7 @@ export class ObjectEntitlementApi {
     }
 
     /**
-     * List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement\'s terms; omit it for the current term. Refunds are AWS only and need an ACTIVE entitlement with no scheduled cancellation; any other entitlement returns 400.
+     * List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement\'s terms; omit it for the current term. Billing adjustments are AWS only; any other entitlement returns 400. The entitlement\'s status does not matter: AWS decides per invoice which invoices can still be adjusted, including on a cancelled or expired agreement. A deleted entitlement returns 404.
      * list refundable invoices
      * @param param the request object
      */
@@ -3979,7 +4610,7 @@ export class ObjectEntitlementApi {
     }
 
     /**
-     * List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement\'s terms; omit it for the current term. Refunds are AWS only and need an ACTIVE entitlement with no scheduled cancellation; any other entitlement returns 400.
+     * List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.  Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.  `agreementId` selects the billing term and must be one of this entitlement\'s terms; omit it for the current term. Billing adjustments are AWS only; any other entitlement returns 400. The entitlement\'s status does not matter: AWS decides per invoice which invoices can still be adjusted, including on a cancelled or expired agreement. A deleted entitlement returns 404.
      * list refundable invoices
      * @param param the request object
      */
@@ -4307,7 +4938,7 @@ export interface FundingApiListFundingApplicationsRequest {
      */
     orgId: string
     /**
-     * Page size (default 20, max 100)
+     * Page size (default 10, max 100)
      * Defaults to: undefined
      * @type number
      * @memberof FundingApilistFundingApplications
@@ -4587,6 +5218,115 @@ export class ObjectFundingApi {
 
 }
 
+import { ObservableIntegrationApi } from "./ObservableAPI";
+import { IntegrationApiRequestFactory, IntegrationApiResponseProcessor} from "../apis/IntegrationApi";
+
+export interface IntegrationApiGetEnrichmentProgressRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof IntegrationApigetEnrichmentProgress
+     */
+    orgId: string
+    /**
+     * Partner (SALESFORCE or HUBSPOT)
+     * Defaults to: undefined
+     * @type string
+     * @memberof IntegrationApigetEnrichmentProgress
+     */
+    partner: string
+    /**
+     * Service (CRM)
+     * Defaults to: undefined
+     * @type string
+     * @memberof IntegrationApigetEnrichmentProgress
+     */
+    service: string
+    /**
+     * CRM record type (e.g. Opportunity, Account)
+     * Defaults to: undefined
+     * @type string
+     * @memberof IntegrationApigetEnrichmentProgress
+     */
+    recordType: string
+}
+
+export interface IntegrationApiValidateEnrichmentQueryRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof IntegrationApivalidateEnrichmentQuery
+     */
+    orgId: string
+    /**
+     * Partner (SALESFORCE or HUBSPOT)
+     * Defaults to: undefined
+     * @type string
+     * @memberof IntegrationApivalidateEnrichmentQuery
+     */
+    partner: string
+    /**
+     * Service (CRM)
+     * Defaults to: undefined
+     * @type string
+     * @memberof IntegrationApivalidateEnrichmentQuery
+     */
+    service: string
+    /**
+     * Query validation request
+     * @type HandlerValidateQueryRequest
+     * @memberof IntegrationApivalidateEnrichmentQuery
+     */
+    request: HandlerValidateQueryRequest
+}
+
+export class ObjectIntegrationApi {
+    private api: ObservableIntegrationApi
+
+    public constructor(configuration: Configuration, requestFactory?: IntegrationApiRequestFactory, responseProcessor?: IntegrationApiResponseProcessor) {
+        this.api = new ObservableIntegrationApi(configuration, requestFactory, responseProcessor);
+    }
+
+    /**
+     * Returns progress details (processed / total / failed counts) for a CRM enrichment run scoped to the given record type.
+     * Get CRM enrichment progress
+     * @param param the request object
+     */
+    public getEnrichmentProgressWithHttpInfo(param: IntegrationApiGetEnrichmentProgressRequest, options?: ConfigurationOptions): Promise<HttpInfo<HandlerGetEnrichmentProgressResponse>> {
+        return this.api.getEnrichmentProgressWithHttpInfo(param.orgId, param.partner, param.service, param.recordType,  options).toPromise();
+    }
+
+    /**
+     * Returns progress details (processed / total / failed counts) for a CRM enrichment run scoped to the given record type.
+     * Get CRM enrichment progress
+     * @param param the request object
+     */
+    public getEnrichmentProgress(param: IntegrationApiGetEnrichmentProgressRequest, options?: ConfigurationOptions): Promise<HandlerGetEnrichmentProgressResponse> {
+        return this.api.getEnrichmentProgress(param.orgId, param.partner, param.service, param.recordType,  options).toPromise();
+    }
+
+    /**
+     * Validates a SOQL (Salesforce) or Search API (HubSpot) query by executing it and returning the matched record count.
+     * Validate CRM enrichment query
+     * @param param the request object
+     */
+    public validateEnrichmentQueryWithHttpInfo(param: IntegrationApiValidateEnrichmentQueryRequest, options?: ConfigurationOptions): Promise<HttpInfo<HandlerValidateQueryResponse>> {
+        return this.api.validateEnrichmentQueryWithHttpInfo(param.orgId, param.partner, param.service, param.request,  options).toPromise();
+    }
+
+    /**
+     * Validates a SOQL (Salesforce) or Search API (HubSpot) query by executing it and returning the matched record count.
+     * Validate CRM enrichment query
+     * @param param the request object
+     */
+    public validateEnrichmentQuery(param: IntegrationApiValidateEnrichmentQueryRequest, options?: ConfigurationOptions): Promise<HandlerValidateQueryResponse> {
+        return this.api.validateEnrichmentQuery(param.orgId, param.partner, param.service, param.request,  options).toPromise();
+    }
+
+}
+
 import { ObservableMeteringApi } from "./ObservableAPI";
 import { MeteringApiRequestFactory, MeteringApiResponseProcessor} from "../apis/MeteringApi";
 
@@ -4814,10 +5554,10 @@ export interface MeteringApiListUsageRecordGroupsRequest {
     /**
      * The status of the usage record group, default no filter by status if not provided
      * Defaults to: undefined
-     * @type &#39;CREATED&#39; | &#39;DELETED&#39; | &#39;INVALID&#39; | &#39;REPORTED&#39; | &#39;REPORT_PENDING&#39; | &#39;REPORT_FAILED&#39;
+     * @type &#39;CREATED&#39; | &#39;DELETED&#39; | &#39;INVALID&#39; | &#39;REPORTED&#39; | &#39;REPORT_PENDING&#39; | &#39;REPORT_FAILED&#39; | &#39;SUBMITTED&#39; | &#39;REJECTED&#39;
      * @memberof MeteringApilistUsageRecordGroups
      */
-    status?: 'CREATED' | 'DELETED' | 'INVALID' | 'REPORTED' | 'REPORT_PENDING' | 'REPORT_FAILED'
+    status?: 'CREATED' | 'DELETED' | 'INVALID' | 'REPORTED' | 'REPORT_PENDING' | 'REPORT_FAILED' | 'SUBMITTED' | 'REJECTED'
     /**
      * The source of the usage record group, default no filter by source if not provided
      * Defaults to: undefined
@@ -5360,12 +6100,26 @@ export interface NotificationApiListNotificationEventsRequest {
      */
     offset?: number
     /**
-     * Filter by priorities, empty means HIGH and CRITICAL only. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Multiple values are supported, separated by comma.
+     * Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly.
      * Defaults to: undefined
      * @type string
      * @memberof NotificationApilistNotificationEvents
      */
     priorities?: string
+    /**
+     * Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type.
+     * Defaults to: undefined
+     * @type string
+     * @memberof NotificationApilistNotificationEvents
+     */
+    entityType?: string
+    /**
+     * Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action.
+     * Defaults to: undefined
+     * @type string
+     * @memberof NotificationApilistNotificationEvents
+     */
+    action?: string
     /**
      * Filter by event message containing the specified string, case-insensitive.
      * Defaults to: undefined
@@ -5509,7 +6263,7 @@ export class ObjectNotificationApi {
      * @param param the request object
      */
     public listNotificationEventsWithHttpInfo(param: NotificationApiListNotificationEventsRequest, options?: ConfigurationOptions): Promise<HttpInfo<ListNotificationEventsResponse>> {
-        return this.api.listNotificationEventsWithHttpInfo(param.orgId, param.startDate, param.endDate, param.limit, param.offset, param.priorities, param.message,  options).toPromise();
+        return this.api.listNotificationEventsWithHttpInfo(param.orgId, param.startDate, param.endDate, param.limit, param.offset, param.priorities, param.entityType, param.action, param.message,  options).toPromise();
     }
 
     /**
@@ -5518,7 +6272,7 @@ export class ObjectNotificationApi {
      * @param param the request object
      */
     public listNotificationEvents(param: NotificationApiListNotificationEventsRequest, options?: ConfigurationOptions): Promise<ListNotificationEventsResponse> {
-        return this.api.listNotificationEvents(param.orgId, param.startDate, param.endDate, param.limit, param.offset, param.priorities, param.message,  options).toPromise();
+        return this.api.listNotificationEvents(param.orgId, param.startDate, param.endDate, param.limit, param.offset, param.priorities, param.entityType, param.action, param.message,  options).toPromise();
     }
 
     /**
@@ -5558,7 +6312,7 @@ export class ObjectNotificationApi {
     }
 
     /**
-     * Update the notification config info of the given organization.
+     * Replace the notification config info of the given organization with the request body: fields left out of the body are cleared, so send back the whole object from GetNotificationConfigInfo with your changes. Read-only fields (the option lists and allEmailNotificationScopes) and fields that Suger manages are ignored. A key in emailNotificationScopeEventConfigs that is not a known scope, or an invalid per-scope config, returns 400; retired scopes are dropped silently.
      * update notification config info
      * @param param the request object
      */
@@ -5567,7 +6321,7 @@ export class ObjectNotificationApi {
     }
 
     /**
-     * Update the notification config info of the given organization.
+     * Replace the notification config info of the given organization with the request body: fields left out of the body are cleared, so send back the whole object from GetNotificationConfigInfo with your changes. Read-only fields (the option lists and allEmailNotificationScopes) and fields that Suger manages are ignored. A key in emailNotificationScopeEventConfigs that is not a known scope, or an invalid per-scope config, returns 400; retired scopes are dropped silently.
      * update notification config info
      * @param param the request object
      */
@@ -5914,7 +6668,7 @@ export interface OfferApiQueryOffersRequest {
      */
     orgId: string
     /**
-     * Number of items per page (default 20, max 1000)
+     * Number of items per page (default 10, max 1000)
      * Defaults to: undefined
      * @type number
      * @memberof OfferApiqueryOffers
@@ -6385,7 +7139,7 @@ export interface OfferSetApiListOfferSetsRequest {
      */
     orgId: string
     /**
-     * Number of items per page (default 20, max 1000)
+     * Number of items per page (default 10, max 1000)
      * Defaults to: undefined
      * @type number
      * @memberof OfferSetApilistOfferSets
@@ -6399,14 +7153,14 @@ export interface OfferSetApiListOfferSetsRequest {
      */
     pageNumber?: number
     /**
-     * LISP-style filter expression (e.g., \&#39;(&#x3D; status \\
+     * LISP-style filter expression (e.g., (&#x3D; status \&#39;ACTIVE\&#39;)); an unparsable filter returns 400, text after the first complete expression is ignored, and a filter on an unknown field returns 500
      * Defaults to: undefined
      * @type string
      * @memberof OfferSetApilistOfferSets
      */
     q?: string
     /**
-     * Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,name:asc\&#39; or \&#39;-creation_time,name\&#39;)
+     * Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,name:asc\&#39; or \&#39;-creation_time,name\&#39;). Unless creation_time is one of them, creation_time descending is added as the last sort key.
      * Defaults to: undefined
      * @type string
      * @memberof OfferSetApilistOfferSets
@@ -6422,7 +7176,7 @@ export class ObjectOfferSetApi {
     }
 
     /**
-     * Create a new offer set under the given organization.
+     * Create an offer set: 2 to 15 private offers created together, at most one per product. All products must have the same partner, service and partner account, and on AWS every offer must list the same buyerAwsAccountIds. info.buyerNotes is required (at most 1000 bytes), metaInfo.internalNote is at most 1000 bytes, and each offer is validated as in CreateOffer and takes the offer set\'s expireTime. The offer set is saved as DRAFT with its offers; for AWS, creating and releasing it in AWS Marketplace then runs in the background. Returns the offer set with the created offers.
      * Create offer set
      * @param param the request object
      */
@@ -6431,7 +7185,7 @@ export class ObjectOfferSetApi {
     }
 
     /**
-     * Create a new offer set under the given organization.
+     * Create an offer set: 2 to 15 private offers created together, at most one per product. All products must have the same partner, service and partner account, and on AWS every offer must list the same buyerAwsAccountIds. info.buyerNotes is required (at most 1000 bytes), metaInfo.internalNote is at most 1000 bytes, and each offer is validated as in CreateOffer and takes the offer set\'s expireTime. The offer set is saved as DRAFT with its offers; for AWS, creating and releasing it in AWS Marketplace then runs in the background. Returns the offer set with the created offers.
      * Create offer set
      * @param param the request object
      */
@@ -6440,7 +7194,7 @@ export class ObjectOfferSetApi {
     }
 
     /**
-     * Get the offer set by the given offer set ID.
+     * Get the offer set by the given offer set ID, with its offers. An offer that cannot be read is left out of offers.
      * Get offer set
      * @param param the request object
      */
@@ -6449,7 +7203,7 @@ export class ObjectOfferSetApi {
     }
 
     /**
-     * Get the offer set by the given offer set ID.
+     * Get the offer set by the given offer set ID, with its offers. An offer that cannot be read is left out of offers.
      * Get offer set
      * @param param the request object
      */
@@ -6987,7 +7741,7 @@ export interface ProductApiQueryProductsRequest {
      */
     orgId: string
     /**
-     * Number of items per page (default 100, max 200)
+     * Number of items per page (default 10, max 200)
      * Defaults to: undefined
      * @type number
      * @memberof ProductApiqueryProducts
@@ -7478,6 +8232,22 @@ export class ObjectProductApi {
 import { ObservableReportApi } from "./ObservableAPI";
 import { ReportApiRequestFactory, ReportApiResponseProcessor} from "../apis/ReportApi";
 
+export interface ReportApiGetRevenueReportRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof ReportApigetRevenueReport
+     */
+    orgId: string
+    /**
+     * Get Revenue Report Params
+     * @type GetRevenueReportParams
+     * @memberof ReportApigetRevenueReport
+     */
+    data: GetRevenueReportParams
+}
+
 export interface ReportApiListDailyRevenueRecordsRequest {
     /**
      * Organization ID
@@ -7535,6 +8305,138 @@ export interface ReportApiListDailyRevenueRecordsRequest {
      * @memberof ReportApilistDailyRevenueRecords
      */
     endDate?: string
+}
+
+export interface ReportApiListRevenueRecordDetailsRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof ReportApilistRevenueRecordDetails
+     */
+    orgId: string
+    /**
+     * Cloud Partner
+     * Defaults to: undefined
+     * @type &#39;AWS&#39; | &#39;AZURE&#39; | &#39;GCP&#39; | &#39;SNOWFLAKE&#39; | &#39;ORACLE&#39;
+     * @memberof ReportApilistRevenueRecordDetails
+     */
+    partner: 'AWS' | 'AZURE' | 'GCP' | 'SNOWFLAKE' | 'ORACLE'
+    /**
+     * Filter revenue record details by the given product ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof ReportApilistRevenueRecordDetails
+     */
+    productId?: string
+    /**
+     * Filter revenue record details by the given buyer ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof ReportApilistRevenueRecordDetails
+     */
+    buyerId?: string
+    /**
+     * Filter revenue record details by the given entitlement ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof ReportApilistRevenueRecordDetails
+     */
+    entitlementId?: string
+    /**
+     * start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
+     * Defaults to: undefined
+     * @type string
+     * @memberof ReportApilistRevenueRecordDetails
+     */
+    startDate?: string
+    /**
+     * end date (UTC) in YYYY-MM-DD format, default is today
+     * Defaults to: undefined
+     * @type string
+     * @memberof ReportApilistRevenueRecordDetails
+     */
+    endDate?: string
+    /**
+     * List pagination size, default 1000, max value is 1000
+     * Defaults to: undefined
+     * @type number
+     * @memberof ReportApilistRevenueRecordDetails
+     */
+    limit?: number
+    /**
+     * List pagination offset, default 0
+     * Defaults to: undefined
+     * @type number
+     * @memberof ReportApilistRevenueRecordDetails
+     */
+    offset?: number
+}
+
+export interface ReportApiListRevenueRecordsRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof ReportApilistRevenueRecords
+     */
+    orgId: string
+    /**
+     * Cloud Partner
+     * Defaults to: undefined
+     * @type &#39;AWS&#39; | &#39;AZURE&#39; | &#39;GCP&#39; | &#39;SNOWFLAKE&#39;
+     * @memberof ReportApilistRevenueRecords
+     */
+    partner: 'AWS' | 'AZURE' | 'GCP' | 'SNOWFLAKE'
+    /**
+     * Filter revenue records by the given product ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof ReportApilistRevenueRecords
+     */
+    productId?: string
+    /**
+     * Filter revenue records by the given entitlement ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof ReportApilistRevenueRecords
+     */
+    entitlementId?: string
+    /**
+     * Filter revenue records by the given buyer ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof ReportApilistRevenueRecords
+     */
+    buyerId?: string
+    /**
+     * start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
+     * Defaults to: undefined
+     * @type string
+     * @memberof ReportApilistRevenueRecords
+     */
+    startDate?: string
+    /**
+     * end date (UTC) in YYYY-MM-DD format, default is today
+     * Defaults to: undefined
+     * @type string
+     * @memberof ReportApilistRevenueRecords
+     */
+    endDate?: string
+    /**
+     * List pagination size, default 1000, max value is 1000
+     * Defaults to: undefined
+     * @type number
+     * @memberof ReportApilistRevenueRecords
+     */
+    limit?: number
+    /**
+     * List pagination offset, default 0
+     * Defaults to: undefined
+     * @type number
+     * @memberof ReportApilistRevenueRecords
+     */
+    offset?: number
 }
 
 export interface ReportApiListUsageMeteringDailyRecordsRequest {
@@ -7604,6 +8506,24 @@ export class ObjectReportApi {
     }
 
     /**
+     * Get the revenue report of the given organization, product, entitlement, or buyer.
+     * get revenue report
+     * @param param the request object
+     */
+    public getRevenueReportWithHttpInfo(param: ReportApiGetRevenueReportRequest, options?: ConfigurationOptions): Promise<HttpInfo<RevenueReport>> {
+        return this.api.getRevenueReportWithHttpInfo(param.orgId, param.data,  options).toPromise();
+    }
+
+    /**
+     * Get the revenue report of the given organization, product, entitlement, or buyer.
+     * get revenue report
+     * @param param the request object
+     */
+    public getRevenueReport(param: ReportApiGetRevenueReportRequest, options?: ConfigurationOptions): Promise<RevenueReport> {
+        return this.api.getRevenueReport(param.orgId, param.data,  options).toPromise();
+    }
+
+    /**
      * List daily revenue records for an organization within a UTC date range of at most 4030 days. Optionally filter by partner, product, entitlement, buyer, or currency.
      * list daily revenue records
      * @param param the request object
@@ -7622,6 +8542,42 @@ export class ObjectReportApi {
     }
 
     /**
+     * list the raw revenue record details for the given organization, partner, product, entitlement, or buyer.
+     * list revenue record details
+     * @param param the request object
+     */
+    public listRevenueRecordDetailsWithHttpInfo(param: ReportApiListRevenueRecordDetailsRequest, options?: ConfigurationOptions): Promise<HttpInfo<ListRevenueRecordDetailsResponse>> {
+        return this.api.listRevenueRecordDetailsWithHttpInfo(param.orgId, param.partner, param.productId, param.buyerId, param.entitlementId, param.startDate, param.endDate, param.limit, param.offset,  options).toPromise();
+    }
+
+    /**
+     * list the raw revenue record details for the given organization, partner, product, entitlement, or buyer.
+     * list revenue record details
+     * @param param the request object
+     */
+    public listRevenueRecordDetails(param: ReportApiListRevenueRecordDetailsRequest, options?: ConfigurationOptions): Promise<ListRevenueRecordDetailsResponse> {
+        return this.api.listRevenueRecordDetails(param.orgId, param.partner, param.productId, param.buyerId, param.entitlementId, param.startDate, param.endDate, param.limit, param.offset,  options).toPromise();
+    }
+
+    /**
+     * list the revenue records for the given organization, product, entitlement, or buyer. The date range spans at most 731 days.
+     * list revenue records
+     * @param param the request object
+     */
+    public listRevenueRecordsWithHttpInfo(param: ReportApiListRevenueRecordsRequest, options?: ConfigurationOptions): Promise<HttpInfo<ListRevenueRecordsResponse>> {
+        return this.api.listRevenueRecordsWithHttpInfo(param.orgId, param.partner, param.productId, param.entitlementId, param.buyerId, param.startDate, param.endDate, param.limit, param.offset,  options).toPromise();
+    }
+
+    /**
+     * list the revenue records for the given organization, product, entitlement, or buyer. The date range spans at most 731 days.
+     * list revenue records
+     * @param param the request object
+     */
+    public listRevenueRecords(param: ReportApiListRevenueRecordsRequest, options?: ConfigurationOptions): Promise<ListRevenueRecordsResponse> {
+        return this.api.listRevenueRecords(param.orgId, param.partner, param.productId, param.entitlementId, param.buyerId, param.startDate, param.endDate, param.limit, param.offset,  options).toPromise();
+    }
+
+    /**
      * list the daily records of the usage metering from the cloud marketplace for the given organization, entitlement, or buyer.
      * list usage metering daily records
      * @param param the request object
@@ -7637,6 +8593,74 @@ export class ObjectReportApi {
      */
     public listUsageMeteringDailyRecords(param: ReportApiListUsageMeteringDailyRecordsRequest, options?: ConfigurationOptions): Promise<ListUsageMeteringDailyRecordsResponse> {
         return this.api.listUsageMeteringDailyRecords(param.orgId, param.partner, param.buyerId, param.entitlementId, param.startDate, param.endDate, param.limit, param.offset,  options).toPromise();
+    }
+
+}
+
+import { ObservableSearchApi } from "./ObservableAPI";
+import { SearchApiRequestFactory, SearchApiResponseProcessor} from "../apis/SearchApi";
+
+export interface SearchApiListSearchableObjectsRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof SearchApilistSearchableObjects
+     */
+    orgId: string
+    /**
+     * Search query
+     * Defaults to: undefined
+     * @type string
+     * @memberof SearchApilistSearchableObjects
+     */
+    q: string
+    /**
+     * Comma-separated object types (e.g. product,offer)
+     * Defaults to: undefined
+     * @type string
+     * @memberof SearchApilistSearchableObjects
+     */
+    types?: string
+    /**
+     * Page size (default 20)
+     * Defaults to: undefined
+     * @type number
+     * @memberof SearchApilistSearchableObjects
+     */
+    limit?: number
+    /**
+     * Cursor (offset:query base64 encoded)
+     * Defaults to: undefined
+     * @type string
+     * @memberof SearchApilistSearchableObjects
+     */
+    cursor?: string
+}
+
+export class ObjectSearchApi {
+    private api: ObservableSearchApi
+
+    public constructor(configuration: Configuration, requestFactory?: SearchApiRequestFactory, responseProcessor?: SearchApiResponseProcessor) {
+        this.api = new ObservableSearchApi(configuration, requestFactory, responseProcessor);
+    }
+
+    /**
+     * Search across products, offers, etc. using fuzzy name + full-text match.
+     * Global search
+     * @param param the request object
+     */
+    public listSearchableObjectsWithHttpInfo(param: SearchApiListSearchableObjectsRequest, options?: ConfigurationOptions): Promise<HttpInfo<SearchResponse>> {
+        return this.api.listSearchableObjectsWithHttpInfo(param.orgId, param.q, param.types, param.limit, param.cursor,  options).toPromise();
+    }
+
+    /**
+     * Search across products, offers, etc. using fuzzy name + full-text match.
+     * Global search
+     * @param param the request object
+     */
+    public listSearchableObjects(param: SearchApiListSearchableObjectsRequest, options?: ConfigurationOptions): Promise<SearchResponse> {
+        return this.api.listSearchableObjects(param.orgId, param.q, param.types, param.limit, param.cursor,  options).toPromise();
     }
 
 }
@@ -7741,7 +8765,7 @@ export interface SupportApiCreateSupportTicketCommentRequest {
      */
     ticketId: string
     /**
-     * Ticket create request
+     * Comment to add
      * @type SupportTicketComment
      * @memberof SupportApicreateSupportTicketComment
      */
@@ -7877,7 +8901,7 @@ export interface SupportApiUpdateSupportTicketRequest {
      */
     ticketId: string
     /**
-     * Ticket create request
+     * Ticket update request
      * @type UpdateSupportTicketRequest
      * @memberof SupportApiupdateSupportTicket
      */
@@ -7892,7 +8916,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * close support ticket
+     * Close a support ticket, setting its status to DONE. Closing a ticket that is already finished returns 400; an unknown ticket returns 404.
      * close support ticket
      * @param param the request object
      */
@@ -7901,7 +8925,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * close support ticket
+     * Close a support ticket, setting its status to DONE. Closing a ticket that is already finished returns 400; an unknown ticket returns 404.
      * close support ticket
      * @param param the request object
      */
@@ -7910,7 +8934,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * Stores a file against the organization, with no ticket, for an image pasted while a ticket is still being written. Requires inline=true — there is no ticket to post a timeline comment on — and returns the URL to reference the file by, which belongs in the description the caller is about to submit. GitHub backend only. Only images can be attached: PNG, JPEG, GIF or WebP, judged by the file\'s bytes, up to 10 MiB each.
+     * Stores a file against the organization, with no ticket, for an image pasted while a ticket is still being written. Requires inline=true — there is no ticket to post a timeline comment on — and returns the URL to reference the file by, which belongs in the description the caller is about to submit. Only images can be attached: PNG, JPEG, GIF or WebP, judged by the file\'s bytes, up to 10 MiB each.
      * create a support attachment before the ticket exists
      * @param param the request object
      */
@@ -7919,7 +8943,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * Stores a file against the organization, with no ticket, for an image pasted while a ticket is still being written. Requires inline=true — there is no ticket to post a timeline comment on — and returns the URL to reference the file by, which belongs in the description the caller is about to submit. GitHub backend only. Only images can be attached: PNG, JPEG, GIF or WebP, judged by the file\'s bytes, up to 10 MiB each.
+     * Stores a file against the organization, with no ticket, for an image pasted while a ticket is still being written. Requires inline=true — there is no ticket to post a timeline comment on — and returns the URL to reference the file by, which belongs in the description the caller is about to submit. Only images can be attached: PNG, JPEG, GIF or WebP, judged by the file\'s bytes, up to 10 MiB each.
      * create a support attachment before the ticket exists
      * @param param the request object
      */
@@ -7928,7 +8952,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * create support ticket
+     * Create a support ticket for the organization. name is the title and description the body. priority must be LOW, NORMAL, HIGH or URGENT; taskType, if set, must be Task (the default), Bug or Feature Request; every watcher must be an existing user ID. Any of these failing returns 400.
      * create support ticket
      * @param param the request object
      */
@@ -7937,7 +8961,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * create support ticket
+     * Create a support ticket for the organization. name is the title and description the body. priority must be LOW, NORMAL, HIGH or URGENT; taskType, if set, must be Task (the default), Bug or Feature Request; every watcher must be an existing user ID. Any of these failing returns 400.
      * create support ticket
      * @param param the request object
      */
@@ -7964,7 +8988,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * create support ticket comment
+     * Add a comment (comment_text) to a support ticket\'s timeline. Comments cannot be added to a finished ticket (400), only users can comment (API clients receive 405), and an unknown ticket returns 404.
      * create support ticket comment
      * @param param the request object
      */
@@ -7973,7 +8997,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * create support ticket comment
+     * Add a comment (comment_text) to a support ticket\'s timeline. Comments cannot be added to a finished ticket (400), only users can comment (API clients receive 405), and an unknown ticket returns 404.
      * create support ticket comment
      * @param param the request object
      */
@@ -7982,7 +9006,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * Authenticated download of a support-ticket attachment (GitHub-Issues backend). Verifies that the caller\'s org owns the ticket and that the ticket references this attachment, then redirects to a short-lived signed URL. Pass format=JSON to receive that URL in the response body, which is what a browser requires: it cannot follow this redirect, because the Authorization header makes the request preflighted and a preflighted request that is redirected to another origin fails.
+     * Authenticated download of a support-ticket attachment. Verifies that the caller\'s org owns the ticket and that the ticket references this attachment, then redirects to a short-lived signed URL. Pass format=JSON to receive that URL in the response body, which is what a browser requires: it cannot follow this redirect, because the Authorization header makes the request preflighted and a preflighted request that is redirected to another origin fails.
      * download support ticket attachment
      * @param param the request object
      */
@@ -7991,7 +9015,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * Authenticated download of a support-ticket attachment (GitHub-Issues backend). Verifies that the caller\'s org owns the ticket and that the ticket references this attachment, then redirects to a short-lived signed URL. Pass format=JSON to receive that URL in the response body, which is what a browser requires: it cannot follow this redirect, because the Authorization header makes the request preflighted and a preflighted request that is redirected to another origin fails.
+     * Authenticated download of a support-ticket attachment. Verifies that the caller\'s org owns the ticket and that the ticket references this attachment, then redirects to a short-lived signed URL. Pass format=JSON to receive that URL in the response body, which is what a browser requires: it cannot follow this redirect, because the Authorization header makes the request preflighted and a preflighted request that is redirected to another origin fails.
      * download support ticket attachment
      * @param param the request object
      */
@@ -8018,7 +9042,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * get support ticket
+     * Get a support ticket with its description and comment timeline. Returns 404 when the organization has no such ticket.
      * get support ticket
      * @param param the request object
      */
@@ -8027,7 +9051,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * get support ticket
+     * Get a support ticket with its description and comment timeline. Returns 404 when the organization has no such ticket.
      * get support ticket
      * @param param the request object
      */
@@ -8036,7 +9060,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * list support tickets
+     * List the organization\'s support tickets, newest first. Deleted tickets are not listed. totalCount is returned only on the first page (offset 0). An invalid limit or offset returns 400.
      * list support tickets
      * @param param the request object
      */
@@ -8045,7 +9069,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * list support tickets
+     * List the organization\'s support tickets, newest first. Deleted tickets are not listed. totalCount is returned only on the first page (offset 0). An invalid limit or offset returns 400.
      * list support tickets
      * @param param the request object
      */
@@ -8054,7 +9078,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * reopen support ticket
+     * Reopen a finished support ticket, setting its status to OPEN. Reopening a ticket that is not finished returns 400; an unknown ticket returns 404.
      * reopen support ticket
      * @param param the request object
      */
@@ -8063,7 +9087,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * reopen support ticket
+     * Reopen a finished support ticket, setting its status to OPEN. Reopening a ticket that is not finished returns 400; an unknown ticket returns 404.
      * reopen support ticket
      * @param param the request object
      */
@@ -8072,7 +9096,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * update support ticket
+     * Update a support ticket\'s priority and watchers. priority is required and must be LOW, NORMAL, HIGH or URGENT; watchers replaces the watcher list, and each must be an existing user ID. Use CloseSupportTicket and ReopenSupportTicket to change the status. Returns 404 when the organization has no such ticket, and 409 while the ticket is being migrated.
      * update support ticket
      * @param param the request object
      */
@@ -8081,7 +9105,7 @@ export class ObjectSupportApi {
     }
 
     /**
-     * update support ticket
+     * Update a support ticket\'s priority and watchers. priority is required and must be LOW, NORMAL, HIGH or URGENT; watchers replaces the watcher list, and each must be an existing user ID. Use CloseSupportTicket and ReopenSupportTicket to change the status. Returns 404 when the organization has no such ticket, and 409 while the ticket is being migrated.
      * update support ticket
      * @param param the request object
      */

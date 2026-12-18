@@ -21,7 +21,7 @@ export class CreateBuyerParams {
     */
     'adyenCustomerId'?: string;
     /**
-    * The Chargebee Customer ID of the buyer. If not provided, the Chargebee Customer ID will not be updated.
+    * Optional. The Chargebee Customer ID of the buyer.
     */
     'chargebeeCustomerID'?: string;
     /**
@@ -61,7 +61,7 @@ export class CreateBuyerParams {
     */
     'paymentConfig'?: PaymentConfig;
     /**
-    * The Quickbooks Customer ID of the buyer. If not provided, the Quickbooks Customer ID will not be updated.
+    * Optional. The Quickbooks Customer ID of the buyer.
     */
     'quickbooksCustomerId'?: string;
     /**

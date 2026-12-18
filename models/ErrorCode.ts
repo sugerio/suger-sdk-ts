@@ -18,5 +18,6 @@ export enum ErrorCode {
     ErrorCode_BadRequest = 'BadRequest',
     ErrorCode_NotFound = 'NotFound',
     ErrorCode_Unauthorized = 'Unauthorized',
-    ErrorCode_Conflict = 'Conflict'
+    ErrorCode_Conflict = 'Conflict',
+    ErrorCode_TooManyRequests = 'TooManyRequests'
 }

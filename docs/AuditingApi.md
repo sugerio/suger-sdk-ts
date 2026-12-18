@@ -25,7 +25,7 @@ const apiInstance = new AuditingApi(configuration);
 const request: AuditingApiQueryAuditingEventsRequest = {
     // Organization ID
   orgId: "orgId_example",
-    // Number of items per page (default: 20, max: 1000) (optional)
+    // Number of items per page (default: 10, max: 1000) (optional)
   pageSize: 1,
     // Page number (default: 1) (optional)
   pageNumber: 1,
@@ -45,7 +45,7 @@ console.log('API called successfully. Returned data:', data);
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | [**string**] | Organization ID | defaults to undefined
- **pageSize** | [**number**] | Number of items per page (default: 20, max: 1000) | (optional) defaults to undefined
+ **pageSize** | [**number**] | Number of items per page (default: 10, max: 1000) | (optional) defaults to undefined
  **pageNumber** | [**number**] | Page number (default: 1) | (optional) defaults to undefined
  **q** | [**string**] | LISP-style filter expression (e.g., \&#39;(&#x3D; event_type \\ | (optional) defaults to undefined
  **s** | [**string**] | Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,event_type:asc\&#39; or \&#39;-creation_time,event_type\&#39;) | (optional) defaults to undefined

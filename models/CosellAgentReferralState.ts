@@ -14,6 +14,7 @@ import { CosellAgentLifecycle } from '../models/CosellAgentLifecycle';
 import { CosellAgentProposal } from '../models/CosellAgentProposal';
 import { CosellAgentRejection } from '../models/CosellAgentRejection';
 import { CosellAgentStatusCode } from '../models/CosellAgentStatusCode';
+import { SugerCosellAgentOwner } from '../models/SugerCosellAgentOwner';
 import { HttpFile } from '../http/http';
 
 export class CosellAgentReferralState {
@@ -40,6 +41,10 @@ export class CosellAgentReferralState {
     */
     'fundRequest'?: CosellAgentProposal;
     /**
+    * LastClearedBySkill records when a person last cleared each skill\'s blocker on this referral. The server refuses that skill\'s agent runs on the referral for CosellAgentClearHold afterwards, so the next nightly run does not raise the same blocker again.
+    */
+    'lastClearedBySkill'?: { [key: string]: string; };
+    /**
     * LastRejection records the latest rejected proposal, so the agent skips the referral for a while and follows the reason.
     */
     'lastRejection'?: CosellAgentRejection;
@@ -52,13 +57,17 @@ export class CosellAgentReferralState {
     */
     'lastSkippedAt'?: Date;
     /**
-    * Lifecycle is which of the five states the Recommendations column shows, written with every run record so the list can filter on it: Applied and Outcome share statusCode UPDATED and differ only by whether AWS has re-scored since. Missing on referrals the agent has not worked since it was added; the console then reads statusCode.
+    * Lifecycle is which of the five states the Proposal column shows, written with every run record so the list can filter on it: Applied and Outcome share statusCode UPDATED and differ only by whether AWS has re-scored since. Missing on referrals the agent has not worked since it was added; the console then reads statusCode.
     */
     'lifecycle'?: CosellAgentLifecycle;
     /**
     * Note is set only on a ProposeCosellReferralUpdate response, to say why nothing was stored (e.g. the proposal was predicted to score lower than AWS\'s current score). Never stored.
     */
     'note'?: string;
+    /**
+    * PrefillOwner is the owner a person approved for a Pending Acceptance partner co-sell; Accept & Complete opens with it. The AI service writes it.
+    */
+    'prefillOwner'?: SugerCosellAgentOwner;
     /**
     * Proposal is the referral change waiting for a person to approve or reject; nil when none is waiting.
     */
@@ -67,6 +76,10 @@ export class CosellAgentReferralState {
     * Reason is the specifics behind StatusCode, e.g. \"No dated next step in any source\".
     */
     'reason'?: string;
+    /**
+    * RetryAfterBySkill records, per skill, a date before which that skill has nothing to do on this referral, and the skill\'s pick query skips the referral until then: the MPOPP funding skill\'s is the start of an AWS agreement that has not started yet, or a week on after one that is over. It holds back only that skill.
+    */
+    'retryAfterBySkill'?: { [key: string]: string; };
     /**
     * SkillID is the skill that produced the latest outcome.
     */
@@ -79,6 +92,10 @@ export class CosellAgentReferralState {
     * UpdatedAt is when this state last changed.
     */
     'updatedAt'?: Date;
+    /**
+    * WorkedBySkill records when each Partner Agent skill worked this partner co-sell, so a skill works it once and a later hand change sticks. The AI service writes it.
+    */
+    'workedBySkill'?: { [key: string]: string; };
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -128,6 +145,12 @@ export class CosellAgentReferralState {
             "format": ""
         },
         {
+            "name": "lastClearedBySkill",
+            "baseName": "lastClearedBySkill",
+            "type": "{ [key: string]: string; }",
+            "format": ""
+        },
+        {
             "name": "lastRejection",
             "baseName": "lastRejection",
             "type": "CosellAgentRejection",
@@ -158,6 +181,12 @@ export class CosellAgentReferralState {
             "format": ""
         },
         {
+            "name": "prefillOwner",
+            "baseName": "prefillOwner",
+            "type": "SugerCosellAgentOwner",
+            "format": ""
+        },
+        {
             "name": "proposal",
             "baseName": "proposal",
             "type": "CosellAgentProposal",
@@ -167,6 +196,12 @@ export class CosellAgentReferralState {
             "name": "reason",
             "baseName": "reason",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "retryAfterBySkill",
+            "baseName": "retryAfterBySkill",
+            "type": "{ [key: string]: string; }",
             "format": ""
         },
         {
@@ -186,6 +221,12 @@ export class CosellAgentReferralState {
             "baseName": "updatedAt",
             "type": "Date",
             "format": "date-time"
+        },
+        {
+            "name": "workedBySkill",
+            "baseName": "workedBySkill",
+            "type": "{ [key: string]: string; }",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {

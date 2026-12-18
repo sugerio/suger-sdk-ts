@@ -14,10 +14,22 @@ import { HttpFile } from '../http/http';
 
 export class SnowflakeMeteringCharge {
     'additionalData'?: string;
+    /**
+    * BilledAmount is what the consumer was billed, once the charge is CHARGED.
+    */
+    'billedAmount'?: number;
+    /**
+    * The fields below are written by the usage record report status sync from the matching MARKETPLACE_PROVIDER_USAGE_EVENTS row; they are empty until Snowflake has persisted the charge.  ChargeStatus is the consumer-side validation outcome: PENDING, CHARGED or REJECTED.
+    */
+    'chargeStatus'?: string;
     'consumerIdentifier'?: string;
     'eventName'?: string;
     'eventTimestampMs'?: number;
     'listingGlobalName'?: string;
+    /**
+    * RejectionReason is why the consumer rejected the charge, when it did.
+    */
+    'rejectionReason'?: string;
     /**
     * Result is \"true\" on success, otherwise the Snowflake error text or skip reason.
     */
@@ -36,6 +48,18 @@ export class SnowflakeMeteringCharge {
         {
             "name": "additionalData",
             "baseName": "additionalData",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "billedAmount",
+            "baseName": "billedAmount",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "chargeStatus",
+            "baseName": "chargeStatus",
             "type": "string",
             "format": ""
         },
@@ -60,6 +84,12 @@ export class SnowflakeMeteringCharge {
         {
             "name": "listingGlobalName",
             "baseName": "listingGlobalName",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "rejectionReason",
+            "baseName": "rejectionReason",
             "type": "string",
             "format": ""
         },

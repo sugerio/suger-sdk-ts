@@ -15,11 +15,11 @@ import { HttpFile } from '../http/http';
 
 export class RoleGroupRecipient {
     /**
-    * FE-supplied display label
+    * display label supplied by the client
     */
     'label'?: string;
     /**
-    * ADMIN | EDITOR (Deploy 1)
+    * ADMIN | EDITOR
     */
     'role'?: UserRole;
 

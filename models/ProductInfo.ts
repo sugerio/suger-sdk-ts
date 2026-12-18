@@ -35,6 +35,10 @@ export class ProductInfo {
     'awsProfessionalServicesProduct'?: AwsProduct;
     'awsPurchaseConstraints'?: AwsMarketplacePurchaseConstraints;
     'awsSaasProduct'?: AwsProduct;
+    /**
+    * AwsServiceIntegratedProduct holds a listing of the AWS Marketplace Product@1.0 entity (\"products integrated with AWS services\": ECR Public, RTB Fabric, SSE Connect, DaaS). Only ECR Public listings get ProductType_SERVICE_INTEGRATED; the other delivery kinds are stored with ProductType_UNKNOWN.
+    */
+    'awsServiceIntegratedProduct'?: AwsProduct;
     'awsSnsSubscriptions'?: Array<AwsSnsSubscription>;
     'azureProduct'?: AzureProduct;
     'azureProductResource'?: AzureMarketplaceProductResource;
@@ -111,6 +115,12 @@ export class ProductInfo {
         {
             "name": "awsSaasProduct",
             "baseName": "awsSaasProduct",
+            "type": "AwsProduct",
+            "format": ""
+        },
+        {
+            "name": "awsServiceIntegratedProduct",
+            "baseName": "awsServiceIntegratedProduct",
             "type": "AwsProduct",
             "format": ""
         },

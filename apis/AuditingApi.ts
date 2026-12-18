@@ -19,7 +19,7 @@ export class AuditingApiRequestFactory extends BaseAPIRequestFactory {
      * Query auditing events with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
      * query auditing events
      * @param orgId Organization ID
-     * @param pageSize Number of items per page (default: 20, max: 1000)
+     * @param pageSize Number of items per page (default: 10, max: 1000)
      * @param pageNumber Page number (default: 1)
      * @param q LISP-style filter expression (e.g., \&#39;(&#x3D; event_type \\
      * @param s Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,event_type:asc\&#39; or \&#39;-creation_time,event_type\&#39;)

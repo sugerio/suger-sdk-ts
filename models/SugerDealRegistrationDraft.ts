@@ -18,11 +18,11 @@ import { HttpFile } from '../http/http';
 
 export class SugerDealRegistrationDraft {
     /**
-    * AskMessageIDs is the subset of KnownMessageIDs that are OUR OWN outbound gap-filling asks (ActivityMaybeAskDealRegGaps), in send order.
+    * AskMessageIDs is the subset of KnownMessageIDs that are Suger\'s own outbound gap-filling asks, in send order.
     */
     'askMessageIds'?: Array<string>;
     /**
-    * AskRounds counts how many gap-filling asks have been sent. ActivityMaybeAskDealRegGaps caps this at 2 so an unresponsive or endlessly-partial thread doesn\'t nag a partner forever.
+    * AskRounds counts how many gap-filling asks have been sent, capped at 2 so an unresponsive or endlessly-partial thread doesn\'t nag a partner forever.
     */
     'askRounds'?: number;
     /**
@@ -30,11 +30,11 @@ export class SugerDealRegistrationDraft {
     */
     'askedContacts'?: Array<string>;
     /**
-    * CreatedReferralID is set when the ISV confirmed this draft (ConfirmDealRegistrationDraft) — the referral the thread now belongs to. Only ever set on a soft-deleted (status DELETED) draft row: a later reply on the same thread correlates to the draft by Message-ID as before, but is routed onto this referral\'s Activity timeline (recordInboundEmailForReferral) instead of resurrecting a new draft.
+    * CreatedReferralID is set when the ISV confirmed this draft — the referral the thread now belongs to. Only ever set on a soft-deleted (status DELETED) draft row: a later reply on the same thread still correlates to the draft by Message-ID, but is routed onto this referral\'s Activity timeline instead of creating a new draft.
     */
     'createdReferralId'?: string;
     /**
-    * ExtractedContacts are the customer-side contacts the AI extraction (PE-11531 slice 3, cosell/suger.ActivityExtractDealRegistrationDraft) found in the source email. Surfaced on the ISV review screen for reference only — they are NOT auto-mapped onto the referral (neither SugerCustomerInfo nor SugerOpportunity has a customer-contacts field); an ISV who wants to act on one copies it in manually.
+    * ExtractedContacts are the customer-side contacts the AI extraction found in the source email. Surfaced on the ISV review screen for reference only — they are NOT auto-mapped onto the referral (neither SugerCustomerInfo nor SugerOpportunity has a customer-contacts field); an ISV who wants to act on one copies it in manually.
     */
     'extractedContacts'?: Array<SugerDealRegistrationContact>;
     'extractionError'?: string;
@@ -43,7 +43,7 @@ export class SugerDealRegistrationDraft {
     */
     'extractionStatus'?: string;
     /**
-    * KnownMessageIDs is every Message-ID belonging to this draft\'s email thread — the originating email, every correlated reply, and every outbound gap-filling ask — used to correlate a newly inbound email to this draft via its In-Reply-To/References headers (recordDealRegistrationDraft\'s thread-correlation step).
+    * KnownMessageIDs is every Message-ID belonging to this draft\'s email thread — the originating email, every correlated reply, and every outbound gap-filling ask — used to correlate a newly inbound email to this draft via its In-Reply-To/References headers.
     */
     'knownMessageIds'?: Array<string>;
     /**
@@ -56,7 +56,7 @@ export class SugerDealRegistrationDraft {
     */
     'originatingMessageId'?: string;
     /**
-    * ReadyNotifiedAt stamps the one-and-only \"ready to confirm\" notification (ActivityNotifyDealRegReady). Non-nil means it has been sent — the notification must never repeat, or every later reply on the thread would re-send it.
+    * ReadyNotifiedAt stamps the one-and-only \"ready to confirm\" notification. Non-nil means it has been sent — the notification must never repeat, or every later reply on the thread would re-send it.
     */
     'readyNotifiedAt'?: Date;
     /**
@@ -66,7 +66,7 @@ export class SugerDealRegistrationDraft {
     'senderEmail'?: string;
     'senderName'?: string;
     /**
-    * Slack is set only on Source=SLACK drafts (PE-11532): the thread the deal was discussed in. ConfirmDealRegistrationDraft posts its receipt there.
+    * Slack is set only on Source=SLACK drafts: the thread the deal was discussed in. Confirming the draft posts a receipt there.
     */
     'slack'?: SugerDealRegistrationSlackSource;
     /**
@@ -78,11 +78,11 @@ export class SugerDealRegistrationDraft {
     */
     'sourceObjects'?: Array<SugerDealRegistrationSourceObject>;
     /**
-    * SuggestedConfirmationContact is who at the partner should confirm a Slack draft\'s deal (PE-11532): the Slack member who raised it, when that person is not one of the ISV\'s own Suger members. Resolved server-side from their Slack profile; the console prefills the confirm dialog\'s confirmation contact with it, and the ISV can change it.
+    * SuggestedConfirmationContact is who at the partner should confirm a Slack draft\'s deal: the Slack member who raised it, when that person is not one of the ISV\'s own Suger members. Resolved server-side from their Slack profile; the console prefills the confirm dialog\'s confirmation contact with it, and the ISV can change it.
     */
     'suggestedConfirmationContact'?: PartnerChampionContact;
     /**
-    * ThreadParticipants is every To/Cc address on the draft\'s originating email, lowercased, excluding our own sesDomain addresses (the dealreg-<orgId>@ / cosell-<referralId>@ sinks themselves) — threadParticipantsFromEnvelope in inbound_email.go. This is the ISV member\'s per-deal trust grant: a reply from any of these addresses is accepted onto the thread as a follow-up (dealRegistrationFollowUpAuthorized) even though it isn\'t SenderEmail. Since PE-11531 restricted draft creation to ORG_MEMBER only, this is how a partner participates in a thread they could never have originated themselves — the ISV CCs (or TOs) them on the original email.
+    * ThreadParticipants is every To/Cc address on the draft\'s originating email, lowercased, excluding Suger\'s own inbound addresses (the dealreg-<orgId>@ / cosell-<referralId>@ addresses themselves). This is the ISV member\'s per-deal trust grant: a reply from any of these addresses is accepted onto the thread as a follow-up even though it isn\'t SenderEmail. Because only an email from an organization member (ORG_MEMBER) creates a draft, this is how a partner participates in a thread they could never have originated themselves — the ISV CCs (or TOs) them on the original email.
     */
     'threadParticipants'?: Array<string>;
 

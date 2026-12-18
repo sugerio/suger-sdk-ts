@@ -23,6 +23,10 @@ export class IdentityConctactInfo {
     */
     'cosellPartnerMetrics'?: CosellPartnerContactMetrics;
     /**
+    * Country is the contact\'s direct country. AWS checkout supplies an ISO alpha-3 code.
+    */
+    'country'?: string;
+    /**
     * Enriched contact information from enrichment service
     */
     'enrichedContactInfo'?: CompanyContact;
@@ -61,6 +65,12 @@ export class IdentityConctactInfo {
             "name": "cosellPartnerMetrics",
             "baseName": "cosellPartnerMetrics",
             "type": "CosellPartnerContactMetrics",
+            "format": ""
+        },
+        {
+            "name": "country",
+            "baseName": "country",
+            "type": "string",
             "format": ""
         },
         {

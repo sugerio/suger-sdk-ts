@@ -268,6 +268,8 @@ const request: ProductApiCreateOrUpdateDraftProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -390,6 +392,8 @@ const request: ProductApiCreateOrUpdateDraftProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -512,6 +516,8 @@ const request: ProductApiCreateOrUpdateDraftProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -634,6 +640,8 @@ const request: ProductApiCreateOrUpdateDraftProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -760,9 +768,12 @@ const request: ProductApiCreateOrUpdateDraftProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
+      awsServiceIntegratedProduct: ,
       awsSnsSubscriptions: [
         {
           endpoint: "endpoint_example",
@@ -2044,11 +2055,66 @@ const request: ProductApiCreateOrUpdateDraftProductRequest = {
         validationSummary: ,
       },
       oracleProduct: {
+        headline: "headline_example",
+        iconURL: "iconURL_example",
+        keywords: "keywords_example",
         lifecycleState: "lifecycleState_example",
         listingID: "listingID_example",
+        listingRevisionID: "listingRevisionID_example",
+        listingRevisionStatus: "listingRevisionStatus_example",
         listingType: "listingType_example",
+        longDescription: "longDescription_example",
         name: "name_example",
         packageType: "packageType_example",
+        pricingPlans: [
+          {
+            billingFrequency: "billingFrequency_example",
+            description: "description_example",
+            dimensions: [
+              {
+                billingFrequency: "billingFrequency_example",
+                description: "description_example",
+                includedQuantity: 3.14,
+                metricType: "metricType_example",
+                name: "name_example",
+                rates: [
+                  {
+                    currency: "currency_example",
+                    rate: 3.14,
+                  },
+                ],
+              },
+            ],
+            name: "name_example",
+            planDuration: "planDuration_example",
+            planType: "planType_example",
+            rates: [
+              {
+                currency: "currency_example",
+                rate: 3.14,
+              },
+            ],
+          },
+        ],
+        pricingType: "pricingType_example",
+        shortDescription: "shortDescription_example",
+        supportContacts: [
+          {
+            email: "email_example",
+            name: "name_example",
+            phone: "phone_example",
+            subject: "subject_example",
+          },
+        ],
+        supportLinks: [
+          {
+            name: "name_example",
+            url: "url_example",
+          },
+        ],
+        tagline: "tagline_example",
+        usageInformation: "usageInformation_example",
+        version: ,
       },
       pendingSubmission: ,
       refundCancellationPolicy: "refundCancellationPolicy_example",
@@ -2337,6 +2403,7 @@ const request: ProductApiCreateOrUpdateDraftProductRequest = {
       replacedOfferPaymentRecurrence: "replacedOfferPaymentRecurrence_example",
       replacedOfferResourceName: "replacedOfferResourceName_example",
       replacedResellerPrivateOfferPlan: "replacedResellerPrivateOfferPlan_example",
+      replacedStandardOfferResourceName: "replacedStandardOfferResourceName_example",
       resellerIds: [
         "resellerIds_example",
       ],
@@ -2654,6 +2721,8 @@ const request: ProductApiCreateProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -2776,6 +2845,8 @@ const request: ProductApiCreateProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -2898,6 +2969,8 @@ const request: ProductApiCreateProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -3020,6 +3093,8 @@ const request: ProductApiCreateProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -3146,9 +3221,12 @@ const request: ProductApiCreateProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
+      awsServiceIntegratedProduct: ,
       awsSnsSubscriptions: [
         {
           endpoint: "endpoint_example",
@@ -4430,11 +4508,66 @@ const request: ProductApiCreateProductRequest = {
         validationSummary: ,
       },
       oracleProduct: {
+        headline: "headline_example",
+        iconURL: "iconURL_example",
+        keywords: "keywords_example",
         lifecycleState: "lifecycleState_example",
         listingID: "listingID_example",
+        listingRevisionID: "listingRevisionID_example",
+        listingRevisionStatus: "listingRevisionStatus_example",
         listingType: "listingType_example",
+        longDescription: "longDescription_example",
         name: "name_example",
         packageType: "packageType_example",
+        pricingPlans: [
+          {
+            billingFrequency: "billingFrequency_example",
+            description: "description_example",
+            dimensions: [
+              {
+                billingFrequency: "billingFrequency_example",
+                description: "description_example",
+                includedQuantity: 3.14,
+                metricType: "metricType_example",
+                name: "name_example",
+                rates: [
+                  {
+                    currency: "currency_example",
+                    rate: 3.14,
+                  },
+                ],
+              },
+            ],
+            name: "name_example",
+            planDuration: "planDuration_example",
+            planType: "planType_example",
+            rates: [
+              {
+                currency: "currency_example",
+                rate: 3.14,
+              },
+            ],
+          },
+        ],
+        pricingType: "pricingType_example",
+        shortDescription: "shortDescription_example",
+        supportContacts: [
+          {
+            email: "email_example",
+            name: "name_example",
+            phone: "phone_example",
+            subject: "subject_example",
+          },
+        ],
+        supportLinks: [
+          {
+            name: "name_example",
+            url: "url_example",
+          },
+        ],
+        tagline: "tagline_example",
+        usageInformation: "usageInformation_example",
+        version: ,
       },
       pendingSubmission: ,
       refundCancellationPolicy: "refundCancellationPolicy_example",
@@ -4723,6 +4856,7 @@ const request: ProductApiCreateProductRequest = {
       replacedOfferPaymentRecurrence: "replacedOfferPaymentRecurrence_example",
       replacedOfferResourceName: "replacedOfferResourceName_example",
       replacedResellerPrivateOfferPlan: "replacedResellerPrivateOfferPlan_example",
+      replacedStandardOfferResourceName: "replacedStandardOfferResourceName_example",
       resellerIds: [
         "resellerIds_example",
       ],
@@ -5368,6 +5502,8 @@ const request: ProductApiPublishProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -5490,6 +5626,8 @@ const request: ProductApiPublishProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -5612,6 +5750,8 @@ const request: ProductApiPublishProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -5734,6 +5874,8 @@ const request: ProductApiPublishProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -5860,9 +6002,12 @@ const request: ProductApiPublishProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
+      awsServiceIntegratedProduct: ,
       awsSnsSubscriptions: [
         {
           endpoint: "endpoint_example",
@@ -7144,11 +7289,66 @@ const request: ProductApiPublishProductRequest = {
         validationSummary: ,
       },
       oracleProduct: {
+        headline: "headline_example",
+        iconURL: "iconURL_example",
+        keywords: "keywords_example",
         lifecycleState: "lifecycleState_example",
         listingID: "listingID_example",
+        listingRevisionID: "listingRevisionID_example",
+        listingRevisionStatus: "listingRevisionStatus_example",
         listingType: "listingType_example",
+        longDescription: "longDescription_example",
         name: "name_example",
         packageType: "packageType_example",
+        pricingPlans: [
+          {
+            billingFrequency: "billingFrequency_example",
+            description: "description_example",
+            dimensions: [
+              {
+                billingFrequency: "billingFrequency_example",
+                description: "description_example",
+                includedQuantity: 3.14,
+                metricType: "metricType_example",
+                name: "name_example",
+                rates: [
+                  {
+                    currency: "currency_example",
+                    rate: 3.14,
+                  },
+                ],
+              },
+            ],
+            name: "name_example",
+            planDuration: "planDuration_example",
+            planType: "planType_example",
+            rates: [
+              {
+                currency: "currency_example",
+                rate: 3.14,
+              },
+            ],
+          },
+        ],
+        pricingType: "pricingType_example",
+        shortDescription: "shortDescription_example",
+        supportContacts: [
+          {
+            email: "email_example",
+            name: "name_example",
+            phone: "phone_example",
+            subject: "subject_example",
+          },
+        ],
+        supportLinks: [
+          {
+            name: "name_example",
+            url: "url_example",
+          },
+        ],
+        tagline: "tagline_example",
+        usageInformation: "usageInformation_example",
+        version: ,
       },
       pendingSubmission: ,
       refundCancellationPolicy: "refundCancellationPolicy_example",
@@ -7437,6 +7637,7 @@ const request: ProductApiPublishProductRequest = {
       replacedOfferPaymentRecurrence: "replacedOfferPaymentRecurrence_example",
       replacedOfferResourceName: "replacedOfferResourceName_example",
       replacedResellerPrivateOfferPlan: "replacedResellerPrivateOfferPlan_example",
+      replacedStandardOfferResourceName: "replacedStandardOfferResourceName_example",
       resellerIds: [
         "resellerIds_example",
       ],
@@ -7527,7 +7728,7 @@ const apiInstance = new ProductApi(configuration);
 const request: ProductApiQueryProductsRequest = {
     // Organization ID
   orgId: "orgId_example",
-    // Number of items per page (default 100, max 200) (optional)
+    // Number of items per page (default 10, max 200) (optional)
   pageSize: 1,
     // Page number (default 1) (optional)
   pageNumber: 1,
@@ -7559,7 +7760,7 @@ console.log('API called successfully. Returned data:', data);
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | [**string**] | Organization ID | defaults to undefined
- **pageSize** | [**number**] | Number of items per page (default 100, max 200) | (optional) defaults to undefined
+ **pageSize** | [**number**] | Number of items per page (default 10, max 200) | (optional) defaults to undefined
  **pageNumber** | [**number**] | Page number (default 1) | (optional) defaults to undefined
  **fields** | [**string**] | Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported. Ignored when forCreateOffer&#x3D;true. | (optional) defaults to undefined
  **q** | [**string**] | LISP-style filter expression (e.g., \&#39;(&#x3D; partner \\ | (optional) defaults to undefined
@@ -7843,6 +8044,8 @@ const request: ProductApiUpdateProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -7965,6 +8168,8 @@ const request: ProductApiUpdateProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -8087,6 +8292,8 @@ const request: ProductApiUpdateProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -8209,6 +8416,8 @@ const request: ProductApiUpdateProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -8335,9 +8544,12 @@ const request: ProductApiUpdateProductRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
+      awsServiceIntegratedProduct: ,
       awsSnsSubscriptions: [
         {
           endpoint: "endpoint_example",
@@ -9619,11 +9831,66 @@ const request: ProductApiUpdateProductRequest = {
         validationSummary: ,
       },
       oracleProduct: {
+        headline: "headline_example",
+        iconURL: "iconURL_example",
+        keywords: "keywords_example",
         lifecycleState: "lifecycleState_example",
         listingID: "listingID_example",
+        listingRevisionID: "listingRevisionID_example",
+        listingRevisionStatus: "listingRevisionStatus_example",
         listingType: "listingType_example",
+        longDescription: "longDescription_example",
         name: "name_example",
         packageType: "packageType_example",
+        pricingPlans: [
+          {
+            billingFrequency: "billingFrequency_example",
+            description: "description_example",
+            dimensions: [
+              {
+                billingFrequency: "billingFrequency_example",
+                description: "description_example",
+                includedQuantity: 3.14,
+                metricType: "metricType_example",
+                name: "name_example",
+                rates: [
+                  {
+                    currency: "currency_example",
+                    rate: 3.14,
+                  },
+                ],
+              },
+            ],
+            name: "name_example",
+            planDuration: "planDuration_example",
+            planType: "planType_example",
+            rates: [
+              {
+                currency: "currency_example",
+                rate: 3.14,
+              },
+            ],
+          },
+        ],
+        pricingType: "pricingType_example",
+        shortDescription: "shortDescription_example",
+        supportContacts: [
+          {
+            email: "email_example",
+            name: "name_example",
+            phone: "phone_example",
+            subject: "subject_example",
+          },
+        ],
+        supportLinks: [
+          {
+            name: "name_example",
+            url: "url_example",
+          },
+        ],
+        tagline: "tagline_example",
+        usageInformation: "usageInformation_example",
+        version: ,
       },
       pendingSubmission: ,
       refundCancellationPolicy: "refundCancellationPolicy_example",
@@ -9912,6 +10179,7 @@ const request: ProductApiUpdateProductRequest = {
       replacedOfferPaymentRecurrence: "replacedOfferPaymentRecurrence_example",
       replacedOfferResourceName: "replacedOfferResourceName_example",
       replacedResellerPrivateOfferPlan: "replacedResellerPrivateOfferPlan_example",
+      replacedStandardOfferResourceName: "replacedStandardOfferResourceName_example",
       resellerIds: [
         "resellerIds_example",
       ],
@@ -10197,6 +10465,7 @@ const request: ProductApiUpdateProductMetaInfoRequest = {
     replacedOfferPaymentRecurrence: "replacedOfferPaymentRecurrence_example",
     replacedOfferResourceName: "replacedOfferResourceName_example",
     replacedResellerPrivateOfferPlan: "replacedResellerPrivateOfferPlan_example",
+    replacedStandardOfferResourceName: "replacedStandardOfferResourceName_example",
     resellerIds: [
       "resellerIds_example",
     ],
@@ -10612,6 +10881,8 @@ const request: ProductApiUpdateProductPricingRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -10734,6 +11005,8 @@ const request: ProductApiUpdateProductPricingRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -10856,6 +11129,8 @@ const request: ProductApiUpdateProductPricingRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -10978,6 +11253,8 @@ const request: ProductApiUpdateProductPricingRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
@@ -11104,9 +11381,12 @@ const request: ProductApiUpdateProductPricingRequest = {
           },
         ],
         dataFeedProductId: "dataFeedProductId_example",
+        deliveryOptionType: "deliveryOptionType_example",
+        deliveryOptionUsageInstructions: "deliveryOptionUsageInstructions_example",
         listingId: "listingId_example",
         productId: "productId_example",
       },
+      awsServiceIntegratedProduct: ,
       awsSnsSubscriptions: [
         {
           endpoint: "endpoint_example",
@@ -12388,11 +12668,66 @@ const request: ProductApiUpdateProductPricingRequest = {
         validationSummary: ,
       },
       oracleProduct: {
+        headline: "headline_example",
+        iconURL: "iconURL_example",
+        keywords: "keywords_example",
         lifecycleState: "lifecycleState_example",
         listingID: "listingID_example",
+        listingRevisionID: "listingRevisionID_example",
+        listingRevisionStatus: "listingRevisionStatus_example",
         listingType: "listingType_example",
+        longDescription: "longDescription_example",
         name: "name_example",
         packageType: "packageType_example",
+        pricingPlans: [
+          {
+            billingFrequency: "billingFrequency_example",
+            description: "description_example",
+            dimensions: [
+              {
+                billingFrequency: "billingFrequency_example",
+                description: "description_example",
+                includedQuantity: 3.14,
+                metricType: "metricType_example",
+                name: "name_example",
+                rates: [
+                  {
+                    currency: "currency_example",
+                    rate: 3.14,
+                  },
+                ],
+              },
+            ],
+            name: "name_example",
+            planDuration: "planDuration_example",
+            planType: "planType_example",
+            rates: [
+              {
+                currency: "currency_example",
+                rate: 3.14,
+              },
+            ],
+          },
+        ],
+        pricingType: "pricingType_example",
+        shortDescription: "shortDescription_example",
+        supportContacts: [
+          {
+            email: "email_example",
+            name: "name_example",
+            phone: "phone_example",
+            subject: "subject_example",
+          },
+        ],
+        supportLinks: [
+          {
+            name: "name_example",
+            url: "url_example",
+          },
+        ],
+        tagline: "tagline_example",
+        usageInformation: "usageInformation_example",
+        version: ,
       },
       pendingSubmission: ,
       refundCancellationPolicy: "refundCancellationPolicy_example",
@@ -12681,6 +13016,7 @@ const request: ProductApiUpdateProductPricingRequest = {
       replacedOfferPaymentRecurrence: "replacedOfferPaymentRecurrence_example",
       replacedOfferResourceName: "replacedOfferResourceName_example",
       replacedResellerPrivateOfferPlan: "replacedResellerPrivateOfferPlan_example",
+      replacedStandardOfferResourceName: "replacedStandardOfferResourceName_example",
       resellerIds: [
         "resellerIds_example",
       ],
