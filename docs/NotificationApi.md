@@ -153,12 +153,12 @@ const request: NotificationApiListNotificationEventsRequest = {
   offset: 1,
     // Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly. (optional)
   priorities: "priorities_example",
+    // Filter by event message containing the specified string, case-insensitive. (optional)
+  message: "message_example",
     // Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type. (optional)
   entityType: "entityType_example",
     // Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action. (optional)
   action: "action_example",
-    // Filter by event message containing the specified string, case-insensitive. (optional)
-  message: "message_example",
 };
 
 const data = await apiInstance.listNotificationEvents(request);
@@ -176,9 +176,9 @@ Name | Type | Description  | Notes
  **limit** | [**number**] | List pagination size, default 1000, max value is 1000 | (optional) defaults to undefined
  **offset** | [**number**] | List pagination offset, default 0 | (optional) defaults to undefined
  **priorities** | [**string**] | Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly. | (optional) defaults to undefined
+ **message** | [**string**] | Filter by event message containing the specified string, case-insensitive. | (optional) defaults to undefined
  **entityType** | [**string**] | Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type. | (optional) defaults to undefined
  **action** | [**string**] | Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action. | (optional) defaults to undefined
- **message** | [**string**] | Filter by event message containing the specified string, case-insensitive. | (optional) defaults to undefined
 
 
 ### Return type

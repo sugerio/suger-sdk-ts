@@ -1010,11 +1010,11 @@ export class EntitlementApiRequestFactory extends BaseAPIRequestFactory {
      * @param awsAccountId filter by awsAccountId of the entitlement buyer
      * @param hubspotDealId filter by hubspotDealId
      * @param salesforceOpportunityId filter by salesforceOpportunityId
-     * @param dynamics365OpportunityId filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
      * @param limit List pagination size, default 1000, max value is 1000
      * @param offset List pagination offset, default 0
+     * @param dynamics365OpportunityId filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
      */
-    public async listEntitlements(orgId: string, partner?: string, productId?: string, offerId?: string, buyerId?: string, externalId?: string, awsAccountId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, dynamics365OpportunityId?: string, limit?: number, offset?: number, _options?: Configuration): Promise<RequestContext> {
+    public async listEntitlements(orgId: string, partner?: string, productId?: string, offerId?: string, buyerId?: string, externalId?: string, awsAccountId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, limit?: number, offset?: number, dynamics365OpportunityId?: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
@@ -1083,11 +1083,6 @@ export class EntitlementApiRequestFactory extends BaseAPIRequestFactory {
         }
 
         // Query Params
-        if (dynamics365OpportunityId !== undefined) {
-            requestContext.setQueryParam("dynamics365OpportunityId", ObjectSerializer.serialize(dynamics365OpportunityId, "string", ""));
-        }
-
-        // Query Params
         if (limit !== undefined) {
             requestContext.setQueryParam("limit", ObjectSerializer.serialize(limit, "number", ""));
         }
@@ -1095,6 +1090,11 @@ export class EntitlementApiRequestFactory extends BaseAPIRequestFactory {
         // Query Params
         if (offset !== undefined) {
             requestContext.setQueryParam("offset", ObjectSerializer.serialize(offset, "number", ""));
+        }
+
+        // Query Params
+        if (dynamics365OpportunityId !== undefined) {
+            requestContext.setQueryParam("dynamics365OpportunityId", ObjectSerializer.serialize(dynamics365OpportunityId, "string", ""));
         }
 
 

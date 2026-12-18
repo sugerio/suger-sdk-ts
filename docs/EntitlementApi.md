@@ -1149,12 +1149,12 @@ const request: EntitlementApiListEntitlementsRequest = {
   hubspotDealId: "hubspotDealId_example",
     // filter by salesforceOpportunityId (optional)
   salesforceOpportunityId: "salesforceOpportunityId_example",
-    // filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
-  dynamics365OpportunityId: "dynamics365OpportunityId_example",
     // List pagination size, default 1000, max value is 1000 (optional)
   limit: 1,
     // List pagination offset, default 0 (optional)
   offset: 1,
+    // filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
+  dynamics365OpportunityId: "dynamics365OpportunityId_example",
 };
 
 const data = await apiInstance.listEntitlements(request);
@@ -1175,9 +1175,9 @@ Name | Type | Description  | Notes
  **awsAccountId** | [**string**] | filter by awsAccountId of the entitlement buyer | (optional) defaults to undefined
  **hubspotDealId** | [**string**] | filter by hubspotDealId | (optional) defaults to undefined
  **salesforceOpportunityId** | [**string**] | filter by salesforceOpportunityId | (optional) defaults to undefined
- **dynamics365OpportunityId** | [**string**] | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | (optional) defaults to undefined
  **limit** | [**number**] | List pagination size, default 1000, max value is 1000 | (optional) defaults to undefined
  **offset** | [**number**] | List pagination offset, default 0 | (optional) defaults to undefined
+ **dynamics365OpportunityId** | [**string**] | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | (optional) defaults to undefined
 
 
 ### Return type

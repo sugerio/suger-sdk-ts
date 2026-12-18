@@ -104,12 +104,12 @@ const request: ReportApiListDailyRevenueRecordsRequest = {
   buyerId: "buyerId_example",
     // Filter daily revenue records by the given entitlement ID (optional)
   entitlementId: "entitlementId_example",
-    // Filter by ISO 4217 currency code; ALL includes every currency (optional)
-  currency: "currency_example",
     // start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate (optional)
   startDate: "startDate_example",
     // end date (UTC) in YYYY-MM-DD format, default is today (optional)
   endDate: "endDate_example",
+    // Filter by ISO 4217 currency code; ALL includes every currency (optional)
+  currency: "currency_example",
 };
 
 const data = await apiInstance.listDailyRevenueRecords(request);
@@ -126,9 +126,9 @@ Name | Type | Description  | Notes
  **productId** | [**string**] | Filter daily revenue records by the given product ID | (optional) defaults to undefined
  **buyerId** | [**string**] | Filter daily revenue records by the given buyer ID | (optional) defaults to undefined
  **entitlementId** | [**string**] | Filter daily revenue records by the given entitlement ID | (optional) defaults to undefined
- **currency** | [**string**] | Filter by ISO 4217 currency code; ALL includes every currency | (optional) defaults to undefined
  **startDate** | [**string**] | start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate | (optional) defaults to undefined
  **endDate** | [**string**] | end date (UTC) in YYYY-MM-DD format, default is today | (optional) defaults to undefined
+ **currency** | [**string**] | Filter by ISO 4217 currency code; ALL includes every currency | (optional) defaults to undefined
 
 
 ### Return type

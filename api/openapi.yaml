@@ -1376,22 +1376,11 @@ paths:
         name: page_number
         schema:
           type: integer
-      - description: "Query style: 'json' or 'lisp' (default 'lisp')"
-        in: query
-        name: qs
-        schema:
-          type: string
       - description: "Filter expression in the format specified by qs param. Numeric\
           \ comparisons (>, >=, <, <=, between) on a numeric field are compared as\
           \ numbers whether the value is sent as a JSON number or as a string."
         in: query
         name: q
-        schema:
-          type: string
-      - description: "Sort style: 'json' or 'simple' (default 'simple'). Use 'json'\
-          \ to set type=numeric and nullsLast, which the 'simple' style cannot express."
-        in: query
-        name: ss
         schema:
           type: string
       - description: "Sort expression in the format specified by ss param. With ss=json\
@@ -1400,6 +1389,17 @@ paths:
           \ for a worked example."
         in: query
         name: s
+        schema:
+          type: string
+      - description: "Query style: 'json' or 'lisp' (default 'lisp')"
+        in: query
+        name: qs
+        schema:
+          type: string
+      - description: "Sort style: 'json' or 'simple' (default 'simple'). Use 'json'\
+          \ to set type=numeric and nullsLast, which the 'simple' style cannot express."
+        in: query
+        name: ss
         schema:
           type: string
       responses:
@@ -3125,11 +3125,6 @@ paths:
         name: entitlementId
         schema:
           type: string
-      - description: Filter by ISO 4217 currency code; ALL includes every currency
-        in: query
-        name: currency
-        schema:
-          type: string
       - description: "start date (UTC) in YYYY-MM-DD format, default is 30 days before\
           \ the endDate"
         in: query
@@ -3139,6 +3134,11 @@ paths:
       - description: "end date (UTC) in YYYY-MM-DD format, default is today"
         in: query
         name: endDate
+        schema:
+          type: string
+      - description: Filter by ISO 4217 currency code; ALL includes every currency
+        in: query
+        name: currency
         schema:
           type: string
       responses:
@@ -3342,12 +3342,6 @@ paths:
         name: salesforceOpportunityId
         schema:
           type: string
-      - description: "filter by Microsoft Dynamics 365 Opportunity ID (lowercased\
-          \ GUID, no braces)"
-        in: query
-        name: dynamics365OpportunityId
-        schema:
-          type: string
       - description: "List pagination size, default 1000, max value is 1000"
         in: query
         name: limit
@@ -3358,6 +3352,12 @@ paths:
         name: offset
         schema:
           type: integer
+      - description: "filter by Microsoft Dynamics 365 Opportunity ID (lowercased\
+          \ GUID, no braces)"
+        in: query
+        name: dynamics365OpportunityId
+        schema:
+          type: string
       responses:
         "200":
           content:
@@ -5829,6 +5829,11 @@ paths:
         name: priorities
         schema:
           type: string
+      - description: "Filter by event message containing the specified string, case-insensitive."
+        in: query
+        name: message
+        schema:
+          type: string
       - description: "Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT,\
           \ PRODUCT or INTEGRATION. Applies to the total count as well as the page.\
           \ Omitted or empty means every entity type."
@@ -5841,11 +5846,6 @@ paths:
           \ Omitted or empty means every action."
         in: query
         name: action
-        schema:
-          type: string
-      - description: "Filter by event message containing the specified string, case-insensitive."
-        in: query
-        name: message
         schema:
           type: string
       responses:
@@ -6073,15 +6073,25 @@ paths:
         name: salesforceOpportunityId
         schema:
           type: string
+      - description: filter by contactId
+        in: query
+        name: contactId
+        schema:
+          type: string
+      - description: "List pagination size, default 1000, max value is 1000"
+        in: query
+        name: limit
+        schema:
+          type: integer
+      - description: "List pagination offset, default 0"
+        in: query
+        name: offset
+        schema:
+          type: integer
       - description: "filter by Microsoft Dynamics 365 Opportunity ID (lowercased\
           \ GUID, no braces)"
         in: query
         name: dynamics365OpportunityId
-        schema:
-          type: string
-      - description: filter by contactId
-        in: query
-        name: contactId
         schema:
           type: string
       - description: "filter by channelType (DIRECT, RESALE)"
@@ -6099,16 +6109,6 @@ paths:
         name: productType
         schema:
           type: string
-      - description: "List pagination size, default 1000, max value is 1000"
-        in: query
-        name: limit
-        schema:
-          type: integer
-      - description: "List pagination offset, default 0"
-        in: query
-        name: offset
-        schema:
-          type: integer
       responses:
         "200":
           content:
@@ -6223,12 +6223,6 @@ paths:
         name: page_number
         schema:
           type: integer
-      - description: "Comma-separated fields to return (e.g., 'id,name,status'). Dot\
-          \ notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId')."
-        in: query
-        name: fields
-        schema:
-          type: string
       - description: "LISP-style filter expression (e.g., '(= status \\"
         in: query
         name: q
@@ -6238,6 +6232,12 @@ paths:
           \ (e.g., 'creation_time:desc,name:asc' or '-creation_time,name')"
         in: query
         name: s
+        schema:
+          type: string
+      - description: "Comma-separated fields to return (e.g., 'id,name,status'). Dot\
+          \ notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId')."
+        in: query
+        name: fields
         schema:
           type: string
       - description: "Free-text substring search (case-insensitive, max 256 chars)\
@@ -9183,13 +9183,6 @@ paths:
           - ORB
           - STRIPE
           type: string
-      - description: "comma-separated search terms, at most 20; case-insensitive substring\
-          \ match on the usage record group ID or its external invoice ID (Metronome,\
-          \ Orb, Stripe, Chargebee, ERP) or Lago subscription ID"
-        in: query
-        name: ids
-        schema:
-          type: string
       - description: metaInfo filter
         in: query
         name: metaInfo
@@ -9216,6 +9209,13 @@ paths:
         name: offset
         schema:
           type: integer
+      - description: "comma-separated search terms, at most 20; case-insensitive substring\
+          \ match on the usage record group ID or its external invoice ID (Metronome,\
+          \ Orb, Stripe, Chargebee, ERP) or Lago subscription ID"
+        in: query
+        name: ids
+        schema:
+          type: string
       responses:
         "200":
           content:

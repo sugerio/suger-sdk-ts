@@ -363,12 +363,12 @@ export class ContactApiRequestFactory extends BaseAPIRequestFactory {
      * @param orgId Organization ID
      * @param pageSize Number of items per page (default 10, max 1000)
      * @param pageNumber Page number (default 1)
-     * @param qs Query style: \&#39;json\&#39; or \&#39;lisp\&#39; (default \&#39;lisp\&#39;)
      * @param q Filter expression in the format specified by qs param. Numeric comparisons (&gt;, &gt;&#x3D;, &lt;, &lt;&#x3D;, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
-     * @param ss Sort style: \&#39;json\&#39; or \&#39;simple\&#39; (default \&#39;simple\&#39;). Use \&#39;json\&#39; to set type&#x3D;numeric and nullsLast, which the \&#39;simple\&#39; style cannot express.
      * @param s Sort expression in the format specified by ss param. With ss&#x3D;json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation\&#39;s description for a worked example.
+     * @param qs Query style: \&#39;json\&#39; or \&#39;lisp\&#39; (default \&#39;lisp\&#39;)
+     * @param ss Sort style: \&#39;json\&#39; or \&#39;simple\&#39; (default \&#39;simple\&#39;). Use \&#39;json\&#39; to set type&#x3D;numeric and nullsLast, which the \&#39;simple\&#39; style cannot express.
      */
-    public async queryContacts(orgId: string, pageSize?: number, pageNumber?: number, qs?: string, q?: string, ss?: string, s?: string, _options?: Configuration): Promise<RequestContext> {
+    public async queryContacts(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, qs?: string, ss?: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
@@ -402,23 +402,23 @@ export class ContactApiRequestFactory extends BaseAPIRequestFactory {
         }
 
         // Query Params
-        if (qs !== undefined) {
-            requestContext.setQueryParam("qs", ObjectSerializer.serialize(qs, "string", ""));
-        }
-
-        // Query Params
         if (q !== undefined) {
             requestContext.setQueryParam("q", ObjectSerializer.serialize(q, "string", ""));
         }
 
         // Query Params
-        if (ss !== undefined) {
-            requestContext.setQueryParam("ss", ObjectSerializer.serialize(ss, "string", ""));
+        if (s !== undefined) {
+            requestContext.setQueryParam("s", ObjectSerializer.serialize(s, "string", ""));
         }
 
         // Query Params
-        if (s !== undefined) {
-            requestContext.setQueryParam("s", ObjectSerializer.serialize(s, "string", ""));
+        if (qs !== undefined) {
+            requestContext.setQueryParam("qs", ObjectSerializer.serialize(qs, "string", ""));
+        }
+
+        // Query Params
+        if (ss !== undefined) {
+            requestContext.setQueryParam("ss", ObjectSerializer.serialize(ss, "string", ""));
         }
 
 

@@ -1972,14 +1972,14 @@ export class PromiseContactApi {
      * @param orgId Organization ID
      * @param [pageSize] Number of items per page (default 10, max 1000)
      * @param [pageNumber] Page number (default 1)
-     * @param [qs] Query style: \&#39;json\&#39; or \&#39;lisp\&#39; (default \&#39;lisp\&#39;)
      * @param [q] Filter expression in the format specified by qs param. Numeric comparisons (&gt;, &gt;&#x3D;, &lt;, &lt;&#x3D;, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
-     * @param [ss] Sort style: \&#39;json\&#39; or \&#39;simple\&#39; (default \&#39;simple\&#39;). Use \&#39;json\&#39; to set type&#x3D;numeric and nullsLast, which the \&#39;simple\&#39; style cannot express.
      * @param [s] Sort expression in the format specified by ss param. With ss&#x3D;json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation\&#39;s description for a worked example.
+     * @param [qs] Query style: \&#39;json\&#39; or \&#39;lisp\&#39; (default \&#39;lisp\&#39;)
+     * @param [ss] Sort style: \&#39;json\&#39; or \&#39;simple\&#39; (default \&#39;simple\&#39;). Use \&#39;json\&#39; to set type&#x3D;numeric and nullsLast, which the \&#39;simple\&#39; style cannot express.
      */
-    public queryContactsWithHttpInfo(orgId: string, pageSize?: number, pageNumber?: number, qs?: string, q?: string, ss?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<CrudListBaseResponseOrmIdentityContact>> {
+    public queryContactsWithHttpInfo(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, qs?: string, ss?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<CrudListBaseResponseOrmIdentityContact>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.queryContactsWithHttpInfo(orgId, pageSize, pageNumber, qs, q, ss, s, observableOptions);
+        const result = this.api.queryContactsWithHttpInfo(orgId, pageSize, pageNumber, q, s, qs, ss, observableOptions);
         return result.toPromise();
     }
 
@@ -1989,14 +1989,14 @@ export class PromiseContactApi {
      * @param orgId Organization ID
      * @param [pageSize] Number of items per page (default 10, max 1000)
      * @param [pageNumber] Page number (default 1)
-     * @param [qs] Query style: \&#39;json\&#39; or \&#39;lisp\&#39; (default \&#39;lisp\&#39;)
      * @param [q] Filter expression in the format specified by qs param. Numeric comparisons (&gt;, &gt;&#x3D;, &lt;, &lt;&#x3D;, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
-     * @param [ss] Sort style: \&#39;json\&#39; or \&#39;simple\&#39; (default \&#39;simple\&#39;). Use \&#39;json\&#39; to set type&#x3D;numeric and nullsLast, which the \&#39;simple\&#39; style cannot express.
      * @param [s] Sort expression in the format specified by ss param. With ss&#x3D;json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation\&#39;s description for a worked example.
+     * @param [qs] Query style: \&#39;json\&#39; or \&#39;lisp\&#39; (default \&#39;lisp\&#39;)
+     * @param [ss] Sort style: \&#39;json\&#39; or \&#39;simple\&#39; (default \&#39;simple\&#39;). Use \&#39;json\&#39; to set type&#x3D;numeric and nullsLast, which the \&#39;simple\&#39; style cannot express.
      */
-    public queryContacts(orgId: string, pageSize?: number, pageNumber?: number, qs?: string, q?: string, ss?: string, s?: string, _options?: PromiseConfigurationOptions): Promise<CrudListBaseResponseOrmIdentityContact> {
+    public queryContacts(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, qs?: string, ss?: string, _options?: PromiseConfigurationOptions): Promise<CrudListBaseResponseOrmIdentityContact> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.queryContacts(orgId, pageSize, pageNumber, qs, q, ss, s, observableOptions);
+        const result = this.api.queryContacts(orgId, pageSize, pageNumber, q, s, qs, ss, observableOptions);
         return result.toPromise();
     }
 
@@ -3148,13 +3148,13 @@ export class PromiseEntitlementApi {
      * @param [awsAccountId] filter by awsAccountId of the entitlement buyer
      * @param [hubspotDealId] filter by hubspotDealId
      * @param [salesforceOpportunityId] filter by salesforceOpportunityId
-     * @param [dynamics365OpportunityId] filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
      * @param [limit] List pagination size, default 1000, max value is 1000
      * @param [offset] List pagination offset, default 0
+     * @param [dynamics365OpportunityId] filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
      */
-    public listEntitlementsWithHttpInfo(orgId: string, partner?: string, productId?: string, offerId?: string, buyerId?: string, externalId?: string, awsAccountId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, dynamics365OpportunityId?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<WorkloadEntitlement>>> {
+    public listEntitlementsWithHttpInfo(orgId: string, partner?: string, productId?: string, offerId?: string, buyerId?: string, externalId?: string, awsAccountId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, limit?: number, offset?: number, dynamics365OpportunityId?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<WorkloadEntitlement>>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listEntitlementsWithHttpInfo(orgId, partner, productId, offerId, buyerId, externalId, awsAccountId, hubspotDealId, salesforceOpportunityId, dynamics365OpportunityId, limit, offset, observableOptions);
+        const result = this.api.listEntitlementsWithHttpInfo(orgId, partner, productId, offerId, buyerId, externalId, awsAccountId, hubspotDealId, salesforceOpportunityId, limit, offset, dynamics365OpportunityId, observableOptions);
         return result.toPromise();
     }
 
@@ -3170,13 +3170,13 @@ export class PromiseEntitlementApi {
      * @param [awsAccountId] filter by awsAccountId of the entitlement buyer
      * @param [hubspotDealId] filter by hubspotDealId
      * @param [salesforceOpportunityId] filter by salesforceOpportunityId
-     * @param [dynamics365OpportunityId] filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
      * @param [limit] List pagination size, default 1000, max value is 1000
      * @param [offset] List pagination offset, default 0
+     * @param [dynamics365OpportunityId] filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
      */
-    public listEntitlements(orgId: string, partner?: string, productId?: string, offerId?: string, buyerId?: string, externalId?: string, awsAccountId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, dynamics365OpportunityId?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<Array<WorkloadEntitlement>> {
+    public listEntitlements(orgId: string, partner?: string, productId?: string, offerId?: string, buyerId?: string, externalId?: string, awsAccountId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, limit?: number, offset?: number, dynamics365OpportunityId?: string, _options?: PromiseConfigurationOptions): Promise<Array<WorkloadEntitlement>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listEntitlements(orgId, partner, productId, offerId, buyerId, externalId, awsAccountId, hubspotDealId, salesforceOpportunityId, dynamics365OpportunityId, limit, offset, observableOptions);
+        const result = this.api.listEntitlements(orgId, partner, productId, offerId, buyerId, externalId, awsAccountId, hubspotDealId, salesforceOpportunityId, limit, offset, dynamics365OpportunityId, observableOptions);
         return result.toPromise();
     }
 
@@ -3992,16 +3992,16 @@ export class PromiseMeteringApi {
      * @param [entitlementId] filter by entitlement ID, default no filter by entitlementId if not provided
      * @param [status] The status of the usage record group, default no filter by status if not provided
      * @param [source] The source of the usage record group, default no filter by source if not provided
-     * @param [ids] comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
      * @param [metaInfo] metaInfo filter
      * @param [startDate] start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
      * @param [endDate] end date (UTC) in YYYY-MM-DD format, default is today
      * @param [limit] List pagination size, default 1000, max value is 1000
      * @param [offset] List pagination offset, default 0
+     * @param [ids] comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
      */
-    public listUsageRecordGroupsWithHttpInfo(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'ORACLE', buyerId?: string, entitlementId?: string, status?: 'CREATED' | 'DELETED' | 'INVALID' | 'REPORTED' | 'REPORT_PENDING' | 'REPORT_FAILED' | 'SUBMITTED' | 'REJECTED', source?: '' | 'API' | 'CHARGEBEE' | 'INTERNAL' | 'LAGO' | 'METRONOME' | 'ORB' | 'STRIPE', ids?: string, metaInfo?: string, startDate?: string, endDate?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<ListUsageRecordGroupsResponse>> {
+    public listUsageRecordGroupsWithHttpInfo(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'ORACLE', buyerId?: string, entitlementId?: string, status?: 'CREATED' | 'DELETED' | 'INVALID' | 'REPORTED' | 'REPORT_PENDING' | 'REPORT_FAILED' | 'SUBMITTED' | 'REJECTED', source?: '' | 'API' | 'CHARGEBEE' | 'INTERNAL' | 'LAGO' | 'METRONOME' | 'ORB' | 'STRIPE', metaInfo?: string, startDate?: string, endDate?: string, limit?: number, offset?: number, ids?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<ListUsageRecordGroupsResponse>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listUsageRecordGroupsWithHttpInfo(orgId, partner, buyerId, entitlementId, status, source, ids, metaInfo, startDate, endDate, limit, offset, observableOptions);
+        const result = this.api.listUsageRecordGroupsWithHttpInfo(orgId, partner, buyerId, entitlementId, status, source, metaInfo, startDate, endDate, limit, offset, ids, observableOptions);
         return result.toPromise();
     }
 
@@ -4014,16 +4014,16 @@ export class PromiseMeteringApi {
      * @param [entitlementId] filter by entitlement ID, default no filter by entitlementId if not provided
      * @param [status] The status of the usage record group, default no filter by status if not provided
      * @param [source] The source of the usage record group, default no filter by source if not provided
-     * @param [ids] comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
      * @param [metaInfo] metaInfo filter
      * @param [startDate] start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
      * @param [endDate] end date (UTC) in YYYY-MM-DD format, default is today
      * @param [limit] List pagination size, default 1000, max value is 1000
      * @param [offset] List pagination offset, default 0
+     * @param [ids] comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
      */
-    public listUsageRecordGroups(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'ORACLE', buyerId?: string, entitlementId?: string, status?: 'CREATED' | 'DELETED' | 'INVALID' | 'REPORTED' | 'REPORT_PENDING' | 'REPORT_FAILED' | 'SUBMITTED' | 'REJECTED', source?: '' | 'API' | 'CHARGEBEE' | 'INTERNAL' | 'LAGO' | 'METRONOME' | 'ORB' | 'STRIPE', ids?: string, metaInfo?: string, startDate?: string, endDate?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<ListUsageRecordGroupsResponse> {
+    public listUsageRecordGroups(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'ORACLE', buyerId?: string, entitlementId?: string, status?: 'CREATED' | 'DELETED' | 'INVALID' | 'REPORTED' | 'REPORT_PENDING' | 'REPORT_FAILED' | 'SUBMITTED' | 'REJECTED', source?: '' | 'API' | 'CHARGEBEE' | 'INTERNAL' | 'LAGO' | 'METRONOME' | 'ORB' | 'STRIPE', metaInfo?: string, startDate?: string, endDate?: string, limit?: number, offset?: number, ids?: string, _options?: PromiseConfigurationOptions): Promise<ListUsageRecordGroupsResponse> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listUsageRecordGroups(orgId, partner, buyerId, entitlementId, status, source, ids, metaInfo, startDate, endDate, limit, offset, observableOptions);
+        const result = this.api.listUsageRecordGroups(orgId, partner, buyerId, entitlementId, status, source, metaInfo, startDate, endDate, limit, offset, ids, observableOptions);
         return result.toPromise();
     }
 
@@ -4239,13 +4239,13 @@ export class PromiseNotificationApi {
      * @param [limit] List pagination size, default 1000, max value is 1000
      * @param [offset] List pagination offset, default 0
      * @param [priorities] Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly.
+     * @param [message] Filter by event message containing the specified string, case-insensitive.
      * @param [entityType] Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type.
      * @param [action] Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action.
-     * @param [message] Filter by event message containing the specified string, case-insensitive.
      */
-    public listNotificationEventsWithHttpInfo(orgId: string, startDate?: string, endDate?: string, limit?: number, offset?: number, priorities?: string, entityType?: string, action?: string, message?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<ListNotificationEventsResponse>> {
+    public listNotificationEventsWithHttpInfo(orgId: string, startDate?: string, endDate?: string, limit?: number, offset?: number, priorities?: string, message?: string, entityType?: string, action?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<ListNotificationEventsResponse>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listNotificationEventsWithHttpInfo(orgId, startDate, endDate, limit, offset, priorities, entityType, action, message, observableOptions);
+        const result = this.api.listNotificationEventsWithHttpInfo(orgId, startDate, endDate, limit, offset, priorities, message, entityType, action, observableOptions);
         return result.toPromise();
     }
 
@@ -4258,13 +4258,13 @@ export class PromiseNotificationApi {
      * @param [limit] List pagination size, default 1000, max value is 1000
      * @param [offset] List pagination offset, default 0
      * @param [priorities] Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly.
+     * @param [message] Filter by event message containing the specified string, case-insensitive.
      * @param [entityType] Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type.
      * @param [action] Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action.
-     * @param [message] Filter by event message containing the specified string, case-insensitive.
      */
-    public listNotificationEvents(orgId: string, startDate?: string, endDate?: string, limit?: number, offset?: number, priorities?: string, entityType?: string, action?: string, message?: string, _options?: PromiseConfigurationOptions): Promise<ListNotificationEventsResponse> {
+    public listNotificationEvents(orgId: string, startDate?: string, endDate?: string, limit?: number, offset?: number, priorities?: string, message?: string, entityType?: string, action?: string, _options?: PromiseConfigurationOptions): Promise<ListNotificationEventsResponse> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listNotificationEvents(orgId, startDate, endDate, limit, offset, priorities, entityType, action, message, observableOptions);
+        const result = this.api.listNotificationEvents(orgId, startDate, endDate, limit, offset, priorities, message, entityType, action, observableOptions);
         return result.toPromise();
     }
 
@@ -4634,17 +4634,17 @@ export class PromiseOfferApi {
      * @param [buyerId] filter by buyerId
      * @param [hubspotDealId] filter by hubspot Deal ID
      * @param [salesforceOpportunityId] filter by salesforce Opportunity ID
-     * @param [dynamics365OpportunityId] filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
      * @param [contactId] filter by contactId
+     * @param [limit] List pagination size, default 1000, max value is 1000
+     * @param [offset] List pagination offset, default 0
+     * @param [dynamics365OpportunityId] filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
      * @param [channelType] filter by channelType (DIRECT, RESALE)
      * @param [pricingType] filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.)
      * @param [productType] filter by productType (AMI, SAAS, CONTAINER, etc.)
-     * @param [limit] List pagination size, default 1000, max value is 1000
-     * @param [offset] List pagination offset, default 0
      */
-    public listOffersWithHttpInfo(orgId: string, status?: string, partner?: string, offerType?: string, productId?: string, buyerId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, dynamics365OpportunityId?: string, contactId?: string, channelType?: string, pricingType?: string, productType?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<WorkloadOffer>>> {
+    public listOffersWithHttpInfo(orgId: string, status?: string, partner?: string, offerType?: string, productId?: string, buyerId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, contactId?: string, limit?: number, offset?: number, dynamics365OpportunityId?: string, channelType?: string, pricingType?: string, productType?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<WorkloadOffer>>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listOffersWithHttpInfo(orgId, status, partner, offerType, productId, buyerId, hubspotDealId, salesforceOpportunityId, dynamics365OpportunityId, contactId, channelType, pricingType, productType, limit, offset, observableOptions);
+        const result = this.api.listOffersWithHttpInfo(orgId, status, partner, offerType, productId, buyerId, hubspotDealId, salesforceOpportunityId, contactId, limit, offset, dynamics365OpportunityId, channelType, pricingType, productType, observableOptions);
         return result.toPromise();
     }
 
@@ -4659,17 +4659,17 @@ export class PromiseOfferApi {
      * @param [buyerId] filter by buyerId
      * @param [hubspotDealId] filter by hubspot Deal ID
      * @param [salesforceOpportunityId] filter by salesforce Opportunity ID
-     * @param [dynamics365OpportunityId] filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
      * @param [contactId] filter by contactId
+     * @param [limit] List pagination size, default 1000, max value is 1000
+     * @param [offset] List pagination offset, default 0
+     * @param [dynamics365OpportunityId] filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
      * @param [channelType] filter by channelType (DIRECT, RESALE)
      * @param [pricingType] filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.)
      * @param [productType] filter by productType (AMI, SAAS, CONTAINER, etc.)
-     * @param [limit] List pagination size, default 1000, max value is 1000
-     * @param [offset] List pagination offset, default 0
      */
-    public listOffers(orgId: string, status?: string, partner?: string, offerType?: string, productId?: string, buyerId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, dynamics365OpportunityId?: string, contactId?: string, channelType?: string, pricingType?: string, productType?: string, limit?: number, offset?: number, _options?: PromiseConfigurationOptions): Promise<Array<WorkloadOffer>> {
+    public listOffers(orgId: string, status?: string, partner?: string, offerType?: string, productId?: string, buyerId?: string, hubspotDealId?: string, salesforceOpportunityId?: string, contactId?: string, limit?: number, offset?: number, dynamics365OpportunityId?: string, channelType?: string, pricingType?: string, productType?: string, _options?: PromiseConfigurationOptions): Promise<Array<WorkloadOffer>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listOffers(orgId, status, partner, offerType, productId, buyerId, hubspotDealId, salesforceOpportunityId, dynamics365OpportunityId, contactId, channelType, pricingType, productType, limit, offset, observableOptions);
+        const result = this.api.listOffers(orgId, status, partner, offerType, productId, buyerId, hubspotDealId, salesforceOpportunityId, contactId, limit, offset, dynamics365OpportunityId, channelType, pricingType, productType, observableOptions);
         return result.toPromise();
     }
 
@@ -4679,14 +4679,14 @@ export class PromiseOfferApi {
      * @param orgId Organization ID
      * @param [pageSize] Number of items per page (default 10, max 1000)
      * @param [pageNumber] Page number (default 1)
-     * @param [fields] Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported for JSONB paths (e.g., \&#39;info.awsResaleAuthorizationId\&#39;).
      * @param [q] LISP-style filter expression (e.g., \&#39;(&#x3D; status \\
      * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,name:asc\&#39; or \&#39;-creation_time,name\&#39;)
+     * @param [fields] Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported for JSONB paths (e.g., \&#39;info.awsResaleAuthorizationId\&#39;).
      * @param [search] Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort.
      */
-    public queryOffersWithHttpInfo(orgId: string, pageSize?: number, pageNumber?: number, fields?: string, q?: string, s?: string, search?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<CrudListBaseResponseOrmWorkloadOffer>> {
+    public queryOffersWithHttpInfo(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, fields?: string, search?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<CrudListBaseResponseOrmWorkloadOffer>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.queryOffersWithHttpInfo(orgId, pageSize, pageNumber, fields, q, s, search, observableOptions);
+        const result = this.api.queryOffersWithHttpInfo(orgId, pageSize, pageNumber, q, s, fields, search, observableOptions);
         return result.toPromise();
     }
 
@@ -4696,14 +4696,14 @@ export class PromiseOfferApi {
      * @param orgId Organization ID
      * @param [pageSize] Number of items per page (default 10, max 1000)
      * @param [pageNumber] Page number (default 1)
-     * @param [fields] Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported for JSONB paths (e.g., \&#39;info.awsResaleAuthorizationId\&#39;).
      * @param [q] LISP-style filter expression (e.g., \&#39;(&#x3D; status \\
      * @param [s] Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,name:asc\&#39; or \&#39;-creation_time,name\&#39;)
+     * @param [fields] Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported for JSONB paths (e.g., \&#39;info.awsResaleAuthorizationId\&#39;).
      * @param [search] Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort.
      */
-    public queryOffers(orgId: string, pageSize?: number, pageNumber?: number, fields?: string, q?: string, s?: string, search?: string, _options?: PromiseConfigurationOptions): Promise<CrudListBaseResponseOrmWorkloadOffer> {
+    public queryOffers(orgId: string, pageSize?: number, pageNumber?: number, q?: string, s?: string, fields?: string, search?: string, _options?: PromiseConfigurationOptions): Promise<CrudListBaseResponseOrmWorkloadOffer> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.queryOffers(orgId, pageSize, pageNumber, fields, q, s, search, observableOptions);
+        const result = this.api.queryOffers(orgId, pageSize, pageNumber, q, s, fields, search, observableOptions);
         return result.toPromise();
     }
 
@@ -5614,13 +5614,13 @@ export class PromiseReportApi {
      * @param [productId] Filter daily revenue records by the given product ID
      * @param [buyerId] Filter daily revenue records by the given buyer ID
      * @param [entitlementId] Filter daily revenue records by the given entitlement ID
-     * @param [currency] Filter by ISO 4217 currency code; ALL includes every currency
      * @param [startDate] start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
      * @param [endDate] end date (UTC) in YYYY-MM-DD format, default is today
+     * @param [currency] Filter by ISO 4217 currency code; ALL includes every currency
      */
-    public listDailyRevenueRecordsWithHttpInfo(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'SNOWFLAKE', productId?: string, buyerId?: string, entitlementId?: string, currency?: string, startDate?: string, endDate?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<RevenueRecord>>> {
+    public listDailyRevenueRecordsWithHttpInfo(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'SNOWFLAKE', productId?: string, buyerId?: string, entitlementId?: string, startDate?: string, endDate?: string, currency?: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<Array<RevenueRecord>>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listDailyRevenueRecordsWithHttpInfo(orgId, partner, productId, buyerId, entitlementId, currency, startDate, endDate, observableOptions);
+        const result = this.api.listDailyRevenueRecordsWithHttpInfo(orgId, partner, productId, buyerId, entitlementId, startDate, endDate, currency, observableOptions);
         return result.toPromise();
     }
 
@@ -5632,13 +5632,13 @@ export class PromiseReportApi {
      * @param [productId] Filter daily revenue records by the given product ID
      * @param [buyerId] Filter daily revenue records by the given buyer ID
      * @param [entitlementId] Filter daily revenue records by the given entitlement ID
-     * @param [currency] Filter by ISO 4217 currency code; ALL includes every currency
      * @param [startDate] start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
      * @param [endDate] end date (UTC) in YYYY-MM-DD format, default is today
+     * @param [currency] Filter by ISO 4217 currency code; ALL includes every currency
      */
-    public listDailyRevenueRecords(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'SNOWFLAKE', productId?: string, buyerId?: string, entitlementId?: string, currency?: string, startDate?: string, endDate?: string, _options?: PromiseConfigurationOptions): Promise<Array<RevenueRecord>> {
+    public listDailyRevenueRecords(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'SNOWFLAKE', productId?: string, buyerId?: string, entitlementId?: string, startDate?: string, endDate?: string, currency?: string, _options?: PromiseConfigurationOptions): Promise<Array<RevenueRecord>> {
         const observableOptions = wrapOptions(_options);
-        const result = this.api.listDailyRevenueRecords(orgId, partner, productId, buyerId, entitlementId, currency, startDate, endDate, observableOptions);
+        const result = this.api.listDailyRevenueRecords(orgId, partner, productId, buyerId, entitlementId, startDate, endDate, currency, observableOptions);
         return result.toPromise();
     }
 

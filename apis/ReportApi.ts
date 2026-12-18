@@ -84,11 +84,11 @@ export class ReportApiRequestFactory extends BaseAPIRequestFactory {
      * @param productId Filter daily revenue records by the given product ID
      * @param buyerId Filter daily revenue records by the given buyer ID
      * @param entitlementId Filter daily revenue records by the given entitlement ID
-     * @param currency Filter by ISO 4217 currency code; ALL includes every currency
      * @param startDate start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
      * @param endDate end date (UTC) in YYYY-MM-DD format, default is today
+     * @param currency Filter by ISO 4217 currency code; ALL includes every currency
      */
-    public async listDailyRevenueRecords(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'SNOWFLAKE', productId?: string, buyerId?: string, entitlementId?: string, currency?: string, startDate?: string, endDate?: string, _options?: Configuration): Promise<RequestContext> {
+    public async listDailyRevenueRecords(orgId: string, partner?: 'AWS' | 'AZURE' | 'GCP' | 'SNOWFLAKE', productId?: string, buyerId?: string, entitlementId?: string, startDate?: string, endDate?: string, currency?: string, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'orgId' is not null or undefined
@@ -133,11 +133,6 @@ export class ReportApiRequestFactory extends BaseAPIRequestFactory {
         }
 
         // Query Params
-        if (currency !== undefined) {
-            requestContext.setQueryParam("currency", ObjectSerializer.serialize(currency, "string", ""));
-        }
-
-        // Query Params
         if (startDate !== undefined) {
             requestContext.setQueryParam("startDate", ObjectSerializer.serialize(startDate, "string", ""));
         }
@@ -145,6 +140,11 @@ export class ReportApiRequestFactory extends BaseAPIRequestFactory {
         // Query Params
         if (endDate !== undefined) {
             requestContext.setQueryParam("endDate", ObjectSerializer.serialize(endDate, "string", ""));
+        }
+
+        // Query Params
+        if (currency !== undefined) {
+            requestContext.setQueryParam("currency", ObjectSerializer.serialize(currency, "string", ""));
         }
 
 

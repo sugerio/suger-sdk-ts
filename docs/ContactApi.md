@@ -469,14 +469,14 @@ const request: ContactApiQueryContactsRequest = {
   pageSize: 1,
     // Page number (default 1) (optional)
   pageNumber: 1,
-    // Query style: \'json\' or \'lisp\' (default \'lisp\') (optional)
-  qs: "qs_example",
     // Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string. (optional)
   q: "q_example",
-    // Sort style: \'json\' or \'simple\' (default \'simple\'). Use \'json\' to set type=numeric and nullsLast, which the \'simple\' style cannot express. (optional)
-  ss: "ss_example",
     // Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation\'s description for a worked example. (optional)
   s: "s_example",
+    // Query style: \'json\' or \'lisp\' (default \'lisp\') (optional)
+  qs: "qs_example",
+    // Sort style: \'json\' or \'simple\' (default \'simple\'). Use \'json\' to set type=numeric and nullsLast, which the \'simple\' style cannot express. (optional)
+  ss: "ss_example",
 };
 
 const data = await apiInstance.queryContacts(request);
@@ -491,10 +491,10 @@ Name | Type | Description  | Notes
  **orgId** | [**string**] | Organization ID | defaults to undefined
  **pageSize** | [**number**] | Number of items per page (default 10, max 1000) | (optional) defaults to undefined
  **pageNumber** | [**number**] | Page number (default 1) | (optional) defaults to undefined
- **qs** | [**string**] | Query style: \&#39;json\&#39; or \&#39;lisp\&#39; (default \&#39;lisp\&#39;) | (optional) defaults to undefined
  **q** | [**string**] | Filter expression in the format specified by qs param. Numeric comparisons (&gt;, &gt;&#x3D;, &lt;, &lt;&#x3D;, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string. | (optional) defaults to undefined
- **ss** | [**string**] | Sort style: \&#39;json\&#39; or \&#39;simple\&#39; (default \&#39;simple\&#39;). Use \&#39;json\&#39; to set type&#x3D;numeric and nullsLast, which the \&#39;simple\&#39; style cannot express. | (optional) defaults to undefined
  **s** | [**string**] | Sort expression in the format specified by ss param. With ss&#x3D;json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation\&#39;s description for a worked example. | (optional) defaults to undefined
+ **qs** | [**string**] | Query style: \&#39;json\&#39; or \&#39;lisp\&#39; (default \&#39;lisp\&#39;) | (optional) defaults to undefined
+ **ss** | [**string**] | Sort style: \&#39;json\&#39; or \&#39;simple\&#39; (default \&#39;simple\&#39;). Use \&#39;json\&#39; to set type&#x3D;numeric and nullsLast, which the \&#39;simple\&#39; style cannot express. | (optional) defaults to undefined
 
 
 ### Return type

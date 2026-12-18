@@ -2241,20 +2241,20 @@ const request: OfferApiListOffersRequest = {
   hubspotDealId: "hubspotDealId_example",
     // filter by salesforce Opportunity ID (optional)
   salesforceOpportunityId: "salesforceOpportunityId_example",
-    // filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
-  dynamics365OpportunityId: "dynamics365OpportunityId_example",
     // filter by contactId (optional)
   contactId: "contactId_example",
+    // List pagination size, default 1000, max value is 1000 (optional)
+  limit: 1,
+    // List pagination offset, default 0 (optional)
+  offset: 1,
+    // filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
+  dynamics365OpportunityId: "dynamics365OpportunityId_example",
     // filter by channelType (DIRECT, RESALE) (optional)
   channelType: "channelType_example",
     // filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.) (optional)
   pricingType: "pricingType_example",
     // filter by productType (AMI, SAAS, CONTAINER, etc.) (optional)
   productType: "productType_example",
-    // List pagination size, default 1000, max value is 1000 (optional)
-  limit: 1,
-    // List pagination offset, default 0 (optional)
-  offset: 1,
 };
 
 const data = await apiInstance.listOffers(request);
@@ -2274,13 +2274,13 @@ Name | Type | Description  | Notes
  **buyerId** | [**string**] | filter by buyerId | (optional) defaults to undefined
  **hubspotDealId** | [**string**] | filter by hubspot Deal ID | (optional) defaults to undefined
  **salesforceOpportunityId** | [**string**] | filter by salesforce Opportunity ID | (optional) defaults to undefined
- **dynamics365OpportunityId** | [**string**] | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | (optional) defaults to undefined
  **contactId** | [**string**] | filter by contactId | (optional) defaults to undefined
+ **limit** | [**number**] | List pagination size, default 1000, max value is 1000 | (optional) defaults to undefined
+ **offset** | [**number**] | List pagination offset, default 0 | (optional) defaults to undefined
+ **dynamics365OpportunityId** | [**string**] | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | (optional) defaults to undefined
  **channelType** | [**string**] | filter by channelType (DIRECT, RESALE) | (optional) defaults to undefined
  **pricingType** | [**string**] | filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.) | (optional) defaults to undefined
  **productType** | [**string**] | filter by productType (AMI, SAAS, CONTAINER, etc.) | (optional) defaults to undefined
- **limit** | [**number**] | List pagination size, default 1000, max value is 1000 | (optional) defaults to undefined
- **offset** | [**number**] | List pagination offset, default 0 | (optional) defaults to undefined
 
 
 ### Return type
@@ -2329,12 +2329,12 @@ const request: OfferApiQueryOffersRequest = {
   pageSize: 1,
     // Page number (default 1) (optional)
   pageNumber: 1,
-    // Comma-separated fields to return (e.g., \'id,name,status\'). Dot notation supported for JSONB paths (e.g., \'info.awsResaleAuthorizationId\'). (optional)
-  fields: "fields_example",
     // LISP-style filter expression (e.g., \'(= status \\ (optional)
   q: "q_example",
     // Sort fields: \'field:asc,field2:desc\' or \'-field,field2\' format (e.g., \'creation_time:desc,name:asc\' or \'-creation_time,name\') (optional)
   s: "s_example",
+    // Comma-separated fields to return (e.g., \'id,name,status\'). Dot notation supported for JSONB paths (e.g., \'info.awsResaleAuthorizationId\'). (optional)
+  fields: "fields_example",
     // Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort. (optional)
   search: "search_example",
 };
@@ -2351,9 +2351,9 @@ Name | Type | Description  | Notes
  **orgId** | [**string**] | Organization ID | defaults to undefined
  **pageSize** | [**number**] | Number of items per page (default 10, max 1000) | (optional) defaults to undefined
  **pageNumber** | [**number**] | Page number (default 1) | (optional) defaults to undefined
- **fields** | [**string**] | Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported for JSONB paths (e.g., \&#39;info.awsResaleAuthorizationId\&#39;). | (optional) defaults to undefined
  **q** | [**string**] | LISP-style filter expression (e.g., \&#39;(&#x3D; status \\ | (optional) defaults to undefined
  **s** | [**string**] | Sort fields: \&#39;field:asc,field2:desc\&#39; or \&#39;-field,field2\&#39; format (e.g., \&#39;creation_time:desc,name:asc\&#39; or \&#39;-creation_time,name\&#39;) | (optional) defaults to undefined
+ **fields** | [**string**] | Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported for JSONB paths (e.g., \&#39;info.awsResaleAuthorizationId\&#39;). | (optional) defaults to undefined
  **search** | [**string**] | Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort. | (optional) defaults to undefined
 
 

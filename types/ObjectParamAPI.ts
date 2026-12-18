@@ -2369,13 +2369,6 @@ export interface ContactApiQueryContactsRequest {
      */
     pageNumber?: number
     /**
-     * Query style: \&#39;json\&#39; or \&#39;lisp\&#39; (default \&#39;lisp\&#39;)
-     * Defaults to: undefined
-     * @type string
-     * @memberof ContactApiqueryContacts
-     */
-    qs?: string
-    /**
      * Filter expression in the format specified by qs param. Numeric comparisons (&gt;, &gt;&#x3D;, &lt;, &lt;&#x3D;, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
      * Defaults to: undefined
      * @type string
@@ -2383,19 +2376,26 @@ export interface ContactApiQueryContactsRequest {
      */
     q?: string
     /**
-     * Sort style: \&#39;json\&#39; or \&#39;simple\&#39; (default \&#39;simple\&#39;). Use \&#39;json\&#39; to set type&#x3D;numeric and nullsLast, which the \&#39;simple\&#39; style cannot express.
-     * Defaults to: undefined
-     * @type string
-     * @memberof ContactApiqueryContacts
-     */
-    ss?: string
-    /**
      * Sort expression in the format specified by ss param. With ss&#x3D;json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation\&#39;s description for a worked example.
      * Defaults to: undefined
      * @type string
      * @memberof ContactApiqueryContacts
      */
     s?: string
+    /**
+     * Query style: \&#39;json\&#39; or \&#39;lisp\&#39; (default \&#39;lisp\&#39;)
+     * Defaults to: undefined
+     * @type string
+     * @memberof ContactApiqueryContacts
+     */
+    qs?: string
+    /**
+     * Sort style: \&#39;json\&#39; or \&#39;simple\&#39; (default \&#39;simple\&#39;). Use \&#39;json\&#39; to set type&#x3D;numeric and nullsLast, which the \&#39;simple\&#39; style cannot express.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ContactApiqueryContacts
+     */
+    ss?: string
 }
 
 export interface ContactApiRemoveContactFromBuyerRequest {
@@ -2613,7 +2613,7 @@ export class ObjectContactApi {
      * @param param the request object
      */
     public queryContactsWithHttpInfo(param: ContactApiQueryContactsRequest, options?: ConfigurationOptions): Promise<HttpInfo<CrudListBaseResponseOrmIdentityContact>> {
-        return this.api.queryContactsWithHttpInfo(param.orgId, param.pageSize, param.pageNumber, param.qs, param.q, param.ss, param.s,  options).toPromise();
+        return this.api.queryContactsWithHttpInfo(param.orgId, param.pageSize, param.pageNumber, param.q, param.s, param.qs, param.ss,  options).toPromise();
     }
 
     /**
@@ -2622,7 +2622,7 @@ export class ObjectContactApi {
      * @param param the request object
      */
     public queryContacts(param: ContactApiQueryContactsRequest, options?: ConfigurationOptions): Promise<CrudListBaseResponseOrmIdentityContact> {
-        return this.api.queryContacts(param.orgId, param.pageSize, param.pageNumber, param.qs, param.q, param.ss, param.s,  options).toPromise();
+        return this.api.queryContacts(param.orgId, param.pageSize, param.pageNumber, param.q, param.s, param.qs, param.ss,  options).toPromise();
     }
 
     /**
@@ -4126,13 +4126,6 @@ export interface EntitlementApiListEntitlementsRequest {
      */
     salesforceOpportunityId?: string
     /**
-     * filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
-     * Defaults to: undefined
-     * @type string
-     * @memberof EntitlementApilistEntitlements
-     */
-    dynamics365OpportunityId?: string
-    /**
      * List pagination size, default 1000, max value is 1000
      * Defaults to: undefined
      * @type number
@@ -4146,6 +4139,13 @@ export interface EntitlementApiListEntitlementsRequest {
      * @memberof EntitlementApilistEntitlements
      */
     offset?: number
+    /**
+     * filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+     * Defaults to: undefined
+     * @type string
+     * @memberof EntitlementApilistEntitlements
+     */
+    dynamics365OpportunityId?: string
 }
 
 export interface EntitlementApiOptOutEntitlementRenewalRequest {
@@ -4678,7 +4678,7 @@ export class ObjectEntitlementApi {
      * @param param the request object
      */
     public listEntitlementsWithHttpInfo(param: EntitlementApiListEntitlementsRequest, options?: ConfigurationOptions): Promise<HttpInfo<Array<WorkloadEntitlement>>> {
-        return this.api.listEntitlementsWithHttpInfo(param.orgId, param.partner, param.productId, param.offerId, param.buyerId, param.externalId, param.awsAccountId, param.hubspotDealId, param.salesforceOpportunityId, param.dynamics365OpportunityId, param.limit, param.offset,  options).toPromise();
+        return this.api.listEntitlementsWithHttpInfo(param.orgId, param.partner, param.productId, param.offerId, param.buyerId, param.externalId, param.awsAccountId, param.hubspotDealId, param.salesforceOpportunityId, param.limit, param.offset, param.dynamics365OpportunityId,  options).toPromise();
     }
 
     /**
@@ -4687,7 +4687,7 @@ export class ObjectEntitlementApi {
      * @param param the request object
      */
     public listEntitlements(param: EntitlementApiListEntitlementsRequest, options?: ConfigurationOptions): Promise<Array<WorkloadEntitlement>> {
-        return this.api.listEntitlements(param.orgId, param.partner, param.productId, param.offerId, param.buyerId, param.externalId, param.awsAccountId, param.hubspotDealId, param.salesforceOpportunityId, param.dynamics365OpportunityId, param.limit, param.offset,  options).toPromise();
+        return this.api.listEntitlements(param.orgId, param.partner, param.productId, param.offerId, param.buyerId, param.externalId, param.awsAccountId, param.hubspotDealId, param.salesforceOpportunityId, param.limit, param.offset, param.dynamics365OpportunityId,  options).toPromise();
     }
 
     /**
@@ -5566,13 +5566,6 @@ export interface MeteringApiListUsageRecordGroupsRequest {
      */
     source?: '' | 'API' | 'CHARGEBEE' | 'INTERNAL' | 'LAGO' | 'METRONOME' | 'ORB' | 'STRIPE'
     /**
-     * comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
-     * Defaults to: undefined
-     * @type string
-     * @memberof MeteringApilistUsageRecordGroups
-     */
-    ids?: string
-    /**
      * metaInfo filter
      * Defaults to: undefined
      * @type string
@@ -5607,6 +5600,13 @@ export interface MeteringApiListUsageRecordGroupsRequest {
      * @memberof MeteringApilistUsageRecordGroups
      */
     offset?: number
+    /**
+     * comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof MeteringApilistUsageRecordGroups
+     */
+    ids?: string
 }
 
 export interface MeteringApiListUsageRecordReportsRequest {
@@ -5929,7 +5929,7 @@ export class ObjectMeteringApi {
      * @param param the request object
      */
     public listUsageRecordGroupsWithHttpInfo(param: MeteringApiListUsageRecordGroupsRequest, options?: ConfigurationOptions): Promise<HttpInfo<ListUsageRecordGroupsResponse>> {
-        return this.api.listUsageRecordGroupsWithHttpInfo(param.orgId, param.partner, param.buyerId, param.entitlementId, param.status, param.source, param.ids, param.metaInfo, param.startDate, param.endDate, param.limit, param.offset,  options).toPromise();
+        return this.api.listUsageRecordGroupsWithHttpInfo(param.orgId, param.partner, param.buyerId, param.entitlementId, param.status, param.source, param.metaInfo, param.startDate, param.endDate, param.limit, param.offset, param.ids,  options).toPromise();
     }
 
     /**
@@ -5938,7 +5938,7 @@ export class ObjectMeteringApi {
      * @param param the request object
      */
     public listUsageRecordGroups(param: MeteringApiListUsageRecordGroupsRequest, options?: ConfigurationOptions): Promise<ListUsageRecordGroupsResponse> {
-        return this.api.listUsageRecordGroups(param.orgId, param.partner, param.buyerId, param.entitlementId, param.status, param.source, param.ids, param.metaInfo, param.startDate, param.endDate, param.limit, param.offset,  options).toPromise();
+        return this.api.listUsageRecordGroups(param.orgId, param.partner, param.buyerId, param.entitlementId, param.status, param.source, param.metaInfo, param.startDate, param.endDate, param.limit, param.offset, param.ids,  options).toPromise();
     }
 
     /**
@@ -6107,6 +6107,13 @@ export interface NotificationApiListNotificationEventsRequest {
      */
     priorities?: string
     /**
+     * Filter by event message containing the specified string, case-insensitive.
+     * Defaults to: undefined
+     * @type string
+     * @memberof NotificationApilistNotificationEvents
+     */
+    message?: string
+    /**
      * Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type.
      * Defaults to: undefined
      * @type string
@@ -6120,13 +6127,6 @@ export interface NotificationApiListNotificationEventsRequest {
      * @memberof NotificationApilistNotificationEvents
      */
     action?: string
-    /**
-     * Filter by event message containing the specified string, case-insensitive.
-     * Defaults to: undefined
-     * @type string
-     * @memberof NotificationApilistNotificationEvents
-     */
-    message?: string
 }
 
 export interface NotificationApiListNotificationEventsByEntityRequest {
@@ -6263,7 +6263,7 @@ export class ObjectNotificationApi {
      * @param param the request object
      */
     public listNotificationEventsWithHttpInfo(param: NotificationApiListNotificationEventsRequest, options?: ConfigurationOptions): Promise<HttpInfo<ListNotificationEventsResponse>> {
-        return this.api.listNotificationEventsWithHttpInfo(param.orgId, param.startDate, param.endDate, param.limit, param.offset, param.priorities, param.entityType, param.action, param.message,  options).toPromise();
+        return this.api.listNotificationEventsWithHttpInfo(param.orgId, param.startDate, param.endDate, param.limit, param.offset, param.priorities, param.message, param.entityType, param.action,  options).toPromise();
     }
 
     /**
@@ -6272,7 +6272,7 @@ export class ObjectNotificationApi {
      * @param param the request object
      */
     public listNotificationEvents(param: NotificationApiListNotificationEventsRequest, options?: ConfigurationOptions): Promise<ListNotificationEventsResponse> {
-        return this.api.listNotificationEvents(param.orgId, param.startDate, param.endDate, param.limit, param.offset, param.priorities, param.entityType, param.action, param.message,  options).toPromise();
+        return this.api.listNotificationEvents(param.orgId, param.startDate, param.endDate, param.limit, param.offset, param.priorities, param.message, param.entityType, param.action,  options).toPromise();
     }
 
     /**
@@ -6609,19 +6609,33 @@ export interface OfferApiListOffersRequest {
      */
     salesforceOpportunityId?: string
     /**
-     * filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
-     * Defaults to: undefined
-     * @type string
-     * @memberof OfferApilistOffers
-     */
-    dynamics365OpportunityId?: string
-    /**
      * filter by contactId
      * Defaults to: undefined
      * @type string
      * @memberof OfferApilistOffers
      */
     contactId?: string
+    /**
+     * List pagination size, default 1000, max value is 1000
+     * Defaults to: undefined
+     * @type number
+     * @memberof OfferApilistOffers
+     */
+    limit?: number
+    /**
+     * List pagination offset, default 0
+     * Defaults to: undefined
+     * @type number
+     * @memberof OfferApilistOffers
+     */
+    offset?: number
+    /**
+     * filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+     * Defaults to: undefined
+     * @type string
+     * @memberof OfferApilistOffers
+     */
+    dynamics365OpportunityId?: string
     /**
      * filter by channelType (DIRECT, RESALE)
      * Defaults to: undefined
@@ -6643,20 +6657,6 @@ export interface OfferApiListOffersRequest {
      * @memberof OfferApilistOffers
      */
     productType?: string
-    /**
-     * List pagination size, default 1000, max value is 1000
-     * Defaults to: undefined
-     * @type number
-     * @memberof OfferApilistOffers
-     */
-    limit?: number
-    /**
-     * List pagination offset, default 0
-     * Defaults to: undefined
-     * @type number
-     * @memberof OfferApilistOffers
-     */
-    offset?: number
 }
 
 export interface OfferApiQueryOffersRequest {
@@ -6682,13 +6682,6 @@ export interface OfferApiQueryOffersRequest {
      */
     pageNumber?: number
     /**
-     * Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported for JSONB paths (e.g., \&#39;info.awsResaleAuthorizationId\&#39;).
-     * Defaults to: undefined
-     * @type string
-     * @memberof OfferApiqueryOffers
-     */
-    fields?: string
-    /**
      * LISP-style filter expression (e.g., \&#39;(&#x3D; status \\
      * Defaults to: undefined
      * @type string
@@ -6702,6 +6695,13 @@ export interface OfferApiQueryOffersRequest {
      * @memberof OfferApiqueryOffers
      */
     s?: string
+    /**
+     * Comma-separated fields to return (e.g., \&#39;id,name,status\&#39;). Dot notation supported for JSONB paths (e.g., \&#39;info.awsResaleAuthorizationId\&#39;).
+     * Defaults to: undefined
+     * @type string
+     * @memberof OfferApiqueryOffers
+     */
+    fields?: string
     /**
      * Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort.
      * Defaults to: undefined
@@ -6990,7 +6990,7 @@ export class ObjectOfferApi {
      * @param param the request object
      */
     public listOffersWithHttpInfo(param: OfferApiListOffersRequest, options?: ConfigurationOptions): Promise<HttpInfo<Array<WorkloadOffer>>> {
-        return this.api.listOffersWithHttpInfo(param.orgId, param.status, param.partner, param.offerType, param.productId, param.buyerId, param.hubspotDealId, param.salesforceOpportunityId, param.dynamics365OpportunityId, param.contactId, param.channelType, param.pricingType, param.productType, param.limit, param.offset,  options).toPromise();
+        return this.api.listOffersWithHttpInfo(param.orgId, param.status, param.partner, param.offerType, param.productId, param.buyerId, param.hubspotDealId, param.salesforceOpportunityId, param.contactId, param.limit, param.offset, param.dynamics365OpportunityId, param.channelType, param.pricingType, param.productType,  options).toPromise();
     }
 
     /**
@@ -6999,7 +6999,7 @@ export class ObjectOfferApi {
      * @param param the request object
      */
     public listOffers(param: OfferApiListOffersRequest, options?: ConfigurationOptions): Promise<Array<WorkloadOffer>> {
-        return this.api.listOffers(param.orgId, param.status, param.partner, param.offerType, param.productId, param.buyerId, param.hubspotDealId, param.salesforceOpportunityId, param.dynamics365OpportunityId, param.contactId, param.channelType, param.pricingType, param.productType, param.limit, param.offset,  options).toPromise();
+        return this.api.listOffers(param.orgId, param.status, param.partner, param.offerType, param.productId, param.buyerId, param.hubspotDealId, param.salesforceOpportunityId, param.contactId, param.limit, param.offset, param.dynamics365OpportunityId, param.channelType, param.pricingType, param.productType,  options).toPromise();
     }
 
     /**
@@ -7008,7 +7008,7 @@ export class ObjectOfferApi {
      * @param param the request object
      */
     public queryOffersWithHttpInfo(param: OfferApiQueryOffersRequest, options?: ConfigurationOptions): Promise<HttpInfo<CrudListBaseResponseOrmWorkloadOffer>> {
-        return this.api.queryOffersWithHttpInfo(param.orgId, param.pageSize, param.pageNumber, param.fields, param.q, param.s, param.search,  options).toPromise();
+        return this.api.queryOffersWithHttpInfo(param.orgId, param.pageSize, param.pageNumber, param.q, param.s, param.fields, param.search,  options).toPromise();
     }
 
     /**
@@ -7017,7 +7017,7 @@ export class ObjectOfferApi {
      * @param param the request object
      */
     public queryOffers(param: OfferApiQueryOffersRequest, options?: ConfigurationOptions): Promise<CrudListBaseResponseOrmWorkloadOffer> {
-        return this.api.queryOffers(param.orgId, param.pageSize, param.pageNumber, param.fields, param.q, param.s, param.search,  options).toPromise();
+        return this.api.queryOffers(param.orgId, param.pageSize, param.pageNumber, param.q, param.s, param.fields, param.search,  options).toPromise();
     }
 
     /**
@@ -8285,13 +8285,6 @@ export interface ReportApiListDailyRevenueRecordsRequest {
      */
     entitlementId?: string
     /**
-     * Filter by ISO 4217 currency code; ALL includes every currency
-     * Defaults to: undefined
-     * @type string
-     * @memberof ReportApilistDailyRevenueRecords
-     */
-    currency?: string
-    /**
      * start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
      * Defaults to: undefined
      * @type string
@@ -8305,6 +8298,13 @@ export interface ReportApiListDailyRevenueRecordsRequest {
      * @memberof ReportApilistDailyRevenueRecords
      */
     endDate?: string
+    /**
+     * Filter by ISO 4217 currency code; ALL includes every currency
+     * Defaults to: undefined
+     * @type string
+     * @memberof ReportApilistDailyRevenueRecords
+     */
+    currency?: string
 }
 
 export interface ReportApiListRevenueRecordDetailsRequest {
@@ -8529,7 +8529,7 @@ export class ObjectReportApi {
      * @param param the request object
      */
     public listDailyRevenueRecordsWithHttpInfo(param: ReportApiListDailyRevenueRecordsRequest, options?: ConfigurationOptions): Promise<HttpInfo<Array<RevenueRecord>>> {
-        return this.api.listDailyRevenueRecordsWithHttpInfo(param.orgId, param.partner, param.productId, param.buyerId, param.entitlementId, param.currency, param.startDate, param.endDate,  options).toPromise();
+        return this.api.listDailyRevenueRecordsWithHttpInfo(param.orgId, param.partner, param.productId, param.buyerId, param.entitlementId, param.startDate, param.endDate, param.currency,  options).toPromise();
     }
 
     /**
@@ -8538,7 +8538,7 @@ export class ObjectReportApi {
      * @param param the request object
      */
     public listDailyRevenueRecords(param: ReportApiListDailyRevenueRecordsRequest, options?: ConfigurationOptions): Promise<Array<RevenueRecord>> {
-        return this.api.listDailyRevenueRecords(param.orgId, param.partner, param.productId, param.buyerId, param.entitlementId, param.currency, param.startDate, param.endDate,  options).toPromise();
+        return this.api.listDailyRevenueRecords(param.orgId, param.partner, param.productId, param.buyerId, param.entitlementId, param.startDate, param.endDate, param.currency,  options).toPromise();
     }
 
     /**
